@@ -1,0 +1,1291 @@
+{
+ "registry": "LOW SQUAD channel registry — the single source of truth for every channel/player/door on the house walls.",
+ "law": "A channel's route changes HERE first, then the pages are regenerated from this file. Never hand-copy an embed onto a page without a registry entry — the watchdog pack's drift dog barks on unregistered embeds.",
+ "builtFrom": "Pages as published Dec 23, 2026 (commits through 1b411f0) + the real-browser ground-truth check Dec 23 ~15:01-15:08 MST + the mute sweep's Part 3 fixes. + GUIDE=PLAYING pass Dec 23, 2026 (Torrion’s correction): guide cut to verified playing channels only (11), doors moved to partner-doors.html, Lofi Girl re-routed, KUTV 2 + WildBrain Toon Town added. + Ground-truth pass 2 (real-browser check Dec 23 ~15:52 MST): flagship YouTube windows re-routed to the verified latest-video+uploads player, Chillhop re-routed to its current live video, global-stages Rumble dead embeds replaced with house MP4 players. + GUIDE DEFECT FIXES Dec 23, 2026 (third real-browser eyes check 16:19 MST): CH 10 KUTV replaced by France 24 English (KUTV probes x2 not live; CBS News probes x2 no live stream; France 24 live probes x2 + oEmbed x2), KUTV stands as a door on partner-doors; Chillhop relabeled LO-FI MIX (57:57 VOD, yt-dlp verified); N+ rollover documented, route unchanged (already live_stream, probes x2 live); broadcast.html opens on the intro slate until the tower route opens; global-stages house players (Cinema Ep. 1 + Lexus) given full preload; ch01 house MP4 registered; registry guide numbers reconciled to the pages.",
+ "lastVerified": "2026-12-23",
+ "channels": [
+  {
+   "name": "LOW SQUAD Live Stage (watcher-fed)",
+   "type": "house-stage",
+   "route": "embed-live.html",
+   "status": "slate",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Gate-driven stage: carries the confirmed live when live, honest slate when not. Never prints LIVE unverified.",
+   "placements": [
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "LOW SQUAD Broadcast — CH 1 (24/7 linear)",
+   "type": "house-broadcast",
+   "route": "broadcast.html",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "24/7 linear channel. Dec 23 fix (third eyes check found the player black/empty while the tower route is closed): broadcast.html now OPENS on the intro slate — card-wsa house video, autoplay muted loop, labeled \"NOT LIVE RIGHT NOW — THE INTRO IS PLAYING\" — never a black box, never labeled LIVE. The HLS player returns the moment the public tower route (Cloudflare tunnel) opens; the broadcast lane flips it back.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 1"
+  },
+  {
+   "name": "LOW SQUAD Radio — CH 2 (Icecast /lowsquad)",
+   "type": "audio-stream",
+   "route": "icecast:/lowsquad",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House radio mount, on air Dec 22; watchdog checks the Icecast service + mount directly.",
+   "placements": [
+    "radio.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "LOW SQUAD YouTube Flagship — Latest Videos Window",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/d3YpHQU0tPo?list=UUZ7SgzmMfkpfF0VJcV3oPxA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "embed-check 2026-12-23 x2 OK (live_stream embed read \"This video is unavailable\" in the real-browser check whenever the channel is not live; the window now plays the latest upload into the uploads playlist; lives take the house stage via the watcher)",
+   "lastVerified": "2026-12-23",
+   "note": "Flagship @LOWSQUAD602 (flagged channel: never lives). Browser check saw 'unavailable' in the Big Four card — route is the official live_stream embed; slate is true state.",
+   "placements": [
+    "global-stages.html",
+    "index.html",
+    "tv.html",
+    "youtube.html"
+   ]
+  },
+  {
+   "name": "LOW SQUAD YouTube — Latest Videos (playlist)",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUZ7SgzmMfkpfF0VJcV3oPxA&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Flagship uploads playlist player on tv.html.",
+   "placements": [
+    "tv.html"
+   ]
+  },
+  {
+   "name": "Twitch — @lowhancho",
+   "type": "twitch",
+   "route": "https://player.twitch.tv/?channel=lowhancho&parent=www.low-squad-website.com&parent=low-squad-website.com&muted=true&autoplay=true",
+   "status": "slate",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Offline slate is true state when the channel is offline.",
+   "placements": [
+    "global-stages.html",
+    "index.html",
+    "shorts.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "Kick — torrion29",
+   "type": "kick",
+   "route": "https://player.kick.com/torrion29?autoplay=true&muted=true",
+   "status": "slate",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Offline slate is true state when the channel is offline.",
+   "placements": [
+    "global-stages.html",
+    "index.html",
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "Kick — lowsquadent",
+   "type": "kick",
+   "route": "https://player.kick.com/lowsquadent?autoplay=true&muted=true",
+   "status": "slate",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Offline slate is true state when the channel is offline.",
+   "placements": [
+    "global-stages.html"
+   ]
+  },
+  {
+   "name": "Rumble — Cinema Episode 1 (BOOM BOOM on Buckeye Road)",
+   "type": "rumble",
+   "route": "https://rumble.com/embed/v7kdjpg/?pub=4",
+   "status": "playing",
+   "verified": "format",
+   "lastVerified": "2026-12-23",
+   "note": "Bare /embed/<id>/ form returned \"Video not found\" in the browser check; ?pub=4 is Rumble's documented embed form. The global-stages tile carries the HOUSE MP4 player (podcast/guardian-realm-ch01-cinema.mp4) since ground-truth pass 2; this Rumble embed stands on shorts.html.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "Rumble — Lexus For My Wife (film)",
+   "type": "rumble",
+   "route": "https://rumble.com/embed/v7kdoy2/?pub=4",
+   "status": "playing",
+   "verified": "format",
+   "lastVerified": "2026-12-23",
+   "note": "Same ?pub=4 embed-form fix as Cinema Ep. 1. The global-stages tile carries the HOUSE MP4 player (feed/lexus-for-my-wife-2026-12-22.mp4) since ground-truth pass 2; this Rumble route is registered but currently unplaced.",
+   "placements": []
+  },
+  {
+   "name": "Facebook — Main Page plugin",
+   "type": "facebook-plugin",
+   "route": "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61560428769970&tabs=timeline&width=500&height=600&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Social plugin iframe — renders the Page timeline; not an autoplay player by platform design.",
+   "placements": [
+    "tv.html"
+   ]
+  },
+  {
+   "name": "Bilibili — Live room player",
+   "type": "bilibili",
+   "route": "https://www.bilibili.com/blackboard/live/live-activity-player.html?cid=7734200&quality=0",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "No documented mute/autoplay param pair; slate by platform design.",
+   "placements": [
+    "global-stages.html"
+   ]
+  },
+  {
+   "name": "NBC News Now (NBC News)",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCeY0bbntWzzVIaj2z3QigXg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Browser check: visibly playing.",
+   "placements": [
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 2"
+  },
+  {
+   "name": "Al Jazeera English",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCNye-wNBqNL5ZzHSJj3l8Bg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Browser check: visibly playing.",
+   "placements": [
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 3"
+  },
+  {
+   "name": "DW News",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCknLrEdhRCp1aegoMqRaCZg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Browser check: playing (starts after a short delay).",
+   "placements": [
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 4"
+  },
+  {
+   "name": "TRT World",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UC7fWeaHhqgM4Ry-RMpM2YYw&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Browser check: visibly playing.",
+   "placements": [
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 5"
+  },
+  {
+   "name": "N+ Univision",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UC32TdiIsh_5X8tKr_9rKQyA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser + yt-dlp live probes 2026-12-23 x2 (both resolved to the current live segment V4C7VNfRATA, is_live)",
+   "lastVerified": "2026-12-23",
+   "note": "Route is already the channel live_stream pattern — the most stable route YouTube offers a channel. N+ rolls dated 24/7 segments: when one segment ends, the embed can briefly resolve to the just-ended video (a Replay button — seen once on tv.html in the third eyes check) until the next segment takes over. Two live probes Dec 23 both resolved to the current live segment. No more stable route exists; left as is, stated plainly.",
+   "placements": [
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 6"
+  },
+  {
+   "name": "Lofi Girl",
+   "type": "youtube-video",
+   "route": "https://www.youtube.com/embed/4t4AQ15yj1M?autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed-check 2026-12-23 (old video jfKfPfyJRdk UNPLAYABLE; 4t4AQ15yj1M verified OK)",
+   "lastVerified": "2026-12-23",
+   "note": "Verified live video jfKfPfyJRdk replaces the dead live_stream embed (browser check: old route 'unavailable').",
+   "placements": [
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 7"
+  },
+  {
+   "name": "Chillhop Music — Lo-Fi Mix",
+   "type": "youtube-video",
+   "route": "https://www.youtube.com/embed/ADEV7bZwCVY?autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed-check 2026-12-23 x2 OK + yt-dlp 2026-12-23: ADEV7bZwCVY = \"Chillhop Essentials - Winter 2026\", live_status not_live, duration 3477s (57:57) — a VOD mix, NOT a live stream",
+   "lastVerified": "2026-12-23",
+   "note": "Guide label corrected Dec 23 (third eyes check): CHILLHOP — LO-FI MIX. The video is a 57:57 mix that plays in full; it is never labeled a live stream or a live broadcast.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 8"
+  },
+  {
+   "name": "ABC News Live",
+   "type": "door",
+   "route": "https://abcnews.go.com/Live",
+   "status": "door",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "YouTube embed returned 'unavailable' in the US browser check — official live page is the door.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "global-stages.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "Sky News",
+   "type": "door",
+   "route": "https://news.sky.com/watch-live",
+   "status": "door",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "YouTube embed geo-restricted/unavailable in the US check — official watch-live page is the door.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "global-stages.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "EWTN",
+   "type": "door",
+   "route": "https://www.ewtn.com/tv/watch-live",
+   "status": "door",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "YouTube embed returned 'unavailable' — official watch-live page is the door.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "NFL",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/channel/UCDVYQ4Zhbm3S2dlz7P1GBDg",
+   "status": "door",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
+   "lastVerified": "2026-12-23",
+   "note": "Official channel live_stream route; browser check saw the unavailable slate (channel not live at check time). Plays when the channel is live.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "Pat McAfee Show",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/channel/UCxcTeAKWJca6XyJ37_ZoKIQ",
+   "status": "door",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
+   "lastVerified": "2026-12-23",
+   "note": "Official live_stream route; unavailable slate at check time (not live then).",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "NBC Sports",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/channel/UCqZQlzSHbVJrwrn5XvzrzcA",
+   "status": "door",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
+   "lastVerified": "2026-12-23",
+   "note": "Official live_stream route; unavailable slate at check time (not live then).",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "NBA",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCWJ2lWNubArHWmf3FIHbfcQ&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Browser check: visibly playing (G League live).",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 9"
+  },
+  {
+   "name": "Stadium",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/channel/UCw4dyfv39tfR77pkCtS4iaw",
+   "status": "door",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
+   "lastVerified": "2026-12-23",
+   "note": "Official live_stream route; unavailable slate at check time (not live then).",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "DAZN Boxing",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/channel/UCurvRE5fGcdUgCYWgh-BDsg",
+   "status": "door",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
+   "lastVerified": "2026-12-23",
+   "note": "Event channel: browser check saw the true 'Live in 14 hours' countdown slate.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "Court TV",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/channel/UCo5E9pEhK_9kWG7-5HHcyRg",
+   "status": "door",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
+   "lastVerified": "2026-12-23",
+   "note": "Official live player, verified at guide build.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "Law & Crime",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/channel/UCz8K1occVvDTYDfFo7N5EZw",
+   "status": "door",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
+   "lastVerified": "2026-12-23",
+   "note": "Official live player, verified at guide build.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "Red Bull TV",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/channel/UCblfuW_4rakIf2h6aqANefA",
+   "status": "door",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
+   "lastVerified": "2026-12-23",
+   "note": "Official channel live player, verified at guide build.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "France 24 English",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCQfwfsi5VrQ8yKZ-UWmAEFg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "yt-dlp live probes 2026-12-23 x2 (is_live, current video HvZt-nh9sGg) + oEmbed x2 (200, embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Took CH 10 in the guide Dec 23 (third eyes check): KUTV could not hold the slot (not a 24/7 stream) and CBS News has no live YouTube stream to verify (probes x2: not live; streams tab all was_live). France 24 English is a true 24/7 live channel, verified live twice at fix time.",
+   "placements": [
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 10"
+  },
+  {
+   "name": "NHK World-Japan",
+   "type": "youtube-live",
+   "route": "https://www.youtube-nocookie.com/embed/live_stream?channel=UCSPEjw8F2nQDtmUKPFNF7_A&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Official live_stream route; browser check saw a black frame at settle time — watchdog re-verifies every sweep.",
+   "placements": [
+    "global-stages.html"
+   ]
+  },
+  {
+   "name": "CNA",
+   "type": "youtube-live",
+   "route": "https://www.youtube-nocookie.com/embed/live_stream?channel=UC83jt4dlz1Gjl58fzQrrKZg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Browser check: visibly playing.",
+   "placements": [
+    "global-stages.html"
+   ]
+  },
+  {
+   "name": "Africanews",
+   "type": "youtube-live",
+   "route": "https://www.youtube-nocookie.com/embed/live_stream?channel=UC1_E8NeF5QHY2dtdLRBCCLA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Browser check: visibly playing.",
+   "placements": [
+    "africa.html",
+    "global-stages.html"
+   ]
+  },
+  {
+   "name": "Arise News",
+   "type": "youtube-live",
+   "route": "https://www.youtube-nocookie.com/embed/live_stream?channel=UCyEJX-kSj0kOOCS7Qlq2G7g&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Browser check: visibly playing.",
+   "placements": [
+    "africa.html",
+    "global-stages.html"
+   ]
+  },
+  {
+   "name": "Channels TV",
+   "type": "door",
+   "route": "https://www.channelstv.com/live",
+   "status": "door",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "YouTube embed returned 'unavailable' — official live page is the door.",
+   "placements": [
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "KTN News",
+   "type": "door",
+   "route": "https://www.ktnnews.com/live",
+   "status": "door",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "YouTube embed returned 'unavailable' — official live page is the door.",
+   "placements": [
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "EBC (Ethiopian Broadcasting)",
+   "type": "door",
+   "route": "https://www.ebc.et/",
+   "status": "door",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "YouTube embed returned 'unavailable' — official site is the door.",
+   "placements": [
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "Nollywood — This Is Nollywood (film)",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/X-42NCowBYk?autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Browser check: playing (starts after a short delay).",
+   "placements": [
+    "africa.html",
+    "global-stages.html",
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "Ethio-Jazz — Mulatu Astatke (film)",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/lCgdUD9gdPE?autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Browser check: visibly playing.",
+   "placements": [
+    "africa.html",
+    "global-stages.html",
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "Somali Star (documentary)",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/qjnRW6LQ0GM?autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Browser check on africa.html: visibly playing.",
+   "placements": [
+    "africa.html",
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "Sling Freestream",
+   "type": "door",
+   "route": "https://www.sling.com/whatson/freestream/freestream-top-channels",
+   "status": "door",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Big cable door.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "MyFree DIRECTV",
+   "type": "door",
+   "route": "https://www.directv.com/myfree-directv",
+   "status": "door",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Big cable door.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "Pluto TV",
+   "type": "door",
+   "route": "https://pluto.tv",
+   "status": "door",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Sports + channels door.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "Tubi",
+   "type": "door",
+   "route": "https://tubitv.com",
+   "status": "door",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Sports + movies door.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "The Roku Channel",
+   "type": "door",
+   "route": "https://therokuchannel.roku.com",
+   "status": "door",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Sports row door.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "Truckers Radio USA",
+   "type": "audio-stream",
+   "route": "https://streamer.radio.co/s81d30349a/low",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Live station stream on truckers.html + radio.html.",
+   "placements": [
+    "truckers.html",
+    "radio.html",
+    "world.html"
+   ]
+  },
+  {
+   "name": "House video — flow-night-owl-radio-live-2026-12-14.mp4",
+   "type": "house-video",
+   "route": "dbmg-assets/flow-night-owl-radio-live-2026-12-14.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — flow-peer-support-circle-2026-12-14.mp4",
+   "type": "house-video",
+   "route": "dbmg-assets/flow-peer-support-circle-2026-12-14.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — flow-winter-city-moves-2026-12-14.mp4",
+   "type": "house-video",
+   "route": "dbmg-assets/flow-winter-city-moves-2026-12-14.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — low-squad-phoenix-after-dark-teaser.mp4",
+   "type": "house-video",
+   "route": "dbmg-assets/low-squad-phoenix-after-dark-teaser.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — barbershop-talk.mp4",
+   "type": "house-video",
+   "route": "feed/barbershop-talk.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — block-party.mp4",
+   "type": "house-video",
+   "route": "feed/block-party.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html",
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — gym-session.mp4",
+   "type": "house-video",
+   "route": "feed/gym-session.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — lexus-for-my-wife-2026-12-22.mp4",
+   "type": "house-video",
+   "route": "feed/lexus-for-my-wife-2026-12-22.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9). Global-stages tile aligned to the house pattern Dec 23 (preload=auto + loop) after the third eyes check found it parked paused at ~0.5s under preload=metadata.",
+   "placements": [
+    "index.html",
+    "global-stages.html"
+   ]
+  },
+  {
+   "name": "House video — lexus-new-whip-photo-film-2026-12-22.mp4",
+   "type": "house-video",
+   "route": "feed/lexus-new-whip-photo-film-2026-12-22.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — lexus-night-ceo-selfie-2026-12-22.mp4",
+   "type": "house-video",
+   "route": "feed/lexus-night-ceo-selfie-2026-12-22.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — lexus-night-highlight-2026-12-22.mp4",
+   "type": "house-video",
+   "route": "feed/lexus-night-highlight-2026-12-22.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — lexus-night-inside-car-2026-12-22.mp4",
+   "type": "house-video",
+   "route": "feed/lexus-night-inside-car-2026-12-22.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — making-moves.mp4",
+   "type": "house-video",
+   "route": "feed/making-moves.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html",
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — morning-moves.mp4",
+   "type": "house-video",
+   "route": "feed/morning-moves.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html",
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — night-owl-radio.mp4",
+   "type": "house-video",
+   "route": "feed/night-owl-radio.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html",
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — peer-support.mp4",
+   "type": "house-video",
+   "route": "feed/peer-support.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html",
+    "shorts.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "House video — radio-callin.mp4",
+   "type": "house-video",
+   "route": "feed/radio-callin.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — studio-chill.mp4",
+   "type": "house-video",
+   "route": "feed/studio-chill.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — studio-session.mp4",
+   "type": "house-video",
+   "route": "feed/studio-session.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html",
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — the-operator-every-platform-2026-12-18.mp4",
+   "type": "house-video",
+   "route": "feed/the-operator-every-platform-2026-12-18.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — doing-my-dance-hook-2026-11-26.mp4",
+   "type": "house-video",
+   "route": "podcast/doing-my-dance-hook-2026-11-26.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — doing-my-dance-music-video-clean-2026-11-26.mp4",
+   "type": "house-video",
+   "route": "podcast/doing-my-dance-music-video-clean-2026-11-26.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — lotta-people-music-video-2026-11-26.mp4",
+   "type": "house-video",
+   "route": "podcast/lotta-people-music-video-2026-11-26.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — they-aint-gon-die-for-you-music-video-2026-11-26.mp4",
+   "type": "house-video",
+   "route": "podcast/they-aint-gon-die-for-you-music-video-2026-11-26.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House video — streamyard-intro-video.mp4",
+   "type": "house-video",
+   "route": "streamyard-intro-video.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "global-stages.html"
+   ]
+  },
+  {
+   "name": "House video — 2026-12-20-atlanta-kidnapped-child-rescue.mp4",
+   "type": "house-video",
+   "route": "videos-street-files/2026-12-20-atlanta-kidnapped-child-rescue.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — 2026-12-20-bart-tindle-bodycam.mp4",
+   "type": "house-video",
+   "route": "videos-street-files/2026-12-20-bart-tindle-bodycam.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — 2026-12-20-jacksonville-bowers-mcneal-bodycam.mp4",
+   "type": "house-video",
+   "route": "videos-street-files/2026-12-20-jacksonville-bowers-mcneal-bodycam.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — 2026-12-20-k9-catch-armed-robbery-suspect.mp4",
+   "type": "house-video",
+   "route": "videos-street-files/2026-12-20-k9-catch-armed-robbery-suspect.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — 2026-12-20-miami-dade-disarm-knife-man.mp4",
+   "type": "house-video",
+   "route": "videos-street-files/2026-12-20-miami-dade-disarm-knife-man.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — 2026-12-20-officer-saves-man-burning-house.mp4",
+   "type": "house-video",
+   "route": "videos-street-files/2026-12-20-officer-saves-man-burning-house.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — 2026-12-20-suspect-hiding-in-dresser.mp4",
+   "type": "house-video",
+   "route": "videos-street-files/2026-12-20-suspect-hiding-in-dresser.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "House video — 2026-12-20-tased-after-ramming-cruiser.mp4",
+   "type": "house-video",
+   "route": "videos-street-files/2026-12-20-tased-after-ramming-cruiser.mp4",
+   "status": "playing",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House MP4 served from our own domain; river players confirmed playing in the browser check (homepage river 9/9).",
+   "placements": [
+    "index.html"
+   ]
+  },
+  {
+   "name": "LOW SQUAD YouTube — River Teaser (LBEIi7N9CPI)",
+   "type": "youtube-video",
+   "route": "https://www.youtube.com/embed/LBEIi7N9CPI?autoplay=1&mute=1&loop=1&playlist=LBEIi7N9CPI&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "browser",
+   "lastVerified": "2026-12-23",
+   "note": "Homepage river teaser — browser check: playing (river 9/9). A nocookie click-to-play variant of the same video also sits on the walls.",
+   "placements": [
+    "index.html",
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House Live — Dec 21/22 YouTube Live (M3R5hC9c9Q8)",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/M3R5hC9c9Q8?rel=0&playsinline=1&autoplay=1&mute=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Recording of the house YouTube live, tiled on the walls.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "YouTube video tile — 9pvO4mxL3A8",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/9pvO4mxL3A8?rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Content tile on the walls (click-to-play form as published). Registered so the drift dog watches it.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "YouTube video tile — Dd7FixvoKBw",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/Dd7FixvoKBw?rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Content tile on the walls (click-to-play form as published). Registered so the drift dog watches it.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "YouTube video tile — GtXyGFMBWBs",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/GtXyGFMBWBs?rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Content tile on the walls (click-to-play form as published). Registered so the drift dog watches it.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "YouTube video tile — PY9DcIMGxMs",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/PY9DcIMGxMs?rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Content tile on the walls (click-to-play form as published). Registered so the drift dog watches it.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "YouTube video tile — Puf2DTaup1I",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/Puf2DTaup1I?rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Content tile on the walls (click-to-play form as published). Registered so the drift dog watches it.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "YouTube video tile — Vcv5_3fQRNc",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/Vcv5_3fQRNc?rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Content tile on the walls (click-to-play form as published). Registered so the drift dog watches it.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "YouTube video tile — WLAq3JVJ6Ho",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/WLAq3JVJ6Ho?rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Content tile on the walls (click-to-play form as published). Registered so the drift dog watches it.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "YouTube video tile — a3Usg9zZx5A",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/a3Usg9zZx5A?rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Content tile on the walls (click-to-play form as published). Registered so the drift dog watches it.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "YouTube video tile — d3YpHQU0tPo",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/d3YpHQU0tPo?rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Content tile on the walls (click-to-play form as published). Registered so the drift dog watches it.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "YouTube video tile — vhkYlfK48Q0",
+   "type": "youtube-video",
+   "route": "https://www.youtube-nocookie.com/embed/vhkYlfK48Q0?rel=0&playsinline=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Content tile on the walls (click-to-play form as published). Registered so the drift dog watches it.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House clip — TikTok player 7719652365669764382",
+   "type": "tiktok",
+   "route": "https://www.tiktok.com/player/v1/7719652365669764382?rel=0&description=1&music_info=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House clip carried in TikTok's official player on the walls; TikTok players are click-to-play by platform design.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House clip — TikTok player 7720023606436072735",
+   "type": "tiktok",
+   "route": "https://www.tiktok.com/player/v1/7720023606436072735?rel=0&description=1&music_info=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House clip carried in TikTok's official player on the walls; TikTok players are click-to-play by platform design.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House clip — TikTok player 7720023966198336798",
+   "type": "tiktok",
+   "route": "https://www.tiktok.com/player/v1/7720023966198336798?rel=0&description=1&music_info=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House clip carried in TikTok's official player on the walls; TikTok players are click-to-play by platform design.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "House clip — TikTok player 7720024312767593759",
+   "type": "tiktok",
+   "route": "https://www.tiktok.com/player/v1/7720024312767593759?rel=0&description=1&music_info=1",
+   "status": "slate",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "House clip carried in TikTok's official player on the walls; TikTok players are click-to-play by platform design.",
+   "placements": [
+    "shorts.html"
+   ]
+  },
+  {
+   "name": "KUTV 2 News — Salt Lake City",
+   "type": "youtube-live",
+   "status": "door",
+   "route": "https://www.youtube.com/channel/UCFVUStJ4azXbWMhFO4yTELg",
+   "placements": [
+    "partner-doors.html"
+   ],
+   "verified": "yt-dlp live probes 2026-12-23 x2: \"The channel is not currently live\" — KUTV streams events only, so the live_stream embed reads \"This video is unavailable\" whenever the station is off-air (third real-browser eyes check confirmed on BOTH guides)",
+   "note": "Moved out of the guide Dec 23 per GUIDE=PLAYING law: a local station with scheduled streams cannot hold a playing channel number. Stands as a door on partner-doors.html; its lives play in its own house."
+  },
+  {
+   "name": "WildBrain Toon Town",
+   "type": "youtube-live",
+   "status": "playing",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCg8EstMxdIh9koX74AaR7mQ&autoplay=1&mute=1&rel=0&playsinline=1",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "verified": "embed-check 2026-12-23 (preview OK, checked twice)",
+   "guide": "CH 11"
+  },
+  {
+   "name": "House video — guardian-realm-ch01-cinema.mp4",
+   "type": "house-video",
+   "route": "podcast/guardian-realm-ch01-cinema.mp4",
+   "status": "playing",
+   "verified": "file check 2026-12-23: h264 720p, faststart (moov up front), 21,749,669 bytes, 146s; served with Accept-Ranges: bytes, range probes return 206 fast — the file was never the problem",
+   "lastVerified": "2026-12-23",
+   "note": "Cinema Ep. 1 house player file (720p site cut, same encode class as Ep. 2). Global-stages tile given preload=auto Dec 23 after the third eyes check found it buffering at 0:00 under preload=metadata among the wall's many embeds. Registered Dec 23 — this file was the watchdog pack's registry-drift item.",
+   "placements": [
+    "global-stages.html",
+    "the-two-sagas.html"
+   ]
+  }
+ ]
+}

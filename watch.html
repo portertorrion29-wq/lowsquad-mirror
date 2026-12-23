@@ -128,4 +128,21 @@ new Twitch.Embed("twitch-embed-watch", {
 <div data-ls-share data-title="WATCH — LOW SQUAD" data-url="https://www.low-squad-website.com/watch"></div>
 <script src="share-pack.js"></script>
 <div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
-<script src="live-banner.js" defer></script></body></html>
+<script src="live-banner.js" defer></script>
+<!-- HOUSE TAB BAR · Dec 22, 2026 · Torrion's order: the river plays first, and the tabs sit at the bottom of the screen -->
+<style>
+#house-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#000;border-top:3px solid #9AFF2B;display:flex;justify-content:space-around;align-items:stretch;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px rgba(0,0,0,.65)}
+#house-tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 2px 7px;color:#fff;text-decoration:none;font-size:.68rem;font-weight:800;letter-spacing:.06em}
+#house-tabbar a .tb-ico{font-size:1.15rem;line-height:1}
+#house-tabbar a.tb-on{color:#9AFF2B;background:rgba(154,255,43,.10)}
+body{padding-bottom:64px}
+</style>
+<nav id="house-tabbar" aria-label="LOW SQUAD — bottom tabs">
+<a href="index.html"><span class="tb-ico">🏠</span>HOME</a>
+<a href="live.html"><span class="tb-ico">🔴</span>LIVE</a>
+<a href="feed.html"><span class="tb-ico">📱</span>FEED</a>
+<a href="watch.html" class="tb-on" aria-current="page"><span class="tb-ico">📺</span>WATCH</a>
+<a href="truckers.html"><span class="tb-ico">🚛</span>TRUCKERS</a>
+<a href="partner-doors.html"><span class="tb-ico">🚪</span>DOORS</a>
+</nav>
+</body></html>

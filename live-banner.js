@@ -32,7 +32,7 @@
 
   var STORAGE_KEY = 'lowsquad-alerts';
   var POLL_MS = 60000;
-  var STATE_PAGE = 'live.html';
+  var STATE_PAGE = 'https://www.low-squad-website.com/live.html';
   var STATE_PAGE_ABS = 'https://www.low-squad-website.com/live.html';
   var WATCH_URL = 'live.html';
 

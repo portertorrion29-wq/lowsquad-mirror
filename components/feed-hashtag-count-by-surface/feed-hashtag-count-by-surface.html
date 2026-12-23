@@ -1,0 +1,19 @@
+<!-- COMPONENT: feed-hashtag-count-by-surface — distinct hashtags counted per surface.
+     Banked Dec 23, 2026 — Idea #3758 (Work Wave Hourly); built Dec 23, 2026 builder-update-20min round 16:01 MST. Poster Idea #3765.
+     What: reads feed-data.json once, groups entries by surface (river 84 / cards 130 / world 27 of 241), counts DISTINCT hashtags per surface (river 168 distinct / 474 total, cards 199 distinct / 633 total, world 60 distinct / 135 total at bank time) + top 8 tags per surface by true count. A hashtag count is a registry fact only — never a reach, engagement, LIVE or audience claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-hashtag-count-by-surface" id="{{PREFIX}}box">
+  <img class="feed-hashtag-count-by-surface-poster" src="assets/feed-hashtag-count-by-surface-poster-2026-12-23.png" alt="FEED HASHTAG-COUNT BY SURFACE poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-hashtag-count-by-surface-title">{{TITLE}}</p>
+  <p class="feed-hashtag-count-by-surface-note">{{NOTE}}</p>
+  <div class="feed-hashtag-count-by-surface-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-hashtag-count-by-surface-status" id="{{PREFIX}}status" role="status">FEED HASHTAG-COUNT BY SURFACE HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var bySurf={};entries.forEach(function(e){var s=e.surface||"SURFACE NOT LABELED";if(!bySurf[s])bySurf[s]={n:0,tags:{},total:0};bySurf[s].n++;(e.hashtags||[]).forEach(function(t){bySurf[s].tags[t]=(bySurf[s].tags[t]||0)+1;bySurf[s].total++;});});
+var surfs=Object.keys(bySurf).sort(function(a,b){return bySurf[b].n-bySurf[a].n||a.localeCompare(b);});box.innerHTML="";
+surfs.forEach(function(s){var info=bySurf[s];var distinct=Object.keys(info.tags).length;var top=Object.keys(info.tags).sort(function(a,b){return info.tags[b]-info.tags[a]||a.localeCompare(b);}).slice(0,8);var sec=document.createElement("div");sec.className="feed-hashtag-count-by-surface-group";var h=document.createElement("p");h.className="feed-hashtag-count-by-surface-kind";h.textContent=s.toUpperCase()+" \u2014 "+info.n+" ENTRIES \u2014 "+distinct+" DISTINCT HASHTAGS \u2014 "+info.total+" TOTAL TAGS";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-hashtag-count-by-surface-list";top.forEach(function(t){var li=document.createElement("li");li.textContent=t+" \u2014 "+info.tags[t];ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED HASHTAG-COUNT BY SURFACE: "+entries.length+" REGISTRY ENTRIES ACROSS "+surfs.length+" SURFACES. COUNTED FROM EACH ENTRY'S OWN hashtags IN feed-data.json \u2014 A HASHTAG COUNT IS A REGISTRY FACT ONLY, NEVER A REACH, ENGAGEMENT OR LIVE CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED HASHTAG-COUNT BY SURFACE: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

@@ -37,19 +37,19 @@ body{background:#000}
 // here; if not — or the read fails — the intro holds. One source of truth,
 // no drifted copies, no LIVE claim this page makes on its own.
 (function(){try{
-  fetch("live.html",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+  fetch("https://www.low-squad-website.com/live",{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
     var m=t.match(/var LOW_SQUAD_LIVE = \{ confirmed: (true|false), embedUrl: "([^"]*)" \}/);
     if(!m || m[1]!=="true" || !m[2]) return;
     var p=document.getElementById("lx-player"), v=document.getElementById("lx-intro"), s=document.getElementById("lx-status");
     if(!p) return;
-    p.src=m[2]; p.hidden=false; if(v) v.hidden=true;
+    p.src=window.__lsFixParent(m[2]); p.hidden=false; if(v) v.hidden=true;
     if(s) s.innerHTML="LIVE NOW — <span>ON THE MAIN STAGE (RUMBLE)</span>";
   }).catch(function(){});
 }catch(e){}})();
 </script>
 
 <h2>🇨🇳 CHINA — <span>LIVE FEED (BILIBILI)</span></h2>
-<div class="lx-sub"><iframe src="https://www.bilibili.com/blackboard/live/live-activity-player.html?cid=7734200&quality=0" title="Bilibili Live — China live feed" allowfullscreen loading="lazy"></iframe></div>
+<div class="lx-sub"><iframe allow="autoplay; encrypted-media; picture-in-picture" src="https://www.bilibili.com/blackboard/live/live-activity-player.html?cid=7734200&quality=0" title="Bilibili Live — China live feed" allowfullscreen loading="eager"></iframe></div>
 <p>Bilibili's official esports stage (Room 6), playing through Bilibili's own official embed player — the stream runs from Bilibili, credit and views stay with Bilibili and the streamer, nothing ripped or re-hosted. Verified live on Bilibili's own system on Dec 20, 2026, when this wall was wired. Access varies by region.</p>
 
 <h2>🔗 MORE LIVE IN THE HOUSE — <span>EVERY FEED, ONE MESH</span></h2>
@@ -58,4 +58,5 @@ body{background:#000}
 <p class="lx-foot"><b>LOW SQUAD!</b> Watch, react, go live — TOGETHER! WE BUILT DIFFERENT! One pack — nobody gets left behind!<br>The whole wall lives at <a href="https://www.low-squad-website.com/live" target="_blank" rel="noopener" style="color:#9AFF2B">low-squad-website.com/live</a> · All links: <a href="https://linktr.ee/lowsquad" target="_blank" rel="noopener" style="color:#9AFF2B">linktr.ee/lowsquad</a></p>
 </div>
 <div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
-<script src="live-banner.js" defer></script></body></html>
+<script src="live-banner.js" defer></script><script>window.__lsFixParent=function(u){try{if(!u||u.indexOf("player.twitch.tv")===-1)return u;var x=new URL(u);x.searchParams.delete("parent");x.searchParams.append("parent",location.hostname);return x.toString();}catch(e){return u;}};</script>
+</body></html>

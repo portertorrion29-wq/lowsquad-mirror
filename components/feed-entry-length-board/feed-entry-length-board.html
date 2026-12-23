@@ -1,0 +1,24 @@
+<!-- COMPONENT: feed-entry-length-board — registry grouped by title word-count bands.
+     Banked Dec 23, 2026 (Work Wave Hourly) — Idea #3697; built builder-update-20min round 01:01 MST Dec 23, 2026. Poster Idea #3709.
+     What: reads feed-data.json once, groups entries by the word count of their own title (240 entries / 5 bands at bank time: 6-8 WORDS x131, 9-12 WORDS x60, 4-5 WORDS x39, 1-3 WORDS x8, 13+ WORDS x2). Per band: true count + first 8 titles with their word counts. A title length is a registry fact only — never a reach or view claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-hashtag boards (tag axes), feed-verified-date-board (date axis) and surface/type boards (placement axes).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-entry-length-board" id="{{PREFIX}}box">
+  <img class="feed-entry-length-board-poster" src="assets/feed-entry-length-board-poster-2026-12-23.png" alt="FEED ENTRY-LENGTH BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-entry-length-board-title">{{TITLE}}</p>
+  <p class="feed-entry-length-board-note">{{NOTE}}</p>
+  <div class="feed-entry-length-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-entry-length-board-status" id="{{PREFIX}}status" role="status">FEED ENTRY-LENGTH BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var order=["1-3 WORDS","4-5 WORDS","6-8 WORDS","9-12 WORDS","13+ WORDS"];var by={};
+function wc(t){return String(t||"").trim().split(/\s+/).filter(Boolean).length;}
+function band(n){if(n<=3)return "1-3 WORDS";if(n<=5)return "4-5 WORDS";if(n<=8)return "6-8 WORDS";if(n<=12)return "9-12 WORDS";return "13+ WORDS";}
+entries.forEach(function(e){var t=e.title||e.id||"UNTITLED";var b=band(wc(t));if(!by[b]){by[b]=[];}by[b].push({t:t,n:wc(t)});});
+box.innerHTML="";
+order.forEach(function(k){if(!by[k])return;var sec=document.createElement("div");sec.className="feed-entry-length-board-group";var h=document.createElement("p");h.className="feed-entry-length-board-kind";h.textContent=k+" \u2014 "+by[k].length+" ENTRIES";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-entry-length-board-list";by[k].slice(0,8).forEach(function(x){var li=document.createElement("li");li.textContent="("+x.n+") "+x.t;ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+var top=order.slice().sort(function(a,b){return (by[b]?by[b].length:0)-(by[a]?by[a].length:0);})[0];
+st.textContent="FEED ENTRY-LENGTH BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+Object.keys(by).length+" TITLE-LENGTH BANDS \u2014 BIGGEST BAND "+top+" ON "+(by[top]?by[top].length:0)+" ENTRIES. COUNTED FROM EACH ENTRY'S OWN TITLE IN feed-data.json \u2014 A TITLE LENGTH IS A WORD COUNT ONLY, NEVER A REACH OR VIEW CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED ENTRY-LENGTH BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

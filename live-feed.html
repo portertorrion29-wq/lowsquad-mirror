@@ -1,0 +1,1800 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOW SQUAD Live Feed</title>
+    <meta
+      name="description"
+      content="Self-updating plain HTML, CSS, and JavaScript live stage and river feed module for the LOW SQUAD website."
+    />
+    <meta property="og:title" content="LOW SQUAD Live Feed" />
+    <meta
+      property="og:description"
+      content="Self-updating plain HTML, CSS, and JavaScript live stage and river feed module for the LOW SQUAD website."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* =====================================================================
+         LOW SQUAD — Self-Updating Live Stage & River Feed Module
+         Drop-in plain HTML/CSS/JS (no build step, no frameworks, no API keys)
+         HOUSE IMPORT Dec 22, 2026: CONFIG mapped onto the house's real data —
+         feed = the house feed-data.json (240 entries); live status = the baked
+         LOW_SQUAD_LIVE gate inside live.html (no live-status.json exists in the
+         house), parsed by fetchGateStatus() below into the module's status shape.
+         ===================================================================== */
+
+      :root {
+        --ls-bg: #050505;
+        --ls-surface: #0e0f0e;
+        --ls-surface-hover: #141613;
+        --ls-surface-raised: #111310;
+        --ls-border: rgba(255, 255, 255, 0.09);
+        --ls-border-strong: rgba(255, 255, 255, 0.16);
+        --ls-text: #f3f5f1;
+        --ls-text-secondary: #a7aca2;
+        --ls-text-muted: #82877e;
+        --ls-lime: #9aff2b;
+        --ls-lime-hover: #b2ff5c;
+        --ls-lime-soft: rgba(154, 255, 43, 0.12);
+        --ls-lime-border: rgba(154, 255, 43, 0.35);
+        --ls-warn: #f5c451;
+        --ls-warn-bg: rgba(245, 196, 81, 0.08);
+        --ls-warn-border: rgba(245, 196, 81, 0.28);
+
+        --ls-font-display: "Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --ls-font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --ls-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+        --ls-radius-lg: 14px;
+        --ls-radius-md: 10px;
+        --ls-radius-sm: 6px;
+        --ls-max-width: 1120px;
+        --ls-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--ls-bg);
+        color: var(--ls-text);
+        font-family: var(--ls-font-body);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--ls-bg);
+        color: var(--ls-text);
+        letter-spacing: 0.005em;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ls-lime);
+        outline-offset: 2px;
+      }
+
+      /* ---------------------------------------------------------------------
+         Top Bar (3-zone contract: Brand | Nav Links | Primary Action)
+         --------------------------------------------------------------------- */
+      .ls-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background-color: rgba(5, 5, 5, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--ls-border);
+      }
+
+      .ls-header-inner {
+        max-width: var(--ls-max-width);
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .ls-brand {
+        font-family: var(--ls-font-display);
+        font-size: 1.125rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        color: var(--ls-text);
+      }
+
+      .ls-brand-accent {
+        color: var(--ls-lime);
+      }
+
+      .ls-nav {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .ls-nav-link {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ls-text-secondary);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 4px 0;
+        border-bottom: 1px solid transparent;
+        transition: color 160ms var(--ls-ease), border-color 160ms var(--ls-ease);
+      }
+
+      .ls-nav-link:hover {
+        color: var(--ls-text);
+        border-bottom-color: var(--ls-lime);
+      }
+
+      .ls-refresh-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: var(--ls-radius-sm);
+        border: 1px solid var(--ls-lime);
+        background-color: var(--ls-lime);
+        color: #050505;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 160ms var(--ls-ease), border-color 160ms var(--ls-ease), transform 140ms var(--ls-ease), opacity 160ms var(--ls-ease);
+      }
+
+      .ls-refresh-btn:hover:not(:disabled) {
+        background-color: var(--ls-lime-hover);
+        border-color: var(--ls-lime-hover);
+      }
+
+      .ls-refresh-btn:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      .ls-refresh-btn:disabled {
+        opacity: 0.72;
+        cursor: wait;
+      }
+
+      .ls-refresh-icon {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .ls-refresh-btn.is-loading .ls-refresh-icon {
+        animation: ls-spin 700ms linear infinite;
+      }
+
+      @keyframes ls-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         Main Layout Container
+         --------------------------------------------------------------------- */
+      .ls-main {
+        max-width: var(--ls-max-width);
+        margin: 0 auto;
+        padding: 36px 20px 72px;
+      }
+
+      /* ---------------------------------------------------------------------
+         Live Stage Player (auto-expands when live-status.json live === true)
+         --------------------------------------------------------------------- */
+      .ls-stage-wrapper {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        margin-bottom: 0;
+        transition: grid-template-rows 360ms var(--ls-ease), opacity 280ms var(--ls-ease), margin-bottom 360ms var(--ls-ease);
+      }
+
+      .ls-stage-wrapper.is-live {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        margin-bottom: 48px;
+      }
+
+      .ls-stage-inner {
+        overflow: hidden;
+      }
+
+      .ls-stage-card {
+        background-color: var(--ls-surface);
+        border: 1px solid var(--ls-lime-border);
+        border-radius: var(--ls-radius-lg);
+        overflow: hidden;
+      }
+
+      .ls-stage-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--ls-border);
+        flex-wrap: wrap;
+      }
+
+      .ls-stage-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .ls-live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 10px;
+        border-radius: 4px;
+        background-color: var(--ls-lime);
+        color: #050505;
+        font-family: var(--ls-font-display);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .ls-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #050505;
+        animation: ls-live-pulse 1.5s ease-in-out infinite;
+      }
+
+      @keyframes ls-live-pulse {
+        0%, 100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.45;
+          transform: scale(0.85);
+        }
+      }
+
+      .ls-stage-title {
+        margin: 0;
+        font-family: var(--ls-font-display);
+        font-size: 1.0625rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--ls-text);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .ls-stage-note {
+        font-family: var(--ls-font-mono);
+        font-size: 0.75rem;
+        color: var(--ls-text-muted);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ls-player-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background-color: #000000;
+      }
+
+      .ls-player-frame iframe,
+      .ls-player-frame video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background-color: #000000;
+      }
+
+      /* ---------------------------------------------------------------------
+         Page Intro & River Feed Toolbar
+         --------------------------------------------------------------------- */
+      .ls-intro {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--ls-border);
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+      }
+
+      .ls-intro-copy {
+        max-width: 640px;
+      }
+
+      .ls-heading {
+        margin: 0 0 8px;
+        font-family: var(--ls-font-display);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        color: var(--ls-text);
+        text-wrap: balance;
+      }
+
+      .ls-subhead {
+        margin: 0;
+        font-size: 0.96875rem;
+        color: var(--ls-text-secondary);
+        max-width: 56ch;
+      }
+
+      .ls-meta-strip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--ls-font-mono);
+        font-size: 0.78125rem;
+        color: var(--ls-text-muted);
+        font-variant-numeric: tabular-nums;
+        flex-wrap: wrap;
+      }
+
+      .ls-meta-status {
+        color: var(--ls-text-secondary);
+      }
+
+      .ls-meta-status.is-live {
+        color: var(--ls-lime);
+        font-weight: 500;
+      }
+
+      .ls-sep {
+        color: var(--ls-border-strong);
+        user-select: none;
+      }
+
+      /* ---------------------------------------------------------------------
+         Inline Notice (graceful fetch error / standby feedback)
+         --------------------------------------------------------------------- */
+      .ls-notice {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        border-radius: var(--ls-radius-md);
+        border: 1px solid var(--ls-warn-border);
+        background-color: var(--ls-warn-bg);
+        color: var(--ls-warn);
+        font-size: 0.875rem;
+      }
+
+      .ls-notice.is-visible {
+        display: flex;
+      }
+
+      .ls-notice-btn {
+        background: transparent;
+        border: 1px solid var(--ls-warn-border);
+        border-radius: var(--ls-radius-sm);
+        color: var(--ls-warn);
+        padding: 6px 12px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms var(--ls-ease);
+      }
+
+      .ls-notice-btn:hover {
+        background-color: rgba(245, 196, 81, 0.14);
+      }
+
+      /* ---------------------------------------------------------------------
+         River Feed Grid & Cards
+         --------------------------------------------------------------------- */
+      .ls-feed-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .ls-section-title {
+        margin: 0;
+        font-family: var(--ls-font-display);
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--ls-text);
+      }
+
+      .ls-feed-count {
+        font-family: var(--ls-font-mono);
+        font-size: 0.78125rem;
+        color: var(--ls-text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ls-feed-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .ls-card {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--ls-surface);
+        border: 1px solid var(--ls-border);
+        border-radius: var(--ls-radius-lg);
+        overflow: hidden;
+        transition: border-color 180ms var(--ls-ease), background-color 180ms var(--ls-ease), transform 180ms var(--ls-ease);
+      }
+
+      .ls-card:hover {
+        border-color: var(--ls-border-strong);
+        background-color: var(--ls-surface-hover);
+      }
+
+      /* First media entry spans full width as a subtle editorial lead */
+      .ls-card.is-featured {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        align-items: stretch;
+      }
+
+      .ls-card.is-new {
+        animation: ls-entry-in 380ms var(--ls-ease) both;
+        border-color: var(--ls-lime-border);
+      }
+
+      @keyframes ls-entry-in {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .ls-card-media-btn {
+        position: relative;
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background-color: #090a09;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        cursor: zoom-in;
+      }
+
+      .ls-card.is-featured .ls-card-media-btn {
+        aspect-ratio: 16 / 9;
+        height: 100%;
+      }
+
+      .ls-card-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 320ms var(--ls-ease);
+      }
+
+      .ls-card-media-btn:hover .ls-card-image {
+        transform: scale(1.025);
+      }
+
+      .ls-media-fallback {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 20px;
+        text-align: center;
+        background: linear-gradient(145deg, #10120f 0%, #090a09 100%);
+        color: var(--ls-text-muted);
+        font-family: var(--ls-font-mono);
+        font-size: 0.75rem;
+      }
+
+      .ls-card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 22px 24px 24px;
+        flex: 1;
+      }
+
+      .ls-card.is-featured .ls-card-body {
+        padding: 32px;
+        justify-content: center;
+      }
+
+      .ls-card-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--ls-font-mono);
+        font-size: 0.75rem;
+        color: var(--ls-text-muted);
+        font-variant-numeric: tabular-nums;
+        flex-wrap: wrap;
+      }
+
+      .ls-card-new-label {
+        color: var(--ls-lime);
+        font-weight: 500;
+      }
+
+      .ls-card-title {
+        margin: 0;
+        font-family: var(--ls-font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.24;
+        letter-spacing: -0.015em;
+        color: var(--ls-text);
+        text-wrap: balance;
+      }
+
+      .ls-card.is-featured .ls-card-title {
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        line-height: 1.15;
+      }
+
+      .ls-card-text {
+        margin: 0;
+        font-size: 0.9375rem;
+        line-height: 1.62;
+        color: var(--ls-text-secondary);
+        white-space: pre-line;
+      }
+
+      .ls-card-footer {
+        margin-top: auto;
+        padding-top: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .ls-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--ls-lime);
+        text-decoration: none;
+        padding: 4px 0;
+        border-bottom: 1px solid transparent;
+        transition: border-color 150ms var(--ls-ease), color 150ms var(--ls-ease);
+      }
+
+      .ls-card-link:hover {
+        color: var(--ls-lime-hover);
+        border-bottom-color: var(--ls-lime-hover);
+      }
+
+      .ls-card-link svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 150ms var(--ls-ease);
+      }
+
+      .ls-card-link:hover svg {
+        transform: translate(2px, -2px);
+      }
+
+      /* ---------------------------------------------------------------------
+         Loading & Empty States
+         --------------------------------------------------------------------- */
+      .ls-state-card {
+        grid-column: 1 / -1;
+        padding: 56px 24px;
+        text-align: center;
+        background-color: var(--ls-surface);
+        border: 1px solid var(--ls-border);
+        border-radius: var(--ls-radius-lg);
+      }
+
+      .ls-state-title {
+        margin: 0 0 6px;
+        font-family: var(--ls-font-display);
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--ls-text);
+      }
+
+      .ls-state-desc {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--ls-text-secondary);
+      }
+
+      /* Subtle skeleton shimmer */
+      .ls-skeleton {
+        background-color: var(--ls-surface);
+        border: 1px solid var(--ls-border);
+        border-radius: var(--ls-radius-lg);
+        overflow: hidden;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .ls-skel-bar {
+        border-radius: 6px;
+        background: linear-gradient(90deg, #141613 25%, #1c1f1a 50%, #141613 75%);
+        background-size: 200% 100%;
+        animation: ls-shimmer 1.4s ease-in-out infinite;
+      }
+
+      .ls-skel-media {
+        height: 190px;
+        width: 100%;
+      }
+
+      .ls-skel-line-sm {
+        height: 12px;
+        width: 34%;
+      }
+
+      .ls-skel-line-lg {
+        height: 22px;
+        width: 78%;
+      }
+
+      .ls-skel-line-md {
+        height: 14px;
+        width: 92%;
+      }
+
+      @keyframes ls-shimmer {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         Fullscreen Lightbox for Feed Images
+         --------------------------------------------------------------------- */
+      .ls-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background-color: rgba(0, 0, 0, 0.92);
+      }
+
+      .ls-lightbox.is-open {
+        display: flex;
+        animation: ls-fade-in 180ms var(--ls-ease) both;
+      }
+
+      @keyframes ls-fade-in {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .ls-lightbox-inner {
+        position: relative;
+        max-width: 1080px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .ls-lightbox-close {
+        align-self: flex-end;
+        min-height: 40px;
+        min-width: 40px;
+        padding: 8px 14px;
+        border-radius: var(--ls-radius-sm);
+        border: 1px solid var(--ls-border-strong);
+        background-color: var(--ls-surface);
+        color: var(--ls-text);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color 150ms var(--ls-ease), color 150ms var(--ls-ease);
+      }
+
+      .ls-lightbox-close:hover {
+        border-color: var(--ls-lime);
+        color: var(--ls-lime);
+      }
+
+      .ls-lightbox-img {
+        width: 100%;
+        max-height: 78vh;
+        object-fit: contain;
+        border-radius: var(--ls-radius-md);
+        background-color: #050505;
+      }
+
+      .ls-lightbox-caption {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--ls-text-secondary);
+        text-align: center;
+      }
+
+      /* ---------------------------------------------------------------------
+         Footer
+         --------------------------------------------------------------------- */
+      .ls-footer {
+        max-width: var(--ls-max-width);
+        margin: 0 auto;
+        padding: 24px 20px 44px;
+        border-top: 1px solid var(--ls-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 0.8125rem;
+        color: var(--ls-text-muted);
+      }
+
+      .ls-footer a {
+        color: var(--ls-text-secondary);
+        text-decoration: none;
+        transition: color 150ms var(--ls-ease);
+      }
+
+      .ls-footer a:hover {
+        color: var(--ls-lime);
+      }
+
+      /* ---------------------------------------------------------------------
+         Responsive Adjustments
+         --------------------------------------------------------------------- */
+      @media (max-width: 900px) {
+        .ls-card.is-featured {
+          grid-template-columns: 1fr;
+        }
+
+        .ls-card.is-featured .ls-card-body {
+          padding: 24px;
+        }
+
+        .ls-feed-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .ls-header-inner {
+          padding: 12px 16px;
+          gap: 12px;
+        }
+
+        .ls-nav {
+          display: none;
+        }
+
+        .ls-refresh-btn {
+          min-height: 44px;
+          padding: 10px 14px;
+        }
+
+        .ls-main {
+          padding: 24px 16px 56px;
+        }
+
+        .ls-stage-wrapper.is-live {
+          margin-bottom: 32px;
+        }
+
+        .ls-stage-bar {
+          padding: 12px 14px;
+        }
+
+        .ls-stage-note {
+          display: none;
+        }
+
+        .ls-card-body {
+          padding: 18px 18px 20px;
+        }
+
+        .ls-card.is-featured .ls-card-body {
+          padding: 18px 18px 20px;
+        }
+
+        .ls-card-link {
+          min-height: 44px;
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         Reduced Motion
+         --------------------------------------------------------------------- */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="ls-header">
+      <div class="ls-header-inner">
+        <a href="index.html" class="ls-brand">LOW <span class="ls-brand-accent">SQUAD</span></a>
+
+        <nav class="ls-nav" aria-label="Primary">
+          <a href="live.html" class="ls-nav-link">Live Stage</a>
+          <a href="feed.html" class="ls-nav-link">River Feed</a>
+        </nav>
+
+        <button
+          type="button"
+          id="ls-refresh-btn"
+          class="ls-refresh-btn"
+          aria-label="Refresh live status and feed"
+        >
+          <svg
+            class="ls-refresh-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span id="ls-refresh-label">Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="ls-main">
+      <!-- Live Stage Player (collapses and unloads cleanly when offline) -->
+      <section
+        id="live-stage"
+        class="ls-stage-wrapper"
+        aria-label="Live broadcast stage"
+        aria-hidden="true"
+      >
+        <div class="ls-stage-inner">
+          <div class="ls-stage-card">
+            <div class="ls-stage-bar">
+              <div class="ls-stage-meta">
+                <span class="ls-live-badge">
+                  <span class="ls-live-dot" aria-hidden="true"></span>
+                  Live
+                </span>
+                <h2 id="ls-stage-title" class="ls-stage-title">Live Broadcast</h2>
+              </div>
+              <span class="ls-stage-note">Streaming now</span>
+            </div>
+            <div id="ls-player-frame" class="ls-player-frame"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Intro & Status Strip -->
+      <div class="ls-intro">
+        <div class="ls-intro-copy">
+          <h1 class="ls-heading">Live River Feed</h1>
+          <p class="ls-subhead">
+            Latest dispatches, garage notes, and night-session updates. New drops and live broadcasts appear automatically.
+          </p>
+        </div>
+
+        <div class="ls-meta-strip" aria-live="polite">
+          <span id="ls-stage-status" class="ls-meta-status">Stage offline</span>
+          <span class="ls-sep" aria-hidden="true">&middot;</span>
+          <span id="ls-last-updated">Waiting for first update</span>
+        </div>
+      </div>
+
+      <!-- Graceful Error Banner -->
+      <div id="ls-notice" class="ls-notice" role="status" aria-live="polite">
+        <span id="ls-notice-text"></span>
+        <button type="button" id="ls-notice-retry" class="ls-notice-btn">Try again</button>
+      </div>
+
+      <!-- River Feed -->
+      <section id="river-feed" aria-label="Feed entries">
+        <div class="ls-feed-header">
+          <h2 class="ls-section-title">Latest Entries</h2>
+          <span id="ls-feed-count" class="ls-feed-count"></span>
+        </div>
+
+        <div id="ls-feed-list" class="ls-feed-list">
+          <div class="ls-skeleton" aria-hidden="true">
+            <div class="ls-skel-bar ls-skel-media"></div>
+            <div class="ls-skel-bar ls-skel-line-sm"></div>
+            <div class="ls-skel-bar ls-skel-line-lg"></div>
+            <div class="ls-skel-bar ls-skel-line-md"></div>
+          </div>
+          <div class="ls-skeleton" aria-hidden="true">
+            <div class="ls-skel-bar ls-skel-media"></div>
+            <div class="ls-skel-bar ls-skel-line-sm"></div>
+            <div class="ls-skel-bar ls-skel-line-lg"></div>
+            <div class="ls-skel-bar ls-skel-line-md"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ls-footer">
+      <span>LOW SQUAD &copy; <span id="ls-year">2026</span></span>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <!-- Fullscreen Image Lightbox -->
+    <div
+      id="ls-lightbox"
+      class="ls-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Expanded image view"
+    >
+      <div class="ls-lightbox-inner">
+        <button type="button" id="ls-lightbox-close" class="ls-lightbox-close">Close</button>
+        <img id="ls-lightbox-img" class="ls-lightbox-img" alt="" referrerpolicy="no-referrer" />
+        <p id="ls-lightbox-caption" class="ls-lightbox-caption"></p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // ===================================================================
+        // Configuration (edit these paths if hosting JSON elsewhere)
+        // ===================================================================
+        const CONFIG = {
+          feedUrl: "./feed-data.json",
+          gateUrl: "https://www.low-squad-website.com/live.html",
+          pollIntervalMs: 60 * 1000,
+          fetchTimeoutMs: 12 * 1000,
+        };
+
+        // ===================================================================
+        // State
+        // ===================================================================
+        const state = {
+          entriesById: new Map(),
+          orderedIds: [],
+          hasLoadedFeedOnce: false,
+          isRefreshing: false,
+          pollTimerId: null,
+          lastFeedError: null,
+          lastStatusError: null,
+          live: {
+            active: false,
+            streamUrl: null,
+            title: "",
+          },
+          lastUpdatedAt: null,
+        };
+
+        // ===================================================================
+        // DOM References
+        // ===================================================================
+        const dom = {
+          refreshBtn: document.getElementById("ls-refresh-btn"),
+          refreshLabel: document.getElementById("ls-refresh-label"),
+          stageSection: document.getElementById("live-stage"),
+          stageTitle: document.getElementById("ls-stage-title"),
+          playerFrame: document.getElementById("ls-player-frame"),
+          stageStatus: document.getElementById("ls-stage-status"),
+          lastUpdated: document.getElementById("ls-last-updated"),
+          notice: document.getElementById("ls-notice"),
+          noticeText: document.getElementById("ls-notice-text"),
+          noticeRetry: document.getElementById("ls-notice-retry"),
+          feedCount: document.getElementById("ls-feed-count"),
+          feedList: document.getElementById("ls-feed-list"),
+          year: document.getElementById("ls-year"),
+          lightbox: document.getElementById("ls-lightbox"),
+          lightboxImg: document.getElementById("ls-lightbox-img"),
+          lightboxCaption: document.getElementById("ls-lightbox-caption"),
+          lightboxClose: document.getElementById("ls-lightbox-close"),
+        };
+
+        if (dom.year) {
+          dom.year.textContent = String(new Date().getFullYear());
+        }
+
+        // ===================================================================
+        // Safety & Parsing Utilities (zero innerHTML for untrusted data)
+        // ===================================================================
+        function lsFixParent(u){ try{ if(!u||u.indexOf("player.twitch.tv")===-1) return u; var x=new URL(u); x.searchParams.delete("parent"); x.searchParams.append("parent", window.location.hostname); return x.toString(); }catch(e){ return u; } }
+        function buildCacheBustedUrl(rawUrl) {
+          const url = new URL(rawUrl, window.location.href);
+          url.searchParams.set("_t", String(Date.now()));
+          return url.toString();
+        }
+
+        function sanitizeHttpUrl(rawUrl) {
+          if (typeof rawUrl !== "string") return null;
+          const trimmed = rawUrl.trim();
+          if (!trimmed) return null;
+          try {
+            const parsed = new URL(trimmed, window.location.href);
+            if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+              return parsed.toString();
+            }
+            return null;
+          } catch (_err) {
+            return null;
+          }
+        }
+
+        function normalizeStreamEmbedUrl(safeUrl) {
+          try {
+            const u = new URL(safeUrl);
+            const host = u.hostname.replace(/^www\./, "").toLowerCase();
+
+            // Convert standard YouTube watch URLs to privacy-enhanced embeds
+            if (host === "youtube.com" || host === "m.youtube.com") {
+              if (u.pathname === "/watch" && u.searchParams.get("v")) {
+                const vid = u.searchParams.get("v");
+                return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(vid) + "?autoplay=1&rel=0";
+              }
+              if (u.pathname.startsWith("/live/")) {
+                const vid = u.pathname.slice("/live/".length).split("/")[0];
+                if (vid) {
+                  return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(vid) + "?autoplay=1&rel=0";
+                }
+              }
+            }
+
+            if (host === "youtu.be") {
+              const vid = u.pathname.slice(1).split("/")[0];
+              if (vid) {
+                return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(vid) + "?autoplay=1&rel=0";
+              }
+            }
+
+            // Convert standard Vimeo page URLs to player embeds
+            if (host === "vimeo.com" && /^\/\d+$/.test(u.pathname)) {
+              const vid = u.pathname.slice(1);
+              return "https://player.vimeo.com/video/" + encodeURIComponent(vid) + "?autoplay=1";
+            }
+
+            return safeUrl;
+          } catch (_err) {
+            return safeUrl;
+          }
+        }
+
+        function isDirectVideoUrl(safeUrl) {
+          try {
+            const u = new URL(safeUrl);
+            return /\.(mp4|webm|ogg|ogv|m4v|mov)(\?|$)/i.test(u.pathname);
+          } catch (_err) {
+            return false;
+          }
+        }
+
+        function parseTimestampMs(raw) {
+          if (raw === null || raw === undefined || raw === "") return NaN;
+          if (typeof raw === "number" && Number.isFinite(raw)) {
+            return raw < 1e12 ? raw * 1000 : raw;
+          }
+          const parsed = Date.parse(String(raw));
+          return Number.isNaN(parsed) ? NaN : parsed;
+        }
+
+        function formatEntryDate(ms, fallbackRaw) {
+          if (Number.isNaN(ms)) {
+            return typeof fallbackRaw === "string" ? fallbackRaw.trim() : "";
+          }
+          const date = new Date(ms);
+          try {
+            return new Intl.DateTimeFormat(undefined, {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+              hour: "numeric",
+              minute: "2-digit",
+            }).format(date);
+          } catch (_err) {
+            return date.toLocaleString();
+          }
+        }
+
+        function formatTimeOnly(date) {
+          try {
+            return new Intl.DateTimeFormat(undefined, {
+              hour: "numeric",
+              minute: "2-digit",
+              second: "2-digit",
+            }).format(date);
+          } catch (_err) {
+            return date.toLocaleTimeString();
+          }
+        }
+
+        function normalizeFeedEntry(raw, index) {
+          if (!raw || typeof raw !== "object") return null;
+
+          const title = typeof raw.title === "string" ? raw.title.trim() : "";
+          const bodyRaw =
+            typeof raw.body === "string"
+              ? raw.body
+              : typeof raw.text === "string"
+              ? raw.text
+              : typeof raw.sub === "string"
+              ? raw.sub
+              : "";
+          const body = bodyRaw.trim();
+
+          if (!title && !body) return null;
+
+          const timestampRaw =
+            raw.timestamp !== undefined && raw.timestamp !== null && raw.timestamp !== ""
+              ? raw.timestamp
+              : raw.date !== undefined && raw.date !== null && raw.date !== ""
+              ? raw.date
+              : raw.verified !== undefined && raw.verified !== null && raw.verified !== ""
+              ? raw.verified
+              : "";
+          const timestampMs = parseTimestampMs(timestampRaw);
+
+          const rawId =
+            raw.id !== undefined && raw.id !== null && String(raw.id).trim() !== ""
+              ? String(raw.id).trim()
+              : (title || "entry") + "::" + String(timestampRaw || index);
+
+          const imageUrl = sanitizeHttpUrl(raw.imageUrl || raw.thumb || raw.poster);
+          const linkUrl =
+            sanitizeHttpUrl(raw.linkUrl) ||
+            (raw.id !== undefined && raw.id !== null && String(raw.id).trim() !== ""
+              ? "feed.html#" + encodeURIComponent(String(raw.id))
+              : null);
+
+          return {
+            id: rawId,
+            title: title || "Untitled update",
+            body: body,
+            timestampRaw: String(timestampRaw || ""),
+            timestampMs: timestampMs,
+            imageUrl: imageUrl,
+            linkUrl: linkUrl,
+          };
+        }
+
+        function extractEntriesArray(payload) {
+          if (Array.isArray(payload)) {
+            return payload;
+          }
+          if (payload && typeof payload === "object" && Array.isArray(payload.entries)) {
+            return payload.entries;
+          }
+          throw new Error("Feed JSON must be an array or an object with an entries array.");
+        }
+
+        async function fetchJsonWithTimeout(rawUrl) {
+          const controller = typeof AbortController === "function" ? new AbortController() : null;
+          const timeoutId = controller
+            ? window.setTimeout(function () {
+                controller.abort();
+              }, CONFIG.fetchTimeoutMs)
+            : null;
+
+          try {
+            const response = await fetch(buildCacheBustedUrl(rawUrl), {
+              method: "GET",
+              cache: "no-store",
+              headers: {
+                Accept: "application/json",
+              },
+              signal: controller ? controller.signal : undefined,
+            });
+
+            if (!response.ok) {
+              throw new Error("HTTP " + response.status + " loading " + rawUrl);
+            }
+
+            return await response.json();
+          } finally {
+            if (timeoutId !== null) {
+              window.clearTimeout(timeoutId);
+            }
+          }
+        }
+
+
+        // ===================================================================
+        // House Gate Adapter (import): the house has no live-status.json —
+        // the public source of truth is the baked gate inside live.html:
+        //   var LOW_SQUAD_LIVE = { confirmed: true|false, embedUrl: "..." };
+        // plus its label "LIVE NOW — CONFIRMED ON <PLATFORM>". This maps
+        // that gate onto the module's status shape { live, streamUrl,
+        // title }. An unreadable gate is NEVER live.
+        // ===================================================================
+        async function fetchGateStatus() {
+          const controller = typeof AbortController === "function" ? new AbortController() : null;
+          const timeoutId = controller
+            ? window.setTimeout(function () { controller.abort(); }, CONFIG.fetchTimeoutMs)
+            : null;
+          try {
+            const response = await fetch(buildCacheBustedUrl(CONFIG.gateUrl), {
+              method: "GET",
+              cache: "no-store",
+              headers: { Accept: "text/html" },
+              signal: controller ? controller.signal : undefined,
+            });
+            if (!response.ok) throw new Error("HTTP " + response.status + " loading " + CONFIG.gateUrl);
+            const text = await response.text();
+            const m = text.match(/var LOW_SQUAD_LIVE = \{\s*confirmed:\s*(true|false)\s*,\s*embedUrl:\s*"([^"]*)"\s*\};/);
+            if (!m) return { live: false, streamUrl: null, title: "" };
+            const live = m[1] === "true" && !!m[2];
+            if (!live) return { live: false, streamUrl: null, title: "" };
+            let platform = null;
+            const label = text.match(/LIVE NOW \u2014 CONFIRMED ON ([A-Z][A-Z ]*[A-Z]|[A-Z]+)/);
+            if (label) platform = label[1].trim();
+            if (!platform) {
+              const u = m[2].toLowerCase();
+              if (u.indexOf("twitch") !== -1) platform = "TWITCH";
+              else if (u.indexOf("kick") !== -1) platform = "KICK";
+              else if (u.indexOf("rumble") !== -1) platform = "RUMBLE";
+              else if (u.indexOf("youtube") !== -1 || u.indexOf("youtu.be") !== -1) platform = "YOUTUBE";
+            }
+            return {
+              live: true,
+              streamUrl: lsFixParent(m[2]),
+              title: platform ? "LOW SQUAD — LIVE ON " + platform : "LOW SQUAD Live Broadcast",
+            };
+          } finally {
+            if (timeoutId !== null) window.clearTimeout(timeoutId);
+          }
+        }
+
+        // ===================================================================
+        // Live Stage Player
+        // ===================================================================
+        function unloadLivePlayer() {
+          const frame = dom.playerFrame;
+          while (frame.firstChild) {
+            const child = frame.firstChild;
+            if (child.tagName === "VIDEO") {
+              try {
+                child.pause();
+                child.removeAttribute("src");
+                child.load();
+              } catch (_err) {
+                // Ignore media teardown errors
+              }
+            } else if (child.tagName === "IFRAME") {
+              child.removeAttribute("src");
+            }
+            frame.removeChild(child);
+          }
+        }
+
+        function applyLiveStatus(payload) {
+          const isLive = Boolean(payload && payload.live === true);
+          const safeUrl = sanitizeHttpUrl(payload && payload.streamUrl);
+          const title =
+            payload && typeof payload.title === "string" && payload.title.trim()
+              ? payload.title.trim()
+              : "LOW SQUAD Live Broadcast";
+
+          if (isLive && safeUrl) {
+            const sameStreamAlreadyLoaded =
+              state.live.active &&
+              state.live.streamUrl === safeUrl &&
+              dom.playerFrame.childElementCount > 0;
+
+            // Update title text in place without reloading the stream player
+            dom.stageTitle.textContent = title;
+            state.live.title = title;
+
+            if (!sameStreamAlreadyLoaded) {
+              unloadLivePlayer();
+
+              if (isDirectVideoUrl(safeUrl)) {
+                const video = document.createElement("video");
+                video.controls = true;
+                video.playsInline = true;
+                video.autoplay = true;
+                video.muted = true;
+                video.preload = "auto";
+                video.setAttribute("aria-label", title);
+                video.src = safeUrl;
+                dom.playerFrame.appendChild(video);
+              } else {
+                const iframe = document.createElement("iframe");
+                iframe.src = normalizeStreamEmbedUrl(safeUrl);
+                iframe.title = title;
+                iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+                iframe.allowFullscreen = true;
+                iframe.loading = "eager";
+                iframe.referrerPolicy = "strict-origin-when-cross-origin";
+                dom.playerFrame.appendChild(iframe);
+              }
+
+              state.live.active = true;
+              state.live.streamUrl = safeUrl;
+            }
+
+            dom.stageSection.classList.add("is-live");
+            dom.stageSection.setAttribute("aria-hidden", "false");
+            dom.stageStatus.textContent = "Live now";
+            dom.stageStatus.classList.add("is-live");
+          } else {
+            if (state.live.active || dom.playerFrame.childElementCount > 0) {
+              dom.stageSection.classList.remove("is-live");
+              dom.stageSection.setAttribute("aria-hidden", "true");
+              // Wait for collapse transition before unloading iframe/video cleanly
+              const shouldDelayUnload = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              state.live.active = false;
+              state.live.streamUrl = null;
+              state.live.title = "";
+              if (shouldDelayUnload) {
+                window.setTimeout(function () {
+                  if (!state.live.active) {
+                    unloadLivePlayer();
+                  }
+                }, 360);
+              } else {
+                unloadLivePlayer();
+              }
+            }
+            dom.stageStatus.textContent = "Stage offline";
+            dom.stageStatus.classList.remove("is-live");
+          }
+        }
+
+        // ===================================================================
+        // River Feed Rendering (safe DOM construction, no innerHTML)
+        // ===================================================================
+        function createExternalIconSvg() {
+          const ns = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "2.2");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          svg.setAttribute("aria-hidden", "true");
+
+          const line = document.createElementNS(ns, "line");
+          line.setAttribute("x1", "7");
+          line.setAttribute("y1", "17");
+          line.setAttribute("x2", "17");
+          line.setAttribute("y2", "7");
+          svg.appendChild(line);
+
+          const poly = document.createElementNS(ns, "polyline");
+          poly.setAttribute("points", "7 7 17 7 17 17");
+          svg.appendChild(poly);
+
+          return svg;
+        }
+
+        function createMediaFallback(labelText) {
+          const box = document.createElement("div");
+          box.className = "ls-media-fallback";
+          const caption = document.createElement("span");
+          caption.textContent = labelText || "Image unavailable";
+          box.appendChild(caption);
+          return box;
+        }
+
+        function buildFeedCardElement(entry, options) {
+          const article = document.createElement("article");
+          article.className = "ls-card";
+          article.dataset.entryId = entry.id;
+
+          if (options.isFeatured) {
+            article.classList.add("is-featured");
+          }
+          if (options.isNew) {
+            article.classList.add("is-new");
+          }
+
+          if (entry.imageUrl) {
+            const mediaBtn = document.createElement("button");
+            mediaBtn.type = "button";
+            mediaBtn.className = "ls-card-media-btn";
+            mediaBtn.setAttribute("aria-label", "Expand image: " + entry.title);
+
+            const img = document.createElement("img");
+            img.className = "ls-card-image";
+            img.src = entry.imageUrl;
+            img.alt = entry.title;
+            img.loading = options.isFeatured ? "eager" : "lazy";
+            img.decoding = "async";
+            img.referrerPolicy = "no-referrer";
+
+            img.addEventListener("error", function () {
+              mediaBtn.disabled = true;
+              mediaBtn.style.cursor = "default";
+              while (mediaBtn.firstChild) {
+                mediaBtn.removeChild(mediaBtn.firstChild);
+              }
+              mediaBtn.appendChild(createMediaFallback("Image unavailable"));
+            });
+
+            mediaBtn.addEventListener("click", function () {
+              if (!mediaBtn.disabled) {
+                openLightbox(entry.imageUrl, entry.title);
+              }
+            });
+
+            mediaBtn.appendChild(img);
+            article.appendChild(mediaBtn);
+          }
+
+          const bodyWrap = document.createElement("div");
+          bodyWrap.className = "ls-card-body";
+
+          const formattedDate = formatEntryDate(entry.timestampMs, entry.timestampRaw);
+          if (formattedDate || options.isNew) {
+            const meta = document.createElement("div");
+            meta.className = "ls-card-meta";
+
+            if (options.isNew) {
+              const newLabel = document.createElement("span");
+              newLabel.className = "ls-card-new-label";
+              newLabel.textContent = "New";
+              meta.appendChild(newLabel);
+
+              if (formattedDate) {
+                const sep = document.createElement("span");
+                sep.className = "ls-sep";
+                sep.setAttribute("aria-hidden", "true");
+                sep.textContent = "·";
+                meta.appendChild(sep);
+              }
+            }
+
+            if (formattedDate) {
+              const timeEl = document.createElement("time");
+              if (!Number.isNaN(entry.timestampMs)) {
+                timeEl.dateTime = new Date(entry.timestampMs).toISOString();
+              }
+              timeEl.textContent = formattedDate;
+              meta.appendChild(timeEl);
+            }
+
+            bodyWrap.appendChild(meta);
+          }
+
+          const heading = document.createElement("h3");
+          heading.className = "ls-card-title";
+          heading.textContent = entry.title;
+          bodyWrap.appendChild(heading);
+
+          if (entry.body) {
+            const copy = document.createElement("p");
+            copy.className = "ls-card-text";
+            copy.textContent = entry.body;
+            bodyWrap.appendChild(copy);
+          }
+
+          if (entry.linkUrl) {
+            const footer = document.createElement("div");
+            footer.className = "ls-card-footer";
+
+            const link = document.createElement("a");
+            link.className = "ls-card-link";
+            link.href = entry.linkUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Read more";
+            link.appendChild(createExternalIconSvg());
+
+            footer.appendChild(link);
+            bodyWrap.appendChild(footer);
+          }
+
+          article.appendChild(bodyWrap);
+          return article;
+        }
+
+        function sortEntriesNewestFirst(entries) {
+          return entries.slice().sort(function (a, b) {
+            const aValid = !Number.isNaN(a.timestampMs);
+            const bValid = !Number.isNaN(b.timestampMs);
+            if (aValid && bValid && b.timestampMs !== a.timestampMs) {
+              return b.timestampMs - a.timestampMs;
+            }
+            if (aValid !== bValid) {
+              return aValid ? -1 : 1;
+            }
+            return 0;
+          });
+        }
+
+        function renderFeedEntries(newlyAddedIds) {
+          const allEntries = sortEntriesNewestFirst(Array.from(state.entriesById.values()));
+          state.orderedIds = allEntries.map(function (entry) {
+            return entry.id;
+          });
+
+          const count = allEntries.length;
+          dom.feedCount.textContent = count === 1 ? "1 entry" : count + " entries";
+
+          while (dom.feedList.firstChild) {
+            dom.feedList.removeChild(dom.feedList.firstChild);
+          }
+
+          if (count === 0) {
+            const empty = document.createElement("div");
+            empty.className = "ls-state-card";
+
+            const title = document.createElement("h3");
+            title.className = "ls-state-title";
+            title.textContent = "No updates posted yet";
+
+            const desc = document.createElement("p");
+            desc.className = "ls-state-desc";
+            desc.textContent = "New entries will appear here automatically as soon as feed-data.json is updated.";
+
+            empty.appendChild(title);
+            empty.appendChild(desc);
+            dom.feedList.appendChild(empty);
+            return;
+          }
+
+          const fragment = document.createDocumentFragment();
+          const featuredIndex = allEntries.findIndex(function (e) {
+            return Boolean(e.imageUrl);
+          });
+
+          allEntries.forEach(function (entry, idx) {
+            const isFeatured = idx === 0 && featuredIndex === 0;
+            const isNew = newlyAddedIds.has(entry.id);
+            fragment.appendChild(buildFeedCardElement(entry, { isFeatured: isFeatured, isNew: isNew }));
+          });
+
+          dom.feedList.appendChild(fragment);
+        }
+
+        function mergeFeedPayload(payload) {
+          const rawList = extractEntriesArray(payload);
+          const newlyAddedIds = new Set();
+          let changed = !state.hasLoadedFeedOnce;
+
+          for (let i = 0; i < rawList.length; i++) {
+            const normalized = normalizeFeedEntry(rawList[i], i);
+            if (!normalized) continue;
+
+            if (!state.entriesById.has(normalized.id)) {
+              state.entriesById.set(normalized.id, normalized);
+              if (state.hasLoadedFeedOnce) {
+                newlyAddedIds.add(normalized.id);
+              }
+              changed = true;
+            }
+          }
+
+          state.hasLoadedFeedOnce = true;
+
+          // Only re-render when initial load completes or new unique entries arrive
+          if (changed) {
+            renderFeedEntries(newlyAddedIds);
+          }
+        }
+
+        // ===================================================================
+        // Lightbox Controls
+        // ===================================================================
+        function openLightbox(src, caption) {
+          dom.lightboxImg.src = src;
+          dom.lightboxImg.alt = caption || "";
+          dom.lightboxCaption.textContent = caption || "";
+          dom.lightbox.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+          dom.lightboxClose.focus();
+        }
+
+        function closeLightbox() {
+          if (!dom.lightbox.classList.contains("is-open")) return;
+          dom.lightbox.classList.remove("is-open");
+          dom.lightboxImg.removeAttribute("src");
+          document.body.style.overflow = "";
+        }
+
+        dom.lightboxClose.addEventListener("click", closeLightbox);
+        dom.lightbox.addEventListener("click", function (event) {
+          if (event.target === dom.lightbox) {
+            closeLightbox();
+          }
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            closeLightbox();
+          }
+        });
+
+        // ===================================================================
+        // Status & Error Indicators
+        // ===================================================================
+        function updateNoticeBanner() {
+          const errors = [];
+          if (state.lastFeedError) {
+            if (state.entriesById.size > 0) {
+              errors.push("Couldn't refresh feed — showing last saved entries.");
+            } else {
+              errors.push("Couldn't load feed-data.json right now.");
+            }
+          }
+          if (state.lastStatusError) {
+            errors.push("Couldn't reach the live stage gate.");
+          }
+
+          if (errors.length > 0) {
+            dom.noticeText.textContent = errors.join(" ");
+            dom.notice.classList.add("is-visible");
+          } else {
+            dom.noticeText.textContent = "";
+            dom.notice.classList.remove("is-visible");
+          }
+        }
+
+        function setRefreshingUI(loading) {
+          dom.refreshBtn.disabled = loading;
+          dom.refreshBtn.classList.toggle("is-loading", loading);
+          dom.refreshLabel.textContent = loading ? "Refreshing..." : "Refresh";
+        }
+
+        function markLastUpdated() {
+          state.lastUpdatedAt = new Date();
+          dom.lastUpdated.textContent = "Last updated " + formatTimeOnly(state.lastUpdatedAt);
+        }
+
+        // ===================================================================
+        // Polling & Manual Refresh
+        // ===================================================================
+        async function refreshAll() {
+          if (state.isRefreshing) return;
+          state.isRefreshing = true;
+          setRefreshingUI(true);
+
+          const [feedResult, statusResult] = await Promise.allSettled([
+            fetchJsonWithTimeout(CONFIG.feedUrl),
+            fetchGateStatus(),
+          ]);
+
+          let anySuccess = false;
+
+          if (feedResult.status === "fulfilled") {
+            try {
+              mergeFeedPayload(feedResult.value);
+              state.lastFeedError = null;
+              anySuccess = true;
+            } catch (err) {
+              state.lastFeedError = err;
+            }
+          } else {
+            state.lastFeedError = feedResult.reason;
+          }
+
+          if (statusResult.status === "fulfilled") {
+            try {
+              applyLiveStatus(statusResult.value);
+              state.lastStatusError = null;
+              anySuccess = true;
+            } catch (err) {
+              state.lastStatusError = err;
+            }
+          } else {
+            state.lastStatusError = statusResult.reason;
+          }
+
+          if (!state.hasLoadedFeedOnce && state.lastFeedError) {
+            renderFeedEntries(new Set());
+          }
+
+          if (anySuccess) {
+            markLastUpdated();
+          } else if (!state.lastUpdatedAt) {
+            dom.lastUpdated.textContent = "Update unavailable";
+          }
+
+          updateNoticeBanner();
+          state.isRefreshing = false;
+          setRefreshingUI(false);
+        }
+
+        dom.refreshBtn.addEventListener("click", refreshAll);
+        dom.noticeRetry.addEventListener("click", refreshAll);
+
+        // Initial load + 60-second polling interval
+        refreshAll();
+        state.pollTimerId = window.setInterval(refreshAll, CONFIG.pollIntervalMs);
+
+        // Optional lightweight integration handle
+        window.LowSquadFeed = {
+          refresh: refreshAll,
+          config: CONFIG,
+        };
+      })();
+    </script>
+  </body>
+</html>

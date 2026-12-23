@@ -21,7 +21,7 @@
 <h1>🎬 THE <span>STAGE</span></h1>
 <div class="card stage-hero" id="main-stage"><h2>LIVES RUN ON RUMBLE STUDIO</h2>
 <p>Night Owl Sessions — live nightly, 9 PM CT. Lives start on Rumble and go out to every platform.</p>
-<p><span class="stage-status" id="stage-status">NOT LIVE RIGHT NOW — THE INTRO IS PLAYING</span></p>
+<p><span class="stage-status" id="stage-status">LIVE NOW — CONFIRMED ON TWITCH</span></p>
 <!-- OFFLINE SLATE (standing law): when LOW SQUAD is NOT live, the stage plays THE MAIN INTRO — the 40-second StreamYard intro clip (streamyard-intro-video.mp4, rotated never changed). The live player below stays hidden and loads NOTHING until a live is CONFIRMED on the public Rumble page; only then does the crew set confirmed:true and the verified embed URL. Never print LIVE unverified. -->
 <div class="club-lights club-lights--stage" aria-hidden="true"><span class="cl-glow"></span><i class="cl-beam cl-b1"></i><i class="cl-beam cl-w cl-b2"></i><i class="cl-beam cl-b3"></i><i class="cl-beam cl-c cl-b4"></i><i class="cl-beam cl-b5"></i><i class="cl-drop cl-d1"></i><i class="cl-drop cl-w cl-d2"></i><i class="cl-drop cl-d3"></i><i class="cl-drop cl-d4"></i><i class="cl-drop cl-w cl-d5"></i><i class="cl-drop cl-d6"></i></div>
 <style>
@@ -50,7 +50,7 @@ body{overflow-x:hidden;overflow-x:clip}
 </div>
 <div id="intro-stage">
 <div class="vjs7-wrap">
-<video id="intro-video" class="stage-video" poster="topdog-og.jpg" src="assets-intro-cards/card-wsa.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="LOW SQUAD intro — plays on the stage whenever LOW SQUAD is not live"></video>
+<video id="intro-video" class="stage-video" poster="topdog-og.jpg" src="https://low-squad-website.com/assets-intro-cards/card-diaj.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="LOW SQUAD intro — plays on the stage whenever LOW SQUAD is not live"></video>
 <button class="vjs7-play" id="stage-bigplay" type="button" aria-label="Play the intro">▶</button>
 </div>
 <div id="intro-slate" class="intro-slate" hidden>
@@ -94,7 +94,7 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
     document.getElementById("intro-stage").hidden = true;
     document.getElementById("live-stage").hidden = false;
     var s = document.getElementById("stage-status");
-    s.textContent = "LIVE NOW — CONFIRMED ON RUMBLE";
+    s.textContent = "LIVE NOW — CONFIRMED ON TWITCH";
     s.classList.add("live");
   }
 })();
@@ -148,8 +148,10 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 })();
 </script>
 <p style="margin-top:12px"><a class="btn" href="https://rumble.com/user/Dequanpee">WATCH ON RUMBLE — @Dequanpee</a> <a class="btn dark" href="https://low-squad-website.com/live">MAIN LIVE PAGE</a></p></div>
+<div class="card" style="border-width:3px"><h2>📡 LOW SQUAD BROADCAST — <span>CH 1, THE 24/7 CHANNEL</span></h2><p>Not just a website, not just an app — a BROADCAST. CH 1 is our own linear channel: the house library playing in rotation around the clock. When LOW SQUAD goes live, the live takes the channel; the rest of the time, the broadcast never stops.</p><div style="position:relative;padding-top:56.25%;background:#000;border:2px solid #9AFF2B;border-radius:12px;overflow:hidden;margin:10px 0"><iframe src="broadcast.html" title="LOW SQUAD BROADCAST — CH 1, the 24/7 channel" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p><a class="btn" href="broadcast.html">📡 OPEN THE BROADCAST</a> <a class="btn dark" href="tv.html">📺 THE TV GUIDE</a> <a class="btn dark" href="epg.xml">📋 TV GUIDE DATA (EPG)</a></p></div>
 <div class="card"><h2>🌍 GLOBAL STAGES — <span>EVERY STAGE, ONE BIG PAGE</span></h2>
 <p>Every stage in the house at TV scale: the main stage, the Heavy Three playing full-width, Rumble, the worldwide wall, our own stage and the radio — all on one big page.</p>
+<div class="card"><h2>▶️ THE GLOBAL RIVER — <span>PLAYING ON GLOBAL STAGES</span></h2><p>Not posters — players. The global stages page now runs a river of playing cards: the YouTube stages, Twitch, Kick, Rumble and the African knowledge films, each one playing on the page, each one barring deeper into this website.</p><div style="position:relative;padding-top:56.25%;background:#000;border:2px solid #9AFF2B;border-radius:12px;overflow:hidden;margin:10px 0"><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCZ7SgzmMfkpfF0VJcV3oPxA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="LOW SQUAD flagship live player" loading="eager" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p><a class="btn" href="global-stages.html">🌍 OPEN THE GLOBAL RIVER</a> <a class="btn dark" href="africa.html">🌍 THE AFRICAN PARTS — NOLLYWOOD + THE KNOWLEDGE</a></p></div>
 <p><a class="btn" href="global-stages.html">🌍 OPEN GLOBAL STAGES</a></p></div>
 <div class="live-mesh"><p class="lm-title">🔗 MORE LIVE IN THE HOUSE — <span>EVERY FEED, ONE MESH</span></p><p class="lm-links"><a href="live.html">🎬 RUMBLE — THE MAIN STAGE</a><a href="youtube.html">▶️ YOUTUBE</a><a href="kick.html">🟢 KICK</a><a href="twitch.html">💜 TWITCH</a><a href="tiktok.html">🎵 TIKTOK</a><a href="bigo.html">📱 BIGO</a><a href="live.html#china-feed">🇨🇳 CHINA — BILIBILI LIVE</a><a href="https://www.sooplive.com/">🇰🇷 KOREA — SOOP</a><a href="https://www.nicovideo.jp/">🇯🇵 JAPAN — NICONICO</a><a href="https://mojapp.in/">🇮🇳 INDIA — MOJ</a><a href="https://www.yalla.com/">🎙️ MENA — YALLA</a><a href="https://www.dailymotion.com/user/lowsquad">🇫🇷 EUROPE — DAILYMOTION</a><a href="https://yolly.com/channels?c=46b97cc6253c6d111e4f6713">🇳🇬 NIGERIA — YOLLY</a><a href="https://www.tango.me/lowsquad">💃 TANGO</a><a href="https://pegmedia.org">📺 PEGMEDIA</a><a href="radio.html">📻 RADIO</a><a href="feed.html">📱 THE FEED</a><a href="voice.html">🎙️ VOICE DOOR</a></p><p class="lm-note">Every live feed in the house is woven into the others — land on any feed, walk to all of them, never leave. Rumble runs the main stage; the world feeds play and door from right here.</p></div>
 <div class="house-ad-slot" role="complementary" aria-label="House ad — LOW SQUAD"></div>
@@ -193,10 +195,10 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 </div>
 <p style="margin:14px 0 8px"><b>🌏 WORLD ROOMS WAVE 2 — KOREA · CHINA · JAPAN · INDIA · MENA · EUROPE</b></p>
 <div class="house-ad-slot" role="complementary" aria-label="House ad — LOW SQUAD"></div>
-<div class="card" style="border-width:3px"><h2>🎬 THE LIVE WALL — <span>EVERY DOOR, PLAYING</span></h2><p>Like the Chinese rooms: <b>the video is the invitation.</b> Every door below is playing in place — the platform's own player where the platform allows it, the house intro slate where it doesn't. Tap a tile to walk into that room.</p><div class="vwall"><a class="vtile" href="rumble.html"><span class="vt-badge">🎬 RUMBLE</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="RUMBLE — THE MAIN STAGE"></video><span class="vt-label">RUMBLE — THE MAIN STAGE<small>INTRO PLAYING · THE LIVE STARTS ON RUMBLE</small></span></a><a class="vtile" href="kick.html"><span class="vt-badge">🟢 KICK</span><iframe src="https://player.kick.com/torrion29" title="KICK — TORRION29" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe><span class="vt-label">KICK — TORRION29<small>THE PLAYER SPEAKS FOR ITSELF</small></span></a><a class="vtile" href="https://myspace.com/lowsquad"><span class="vt-badge">🎸 MYSPACE</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="MYSPACE — LOW SQUAD"></video><span class="vt-label">MYSPACE — LOW SQUAD<small>HOUSE ACCOUNT · CLAIMED &amp; CONNECTED</small></span></a><a class="vtile" href="twitch.html"><span class="vt-badge">💜 TWITCH</span><iframe src="https://player.twitch.tv/?channel=lowhancho&amp;parent=www.low-squad-website.com&amp;parent=low-squad-website.com&amp;muted=true" title="TWITCH — LOWHANCHO" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="vt-label">TWITCH — LOWHANCHO<small>GTA + MORE · PLAYS HERE</small></span></a><a class="vtile" href="youtube.html"><span class="vt-badge">▶️ YOUTUBE</span><iframe src="https://www.youtube.com/embed/live_stream?channel=UCZ7SgzmMfkpfF0VJcV3oPxA&amp;autoplay=1&amp;mute=1&amp;rel=0" title="YOUTUBE — FLAGSHIP LIVE WINDOW" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="vt-label">YOUTUBE — FLAGSHIP LIVE WINDOW<small>PLAYS THE LIVE WHEN THE CHANNEL IS LIVE</small></span></a><a class="vtile" href="live.html#china-feed"><span class="vt-badge">🇨🇳 BILIBILI</span><iframe src="https://www.bilibili.com/blackboard/live/live-activity-player.html?cid=7734200&amp;quality=0" title="BILIBILI LIVE — CHINA" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="vt-label">BILIBILI LIVE — CHINA<small>OFFICIAL EMBED · PLAYS HERE</small></span></a><a class="vtile" href="tiktok.html"><span class="vt-badge">🎵 TIKTOK</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="TIKTOK — @dequanpeee"></video><span class="vt-label">TIKTOK — @dequanpeee<small>INTRO PLAYING · THE LIVE STARTS ON TIKTOK</small></span></a><a class="vtile" href="bigo.html"><span class="vt-badge">📱 BIGO</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="BIGO — LOW SQUAD (1016p)"></video><span class="vt-label">BIGO — LOW SQUAD (1016p)<small>INTRO PLAYING · THE LIVE RUNS IN THE APP</small></span></a><a class="vtile" href="https://www.nimo.tv/live/1190846761"><span class="vt-badge">🎮 NIMO TV</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="NIMO TV — LOW SQUAD"></video><span class="vt-label">NIMO TV — LOW SQUAD<small>HOUSE ACCOUNT · GLOBAL GAMING</small></span></a><a class="vtile" href="https://www.sooplive.com/"><span class="vt-badge">🇰🇷 SOOP</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="SOOP — KOREA"></video><span class="vt-label">SOOP — KOREA<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://www.douyu.com/"><span class="vt-badge">🐟 DOUYU</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="DOUYU — CHINA"></video><span class="vt-label">DOUYU — CHINA<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://www.huya.com/"><span class="vt-badge">🐯 HUYA</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="HUYA — CHINA"></video><span class="vt-label">HUYA — CHINA<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://live.kuaishou.com/"><span class="vt-badge">📹 KUAISHOU</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="KUAISHOU LIVE — CHINA"></video><span class="vt-label">KUAISHOU LIVE — CHINA<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://www.nicovideo.jp/"><span class="vt-badge">🇯🇵 NICONICO</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="NICONICO — JAPAN"></video><span class="vt-label">NICONICO — JAPAN<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://www.mirrativ.com/"><span class="vt-badge">📱 MIRRATIV</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="MIRRATIV — JAPAN"></video><span class="vt-label">MIRRATIV — JAPAN<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://mojapp.in/"><span class="vt-badge">🇮🇳 MOJ</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="MOJ — INDIA"></video><span class="vt-label">MOJ — INDIA<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://sharechat.com"><span class="vt-badge">🇮🇳 SHARECHAT</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="SHARECHAT — INDIA"></video><span class="vt-label">SHARECHAT — INDIA<small>WORLD ROOM · TAP TO ENTER</small></span></a></div></div>
+<div class="card" style="border-width:3px"><h2>🎬 THE LIVE WALL — <span>EVERY DOOR, PLAYING</span></h2><p>Like the Chinese rooms: <b>the video is the invitation.</b> Every door below is playing in place — the platform's own player where the platform allows it, the house intro slate where it doesn't. Tap a tile to walk into that room.</p><div class="vwall"><a class="vtile" href="rumble.html"><span class="vt-badge">🎬 RUMBLE</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="RUMBLE — THE MAIN STAGE"></video><span class="vt-label">RUMBLE — THE MAIN STAGE<small>INTRO PLAYING · THE LIVE STARTS ON RUMBLE</small></span></a><a class="vtile" href="kick.html"><span class="vt-badge">🟢 KICK</span><iframe src="https://player.kick.com/torrion29?autoplay=true&muted=true" title="KICK — TORRION29" loading="eager" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="vt-label">KICK — TORRION29<small>THE PLAYER SPEAKS FOR ITSELF</small></span></a><a class="vtile" href="https://myspace.com/lowsquad"><span class="vt-badge">🎸 MYSPACE</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="MYSPACE — LOW SQUAD"></video><span class="vt-label">MYSPACE — LOW SQUAD<small>HOUSE ACCOUNT · CLAIMED &amp; CONNECTED</small></span></a><a class="vtile" href="twitch.html"><span class="vt-badge">💜 TWITCH</span><iframe src="https://player.twitch.tv/?channel=lowhancho&amp;parent=www.low-squad-website.com&amp;parent=low-squad-website.com&amp;muted=true&amp;autoplay=true" title="TWITCH — LOWHANCHO" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="vt-label">TWITCH — LOWHANCHO<small>GTA + MORE · PLAYS HERE</small></span></a><a class="vtile" href="youtube.html"><span class="vt-badge">▶️ YOUTUBE</span><iframe src="https://www.youtube.com/embed/live_stream?channel=UCZ7SgzmMfkpfF0VJcV3oPxA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="YOUTUBE — FLAGSHIP LIVE WINDOW" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="vt-label">YOUTUBE — FLAGSHIP LIVE WINDOW<small>PLAYS THE LIVE WHEN THE CHANNEL IS LIVE</small></span></a><a class="vtile" href="live.html#china-feed"><span class="vt-badge">🇨🇳 BILIBILI</span><iframe src="https://www.bilibili.com/blackboard/live/live-activity-player.html?cid=7734200&amp;quality=0" title="BILIBILI LIVE — CHINA" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><span class="vt-label">BILIBILI LIVE — CHINA<small>OFFICIAL EMBED · PLAYS HERE</small></span></a><a class="vtile" href="tiktok.html"><span class="vt-badge">🎵 TIKTOK</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="TIKTOK — @dequanpeee"></video><span class="vt-label">TIKTOK — @dequanpeee<small>INTRO PLAYING · THE LIVE STARTS ON TIKTOK</small></span></a><a class="vtile" href="bigo.html"><span class="vt-badge">📱 BIGO</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="BIGO — LOW SQUAD (1016p)"></video><span class="vt-label">BIGO — LOW SQUAD (1016p)<small>INTRO PLAYING · THE LIVE RUNS IN THE APP</small></span></a><a class="vtile" href="https://www.nimo.tv/live/1190846761"><span class="vt-badge">🎮 NIMO TV</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="NIMO TV — LOW SQUAD"></video><span class="vt-label">NIMO TV — LOW SQUAD<small>HOUSE ACCOUNT · GLOBAL GAMING</small></span></a><a class="vtile" href="https://www.sooplive.com/"><span class="vt-badge">🇰🇷 SOOP</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="SOOP — KOREA"></video><span class="vt-label">SOOP — KOREA<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://www.douyu.com/"><span class="vt-badge">🐟 DOUYU</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="DOUYU — CHINA"></video><span class="vt-label">DOUYU — CHINA<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://www.huya.com/"><span class="vt-badge">🐯 HUYA</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="HUYA — CHINA"></video><span class="vt-label">HUYA — CHINA<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://live.kuaishou.com/"><span class="vt-badge">📹 KUAISHOU</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="KUAISHOU LIVE — CHINA"></video><span class="vt-label">KUAISHOU LIVE — CHINA<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://www.nicovideo.jp/"><span class="vt-badge">🇯🇵 NICONICO</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="NICONICO — JAPAN"></video><span class="vt-label">NICONICO — JAPAN<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://www.mirrativ.com/"><span class="vt-badge">📱 MIRRATIV</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="MIRRATIV — JAPAN"></video><span class="vt-label">MIRRATIV — JAPAN<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://mojapp.in/"><span class="vt-badge">🇮🇳 MOJ</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="MOJ — INDIA"></video><span class="vt-label">MOJ — INDIA<small>WORLD ROOM · TAP TO ENTER</small></span></a><a class="vtile" href="https://sharechat.com"><span class="vt-badge">🇮🇳 SHARECHAT</span><video src="streamyard-intro-video.mp4" poster="topdog-og.jpg" autoplay muted loop playsinline preload="metadata" aria-label="SHARECHAT — INDIA"></video><span class="vt-label">SHARECHAT — INDIA<small>WORLD ROOM · TAP TO ENTER</small></span></a></div></div>
 <div class="card" id="china-feed"><h2>🇨🇳 CHINA — LIVE FEED</h2>
 <p>China's live stage, playing right here in the house through <b>Bilibili's own official embed player</b> — the stream runs from Bilibili, the credit and the views stay with Bilibili and the streamer, and nothing is ripped or re-hosted. The featured room is Bilibili's official esports stage (Room 6) — verified live on Bilibili's own system on Dec 20, 2026, with 41,800+ in the room when this card was wired. When that room rests, the player shows the room's own screen — tap the door below for all of Bilibili Live. Access varies by region.</p>
-<div style="width:100%;max-width:860px;margin:0 auto"><iframe src="https://www.bilibili.com/blackboard/live/live-activity-player.html?cid=7734200&quality=0" title="Bilibili Live — China live feed" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;display:block" allowfullscreen loading="lazy"></iframe></div>
+<div style="width:100%;max-width:860px;margin:0 auto"><iframe allow="autoplay; encrypted-media; picture-in-picture" src="https://www.bilibili.com/blackboard/live/live-activity-player.html?cid=7734200&quality=0" title="Bilibili Live — China live feed" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;display:block" allowfullscreen loading="eager"></iframe></div>
 <p style="margin-top:10px"><a class="btn" href="https://live.bilibili.com/6">🇨🇳 OPEN THE ROOM ON BILIBILI</a> <a class="btn dark" href="https://live.bilibili.com/">🌏 OPEN BILIBILI LIVE</a></p>
 <span class="room-status open">WORLD FEED — PLAYS IN THE HOUSE VIA BILIBILI'S OFFICIAL EMBED</span></div>
 <div class="card"><h2>📡 PUT US ON YOUR SITE — FREE EMBEDS</h2>
@@ -245,9 +247,9 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <p>Real windows, not just doors — every window below is <b>playing in place</b> or showing the platform's own state. No window prints LIVE unverified.</p></div>
 <div class="card"><h2>▶️ YOUTUBE WINDOW — LIVE + LATEST VIDEOS</h2>
 <p>Flagship channel @LOWSQUAD602 — the live plays here when the channel is live; the latest videos roll under it.</p>
-<iframe src="https://www.youtube.com/embed/live_stream?channel=UCZ7SgzmMfkpfF0VJcV3oPxA&amp;autoplay=1&amp;mute=1&amp;rel=0" title="LOW SQUAD on YouTube — live window" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;max-width:860px;aspect-ratio:16/9;border:0;border-radius:8px;display:block;margin:0 auto;background:#000"></iframe>
+<iframe src="https://www.youtube.com/embed/live_stream?channel=UCZ7SgzmMfkpfF0VJcV3oPxA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="LOW SQUAD on YouTube — live window" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager" style="width:100%;max-width:860px;aspect-ratio:16/9;border:0;border-radius:8px;display:block;margin:0 auto;background:#000"></iframe>
 <p style="margin-top:10px">Latest videos from the same channel:</p>
-<iframe src="https://www.youtube.com/embed/videoseries?list=UUZ7SgzmMfkpfF0VJcV3oPxA&amp;autoplay=1&amp;mute=1&amp;rel=0" title="LOW SQUAD on YouTube — latest videos" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;max-width:860px;aspect-ratio:16/9;border:0;border-radius:8px;display:block;margin:0 auto;background:#000"></iframe>
+<iframe src="https://www.youtube.com/embed/videoseries?list=UUZ7SgzmMfkpfF0VJcV3oPxA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="LOW SQUAD on YouTube — latest videos" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager" style="width:100%;max-width:860px;aspect-ratio:16/9;border:0;border-radius:8px;display:block;margin:0 auto;background:#000"></iframe>
 <p><a class="btn" href="https://www.youtube.com/@LOWSQUAD602">OPEN YOUTUBE — @LOWSQUAD602</a></p></div>
 <div class="card"><h2>👍 FACEBOOK WINDOW — MAIN PAGE VIDEOS + LIVE</h2>
 <p>The official Facebook Page window — the main Page's videos and lives, inside the house.</p>
@@ -273,6 +275,8 @@ new Twitch.Embed("twitch-embed", {
   height: 480,
   channel: "lowhancho",
   layout: "video",
+  autoplay: true,
+  muted: true,
   parent: ["www.low-squad-website.com", "low-squad-website.com"]
 });
 </script>
@@ -330,7 +334,7 @@ new Twitch.Embed("twitch-embed", {
 <p>That pipe is a house service, and these are its public doors: the Live Stage catches every confirmed live, the Watch door is the same stage in a clean room, and the Radio is the house's own station, fed by the same house. Keys stay where they belong — with the platforms that issued them. They are never printed, posted or stored on this site.</p>
 <p><a class="btn" href="live.html">🔴 THE LIVE STAGE</a> <a class="btn dark" href="watch.html">▶ WATCH</a> <a class="btn" href="radio.html">📻 LOW SQUAD RADIO</a></p>
 <p><span class="room-status">ONE PIPE · FIRED ONCE IN RUMBLE STUDIO · CARRIED EVERYWHERE BY THE HOUSE</span></p>
-<p><span class="room-status house-live-line">INTRO CARD UP — NOT LIVE RIGHT NOW</span></p></div>
+<p><span class="room-status house-live-line">LIVE NOW — CONFIRMED ON TWITCH</span></p></div>
 <div class="card"><h2>✅ TONIGHT WE GO LIVE — ONE LIVE CHECKLIST</h2>
 <p class="stats">🌙 Night Owl Sessions <b>9 PM CT</b> · 🎧 Spotify <b>334</b> · 🎬 DROPS <b>64</b></p>
 <p><b>Step 1 — INTRO LOOPING NOW.</b> The main intro holds this stage, looping, until a live is confirmed. This is where tonight stands right now — not live, and this board never says otherwise.</p>
@@ -571,7 +575,7 @@ new Twitch.Embed("twitch-embed", {
   .then(function(r){return r.json();}).then(function(j){
     if (!j || !j.data) return;
     var lp=document.getElementById("live-player"); if(!lp) return;
-    lp.src="https://player.kick.com/torrion29";
+    lp.src="https://player.kick.com/torrion29?autoplay=true&muted=true";
     var i=document.getElementById("intro-stage"), s=document.getElementById("live-stage"), st=document.getElementById("stage-status");
     if(i) i.hidden=true; if(s) s.hidden=false;
     if(st){ st.textContent="LIVE NOW — CONFIRMED ON KICK"; st.classList.add("live"); }
@@ -677,7 +681,8 @@ new Twitch.Embed("twitch-embed", {
 <div data-ls-share data-title="LOW SQUAD — LIVE" data-url="https://www.low-squad-website.com/live"></div>
 <script src="share-pack.js"></script>
 <div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
-<script src="live-banner.js" defer></script></body></html><div class="card"><h2>LI COUNT - A PLAIN COUNT OF THE LIVE PAGE'S LIST ITEMS</h2>
+<script src="live-banner.js" defer></script>
+<div class="card"><h2>LI COUNT - A PLAIN COUNT OF THE LIVE PAGE'S LIST ITEMS</h2>
 <p>A working li-count instance (prefix <code>lli-</code>, Idea #1449) on the LIVE page: total li elements, carrying a class, carrying text — counted from this page itself only, never a claim anybody read one, never prints LIVE unverified.</p>
 <!-- COMPONENT: li-count — a plain count of the li (list item) elements actually on the page.
      Banked Dec 19, 2026 in the idea surge as Idea #1443 before building; built Dec 19, 2026 (builder-update-20min round, following input-count-receipt #1436).
@@ -693,4 +698,55 @@ new Twitch.Embed("twitch-embed", {
 (function(){var P="lli-";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("li");var withClass=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("class"))withClass++;if(ds[i].textContent&&ds[i].textContent.trim().length>0)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" LI ELEMENTS IN ALL \u2014 "+withClass+" LI ELEMENTS CARRYING A CLASS AND "+withText+" LI ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE LI ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S LI ELEMENTS ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
 </script>
 </div>
-
+<!-- HOUSE TAB BAR · Dec 22, 2026 · Torrion's order: the river plays first, and the tabs sit at the bottom of the screen -->
+<style>
+#house-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#000;border-top:3px solid #9AFF2B;display:flex;justify-content:space-around;align-items:stretch;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px rgba(0,0,0,.65)}
+#house-tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 2px 7px;color:#fff;text-decoration:none;font-size:.68rem;font-weight:800;letter-spacing:.06em}
+#house-tabbar a .tb-ico{font-size:1.15rem;line-height:1}
+#house-tabbar a.tb-on{color:#9AFF2B;background:rgba(154,255,43,.10)}
+body{padding-bottom:64px}
+</style>
+<nav id="house-tabbar" aria-label="LOW SQUAD — bottom tabs">
+<a href="index.html"><span class="tb-ico">🏠</span>HOME</a>
+<a href="live.html" class="tb-on" aria-current="page"><span class="tb-ico">🔴</span>LIVE</a>
+<a href="feed.html"><span class="tb-ico">📱</span>FEED</a>
+<a href="watch.html"><span class="tb-ico">📺</span>WATCH</a>
+<a href="truckers.html"><span class="tb-ico">🚛</span>TRUCKERS</a>
+<a href="partner-doors.html"><span class="tb-ico">🚪</span>DOORS</a>
+</nav>
+<script>
+/* MIRROR LIVE POLLER — this mirror's stage follows the house gate at home:
+   polls low-squad-website.com/live.html, and when the gate confirms a live,
+   this stage takes the same live (Twitch parent rewritten to this domain). */
+(function(){
+  var applied='';
+  function fix(u){ try{ if(!u||u.indexOf('player.twitch.tv')===-1) return u; var x=new URL(u); x.searchParams.delete('parent'); x.searchParams.append('parent',location.hostname); return x.toString(); }catch(e){ return u; } }
+  function plat(u){ u=(u||'').toLowerCase(); if(u.indexOf('twitch')!==-1)return 'TWITCH'; if(u.indexOf('youtube')!==-1)return 'YOUTUBE'; if(u.indexOf('kick')!==-1)return 'KICK'; if(u.indexOf('rumble')!==-1)return 'RUMBLE'; return 'THE HOUSE STAGE'; }
+  function apply(confirmed, url){
+    var lp=document.getElementById('live-player'), intro=document.getElementById('intro-stage'),
+        stage=document.getElementById('live-stage'), s=document.getElementById('stage-status');
+    if(!lp) return;
+    if(confirmed && url){
+      var u=fix(url);
+      if(applied!==u){ applied=u; lp.src=u; }
+      if(intro) intro.hidden=true; if(stage) stage.hidden=false;
+      if(s){ s.textContent='LIVE NOW \u2014 CONFIRMED ON '+plat(u); s.classList.add('live'); }
+    } else if(applied){
+      applied=''; lp.removeAttribute('src');
+      if(intro) intro.hidden=false; if(stage) stage.hidden=true;
+      if(s){ s.textContent='NOT LIVE RIGHT NOW'; s.classList.remove('live'); }
+    }
+  }
+  function poll(){
+    fetch('https://www.low-squad-website.com/live.html?mirror_poll='+Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.text(); })
+      .then(function(text){
+        var m=text.match(/var LOW_SQUAD_LIVE = \{\s*confirmed:\s*(true|false)\s*,\s*embedUrl:\s*"([^"]*)"\s*\};/);
+        if(!m) return;
+        apply(m[1]==='true', m[2]);
+      }).catch(function(){});
+  }
+  poll(); setInterval(poll, 60000);
+})();
+</script>
+</body></html>

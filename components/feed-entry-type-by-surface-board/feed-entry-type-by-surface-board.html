@@ -1,0 +1,19 @@
+<!-- COMPONENT: feed-entry-type-by-surface-board — registry entries grouped by entry type within each surface.
+     Banked Dec 23, 2026 — Idea #3754 (Work Wave Hourly); built Dec 23, 2026 builder-update-20min round, 15:41 MST. Poster Idea #3759.
+     What: reads feed-data.json once, groups entries by surface then type (241 entries at bank time: river 84 — door 19 / player 45 / native 19 / widget 1; cards 130 — door 130; world 27 — door 13 / player 14). Per surface-by-type: true count + first 8 titles. A type or surface is a registry fact only — never a LIVE, view, reach or audience claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-entry-type-by-surface-board" id="{{PREFIX}}box">
+  <img class="feed-entry-type-by-surface-board-poster" src="assets/feed-entry-type-by-surface-board-poster-2026-12-23.png" alt="FEED ENTRY-TYPE-BY-SURFACE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-entry-type-by-surface-board-title">{{TITLE}}</p>
+  <p class="feed-entry-type-by-surface-board-note">{{NOTE}}</p>
+  <div class="feed-entry-type-by-surface-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-entry-type-by-surface-board-status" id="{{PREFIX}}status" role="status">FEED ENTRY-TYPE-BY-SURFACE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var bySurf={};entries.forEach(function(e){var s=e.surface||"SURFACE NOT LABELED";var t=e.type||"TYPE NOT LABELED";if(!bySurf[s])bySurf[s]={};if(!bySurf[s][t])bySurf[s][t]=[];bySurf[s][t].push(e);});
+var surfs=Object.keys(bySurf).sort();box.innerHTML="";
+surfs.forEach(function(s){var types=Object.keys(bySurf[s]).sort();types.forEach(function(t){var list=bySurf[s][t];var sec=document.createElement("div");sec.className="feed-entry-type-by-surface-board-group";var h=document.createElement("p");h.className="feed-entry-type-by-surface-board-kind";h.textContent=s.toUpperCase()+" \u2014 "+t.toUpperCase()+" \u2014 "+list.length+(list.length===1?" ENTRY":" ENTRIES");sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-entry-type-by-surface-board-list";list.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=e.title||"UNTITLED";ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});});
+st.textContent="FEED ENTRY-TYPE-BY-SURFACE BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+surfs.length+" SURFACES. COUNTED FROM EACH ENTRY'S OWN surface AND type IN feed-data.json \u2014 TYPE AND SURFACE ARE REGISTRY FACTS ONLY, NEVER A LIVE, VIEW OR REACH CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED ENTRY-TYPE-BY-SURFACE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

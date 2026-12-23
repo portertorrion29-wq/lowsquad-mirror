@@ -1,0 +1,21 @@
+<!-- COMPONENT: feed-backup-coverage-board — the registry audited for banked backup coverage.
+     Banked Dec 22, 2026 (builder-capability-expansion-2h run, 19:34 MST) — a real live-feed resilience capability.
+     What: reads feed-data.json once, counts entries whose own backupId field carries a verified backup (0 of 233 at bank time) and groups the uncovered entries by their own type (door 161 / player 59 / native 12 / widget 1). The board prints the gap TRUE — a backup is a verified backupId recorded in the registry, never an invented ID, never a guessed mirror.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-health (surface health), feed-mirror-sync (mirror state), feed-trail-dedupe (duplicate titles/ids).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-backup-coverage-board" id="{{PREFIX}}box">
+  <img class="feed-backup-coverage-board-poster" src="assets/feed-backup-coverage-board-poster-2026-12-22.png" alt="FEED BACKUP COVERAGE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-backup-coverage-board-title">{{TITLE}}</p>
+  <p class="feed-backup-coverage-board-note">{{NOTE}}</p>
+  <div class="feed-backup-coverage-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-backup-coverage-board-status" id="{{PREFIX}}status" role="status">FEED BACKUP COVERAGE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var withB=0;var by={};
+entries.forEach(function(e){if(e.backupId){withB++;}else{var t=e.type||"UNTYPED";if(!by[t]){by[t]=[];}by[t].push(e);}});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-backup-coverage-board-group";var h=document.createElement("p");h.className="feed-backup-coverage-board-kind";h.textContent=t.toUpperCase()+" \u2014 "+items.length+" ENTRIES WITH NO BANKED BACKUP";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-backup-coverage-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED BACKUP COVERAGE BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+withB+" CARRY A VERIFIED backupId IN THE REGISTRY \u2014 "+(entries.length-withB)+" CARRY NONE, GROUPED BY TYPE ABOVE, FIRST 8 LISTED PER TYPE. A BACKUP COUNTS ONLY WHEN THE REGISTRY ITSELF RECORDS IT \u2014 NO INVENTED IDS, NO GUESSED MIRRORS. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED BACKUP COVERAGE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO COVERAGE CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

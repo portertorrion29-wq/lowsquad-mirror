@@ -133,7 +133,7 @@
   }
   function checkNow() {
     if (!isOn()) { nowEl.textContent = 'THE HOUSE RIGHT NOW: ALERTS OFF — TURN THEM ON AND THIS PAGE WILL READ THE STAGE GATE OUT LOUD.'; return; }
-    window.fetch('live.html?alerts_page=' + Date.now(), { cache: 'no-store' })
+    window.fetch('https://www.low-squad-website.com/live.html?alerts_page=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.text(); })
       .then(function (t) {
         var s = parseGate(t);

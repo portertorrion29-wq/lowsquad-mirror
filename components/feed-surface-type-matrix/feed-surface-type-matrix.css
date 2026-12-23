@@ -1,0 +1,10 @@
+/* feed-surface-type-matrix — reference extract. Live rules in shared style.css (Dec 22, 2026 — feed-surface-type-matrix). */
+.feed-surface-type-matrix{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-surface-type-matrix-poster{width:100%;height:auto;border-radius:8px;display:block}
+.feed-surface-type-matrix-title{font-weight:800;color:#fff;margin:10px 0}
+.feed-surface-type-matrix-note{color:#eee;line-height:1.6;margin:0}
+.feed-surface-type-matrix-table{width:100%;border-collapse:collapse;margin-top:12px;color:#eee}
+.feed-surface-type-matrix-table th,.feed-surface-type-matrix-table td{border:1px solid #2a2f2a;padding:8px;text-align:center}
+.feed-surface-type-matrix-table th{color:#9AFF2B;font-weight:800}
+.feed-surface-type-matrix-total{font-weight:800;color:#fff}
+.feed-surface-type-matrix-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

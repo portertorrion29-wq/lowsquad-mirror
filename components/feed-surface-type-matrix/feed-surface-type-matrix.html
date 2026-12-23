@@ -1,0 +1,22 @@
+<!-- COMPONENT: feed-surface-type-matrix — the registry crossed by surface x type.
+     Banked Dec 22, 2026 (builder-capability-expansion-2h run, 21:34 MST) — Idea #3602, a real feed capability.
+     What: reads feed-data.json once, crosses every entry's surface (river / cards / world) against its type (door / player / native / widget) into a true matrix (240 entries at bank time: river 83 = player 45 + door 19 + native 18 + widget 1; cards 130 = door 130; world 27 = player 14 + door 13). Row and column totals are counted from the entries themselves; an empty cell prints 0, never a guess.
+     Honest limits printed in the part: registry facts only, a type is how the entry rides the house — never a live claim; never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-surface-board / feed-type-board (single-axis counts) and feed-surface-type-board (type grouped inside surface lists) — this part is the two-axis matrix with both totals.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-surface-type-matrix" id="{{PREFIX}}box">
+  <img class="feed-surface-type-matrix-poster" src="assets/feed-surface-type-matrix-poster-2026-12-22.png" alt="FEED SURFACE-TYPE MATRIX poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-surface-type-matrix-title">{{TITLE}}</p>
+  <p class="feed-surface-type-matrix-note">{{NOTE}}</p>
+  <div class="feed-surface-type-matrix-grid" id="{{PREFIX}}grid"></div>
+  <p class="feed-surface-type-matrix-status" id="{{PREFIX}}status" role="status">FEED SURFACE-TYPE MATRIX HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"grid");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var surfaces=["river","cards","world"];var types=["door","player","native","widget"];var cell={};var rowT={};var colT={};var total=0;
+entries.forEach(function(e){var s=e.surface||"unsurface";var t=e.type||"untyped";if(surfaces.indexOf(s)<0){surfaces.push(s);}if(types.indexOf(t)<0){types.push(t);}var k=s+"|"+t;cell[k]=(cell[k]||0)+1;rowT[s]=(rowT[s]||0)+1;colT[t]=(colT[t]||0)+1;total++;});
+box.innerHTML="";var table=document.createElement("table");table.className="feed-surface-type-matrix-table";var thead=document.createElement("tr");var th0=document.createElement("th");th0.textContent="SURFACE \\ TYPE";thead.appendChild(th0);types.forEach(function(t){var th=document.createElement("th");th.textContent=t.toUpperCase();thead.appendChild(th);});var thT=document.createElement("th");thT.textContent="TOTAL";thead.appendChild(thT);table.appendChild(thead);
+surfaces.forEach(function(s){var tr=document.createElement("tr");var rh=document.createElement("th");rh.textContent=s.toUpperCase();tr.appendChild(rh);types.forEach(function(t){var td=document.createElement("td");td.textContent=(cell[s+"|"+t]||0);tr.appendChild(td);});var rt=document.createElement("td");rt.className="feed-surface-type-matrix-total";rt.textContent=(rowT[s]||0);tr.appendChild(rt);table.appendChild(tr);});
+var tr2=document.createElement("tr");var fh=document.createElement("th");fh.textContent="TOTAL";tr2.appendChild(fh);types.forEach(function(t){var td=document.createElement("td");td.className="feed-surface-type-matrix-total";td.textContent=(colT[t]||0);tr2.appendChild(td);});var gt=document.createElement("td");gt.className="feed-surface-type-matrix-total";gt.textContent=total;tr2.appendChild(gt);table.appendChild(tr2);box.appendChild(table);
+st.textContent="FEED SURFACE-TYPE MATRIX: "+total+" REGISTRY ENTRIES CROSSED TRUE \u2014 RIVER "+(rowT["river"]||0)+" / CARDS "+(rowT["cards"]||0)+" / WORLD "+(rowT["world"]||0)+" AGAINST DOOR "+(colT["door"]||0)+" / PLAYER "+(colT["player"]||0)+" / NATIVE "+(colT["native"]||0)+" / WIDGET "+(colT["widget"]||0)+". COUNTED FROM EACH ENTRY'S OWN surface AND type IN feed-data.json \u2014 A TYPE IS HOW AN ENTRY RIDES THE HOUSE, NEVER A LIVE CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED SURFACE-TYPE MATRIX: THE REGISTRY DID NOT ANSWER \u2014 NO MATRIX CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

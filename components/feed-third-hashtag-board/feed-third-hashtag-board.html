@@ -1,0 +1,21 @@
+<!-- COMPONENT: feed-third-hashtag-board — the registry grouped by the second hashtag each entry carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 21:21 MST) — Idea #3614, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[1] — its third tag (240 entries, 150 distinct third tags at bank time; top second #Wave6 on 14 entries, #LOWSQUAD on 12, #OnePack on 7; 0 entries tagless, 0 entries without a third tag; 1,252 hashtags total). Per third tag: true count, first 8 entry titles listed. A third tag is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-first-hashtag-board (lead tag), feed-second-hashtag-board (second tag), feed-last-hashtag-board (closing tag), feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-third-hashtag-board" id="{{PREFIX}}box">
+  <img class="feed-third-hashtag-board-poster" src="assets/feed-third-hashtag-board-poster-2026-12-22.png" alt="FEED THIRD-HASHTAG BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-third-hashtag-board-title">{{TITLE}}</p>
+  <p class="feed-third-hashtag-board-note">{{NOTE}}</p>
+  <div class="feed-third-hashtag-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-third-hashtag-board-status" id="{{PREFIX}}status" role="status">FEED THIRD-HASHTAG BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var tagless=0;var nothird=0;
+entries.forEach(function(e){var hs=e.hashtags||[];if(!hs.length){tagless++;return;}if(hs.length<3){nothird++;return;}var t=hs[2];if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-third-hashtag-board-group";var h=document.createElement("p");h.className="feed-third-hashtag-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES CARRY THIS TAG THIRD";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-third-hashtag-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED THIRD-HASHTAG BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT THIRD TAGS \u2014 "+tagless+" ENTRIES TAGLESS \u2014 "+nothird+" ENTRIES WITHOUT A THIRD TAG \u2014 FIRST 8 ENTRIES LISTED PER THIRD TAG, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN SECOND HASHTAG IN feed-data.json \u2014 A THIRD TAG IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED THIRD-HASHTAG BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

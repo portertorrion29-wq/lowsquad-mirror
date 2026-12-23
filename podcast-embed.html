@@ -58,9 +58,9 @@
       if(meta.length) out+='<p class="px-meta">'+meta.join(" · ")+'</p>';
       if(desc) out+='<p>'+esc(desc)+'</p>';
       if(type.indexOf("video")===0){
-        out+='<video controls preload="none" poster="podcast-art.png" src="'+esc(url)+'" aria-label="'+esc(title)+'"></video>';
+        out+='<video playsinline autoplay muted controls preload="none" poster="podcast-art.png" src="'+esc(url)+'" aria-label="'+esc(title)+'"></video>';
       } else {
-        out+='<audio controls preload="none" src="'+esc(url)+'" aria-label="'+esc(title)+'"></audio>';
+        out+='<audio autoplay muted controls preload="none" src="'+esc(url)+'" aria-label="'+esc(title)+'"></audio>';
       }
       out+='</div>'; n++;
     }

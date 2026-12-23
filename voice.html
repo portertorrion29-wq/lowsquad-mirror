@@ -121,7 +121,7 @@
   function clearStage() { seqToken++; queue = []; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} speaking = false; answerEl.textContent = ""; confirmEl.hidden = true; }
 
   function liveState(cb) {
-    fetch("live.html", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (html) {
+    fetch("https://www.low-squad-website.com/live.html", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (html) {
       var m = html.match(/LOW_SQUAD_LIVE = \{ confirmed: (true|false)/);
       var label = html.match(/textContent = "(LIVE NOW — CONFIRMED ON [A-Z]+)"/);
       cb(m ? m[1] === "true" : null, label ? label[1] : null);

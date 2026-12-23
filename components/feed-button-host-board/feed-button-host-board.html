@@ -1,0 +1,21 @@
+<!-- COMPONENT: feed-button-host-board — the registry grouped by the exact host each entry's own buttons point to.
+     Banked Dec 22, 2026 (builder-update-20min round, 20:01 MST) — Idea #3581, a real feed capability.
+     What: reads feed-data.json once, groups buttons by URL hostname (306 buttons across 237 entries at bank time; 145 distinct hosts; house-relative 149 buttons / 148 entries; 162 entries carry buttons, 75 none). Per host: true button count, entries carrying it, first 8 entry titles listed. A button host is a door printed on the entry — never a click, tap or reach claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-button-label-board (per-label counts), feed-link-host-board (all outbound links), feed-tunnel-board (home/linktree/external split).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-button-host-board" id="{{PREFIX}}box">
+  <img class="feed-button-host-board-poster" src="assets/feed-button-host-board-poster-2026-12-22.png" alt="FEED BUTTON-HOST BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-button-host-board-title">{{TITLE}}</p>
+  <p class="feed-button-host-board-note">{{NOTE}}</p>
+  <div class="feed-button-host-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-button-host-board-status" id="{{PREFIX}}status" role="status">FEED BUTTON-HOST BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var total=0;var withB=0;
+entries.forEach(function(e){var bs=e.buttons||[];if(bs.length)withB++;bs.forEach(function(b){total++;var href=b.href||"";var k="(NO HREF)";if(href.indexOf("http")===0){try{k=new URL(href).hostname;}catch(_x){k="(UNREADABLE HREF)";}}else if(href){k="(HOUSE RELATIVE)";}if(!by[k]){by[k]={n:0,items:[]};}by[k].n++;if(by[k].items.indexOf(e)<0)by[k].items.push(e);});});
+var keys=Object.keys(by).sort(function(a,b){return by[b].n-by[a].n||(a<b?-1:1);});box.innerHTML="";
+keys.slice(0,20).forEach(function(t){var g=by[t];var sec=document.createElement("div");sec.className="feed-button-host-board-group";var h=document.createElement("p");h.className="feed-button-host-board-kind";h.textContent=t+" \u2014 "+g.n+" BUTTONS ON "+g.items.length+" ENTRIES";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-button-host-board-list";g.items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED BUTTON-HOST BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+total+" BUTTONS ACROSS "+withB+" ENTRIES \u2014 "+(entries.length-withB)+" ENTRIES CARRY NO BUTTONS \u2014 "+keys.length+" DISTINCT HOSTS \u2014 TOP 20 HOSTS LISTED, FIRST 8 ENTRIES PER HOST, TRUE TOTALS IN EACH HOST HEADING. GROUPED FROM EACH ENTRY'S OWN buttons IN feed-data.json \u2014 A BUTTON HOST IS A DOOR PRINTED ON THE ENTRY, NEVER A CLICK, TAP OR REACH CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED BUTTON-HOST BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

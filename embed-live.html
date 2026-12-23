@@ -35,7 +35,7 @@
 <button type="button" data-view="vertical" aria-pressed="false">↕ VERTICAL 9:16</button>
 </div>
 <div class="lx-stage">
-<video id="lx-intro" poster="topdog-og.jpg" src="assets-intro-cards/card-wsa.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="LOW SQUAD intro — plays on the stage whenever LOW SQUAD is not live"></video>
+<video id="lx-intro" poster="topdog-og.jpg" src="https://low-squad-website.com/assets-intro-cards/card-diaj.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="LOW SQUAD intro — plays on the stage whenever LOW SQUAD is not live"></video>
 <iframe id="lx-player" title="LOW SQUAD live player" allowfullscreen hidden></iframe>
 <button class="vjs7-play" id="lx-bigplay" type="button" aria-label="Play the intro">▶</button>
 </div>
@@ -145,11 +145,12 @@ render();setInterval(render,5000);})();
   function check(){
     fetch("https://www.low-squad-website.com/live",{cache:"no-store"}).then(function(r){return r.text();}).then(function(html){
       var m=html.match(/LOW_SQUAD_LIVE\s*=\s*\{\s*confirmed:\s*(true|false)\s*,\s*embedUrl:\s*"([^"]*)"\s*\}/);
-      if(m && m[1]==="true" && m[2]){ showLive(m[2]); } else { showIntro(); }
+      if(m && m[1]==="true" && m[2]){ showLive(window.__lsFixParent(m[2])); } else { showIntro(); }
     }).catch(function(){ showIntro(); });
   }
   check(); setInterval(check, 60000);
 })();
 </script>
 <div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
+<script>window.__lsFixParent=function(u){try{if(!u||u.indexOf("player.twitch.tv")===-1)return u;var x=new URL(u);x.searchParams.delete("parent");x.searchParams.append("parent",location.hostname);return x.toString();}catch(e){return u;}};</script>
 </body></html>

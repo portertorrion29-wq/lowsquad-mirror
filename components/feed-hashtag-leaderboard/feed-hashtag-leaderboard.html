@@ -1,0 +1,22 @@
+<!-- COMPONENT: feed-hashtag-leaderboard — every distinct single hashtag ranked by entry count.
+     Banked Dec 23, 2026 (builder-update-20min round, 00:21 MST) — Idea #3690, a real feed capability.
+     What: reads feed-data.json once, counts every distinct hashtag across all entries (240 entries, 1,252 placements, 371 distinct tags at bank time; #LOWSQUAD on 226 entries; 270 tags on exactly 1 entry; 19 tags on 10+ entries). Top 25 ranked with true counts; the remaining tags counted as one honest long-tail band. A tag count is a spread printed on entries — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-hashtag-fullset-board (complete sets), feed-hashtag-board (every tag unranked), feed-hashtag-depth-board (tags-per-entry).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-hashtag-leaderboard" id="{{PREFIX}}box">
+  <img class="feed-hashtag-leaderboard-poster" src="assets/feed-hashtag-leaderboard-poster-2026-12-23.png" alt="FEED HASHTAG LEADERBOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-hashtag-leaderboard-title">{{TITLE}}</p>
+  <p class="feed-hashtag-leaderboard-note">{{NOTE}}</p>
+  <div class="feed-hashtag-leaderboard-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-hashtag-leaderboard-status" id="{{PREFIX}}status" role="status">FEED HASHTAG LEADERBOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var total=0;
+entries.forEach(function(e){(e.hashtags||[]).forEach(function(t){total++;if(!by[t]){by[t]=0;}by[t]++;});});
+var keys=Object.keys(by).sort(function(a,b){return by[b]-by[a]||a.localeCompare(b);});box.innerHTML="";
+var top=keys.slice(0,25);var sec=document.createElement("div");sec.className="feed-hashtag-leaderboard-group";var h=document.createElement("p");h.className="feed-hashtag-leaderboard-kind";h.textContent="TOP 25 TAGS \u2014 RANKED BY ENTRIES CARRYING THEM";sec.appendChild(h);var ol=document.createElement("ol");ol.className="feed-hashtag-leaderboard-list";top.forEach(function(t){var li=document.createElement("li");li.textContent=t+" \u2014 "+by[t]+" ENTRIES";ol.appendChild(li);});sec.appendChild(ol);box.appendChild(sec);
+var rest=keys.slice(25);var singles=keys.filter(function(t){return by[t]===1;}).length;var sec2=document.createElement("div");sec2.className="feed-hashtag-leaderboard-group";var h2=document.createElement("p");h2.className="feed-hashtag-leaderboard-kind";h2.textContent="THE LONG TAIL \u2014 "+rest.length+" MORE DISTINCT TAGS BEYOND THE TOP 25, "+singles+" TAGS ON EXACTLY 1 ENTRY";sec2.appendChild(h2);box.appendChild(sec2);
+st.textContent="FEED HASHTAG LEADERBOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+total+" HASHTAG PLACEMENTS \u2014 "+keys.length+" DISTINCT TAGS \u2014 TOP TAG "+(keys[0]||"NONE")+" ON "+(keys[0]?by[keys[0]]:0)+" ENTRIES. COUNTED FROM EACH ENTRY'S OWN HASHTAGS IN feed-data.json \u2014 A TAG COUNT IS A SPREAD PRINTED ON ENTRIES, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED HASHTAG LEADERBOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

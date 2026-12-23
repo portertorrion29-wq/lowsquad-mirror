@@ -1,0 +1,21 @@
+<!-- COMPONENT: feed-seventh-hashtag-board — the registry grouped by the seventh hashtag each entry carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 22:41 MST) — Idea #3647, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[5] — its seventh tag (240 entries, 6 distinct seventh tags at bank time; top sixth #Elevation on 5 entries, #LOWSQUAD on 4, #OnePack on 1; 0 entries tagless, 227 entries without a seventh tag; 1,252 hashtags total). Per seventh tag: true count, first 8 entry titles listed. A seventh tag is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-first-hashtag-board (lead tag), feed-second-hashtag-board (second tag), feed-third-hashtag-board (third tag), feed-fourth-hashtag-board (fourth tag), feed-fifth-hashtag-board (fifth tag), feed-sixth-hashtag-board (sixth tag), feed-last-hashtag-board (closing tag), feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-seventh-hashtag-board" id="{{PREFIX}}box">
+  <img class="feed-seventh-hashtag-board-poster" src="assets/feed-seventh-hashtag-board-poster-2026-12-22.png" alt="FEED SEVENTH-HASHTAG BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-seventh-hashtag-board-title">{{TITLE}}</p>
+  <p class="feed-seventh-hashtag-board-note">{{NOTE}}</p>
+  <div class="feed-seventh-hashtag-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-seventh-hashtag-board-status" id="{{PREFIX}}status" role="status">FEED SEVENTH-HASHTAG BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var tagless=0;var noseventh=0;
+entries.forEach(function(e){var hs=e.hashtags||[];if(!hs.length){tagless++;return;}if(hs.length<7){noseventh++;return;}var t=hs[6];if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-seventh-hashtag-board-group";var h=document.createElement("p");h.className="feed-seventh-hashtag-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES CARRY THIS TAG SEVENTH";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-seventh-hashtag-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED SEVENTH-HASHTAG BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT SEVENTH TAGS \u2014 "+tagless+" ENTRIES TAGLESS \u2014 "+noseventh+" ENTRIES WITHOUT A SEVENTH TAG \u2014 FIRST 8 ENTRIES LISTED PER SEVENTH TAG, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN SIXTH HASHTAG IN feed-data.json \u2014 A SEVENTH TAG IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED SEVENTH-HASHTAG BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

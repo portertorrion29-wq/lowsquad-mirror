@@ -1,0 +1,19 @@
+<!-- COMPONENT: feed-platform-by-type-board — platforms grouped by entry type, counted from feed-data.json.
+     Banked Dec 23, 2026 — Idea #3778 (builder-update-20min round 16:41 MST); poster Idea #3783.
+     What: reads feed-data.json once, groups entries by platform, and per platform counts each entry's own type (door / player / native / widget). At bank time: 58 platforms, 61 platform-type combos, 241 entries — free-movies 58 doors; youtube 44 players + 1 door; house library 19 native; property 17 doors. First 8 titles per platform-type group are listed from the entries themselves. A type is a registry fact only — never a LIVE, view or reach claim; a door is never printed as a player.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-platform-by-type-board" id="{{PREFIX}}box">
+  <img class="feed-platform-by-type-board-poster" src="assets/feed-platform-by-type-board-poster-2026-12-23.png" alt="FEED PLATFORM-BY-TYPE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-platform-by-type-board-title">{{TITLE}}</p>
+  <p class="feed-platform-by-type-board-note">{{NOTE}}</p>
+  <div class="feed-platform-by-type-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-platform-by-type-board-status" id="{{PREFIX}}status" role="status">FEED PLATFORM-BY-TYPE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var byPlat={};entries.forEach(function(e){var p=e.platform||"PLATFORM NOT LABELED";var t=e.type||"TYPE NOT LABELED";if(!byPlat[p])byPlat[p]={n:0,types:{}};byPlat[p].n++;if(!byPlat[p].types[t])byPlat[p].types[t]=[];byPlat[p].types[t].push(e.title||"UNTITLED");});
+var plats=Object.keys(byPlat).sort(function(a,b){return byPlat[b].n-byPlat[a].n||a.localeCompare(b);});var combos=0;box.innerHTML="";
+plats.forEach(function(p){var info=byPlat[p];var types=Object.keys(info.types).sort(function(a,b){return info.types[b].length-info.types[a].length||a.localeCompare(b);});combos+=types.length;var sec=document.createElement("div");sec.className="feed-platform-by-type-board-group";var h=document.createElement("p");h.className="feed-platform-by-type-board-kind";h.textContent=p.toUpperCase()+" \u2014 "+info.n+" ENTRIES \u2014 "+types.map(function(t){return t.toUpperCase()+" "+info.types[t].length;}).join(" / ");sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-platform-by-type-board-list";types.forEach(function(t){info.types[t].slice(0,8).forEach(function(title){var li=document.createElement("li");li.textContent=t.toUpperCase()+" \u2014 "+title;ul.appendChild(li);});});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED PLATFORM-BY-TYPE BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+plats.length+" PLATFORMS AND "+combos+" PLATFORM-TYPE COMBOS, COUNTED FROM EACH ENTRY'S OWN platform AND type IN feed-data.json \u2014 A TYPE IS A REGISTRY FACT ONLY, NEVER A LIVE CLAIM, AND A DOOR IS NEVER PRINTED AS A PLAYER. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED PLATFORM-BY-TYPE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

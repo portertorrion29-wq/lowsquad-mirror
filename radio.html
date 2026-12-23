@@ -22,7 +22,7 @@
 <div class="card" id="radio-player-card"><h2>📻 LOW SQUAD RADIO — THE HOME STATION</h2>
 <p>LOW SQUAD RADIO runs on OUR OWN equipment — an Icecast + Liquidsoap station on the house server, fed only by our own catalog: CEO LOW-KEY's music, the LOW SQUAD Podcast, the audiobooks, and the house liners. No rented radio host. When a live DJ feed plugs into the station, it takes the mic over the rotation automatically.</p>
 <p><span class="stage-status" id="radio-status">STATION ON AIR ON THE HOME SERVER — PUBLIC DOOR OPENS WHEN THE OUTSIDE LINE IS PROVEN</span></p>
-<audio id="radio-player" controls preload="none" style="width:100%" aria-label="LOW SQUAD RADIO player"></audio>
+<audio autoplay muted id="radio-player" controls preload="none" style="width:100%" aria-label="LOW SQUAD RADIO player"></audio>
 <p id="radio-note" style="margin-top:10px">The station is broadcasting right now on the house server and the crew has verified the stream plays. Stated plain: no public listen link is printed until an outside listener has actually heard it — that is the house law, same as the live stage. Until that door opens, every feed below carries the same catalog, everywhere on earth.</p>
 <script>
 // RADIO GATE — the player loads ONLY when the station's public route is proven.
@@ -54,6 +54,10 @@ var LOW_SQUAD_RADIO = { public: false, streamUrl: "" };
 <p>One catalog, every door — and every door points back home.</p>
 <p><a class="btn" href="https://afripods.africa/podcast/low-squad">🎙️ AFRIPODS</a> <a class="btn" href="https://open.spotify.com/show/7u7QqjFqAwVIlSfOm41Xmy">🎧 SPOTIFY</a> <a class="btn" href="apple-podcasts.html">🍎 APPLE PODCASTS</a> <a class="btn" href="https://pca.st/stx72yyq">🎧 POCKET CASTS</a> <a class="btn" href="https://www.youtube.com/@LOWSQUAD602">▶️ YOUTUBE</a> <a class="btn" href="https://rumble.com/user/Dequanpee">🎬 RUMBLE</a> <a class="btn" href="https://kick.com/torrion29">🟢 KICK</a> <a class="btn" href="https://www.twitch.tv/lowhancho">💜 TWITCH</a> <a class="btn dark" href="https://linktr.ee/lowsquad">🌳 LINKTREE — ALL 45 DOORS</a></p>
 </div>
+<div class="card"><h2>🚛 FOR THE ROAD — TRUCKER RADIO RIDES THIS STATION TOO</h2>
+<p>The trucker world plays in this room as well: <b>Truckers Radio USA</b> — the 24/7 internet station built for the American truck driver — streams right here through their own public station stream, and the full trucker radio wall (Red Eye Radio, WHAT THE TRUCK?!?, TalkCDL, America's Truckin' Network) plays on the truckers page.</p>
+<audio autoplay muted controls preload="none" style="width:100%" aria-label="Truckers Radio USA — live station stream player"><source src="https://streamer.radio.co/s81d30349a/low" type="audio/aac"></audio>
+<p><a class="btn dark" href="truckers.html">🚛 THE TRUCKERS PAGE — ALL THE FEEDS</a> <a class="btn dark" href="https://truckersradiousa.com/" target="_blank" rel="noopener">🎸 TRUCKERSRADIOUSA.COM</a></p></div>
 <div class="card"><h2>📡 PUT US ON YOUR SITE — FREE EMBEDS</h2>
 <p>This station rides outward too: the <b>RADIO CARD</b> embed puts LOW SQUAD RADIO's door on any website — and the day the public stream line is proven, that same card becomes the player by itself. The full package — LIVE STAGE, SWIPE FEED, TV, RADIO CARD, VOICE DOOR — is free forever on the embed page.</p>
 <p><a class="btn" href="embed.html">📡 GET THE FREE EMBEDS</a></p></div>
@@ -99,15 +103,15 @@ var LOW_SQUAD_RADIO = { public: false, streamUrl: "" };
 <video class="stage-video" src="streamyard-intro-video.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="LOW SQUAD intro — in rotation on LOW SQUAD RADIO"></video>
 <p><a class="btn dark" href="https://www.youtube.com/watch?v=9pvO4mxL3A8">THE INTRO ON YOUTUBE</a></p></div>
 <div class="card"><h2>🎧 THE CATALOG PLAYS HERE — SPOTIFY</h2>
-<iframe src="https://open.spotify.com/embed/show/7u7QqjFqAwVIlSfOm41Xmy" title="LOW SQUAD player" width="100%" height="232" frameborder="0" loading="lazy" allow="encrypted-media" allowfullscreen style="border:2px solid #9AFF2B;border-radius:10px;background:#0a0f05"></iframe>
+<iframe src="https://open.spotify.com/embed/show/7u7QqjFqAwVIlSfOm41Xmy" title="LOW SQUAD player" width="100%" height="232" frameborder="0" loading="eager" allow="encrypted-media; autoplay; picture-in-picture" allowfullscreen style="border:2px solid #9AFF2B;border-radius:10px;background:#0a0f05"></iframe>
 <p>The full catalog plays right here through Spotify's official player — 334 episodes deep.</p>
 <p><a class="btn" href="https://open.spotify.com/show/7u7QqjFqAwVIlSfOm41Xmy">OPEN THE SHOW ON SPOTIFY</a></p></div>
 <div class="card"><h2>🎙️ THE LOW SQUAD PODCAST — 334 EPISODES</h2>
 <p>One show, every lane: police-arrest, dating and relationship, wildlife, pets, news, cooking, military, true crime — plus THE RISE OF LOW-KEY audiobook (Foreword + 15 chapters). Talking only, Spotify first, fresh episodes scheduled daily.</p>
-<iframe src="https://open.spotify.com/embed/episode/1vaRTZ2J9j0KFjjZEqJhHn" title="LOW SQUAD player" width="100%" height="152" frameborder="0" loading="lazy" allow="encrypted-media" allowfullscreen style="border:2px solid #9AFF2B;border-radius:10px;background:#0a0f05"></iframe>
+<iframe src="https://open.spotify.com/embed/episode/1vaRTZ2J9j0KFjjZEqJhHn" title="LOW SQUAD player" width="100%" height="152" frameborder="0" loading="eager" allow="encrypted-media; autoplay; picture-in-picture" allowfullscreen style="border:2px solid #9AFF2B;border-radius:10px;background:#0a0f05"></iframe>
 <p><a class="btn" href="https://open.spotify.com/show/7u7QqjFqAwVIlSfOm41Xmy">THE PODCAST — ALL 334 EPISODES</a> <a class="btn dark" href="book.html">THE BOOK + AUDIOBOOK</a></p></div>
 <div class="card"><h2>▶️ THE CATALOG PLAYS HERE — YOUTUBE + SOUNDCLOUD</h2>
-<iframe src="https://www.youtube.com/embed/videoseries?list=UUZ7SgzmMfkpfF0VJcV3oPxA" title="LOW SQUAD player" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:2px solid #9AFF2B;border-radius:10px;background:#000;display:block"></iframe>
+<iframe src="https://www.youtube.com/embed/videoseries?list=UUZ7SgzmMfkpfF0VJcV3oPxA&autoplay=1&mute=1&playsinline=1" title="LOW SQUAD player" loading="eager" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:2px solid #9AFF2B;border-radius:10px;background:#000;display:block"></iframe>
 <p><a class="btn" href="https://www.youtube.com/@LOWSQUAD602">YOUTUBE — @LOWSQUAD602</a> <a class="btn dark" href="https://soundcloud.com/torrion-porter-524286564">SOUNDCLOUD</a> <a class="btn dark" href="squad-mac.html">SQUAD MAC — THE SIX</a></p></div>
 <div class="card"><h2>🔌 FREE STUDIO WIRES</h2><p>The station's production runs on free wires — browser DAWs, the free loop library, the free editor — verified on the providers' own pricing pages and wired on the Studio floor.</p><p><a class="btn dark" href="studio.html#studio-wires">🔌 OPEN THE STUDIO WIRES</a></p></div>
 <div class="card"><h2>📻 THE RADIO KIT</h2><p>Every directory submission copies from one kit — same stream door, same description, same genre, same city — so all six listings stay identical forever.</p><p><a class="btn dark" href="radio-kit.html">📻 OPEN THE RADIO KIT</a></p></div>

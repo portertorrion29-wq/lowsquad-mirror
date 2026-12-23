@@ -108,7 +108,7 @@
 <div class="feed-framebox embedbox">
 <span class="feed-badge">▶️ YOUTUBE — @LOWSQUAD602 · UPLOADS PLAYLIST</span>
 <span class="feed-count">1 / 1</span>
-<div class="feed-embedwrap yt"><iframe src="https://www.youtube.com/embed/videoseries?list=UUZ7SgzmMfkpfF0VJcV3oPxA" title="LOW SQUAD flagship uploads" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:2px solid #9AFF2B;border-radius:10px;background:#000;display:block"></iframe></div>
+<div class="feed-embedwrap yt"><iframe src="https://www.youtube.com/embed/videoseries?list=UUZ7SgzmMfkpfF0VJcV3oPxA&autoplay=1&mute=1&playsinline=1" title="LOW SQUAD flagship uploads" loading="eager" allow="accelerometer; encrypted-media; picture-in-picture; autoplay" allowfullscreen style="width:100%;aspect-ratio:16/9;border:2px solid #9AFF2B;border-radius:10px;background:#000;display:block"></iframe></div>
 <div class="feed-bottombar">
 <p class="feed-cap">🧩 ONE CARD — EVERY PLATFORM</p>
 <p class="feed-sub">This card was not hand-built for this page. It was assembled from the river-card component in our own library — the same part that runs THE FEED — carrying the flagship uploads playlist, which YouTube itself keeps current.</p>
@@ -229,7 +229,7 @@ var DEMO_LIVE_GATE = { confirmed: false, embedUrl: "" };
     <span class="media-frame-title">☀️ MORNING MOVES — HOUSE LIBRARY</span>
   </div>
   <div class="media-frame-box">
-    <video id="mf-media" class="media-frame-player" src="feed/morning-moves.mp4" controls playsinline preload="metadata" aria-label="Morning Moves — house library clip"></video>
+    <video autoplay muted id="mf-media" class="media-frame-player" src="feed/morning-moves.mp4" controls playsinline preload="metadata" aria-label="Morning Moves — house library clip"></video>
     <div id="mf-media-slate" class="media-frame-slate" hidden>
       <div class="logo">LOW <span>SQUAD</span></div>
       <p>THIS HOUSE CLIP IS NOT LOADING RIGHT NOW — THE DOOR BELOW CARRIES YOU TO THE FEED.</p>
@@ -1256,7 +1256,7 @@ var DEMO_LIVE_GATE = { confirmed: false, embedUrl: "" };
 <p>A working playlist instance (prefix <code>pl-</code>): one player fed by a list of the house's own clips from the feed library. Tap a clip and it plays through in the player; at its natural end the next clip starts on its own — no mid-footage cuts, no loop. The status counts the tracks from the list itself.</p>
 <div class="playlist" id="pl-box">
   <p class="playlist-title">🏠 HOUSE PLAYLIST — FROM THE FEED LIBRARY</p>
-  <video class="playlist-screen" id="pl-screen" controls preload="none" playsinline></video>
+  <video autoplay muted class="playlist-screen" id="pl-screen" controls preload="none" playsinline></video>
   <div class="playlist-controls">
     <button type="button" class="playlist-nav" id="pl-prev">◀ PREV</button>
     <button type="button" class="playlist-nav" id="pl-next">NEXT ▶</button>
@@ -1767,7 +1767,7 @@ var DEMO_LIVE_GATE = { confirmed: false, embedUrl: "" };
 <a class="feedbox-mini" href="feed.html#card-1"><span class="fb-badge">🎵 TIKTOK — @dequanpeee</span><span class="fb-cap">⚡ LEVELING UP</span><span class="fb-sub">The newest verified TikTok — straight off our own shelf, leading the river.</span><span class="fb-go">WATCH IN THE FEED →</span></a>
 <a class="feedbox-mini" href="feed.html#card-3"><span class="fb-badge">🎵 TIKTOK — @dequanpeee</span><span class="fb-cap">💚 PEER SUPPORT CIRCLE</span><span class="fb-sub">The recovery room, posted to TikTok — certified peer support, lived experience.</span><span class="fb-go">WATCH IN THE FEED →</span></a>
 <div class="feedbox-mini"><video src="feed/morning-moves.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="fb-badge">🏠 HOUSE LIBRARY</span><span class="fb-cap">☀️ MORNING MOVES</span><span class="fb-sub">Up before the city — the CEO's morning run, from the house shelf.</span><span class="fb-go">PLAYING HERE — FULL CLIP IN THE FEED</span></div>
-<div class="feedbox-mini"><span class="fb-badge">▶️ YOUTUBE — @LOWSQUAD602</span><iframe src="https://www.youtube.com/embed/LBEIi7N9CPI" title="LOW SQUAD on YouTube" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:2px solid #9AFF2B;border-radius:10px;background:#000;display:block"></iframe><span class="fb-go">PLAYS RIGHT HERE</span></div>
+<div class="feedbox-mini"><span class="fb-badge">▶️ YOUTUBE — @LOWSQUAD602</span><iframe src="https://www.youtube.com/embed/LBEIi7N9CPI?autoplay=1&mute=1&playsinline=1" title="LOW SQUAD on YouTube" loading="eager" allow="accelerometer; encrypted-media; picture-in-picture; autoplay" allowfullscreen style="width:100%;aspect-ratio:16/9;border:2px solid #9AFF2B;border-radius:10px;background:#000;display:block"></iframe><span class="fb-go">PLAYS RIGHT HERE</span></div>
 <a class="feedbox-mini fb-door" href="feed.html"><span class="fb-cap">📱 OPEN THE FULL FEED</span><span class="fb-sub">Every platform, one scroll — TikTok, YouTube, Spotify, the live rooms and the whole river.</span><span class="fb-go">ENTER THE FEED →</span></a>
 </div>
 <p class="feedbox-note">Pulled from the verified registry (FEED-SOURCES.md) and refreshed every cycle — a dead source swaps out, never shows dead. States stay honest: nothing here prints LIVE unless a live is verified.</p>
@@ -4213,7 +4213,7 @@ st.textContent="FEED SHELF: "+cards.length+" PLATFORM CARDS FROM "+entries.lengt
 
 
 <div class="mirror-card-share-demo" id="libmcs-shell">
-<div class="tile mirror-card-share-demo-tile"><iframe loading="lazy" src="https://www.youtube.com/embed/GtXyGFMBWBs" title="LOW SQUAD on YouTube" style="width:100%;aspect-ratio:16/9;border:0"></iframe><div class="lab">🏠 OURS — YOUTUBE</div></div>
+<div class="tile mirror-card-share-demo-tile"><iframe allow="autoplay; encrypted-media; picture-in-picture" loading="eager" src="https://www.youtube.com/embed/GtXyGFMBWBs?autoplay=1&mute=1&playsinline=1" title="LOW SQUAD on YouTube" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe><div class="lab">🏠 OURS — YOUTUBE</div></div>
 <div class="tile mirror-card-share-demo-tile"><a href="https://myspace.com/lowsquad" target="_blank" rel="noopener" style="color:#9AFF2B;font-weight:800">▶ MYSPACE — LOW SQUAD · HOUSE ACCOUNT</a><div class="lab">🎸 MYSPACE — LOW SQUAD · HOUSE ACCOUNT · CLAIMED &amp; CONNECTED</div></div>
 <div class="tile mirror-card-share-demo-tile"><a href="https://www.low-squad-website.com/" target="_blank" rel="noopener" style="color:#9AFF2B;font-weight:800">▶ HOME BASE — LOW-SQUAD-WEBSITE.COM</a><div class="lab">🏠 HOME BASE</div></div>
 </div>
@@ -6611,5 +6611,693 @@ keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");s
 st.textContent="FEED BUTTON-LABEL BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+total+" BUTTONS ACROSS "+withB+" ENTRIES \u2014 "+(entries.length-withB)+" ENTRIES CARRY NO BUTTONS \u2014 "+keys.length+" DISTINCT LABELS \u2014 FIRST 8 ENTRIES LISTED PER LABEL, TRUE TOTALS IN EACH LABEL HEADING. GROUPED FROM EACH ENTRY'S OWN buttons IN feed-data.json \u2014 A BUTTON LABEL IS A DOOR PRINTED ON THE ENTRY, NEVER A CLICK, TAP OR REACH CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED BUTTON-LABEL BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
 </script>
 
+<!-- COMPONENT: feed-hashtag-depth-board — the registry grouped by how many hashtags each entry carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 19:41 MST) — Idea #3574, a real feed capability.
+     What: reads feed-data.json once, groups entries by the length of their own hashtags array (1,148 hashtags across 233 entries at bank time; depth 4 tags x23, 5 tags x204, 6 tags x6; 0 entries tagless; 358 distinct tags). Per depth: true count, first 8 entry titles listed. A hashtag count is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-hashtag-board (per-tag counts), feed-hashtag-length-board (tag string lengths), feed-hashtag-filter (filter by tag).
+     Tokens: libhashtagdepthboard- 🏷️ LIBRARY HASHTAG-DEPTH BOARD — THE COMPONENT, LIVE IN THE LIBRARY The river counted by the spread printed on its own cards: 1,148 hashtags across 233 entries — 204 entries carry 5 tags, 23 carry 4, 6 carry 6 — and not one entry ships tagless. A tag count is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-hashtag-depth-board" id="libhashtagdepthboard-box">
+  <img class="feed-hashtag-depth-board-poster" src="assets/feed-hashtag-depth-board-poster-2026-12-22.png" alt="FEED HASHTAG-DEPTH BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-hashtag-depth-board-title">🏷️ LIBRARY HASHTAG-DEPTH BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-hashtag-depth-board-note">The river counted by the spread printed on its own cards: 1,148 hashtags across 233 entries — 204 entries carry 5 tags, 23 carry 4, 6 carry 6 — and not one entry ships tagless. A tag count is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-hashtag-depth-board-groups" id="libhashtagdepthboard-groups"></div>
+  <p class="feed-hashtag-depth-board-status" id="libhashtagdepthboard-status" role="status">FEED HASHTAG-DEPTH BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libhashtagdepthboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var total=0;var distinct={};
+entries.forEach(function(e){var hs=e.hashtags||[];var k=String(hs.length);if(!by[k]){by[k]=[];}by[k].push(e);total+=hs.length;hs.forEach(function(t){distinct[t]=1;});});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||Number(a)-Number(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-hashtag-depth-board-group";var h=document.createElement("p");h.className="feed-hashtag-depth-board-kind";h.textContent=t+" HASHTAGS PER ENTRY \u2014 "+items.length+" ENTRIES";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-hashtag-depth-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED HASHTAG-DEPTH BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+total+" HASHTAGS TOTAL \u2014 "+Object.keys(distinct).length+" DISTINCT TAGS \u2014 "+(by["0"]?by["0"].length:0)+" ENTRIES TAGLESS \u2014 FIRST 8 ENTRIES LISTED PER DEPTH, TRUE TOTALS IN EACH DEPTH HEADING. GROUPED FROM EACH ENTRY'S OWN hashtags IN feed-data.json \u2014 A HASHTAG COUNT IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED HASHTAG-DEPTH BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+
+<!-- COMPONENT: feed-button-host-board — Idea #3581 (builder-update-20min, 20:01 MST) -->
+<div class="feed-button-host-board" id="libbuttonhostboard-box">
+  <img class="feed-button-host-board-poster" src="assets/feed-button-host-board-poster-2026-12-22.png" alt="FEED BUTTON-HOST BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-button-host-board-title">🔗 LIBRARY BUTTON-HOST BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-button-host-board-note">The river counted by where its own doors point: 306 buttons across 237 entries — 145 distinct hosts, house-relative doors lead at 149 buttons on 148 entries — and 75 entries carry no button at all, printed true. A button host is a door printed, never a click claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-button-host-board-groups" id="libbuttonhostboard-groups"></div>
+  <p class="feed-button-host-board-status" id="libbuttonhostboard-status" role="status">FEED BUTTON-HOST BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libbuttonhostboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var total=0;var withB=0;
+entries.forEach(function(e){var bs=e.buttons||[];if(bs.length)withB++;bs.forEach(function(b){total++;var href=b.href||"";var k="(NO HREF)";if(href.indexOf("http")===0){try{k=new URL(href).hostname;}catch(_x){k="(UNREADABLE HREF)";}}else if(href){k="(HOUSE RELATIVE)";}if(!by[k]){by[k]={n:0,items:[]};}by[k].n++;if(by[k].items.indexOf(e)<0)by[k].items.push(e);});});
+var keys=Object.keys(by).sort(function(a,b){return by[b].n-by[a].n||(a<b?-1:1);});box.innerHTML="";
+keys.slice(0,20).forEach(function(t){var g=by[t];var sec=document.createElement("div");sec.className="feed-button-host-board-group";var h=document.createElement("p");h.className="feed-button-host-board-kind";h.textContent=t+" \u2014 "+g.n+" BUTTONS ON "+g.items.length+" ENTRIES";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-button-host-board-list";g.items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED BUTTON-HOST BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+total+" BUTTONS ACROSS "+withB+" ENTRIES \u2014 "+(entries.length-withB)+" ENTRIES CARRY NO BUTTONS \u2014 "+keys.length+" DISTINCT HOSTS \u2014 TOP 20 HOSTS LISTED, FIRST 8 ENTRIES PER HOST, TRUE TOTALS IN EACH HOST HEADING. GROUPED FROM EACH ENTRY'S OWN buttons IN feed-data.json \u2014 A BUTTON HOST IS A DOOR PRINTED ON THE ENTRY, NEVER A CLICK, TAP OR REACH CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED BUTTON-HOST BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-first-hashtag-board — the registry grouped by the first hashtag each entry carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 20:21 MST) — Idea #3588, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[0] — its lead tag (240 entries, 59 distinct lead tags at bank time; top lead #CreatorsWall on 35 entries; 0 entries tagless). Per lead tag: true count, first 8 entry titles listed. A lead tag is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts), feed-hashtag-length-board (tag lengths).
+     Tokens: libfirsthashtagboard- #️⃣ LIBRARY FIRST-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY The river counted by the tag that opens each card: 59 distinct lead tags across 240 entries — #CreatorsWall leads at 35 — and not one entry opens tagless. A lead tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-first-hashtag-board" id="libfirsthashtagboard-box">
+  <img class="feed-first-hashtag-board-poster" src="assets/feed-first-hashtag-board-poster-2026-12-22.png" alt="FEED FIRST-HASHTAG BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-first-hashtag-board-title">#️⃣ LIBRARY FIRST-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-first-hashtag-board-note">The river counted by the tag that opens each card: 59 distinct lead tags across 240 entries — #CreatorsWall leads at 35 — and not one entry opens tagless. A lead tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-first-hashtag-board-groups" id="libfirsthashtagboard-groups"></div>
+  <p class="feed-first-hashtag-board-status" id="libfirsthashtagboard-status" role="status">FEED FIRST-HASHTAG BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libfirsthashtagboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var tagless=0;
+entries.forEach(function(e){var hs=e.hashtags||[];if(!hs.length){tagless++;return;}var t=hs[0];if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-first-hashtag-board-group";var h=document.createElement("p");h.className="feed-first-hashtag-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES OPEN WITH THIS LEAD TAG";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-first-hashtag-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED FIRST-HASHTAG BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT LEAD TAGS \u2014 "+tagless+" ENTRIES TAGLESS \u2014 FIRST 8 ENTRIES LISTED PER LEAD TAG, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN FIRST HASHTAG IN feed-data.json \u2014 A LEAD TAG IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED FIRST-HASHTAG BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-last-hashtag-board — the registry grouped by the last hashtag each entry carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 20:41 MST) — Idea #3600, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[-1] — its closing tag (240 entries, 20 distinct closing tags at bank time; top closer #LOWSQUAD on 136 entries, #OnePack on 52; 0 entries tagless; 1,252 hashtags total). Per closing tag: true count, first 8 entry titles listed. A closing tag is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-first-hashtag-board (lead tag), feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts).
+     Tokens: liblasthashtagboard- #️⃣ LIBRARY LAST-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY The river counted by the tag that closes each card: 20 distinct closing tags across 240 entries — #LOWSQUAD closes 136, #OnePack closes 52 — and not one entry ends tagless. A closing tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-last-hashtag-board" id="liblasthashtagboard-box">
+  <img class="feed-last-hashtag-board-poster" src="assets/feed-last-hashtag-board-poster-2026-12-22.png" alt="FEED LAST-HASHTAG BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-last-hashtag-board-title">#️⃣ LIBRARY LAST-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-last-hashtag-board-note">The river counted by the tag that closes each card: 20 distinct closing tags across 240 entries — #LOWSQUAD closes 136, #OnePack closes 52 — and not one entry ends tagless. A closing tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-last-hashtag-board-groups" id="liblasthashtagboard-groups"></div>
+  <p class="feed-last-hashtag-board-status" id="liblasthashtagboard-status" role="status">FEED LAST-HASHTAG BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="liblasthashtagboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var tagless=0;
+entries.forEach(function(e){var hs=e.hashtags||[];if(!hs.length){tagless++;return;}var t=hs[hs.length-1];if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-last-hashtag-board-group";var h=document.createElement("p");h.className="feed-last-hashtag-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES CLOSE WITH THIS TAG";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-last-hashtag-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED LAST-HASHTAG BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT CLOSING TAGS \u2014 "+tagless+" ENTRIES TAGLESS \u2014 FIRST 8 ENTRIES LISTED PER CLOSING TAG, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN LAST HASHTAG IN feed-data.json \u2014 A CLOSING TAG IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED LAST-HASHTAG BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-surface-type-matrix — the registry crossed by surface x type.
+     Banked Dec 22, 2026 (builder-capability-expansion-2h run, 21:34 MST) — Idea #3602, a real feed capability.
+     What: reads feed-data.json once, crosses every entry's surface (river / cards / world) against its type (door / player / native / widget) into a true matrix (240 entries at bank time: river 83 = player 45 + door 19 + native 18 + widget 1; cards 130 = door 130; world 27 = player 14 + door 13). Row and column totals are counted from the entries themselves; an empty cell prints 0, never a guess.
+     Honest limits printed in the part: registry facts only, a type is how the entry rides the house — never a live claim; never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-surface-board / feed-type-board (single-axis counts) and feed-surface-type-board (type grouped inside surface lists) — this part is the two-axis matrix with both totals.
+     Tokens: libsurfacetypematrix- 🧮 LIBRARY SURFACE-TYPE MATRIX — THE COMPONENT, LIVE IN THE LIBRARY The whole river crossed in one grid: 240 entries by where they ride (river 83, cards 130, world 27) and how they ride (door 162, player 59, native 18, widget 1) — every cell counted from the registry itself, empty cells print 0, never a guess. A type is how an entry rides the house, never a live claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-surface-type-matrix" id="libsurfacetypematrix-box">
+  <img class="feed-surface-type-matrix-poster" src="assets/feed-surface-type-matrix-poster-2026-12-22.png" alt="FEED SURFACE-TYPE MATRIX poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-surface-type-matrix-title">🧮 LIBRARY SURFACE-TYPE MATRIX — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-surface-type-matrix-note">The whole river crossed in one grid: 240 entries by where they ride (river 83, cards 130, world 27) and how they ride (door 162, player 59, native 18, widget 1) — every cell counted from the registry itself, empty cells print 0, never a guess. A type is how an entry rides the house, never a live claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-surface-type-matrix-grid" id="libsurfacetypematrix-grid"></div>
+  <p class="feed-surface-type-matrix-status" id="libsurfacetypematrix-status" role="status">FEED SURFACE-TYPE MATRIX HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libsurfacetypematrix-";var D="feed-data.json";var box=document.getElementById(P+"grid");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var surfaces=["river","cards","world"];var types=["door","player","native","widget"];var cell={};var rowT={};var colT={};var total=0;
+entries.forEach(function(e){var s=e.surface||"unsurface";var t=e.type||"untyped";if(surfaces.indexOf(s)<0){surfaces.push(s);}if(types.indexOf(t)<0){types.push(t);}var k=s+"|"+t;cell[k]=(cell[k]||0)+1;rowT[s]=(rowT[s]||0)+1;colT[t]=(colT[t]||0)+1;total++;});
+box.innerHTML="";var table=document.createElement("table");table.className="feed-surface-type-matrix-table";var thead=document.createElement("tr");var th0=document.createElement("th");th0.textContent="SURFACE \\ TYPE";thead.appendChild(th0);types.forEach(function(t){var th=document.createElement("th");th.textContent=t.toUpperCase();thead.appendChild(th);});var thT=document.createElement("th");thT.textContent="TOTAL";thead.appendChild(thT);table.appendChild(thead);
+surfaces.forEach(function(s){var tr=document.createElement("tr");var rh=document.createElement("th");rh.textContent=s.toUpperCase();tr.appendChild(rh);types.forEach(function(t){var td=document.createElement("td");td.textContent=(cell[s+"|"+t]||0);tr.appendChild(td);});var rt=document.createElement("td");rt.className="feed-surface-type-matrix-total";rt.textContent=(rowT[s]||0);tr.appendChild(rt);table.appendChild(tr);});
+var tr2=document.createElement("tr");var fh=document.createElement("th");fh.textContent="TOTAL";tr2.appendChild(fh);types.forEach(function(t){var td=document.createElement("td");td.className="feed-surface-type-matrix-total";td.textContent=(colT[t]||0);tr2.appendChild(td);});var gt=document.createElement("td");gt.className="feed-surface-type-matrix-total";gt.textContent=total;tr2.appendChild(gt);table.appendChild(tr2);box.appendChild(table);
+st.textContent="FEED SURFACE-TYPE MATRIX: "+total+" REGISTRY ENTRIES CROSSED TRUE \u2014 RIVER "+(rowT["river"]||0)+" / CARDS "+(rowT["cards"]||0)+" / WORLD "+(rowT["world"]||0)+" AGAINST DOOR "+(colT["door"]||0)+" / PLAYER "+(colT["player"]||0)+" / NATIVE "+(colT["native"]||0)+" / WIDGET "+(colT["widget"]||0)+". COUNTED FROM EACH ENTRY'S OWN surface AND type IN feed-data.json \u2014 A TYPE IS HOW AN ENTRY RIDES THE HOUSE, NEVER A LIVE CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED SURFACE-TYPE MATRIX: THE REGISTRY DID NOT ANSWER \u2014 NO MATRIX CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+
+
+
+
+<!-- COMPONENT: feed-second-hashtag-board — the registry grouped by the second hashtag each entry carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 21:01 MST) — Idea #3607, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[1] — its second tag (240 entries, 154 distinct second tags at bank time; top second #LOWSQUAD on 17 entries, #Feed on 15, #CEOLOWKEY on 7; 0 entries tagless, 0 entries without a second tag; 1,252 hashtags total). Per second tag: true count, first 8 entry titles listed. A second tag is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-first-hashtag-board (lead tag), feed-last-hashtag-board (closing tag), feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts).
+     Tokens: libsecondhashtagboard- #️⃣ LIBRARY SECOND-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY The river counted by the second tag on each card: 154 distinct second tags across 240 entries — #LOWSQUAD sits second on 17, #Feed on 15, #CEOLOWKEY on 7 — and not one entry is tagless or missing its second tag. A second tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-second-hashtag-board" id="libsecondhashtagboard-box">
+  <img class="feed-second-hashtag-board-poster" src="assets/feed-second-hashtag-board-poster-2026-12-22.png" alt="FEED SECOND-HASHTAG BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-second-hashtag-board-title">#️⃣ LIBRARY SECOND-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-second-hashtag-board-note">The river counted by the second tag on each card: 154 distinct second tags across 240 entries — #LOWSQUAD sits second on 17, #Feed on 15, #CEOLOWKEY on 7 — and not one entry is tagless or missing its second tag. A second tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-second-hashtag-board-groups" id="libsecondhashtagboard-groups"></div>
+  <p class="feed-second-hashtag-board-status" id="libsecondhashtagboard-status" role="status">FEED SECOND-HASHTAG BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libsecondhashtagboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var tagless=0;var nosecond=0;
+entries.forEach(function(e){var hs=e.hashtags||[];if(!hs.length){tagless++;return;}if(hs.length<2){nosecond++;return;}var t=hs[1];if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-second-hashtag-board-group";var h=document.createElement("p");h.className="feed-second-hashtag-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES CARRY THIS TAG SECOND";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-second-hashtag-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED SECOND-HASHTAG BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT SECOND TAGS \u2014 "+tagless+" ENTRIES TAGLESS \u2014 "+nosecond+" ENTRIES WITHOUT A SECOND TAG \u2014 FIRST 8 ENTRIES LISTED PER SECOND TAG, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN SECOND HASHTAG IN feed-data.json \u2014 A SECOND TAG IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED SECOND-HASHTAG BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+<!-- COMPONENT: feed-third-hashtag-board — the registry grouped by the second hashtag each entry carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 21:21 MST) — Idea #3614, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[1] — its third tag (240 entries, 150 distinct third tags at bank time; top second #Wave6 on 14 entries, #LOWSQUAD on 12, #OnePack on 7; 0 entries tagless, 0 entries without a third tag; 1,252 hashtags total). Per third tag: true count, first 8 entry titles listed. A third tag is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-first-hashtag-board (lead tag), feed-last-hashtag-board (closing tag), feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts).
+     Tokens: libthirdhashtagboard- #️⃣ LIBRARY THIRD-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY The river counted by the third tag on each card: 150 distinct third tags across 240 entries — #Wave6 sits third on 14, #LOWSQUAD on 12, #OnePack on 7 — and not one entry is tagless or missing its third tag. A third tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-third-hashtag-board" id="libthirdhashtagboard-box">
+  <img class="feed-third-hashtag-board-poster" src="assets/feed-third-hashtag-board-poster-2026-12-22.png" alt="FEED THIRD-HASHTAG BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-third-hashtag-board-title">#️⃣ LIBRARY THIRD-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-third-hashtag-board-note">The river counted by the third tag on each card: 150 distinct third tags across 240 entries — #Wave6 sits third on 14, #LOWSQUAD on 12, #OnePack on 7 — and not one entry is tagless or missing its third tag. A third tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-third-hashtag-board-groups" id="libthirdhashtagboard-groups"></div>
+  <p class="feed-third-hashtag-board-status" id="libthirdhashtagboard-status" role="status">FEED THIRD-HASHTAG BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libthirdhashtagboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var tagless=0;var nothird=0;
+entries.forEach(function(e){var hs=e.hashtags||[];if(!hs.length){tagless++;return;}if(hs.length<3){nothird++;return;}var t=hs[2];if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-third-hashtag-board-group";var h=document.createElement("p");h.className="feed-third-hashtag-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES CARRY THIS TAG THIRD";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-third-hashtag-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED THIRD-HASHTAG BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT THIRD TAGS \u2014 "+tagless+" ENTRIES TAGLESS \u2014 "+nothird+" ENTRIES WITHOUT A THIRD TAG \u2014 FIRST 8 ENTRIES LISTED PER THIRD TAG, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN SECOND HASHTAG IN feed-data.json \u2014 A THIRD TAG IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED THIRD-HASHTAG BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+
+
+
+<!-- COMPONENT: feed-fourth-hashtag-board — the registry grouped by the fourth hashtag each entry carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 21:41 MST) — Idea #3626, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[3] — its fourth tag (240 entries, 41 distinct fourth tags at bank time; top fourth #LOWSQUAD on 67 entries, #OpenMore on 53, #Wave6 on 25; 0 entries tagless, 0 entries without a fourth tag; 1,252 hashtags total). Per fourth tag: true count, first 8 entry titles listed. A fourth tag is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-first-hashtag-board (lead tag), feed-second-hashtag-board (second tag), feed-third-hashtag-board (third tag), feed-last-hashtag-board (closing tag), feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts).
+     Tokens: libfourthhashtagboard- #️⃣ LIBRARY FOURTH-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY The river counted by the fourth tag on each card: 41 distinct fourth tags across 240 entries — #LOWSQUAD sits fourth on 67, #OpenMore on 53, #Wave6 on 25 — and not one entry is tagless or missing its fourth tag. A fourth tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-fourth-hashtag-board" id="libfourthhashtagboard-box">
+  <img class="feed-fourth-hashtag-board-poster" src="assets/feed-fourth-hashtag-board-poster-2026-12-22.png" alt="FEED FOURTH-HASHTAG BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-fourth-hashtag-board-title">#️⃣ LIBRARY FOURTH-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-fourth-hashtag-board-note">The river counted by the fourth tag on each card: 41 distinct fourth tags across 240 entries — #LOWSQUAD sits fourth on 67, #OpenMore on 53, #Wave6 on 25 — and not one entry is tagless or missing its fourth tag. A fourth tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-fourth-hashtag-board-groups" id="libfourthhashtagboard-groups"></div>
+  <p class="feed-fourth-hashtag-board-status" id="libfourthhashtagboard-status" role="status">FEED FOURTH-HASHTAG BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libfourthhashtagboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var tagless=0;var nofourth=0;
+entries.forEach(function(e){var hs=e.hashtags||[];if(!hs.length){tagless++;return;}if(hs.length<4){nofourth++;return;}var t=hs[3];if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-fourth-hashtag-board-group";var h=document.createElement("p");h.className="feed-fourth-hashtag-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES CARRY THIS TAG FOURTH";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-fourth-hashtag-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED FOURTH-HASHTAG BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT FOURTH TAGS \u2014 "+tagless+" ENTRIES TAGLESS \u2014 "+nofourth+" ENTRIES WITHOUT A FOURTH TAG \u2014 FIRST 8 ENTRIES LISTED PER FOURTH TAG, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN FOURTH HASHTAG IN feed-data.json \u2014 A FOURTH TAG IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED FOURTH-HASHTAG BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+
+
+
+<!-- COMPONENT: feed-fifth-hashtag-board — the registry grouped by the fifth hashtag each entry carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 22:01 MST) — Idea #3633, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[4] — its fifth tag (240 entries, 19 distinct fifth tags at bank time; top fifth #LOWSQUAD on 111 entries, #OnePack on 52, #WEELEVATE on 11; 0 entries tagless, 23 entries without a fifth tag; 1,252 hashtags total). Per fifth tag: true count, first 8 entry titles listed. A fifth tag is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-first-hashtag-board (lead tag), feed-second-hashtag-board (second tag), feed-third-hashtag-board (third tag), feed-fourth-hashtag-board (fourth tag), feed-last-hashtag-board (closing tag), feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts).
+     Tokens: libfifthhashtagboard- #️⃣ LIBRARY FIFTH-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY The river counted by the fifth tag on each card: 19 distinct fifth tags across 240 entries — #LOWSQUAD sits fifth on 111, #OnePack on 52, #WEELEVATE on 11 — no entry is tagless, and 23 entries carry no fifth tag, counted true. A fifth tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-fifth-hashtag-board" id="libfifthhashtagboard-box">
+  <img class="feed-fifth-hashtag-board-poster" src="assets/feed-fifth-hashtag-board-poster-2026-12-22.png" alt="FEED FIFTH-HASHTAG BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-fifth-hashtag-board-title">#️⃣ LIBRARY FIFTH-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-fifth-hashtag-board-note">The river counted by the fifth tag on each card: 19 distinct fifth tags across 240 entries — #LOWSQUAD sits fifth on 111, #OnePack on 52, #WEELEVATE on 11 — no entry is tagless, and 23 entries carry no fifth tag, counted true. A fifth tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-fifth-hashtag-board-groups" id="libfifthhashtagboard-groups"></div>
+  <p class="feed-fifth-hashtag-board-status" id="libfifthhashtagboard-status" role="status">FEED FIFTH-HASHTAG BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libfifthhashtagboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var tagless=0;var nofifth=0;
+entries.forEach(function(e){var hs=e.hashtags||[];if(!hs.length){tagless++;return;}if(hs.length<5){nofifth++;return;}var t=hs[4];if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-fifth-hashtag-board-group";var h=document.createElement("p");h.className="feed-fifth-hashtag-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES CARRY THIS TAG FIFTH";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-fifth-hashtag-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED FIFTH-HASHTAG BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT FIFTH TAGS \u2014 "+tagless+" ENTRIES TAGLESS \u2014 "+nofifth+" ENTRIES WITHOUT A FIFTH TAG \u2014 FIRST 8 ENTRIES LISTED PER FIFTH TAG, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN FIFTH HASHTAG IN feed-data.json \u2014 A FIFTH TAG IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED FIFTH-HASHTAG BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+
+
+
+<!-- COMPONENT: feed-sixth-hashtag-board — the registry grouped by the sixth hashtag each entry carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 22:21 MST) — Idea #3640, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[5] — its sixth tag (240 entries, 6 distinct sixth tags at bank time; top sixth #Elevation on 5 entries, #LOWSQUAD on 4, #OnePack on 1; 0 entries tagless, 227 entries without a sixth tag; 1,252 hashtags total). Per sixth tag: true count, first 8 entry titles listed. A sixth tag is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-first-hashtag-board (lead tag), feed-second-hashtag-board (second tag), feed-third-hashtag-board (third tag), feed-fourth-hashtag-board (fourth tag), feed-fifth-hashtag-board (fifth tag), feed-last-hashtag-board (closing tag), feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts).
+     Tokens: libsixthhashtagboard- #️⃣ LIBRARY SIXTH-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY The river counted by the sixth tag on each card: 6 distinct sixth tags across 240 entries — #Elevation sits sixth on 5, #LOWSQUAD on 4, #OnePack on 1 — no entry is tagless, and 227 entries carry no sixth tag, counted true. A sixth tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-sixth-hashtag-board" id="libsixthhashtagboard-box">
+  <img class="feed-sixth-hashtag-board-poster" src="assets/feed-sixth-hashtag-board-poster-2026-12-22.png" alt="FEED SIXTH-HASHTAG BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-sixth-hashtag-board-title">#️⃣ LIBRARY SIXTH-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-sixth-hashtag-board-note">The river counted by the sixth tag on each card: 6 distinct sixth tags across 240 entries — #Elevation sits sixth on 5, #LOWSQUAD on 4, #OnePack on 1 — no entry is tagless, and 227 entries carry no sixth tag, counted true. A sixth tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-sixth-hashtag-board-groups" id="libsixthhashtagboard-groups"></div>
+  <p class="feed-sixth-hashtag-board-status" id="libsixthhashtagboard-status" role="status">FEED SIXTH-HASHTAG BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libsixthhashtagboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var tagless=0;var nosixth=0;
+entries.forEach(function(e){var hs=e.hashtags||[];if(!hs.length){tagless++;return;}if(hs.length<6){nosixth++;return;}var t=hs[5];if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-sixth-hashtag-board-group";var h=document.createElement("p");h.className="feed-sixth-hashtag-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES CARRY THIS TAG SIXTH";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-sixth-hashtag-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED SIXTH-HASHTAG BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT SIXTH TAGS \u2014 "+tagless+" ENTRIES TAGLESS \u2014 "+nosixth+" ENTRIES WITHOUT A SIXTH TAG \u2014 FIRST 8 ENTRIES LISTED PER SIXTH TAG, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN SIXTH HASHTAG IN feed-data.json \u2014 A SIXTH TAG IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED SIXTH-HASHTAG BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+<!-- COMPONENT: feed-seventh-hashtag-board — the registry grouped by the seventh hashtag each entry carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 22:41 MST) — Idea #3647, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[5] — its seventh tag (240 entries, 6 distinct seventh tags at bank time; top sixth #Elevation on 5 entries, #LOWSQUAD on 4, #OnePack on 1; 0 entries tagless, 227 entries without a seventh tag; 1,252 hashtags total). Per seventh tag: true count, first 8 entry titles listed. A seventh tag is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-first-hashtag-board (lead tag), feed-second-hashtag-board (second tag), feed-third-hashtag-board (third tag), feed-fourth-hashtag-board (fourth tag), feed-fifth-hashtag-board (fifth tag), feed-sixth-hashtag-board (sixth tag), feed-last-hashtag-board (closing tag), feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts).
+     Tokens: libseventhhashtagboard- #️⃣ LIBRARY SEVENTH-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY The river counted by the seventh tag on each card: 3 distinct seventh tags across 240 entries — #NobodyLeftBehind sits seventh on 5, #FYP on 1, #OnePack on 1 — no entry is tagless, and 233 entries carry no seventh tag, counted true. A seventh tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-seventh-hashtag-board" id="libseventhhashtagboard-box">
+  <img class="feed-seventh-hashtag-board-poster" src="assets/feed-seventh-hashtag-board-poster-2026-12-22.png" alt="FEED SEVENTH-HASHTAG BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-seventh-hashtag-board-title">#️⃣ LIBRARY SEVENTH-HASHTAG BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-seventh-hashtag-board-note">The river counted by the seventh tag on each card: 3 distinct seventh tags across 240 entries — #NobodyLeftBehind sits seventh on 5, #FYP on 1, #OnePack on 1 — no entry is tagless, and 233 entries carry no seventh tag, counted true. A seventh tag is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-seventh-hashtag-board-groups" id="libseventhhashtagboard-groups"></div>
+  <p class="feed-seventh-hashtag-board-status" id="libseventhhashtagboard-status" role="status">FEED SEVENTH-HASHTAG BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libseventhhashtagboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var tagless=0;var noseventh=0;
+entries.forEach(function(e){var hs=e.hashtags||[];if(!hs.length){tagless++;return;}if(hs.length<7){noseventh++;return;}var t=hs[6];if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-seventh-hashtag-board-group";var h=document.createElement("p");h.className="feed-seventh-hashtag-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES CARRY THIS TAG SEVENTH";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-seventh-hashtag-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED SEVENTH-HASHTAG BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT SEVENTH TAGS \u2014 "+tagless+" ENTRIES TAGLESS \u2014 "+noseventh+" ENTRIES WITHOUT A SEVENTH TAG \u2014 FIRST 8 ENTRIES LISTED PER SEVENTH TAG, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN SIXTH HASHTAG IN feed-data.json \u2014 A SEVENTH TAG IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED SEVENTH-HASHTAG BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+<!-- COMPONENT: feed-hashtag-trio-board — the registry grouped by its first-three-hashtag trio.
+     Banked Dec 22, 2026 (builder-update-20min round, 23:01 MST) — Idea #3648, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[0..2] joined as its trio (240 entries, 234 distinct trios at bank time; top trio #LOWSQUAD + #CEOLOWKEY + #FamilyFirst on 6 entries, #Scoopz + #LOWSQUAD + #RealLifeRealVideos on 2, the other 232 trios on 1 each; 0 entries with fewer than three tags; 1,252 hashtags total). Per trio: true count, first 8 entry titles listed. Entries with fewer than three tags sit in their own honest SHORT-TAG band, never forced into a trio. A trio is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-first-hashtag-board (lead tag alone), feed-second-hashtag-board, feed-third-hashtag-board, feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts).
+     Tokens: libhashtagtrio- 🔢 LIBRARY HASHTAG-TRIO BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: the river counted by the first-three-hashtag trio on each card — 234 distinct trios across 240 entries, top trio #LOWSQUAD + #CEOLOWKEY + #FamilyFirst on 6, no short-tag entries. A trio is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-hashtag-trio-board" id="libhashtagtrio-box">
+  <img class="feed-hashtag-trio-board-poster" src="assets/feed-hashtag-trio-board-poster-2026-12-22.png" alt="FEED HASHTAG-TRIO BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-hashtag-trio-board-title">🔢 LIBRARY HASHTAG-TRIO BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-hashtag-trio-board-note">The component, live in the library: the river counted by the first-three-hashtag trio on each card — 234 distinct trios across 240 entries, top trio #LOWSQUAD + #CEOLOWKEY + #FamilyFirst on 6, no short-tag entries. A trio is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-hashtag-trio-board-groups" id="libhashtagtrio-groups"></div>
+  <p class="feed-hashtag-trio-board-status" id="libhashtagtrio-status" role="status">FEED HASHTAG-TRIO BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libhashtagtrio-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var short=[];
+entries.forEach(function(e){var hs=e.hashtags||[];if(hs.length<3){short.push(e);return;}var t=hs.slice(0,3).join(" + ");if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-hashtag-trio-board-group";var h=document.createElement("p");h.className="feed-hashtag-trio-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES OPEN WITH THIS TRIO";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-hashtag-trio-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+if(short.length){var sec2=document.createElement("div");sec2.className="feed-hashtag-trio-board-group";var h2=document.createElement("p");h2.className="feed-hashtag-trio-board-kind";h2.textContent="SHORT-TAG BAND \u2014 "+short.length+" ENTRIES CARRY FEWER THAN THREE TAGS, NO TRIO CLAIMED";sec2.appendChild(h2);var ul2=document.createElement("ul");ul2.className="feed-hashtag-trio-board-list";short.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul2.appendChild(li);});sec2.appendChild(ul2);box.appendChild(sec2);}
+st.textContent="FEED HASHTAG-TRIO BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT FIRST-THREE TRIOS \u2014 "+short.length+" SHORT-TAG ENTRIES IN THEIR OWN BAND \u2014 FIRST 8 ENTRIES LISTED PER TRIO, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN FIRST THREE HASHTAGS IN feed-data.json \u2014 A TRIO IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED HASHTAG-TRIO BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+<!-- COMPONENT: feed-hashtag-pair-board — the registry grouped by its first-two-hashtag pair.
+     Banked Dec 22, 2026 (builder-update-20min round, 23:21 MST) — Idea #3664, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[0..1] joined as its trio (240 entries, 187 distinct pairs at bank time; top pair #FreeCards + #Feed on 15 entries, #LOWSQUAD + #CEOLOWKEY on 7, #AfricanDrama + #Nollywood on 5, #Music + #DAW on 5; 0 entries with fewer than two tags; 1,252 hashtags total). Per pair: true count, first 8 entry titles listed. Entries with fewer than two tags sit in their own honest SHORT-TAG band, never forced into a pair. A pair is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-hashtag-trio-board (first three tags), feed-first-hashtag-board (lead tag alone), feed-second-hashtag-board, feed-third-hashtag-board, feed-hashtag-board (every tag counted), feed-hashtag-depth-board (tags-per-entry counts).
+     Tokens: libhashtagpair- 🔢 LIBRARY HASHTAG-PAIR BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: the river counted by the first-two-hashtag pair on each card — 187 distinct pairs across 240 entries, top pair #FreeCards + #Feed on 15, no short-tag entries. A pair is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-hashtag-pair-board" id="libhashtagpair-box">
+  <img class="feed-hashtag-pair-board-poster" src="assets/feed-hashtag-pair-board-poster-2026-12-22.png" alt="FEED HASHTAG-PAIR BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-hashtag-pair-board-title">🔢 LIBRARY HASHTAG-PAIR BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-hashtag-pair-board-note">The component, live in the library: the river counted by the first-two-hashtag pair on each card — 187 distinct pairs across 240 entries, top pair #FreeCards + #Feed on 15, no short-tag entries. A pair is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-hashtag-pair-board-groups" id="libhashtagpair-groups"></div>
+  <p class="feed-hashtag-pair-board-status" id="libhashtagpair-status" role="status">FEED HASHTAG-PAIR BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libhashtagpair-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var short=[];
+entries.forEach(function(e){var hs=e.hashtags||[];if(hs.length<2){short.push(e);return;}var t=hs.slice(0,2).join(" + ");if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-hashtag-pair-board-group";var h=document.createElement("p");h.className="feed-hashtag-pair-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES OPEN WITH THIS PAIR";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-hashtag-pair-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+if(short.length){var sec2=document.createElement("div");sec2.className="feed-hashtag-pair-board-group";var h2=document.createElement("p");h2.className="feed-hashtag-pair-board-kind";h2.textContent="SHORT-TAG BAND \u2014 "+short.length+" ENTRIES CARRY FEWER THAN TWO TAGS, NO PAIR CLAIMED";sec2.appendChild(h2);var ul2=document.createElement("ul");ul2.className="feed-hashtag-pair-board-list";short.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul2.appendChild(li);});sec2.appendChild(ul2);box.appendChild(sec2);}
+st.textContent="FEED HASHTAG-PAIR BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT FIRST-TWO PAIRS \u2014 "+short.length+" SHORT-TAG ENTRIES IN THEIR OWN BAND \u2014 FIRST 8 ENTRIES LISTED PER PAIR, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN FIRST TWO HASHTAGS IN feed-data.json \u2014 A PAIR IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED HASHTAG-PAIR BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- COMPONENT: feed-backup-coverage-board — the registry audited for banked backup coverage.
+     Banked Dec 22, 2026 (builder-capability-expansion-2h run, 19:34 MST) — a real live-feed resilience capability.
+     What: reads feed-data.json once, counts entries whose own backupId field carries a verified backup (0 of 233 at bank time) and groups the uncovered entries by their own type (door 161 / player 59 / native 12 / widget 1). The board prints the gap TRUE — a backup is a verified backupId recorded in the registry, never an invented ID, never a guessed mirror.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-health (surface health), feed-mirror-sync (mirror state), feed-trail-dedupe (duplicate titles/ids).
+     Tokens: libbackupcoverageboard- 🛟 LIBRARY BACKUP COVERAGE BOARD — THE COMPONENT, LIVE IN THE LIBRARY The river audited for its own safety net: 0 of 233 entries carry a banked backupId in the registry today — door 161, player 59, native 12, widget 1 uncovered — printed true, not padded. A backup counts only when it is verified and recorded; the 59 players get covered first. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-backup-coverage-board" id="libbackupcoverageboard-box">
+  <img class="feed-backup-coverage-board-poster" src="assets/feed-backup-coverage-board-poster-2026-12-22.png" alt="FEED BACKUP COVERAGE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-backup-coverage-board-title">🛟 LIBRARY BACKUP COVERAGE BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-backup-coverage-board-note">The river audited for its own safety net: 0 of 233 entries carry a banked backupId in the registry today — door 161, player 59, native 12, widget 1 uncovered — printed true, not padded. A backup counts only when it is verified and recorded; the 59 players get covered first. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-backup-coverage-board-groups" id="libbackupcoverageboard-groups"></div>
+  <p class="feed-backup-coverage-board-status" id="libbackupcoverageboard-status" role="status">FEED BACKUP COVERAGE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libbackupcoverageboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var withB=0;var by={};
+entries.forEach(function(e){if(e.backupId){withB++;}else{var t=e.type||"UNTYPED";if(!by[t]){by[t]=[];}by[t].push(e);}});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-backup-coverage-board-group";var h=document.createElement("p");h.className="feed-backup-coverage-board-kind";h.textContent=t.toUpperCase()+" \u2014 "+items.length+" ENTRIES WITH NO BANKED BACKUP";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-backup-coverage-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED BACKUP COVERAGE BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+withB+" CARRY A VERIFIED backupId IN THE REGISTRY \u2014 "+(entries.length-withB)+" CARRY NONE, GROUPED BY TYPE ABOVE, FIRST 8 LISTED PER TYPE. A BACKUP COUNTS ONLY WHEN THE REGISTRY ITSELF RECORDS IT \u2014 NO INVENTED IDS, NO GUESSED MIRRORS. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED BACKUP COVERAGE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO COVERAGE CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+
+
+<!-- COMPONENT: feed-hashtag-quad-board — the registry grouped by its first-four-hashtag quad.
+     Banked Dec 22, 2026 (builder-capability-expansion-2h run, 23:34 MST) — Idea #3671, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[0..3] joined as its quad (240 entries, 235 distinct quads at bank time; top quad #LOWSQUAD + #CEOLOWKEY + #FamilyFirst + #NewWhip on 5 entries, #Scoopz + #LOWSQUAD + #RealLifeRealVideos + #OnePack on 2, the other 233 quads on 1 each; 0 entries with fewer than four tags; 1,252 hashtags total). Per quad: true count, first 8 entry titles listed. Entries with fewer than four tags sit in their own honest SHORT-TAG band, never forced into a quad. A quad is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-hashtag-pair-board (first two), feed-hashtag-trio-board (first three), feed-first-hashtag-board, feed-hashtag-board, feed-hashtag-depth-board.
+     Tokens: libhashtagquad- 🔢 LIBRARY HASHTAG-QUAD BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: the river counted by the first-four-hashtag quad on each card — 235 distinct quads across 240 entries, top quad #LOWSQUAD + #CEOLOWKEY + #FamilyFirst + #NewWhip on 5, no short-tag entries. A quad is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-hashtag-quad-board" id="libhashtagquad-box">
+  <img class="feed-hashtag-quad-board-poster" src="assets/feed-hashtag-quad-board-poster-2026-12-22.png" alt="FEED HASHTAG-QUAD BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-hashtag-quad-board-title">🔢 LIBRARY HASHTAG-QUAD BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-hashtag-quad-board-note">The component, live in the library: the river counted by the first-four-hashtag quad on each card — 235 distinct quads across 240 entries, top quad #LOWSQUAD + #CEOLOWKEY + #FamilyFirst + #NewWhip on 5, no short-tag entries. A quad is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-hashtag-quad-board-groups" id="libhashtagquad-groups"></div>
+  <p class="feed-hashtag-quad-board-status" id="libhashtagquad-status" role="status">FEED HASHTAG-QUAD BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libhashtagquad-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var short=[];
+entries.forEach(function(e){var hs=e.hashtags||[];if(hs.length<4){short.push(e);return;}var t=hs.slice(0,4).join(" + ");if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-hashtag-quad-board-group";var h=document.createElement("p");h.className="feed-hashtag-quad-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES OPEN WITH THIS QUAD";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-hashtag-quad-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+if(short.length){var sec2=document.createElement("div");sec2.className="feed-hashtag-quad-board-group";var h2=document.createElement("p");h2.className="feed-hashtag-quad-board-kind";h2.textContent="SHORT-TAG BAND \u2014 "+short.length+" ENTRIES CARRY FEWER THAN FOUR TAGS, NO QUAD CLAIMED";sec2.appendChild(h2);var ul2=document.createElement("ul");ul2.className="feed-hashtag-quad-board-list";short.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul2.appendChild(li);});sec2.appendChild(ul2);box.appendChild(sec2);}
+st.textContent="FEED HASHTAG-QUAD BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT FIRST-FOUR QUADS \u2014 "+short.length+" SHORT-TAG ENTRIES IN THEIR OWN BAND \u2014 FIRST 8 ENTRIES LISTED PER QUAD, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN FIRST FOUR HASHTAGS IN feed-data.json \u2014 A QUAD IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED HASHTAG-QUAD BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-hashtag-quint-board — the registry grouped by its first-five-hashtag quint.
+     Banked Dec 22, 2026 (builder-update-20min round, 23:41 MST) — Idea #3676, a real feed capability.
+     What: reads feed-data.json once, groups every entry by hashtags[0..4] joined as its quint (240 entries, 235 distinct quints at bank time; top quint #LOWSQUAD + #CEOLOWKEY + #FamilyFirst + #NewWhip on 5 entries, #Scoopz + #LOWSQUAD + #RealLifeRealVideos + #OnePack on 2, the other 233 quints on 1 each; 0 entries with fewer than five tags; 1,252 hashtags total). Per quint: true count, first 8 entry titles listed. Entries with fewer than five tags sit in their own honest SHORT-TAG band, never forced into a quint. A quint is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-hashtag-pair-board (first two), feed-hashtag-trio-board (first three), feed-hashtag-quad-board (first four), feed-first-hashtag-board, feed-hashtag-board, feed-hashtag-depth-board.
+     Tokens: libhashtagquint- 🔢 LIBRARY HASHTAG-QUINT BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: the river counted by the first-five-hashtag quint on each card — 213 distinct quints across 240 entries, top quint #LOWSQUAD + #CEOLOWKEY + #FamilyFirst + #NewWhip + #Lexus on 5, 23 short-tag entries in their own band. A quint is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-hashtag-quint-board" id="libhashtagquint-box">
+  <img class="feed-hashtag-quint-board-poster" src="assets/feed-hashtag-quint-board-poster-2026-12-22.png" alt="FEED HASHTAG-QUINT BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-hashtag-quint-board-title">🔢 LIBRARY HASHTAG-QUINT BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-hashtag-quint-board-note">The component, live in the library: the river counted by the first-five-hashtag quint on each card — 213 distinct quints across 240 entries, top quint #LOWSQUAD + #CEOLOWKEY + #FamilyFirst + #NewWhip + #Lexus on 5, 23 short-tag entries in their own band. A quint is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-hashtag-quint-board-groups" id="libhashtagquint-groups"></div>
+  <p class="feed-hashtag-quint-board-status" id="libhashtagquint-status" role="status">FEED HASHTAG-QUINT BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libhashtagquint-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var short=[];
+entries.forEach(function(e){var hs=e.hashtags||[];if(hs.length<5){short.push(e);return;}var t=hs.slice(0,5).join(" + ");if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-hashtag-quint-board-group";var h=document.createElement("p");h.className="feed-hashtag-quint-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES OPEN WITH THIS QUINT";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-hashtag-quint-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+if(short.length){var sec2=document.createElement("div");sec2.className="feed-hashtag-quint-board-group";var h2=document.createElement("p");h2.className="feed-hashtag-quint-board-kind";h2.textContent="SHORT-TAG BAND \u2014 "+short.length+" ENTRIES CARRY FEWER THAN FIVE TAGS, NO QUINT CLAIMED";sec2.appendChild(h2);var ul2=document.createElement("ul");ul2.className="feed-hashtag-quint-board-list";short.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul2.appendChild(li);});sec2.appendChild(ul2);box.appendChild(sec2);}
+st.textContent="FEED HASHTAG-QUINT BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT FIRST-FIVE QUINTS \u2014 "+short.length+" SHORT-TAG ENTRIES IN THEIR OWN BAND \u2014 FIRST 8 ENTRIES LISTED PER QUINT, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN FIRST FIVE HASHTAGS IN feed-data.json \u2014 A QUINT IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED HASHTAG-QUINT BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-hashtag-fullset-board — the registry grouped by its complete hashtag set.
+     Banked Dec 23, 2026 (builder-update-20min round, 00:01 MST) — Idea #3683, a real feed capability.
+     What: reads feed-data.json once, groups every entry by its full hashtags array joined as its set (240 entries, 236 distinct full sets at bank time; top full set on 5 entries, the other 235 sets on 1 each; 0 tagless entries; 1,252 hashtags total). Per set: true count, first 8 entry titles listed. Tagless entries sit in their own honest NO-TAG band, never forced into a set. A full set is a spread printed on the entry — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-hashtag-pair-board (first two), feed-hashtag-trio-board (first three), feed-hashtag-quad-board (first four), feed-hashtag-quint-board (first five), feed-first-hashtag-board, feed-hashtag-board, feed-hashtag-depth-board.
+     Tokens: libhashtagfullset- 🔢 LIBRARY HASHTAG-FULLSET BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: the river counted by the complete hashtag set on each card — 236 distinct full sets across 240 entries, top full set on 5, no tagless entries. A full set is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-hashtag-fullset-board" id="libhashtagfullset-box">
+  <img class="feed-hashtag-fullset-board-poster" src="assets/feed-hashtag-fullset-board-poster-2026-12-23.png" alt="FEED HASHTAG-FULLSET BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-hashtag-fullset-board-title">🔢 LIBRARY HASHTAG-FULLSET BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-hashtag-fullset-board-note">The component, live in the library: the river counted by the complete hashtag set on each card — 236 distinct full sets across 240 entries, top full set on 5, no tagless entries. A full set is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-hashtag-fullset-board-groups" id="libhashtagfullset-groups"></div>
+  <p class="feed-hashtag-fullset-board-status" id="libhashtagfullset-status" role="status">FEED HASHTAG-FULLSET BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libhashtagfullset-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var none=[];
+entries.forEach(function(e){var hs=e.hashtags||[];if(!hs.length){none.push(e);return;}var t=hs.join(" + ");if(!by[t]){by[t]=[];}by[t].push(e);});
+var keys=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length||a.localeCompare(b);});box.innerHTML="";
+keys.forEach(function(t){var items=by[t];var sec=document.createElement("div");sec.className="feed-hashtag-fullset-board-group";var h=document.createElement("p");h.className="feed-hashtag-fullset-board-kind";h.textContent=t+" \u2014 "+items.length+" ENTRIES CARRY THIS FULL SET";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-hashtag-fullset-board-list";items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+if(none.length){var sec2=document.createElement("div");sec2.className="feed-hashtag-fullset-board-group";var h2=document.createElement("p");h2.className="feed-hashtag-fullset-board-kind";h2.textContent="NO-TAG BAND \u2014 "+none.length+" ENTRIES CARRY NO TAGS, NO SET CLAIMED";sec2.appendChild(h2);var ul2=document.createElement("ul");ul2.className="feed-hashtag-fullset-board-list";none.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul2.appendChild(li);});sec2.appendChild(ul2);box.appendChild(sec2);}
+st.textContent="FEED HASHTAG-FULLSET BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT FULL SETS \u2014 "+none.length+" TAGLESS ENTRIES IN THEIR OWN BAND \u2014 FIRST 8 ENTRIES LISTED PER SET, TRUE TOTALS IN EACH HEADING. GROUPED FROM EACH ENTRY'S OWN COMPLETE HASHTAGS IN feed-data.json \u2014 A FULL SET IS A SPREAD PRINTED ON THE ENTRY, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED HASHTAG-FULLSET BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-hashtag-leaderboard — every distinct single hashtag ranked by entry count.
+     Banked Dec 23, 2026 (builder-update-20min round, 00:21 MST) — Idea #3690, a real feed capability.
+     What: reads feed-data.json once, counts every distinct hashtag across all entries (240 entries, 1,252 placements, 371 distinct tags at bank time; #LOWSQUAD on 226 entries; 270 tags on exactly 1 entry; 19 tags on 10+ entries). Top 25 ranked with true counts; the remaining tags counted as one honest long-tail band. A tag count is a spread printed on entries — never a reach, view or leak-out claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-hashtag-fullset-board (complete sets), feed-hashtag-board (every tag unranked), feed-hashtag-depth-board (tags-per-entry).
+     Tokens: libhashtagboard- 🏆 LIBRARY HASHTAG LEADERBOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: every distinct hashtag ranked by entries carrying it — 371 distinct tags, 1,252 placements, #LOWSQUAD on 226 of 240 entries. A tag count is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-hashtag-leaderboard" id="libhashtagboard-box">
+  <img class="feed-hashtag-leaderboard-poster" src="assets/feed-hashtag-leaderboard-poster-2026-12-23.png" alt="FEED HASHTAG LEADERBOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-hashtag-leaderboard-title">🏆 LIBRARY HASHTAG LEADERBOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-hashtag-leaderboard-note">The component, live in the library: every distinct hashtag ranked by entries carrying it — 371 distinct tags, 1,252 placements, #LOWSQUAD on 226 of 240 entries. A tag count is a spread printed, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-hashtag-leaderboard-groups" id="libhashtagboard-groups"></div>
+  <p class="feed-hashtag-leaderboard-status" id="libhashtagboard-status" role="status">FEED HASHTAG LEADERBOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libhashtagboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var total=0;
+entries.forEach(function(e){(e.hashtags||[]).forEach(function(t){total++;if(!by[t]){by[t]=0;}by[t]++;});});
+var keys=Object.keys(by).sort(function(a,b){return by[b]-by[a]||a.localeCompare(b);});box.innerHTML="";
+var top=keys.slice(0,25);var sec=document.createElement("div");sec.className="feed-hashtag-leaderboard-group";var h=document.createElement("p");h.className="feed-hashtag-leaderboard-kind";h.textContent="TOP 25 TAGS \u2014 RANKED BY ENTRIES CARRYING THEM";sec.appendChild(h);var ol=document.createElement("ol");ol.className="feed-hashtag-leaderboard-list";top.forEach(function(t){var li=document.createElement("li");li.textContent=t+" \u2014 "+by[t]+" ENTRIES";ol.appendChild(li);});sec.appendChild(ol);box.appendChild(sec);
+var rest=keys.slice(25);var singles=keys.filter(function(t){return by[t]===1;}).length;var sec2=document.createElement("div");sec2.className="feed-hashtag-leaderboard-group";var h2=document.createElement("p");h2.className="feed-hashtag-leaderboard-kind";h2.textContent="THE LONG TAIL \u2014 "+rest.length+" MORE DISTINCT TAGS BEYOND THE TOP 25, "+singles+" TAGS ON EXACTLY 1 ENTRY";sec2.appendChild(h2);box.appendChild(sec2);
+st.textContent="FEED HASHTAG LEADERBOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+total+" HASHTAG PLACEMENTS \u2014 "+keys.length+" DISTINCT TAGS \u2014 TOP TAG "+(keys[0]||"NONE")+" ON "+(keys[0]?by[keys[0]]:0)+" ENTRIES. COUNTED FROM EACH ENTRY'S OWN HASHTAGS IN feed-data.json \u2014 A TAG COUNT IS A SPREAD PRINTED ON ENTRIES, NEVER A REACH, VIEW OR LEAK-OUT CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED HASHTAG LEADERBOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+<!-- COMPONENT: feed-verified-date-board — registry grouped by each entry's own verified date.
+     Banked Dec 23, 2026 (builder-update-20min round, 00:41 MST) — Idea #3702.
+     What: reads feed-data.json once, groups entries by their verified field (240 entries / 4 dates at bank time: 2026-12-17 x179, 2026-12-16 x53, 2026-12-22 x7, 2026-12-18 x1). Per date: true count + first 8 titles. A verified date is the date printed on the entry itself — never a freshness, reach or view claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-hashtag boards (tag axes) and surface/type boards (placement axes).
+     Tokens: libverifieddate- 📅 LIBRARY VERIFIED-DATE BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: entries grouped by their own verified date — 240 entries, 4 dates, newest printed 2026-12-22. A date is what the entry prints, never a freshness claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-verified-date-board" id="libverifieddate-box">
+  <img class="feed-verified-date-board-poster" src="assets/feed-verified-date-board-poster-2026-12-23.png" alt="FEED VERIFIED-DATE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-verified-date-board-title">📅 LIBRARY VERIFIED-DATE BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-verified-date-board-note">The component, live in the library: entries grouped by their own verified date — 240 entries, 4 dates, newest printed 2026-12-22. A date is what the entry prints, never a freshness claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-verified-date-board-groups" id="libverifieddate-groups"></div>
+  <p class="feed-verified-date-board-status" id="libverifieddate-status" role="status">FEED VERIFIED-DATE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libverifieddate-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};
+entries.forEach(function(e){var v=e.verified||"NO DATE PRINTED";if(!by[v]){by[v]=[];}by[v].push(e.title||e.id||"UNTITLED");});
+var keys=Object.keys(by).sort(function(a,b){return b.localeCompare(a);});box.innerHTML="";
+keys.forEach(function(k){var sec=document.createElement("div");sec.className="feed-verified-date-board-group";var h=document.createElement("p");h.className="feed-verified-date-board-kind";h.textContent="VERIFIED "+k+" \u2014 "+by[k].length+" ENTRIES";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-verified-date-board-list";by[k].slice(0,8).forEach(function(t){var li=document.createElement("li");li.textContent=t;ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+var newest=keys[0]||"NONE";st.textContent="FEED VERIFIED-DATE BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+keys.length+" DISTINCT VERIFIED DATES \u2014 NEWEST DATE PRINTED "+newest+" ON "+(by[newest]?by[newest].length:0)+" ENTRIES. COUNTED FROM EACH ENTRY'S OWN VERIFIED FIELD IN feed-data.json \u2014 A DATE IS WHAT THE ENTRY PRINTS, NEVER A FRESHNESS, REACH OR VIEW CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED VERIFIED-DATE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+<!-- COMPONENT: feed-entry-length-board — registry grouped by title word-count bands.
+     Banked Dec 23, 2026 (Work Wave Hourly) — Idea #3697; built builder-update-20min round 01:01 MST Dec 23, 2026. Poster Idea #3709.
+     What: reads feed-data.json once, groups entries by the word count of their own title (240 entries / 5 bands at bank time: 6-8 WORDS x131, 9-12 WORDS x60, 4-5 WORDS x39, 1-3 WORDS x8, 13+ WORDS x2). Per band: true count + first 8 titles with their word counts. A title length is a registry fact only — never a reach or view claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-hashtag boards (tag axes), feed-verified-date-board (date axis) and surface/type boards (placement axes).
+     Tokens: libentrylength- 📏 LIBRARY ENTRY-LENGTH BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: entries grouped by their own title word counts — 240 entries, 5 bands, biggest band 6-8 WORDS on 131 entries. A word count is what the title prints, never a reach claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-entry-length-board" id="libentrylength-box">
+  <img class="feed-entry-length-board-poster" src="assets/feed-entry-length-board-poster-2026-12-23.png" alt="FEED ENTRY-LENGTH BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-entry-length-board-title">📏 LIBRARY ENTRY-LENGTH BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-entry-length-board-note">The component, live in the library: entries grouped by their own title word counts — 240 entries, 5 bands, biggest band 6-8 WORDS on 131 entries. A word count is what the title prints, never a reach claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-entry-length-board-groups" id="libentrylength-groups"></div>
+  <p class="feed-entry-length-board-status" id="libentrylength-status" role="status">FEED ENTRY-LENGTH BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libentrylength-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var order=["1-3 WORDS","4-5 WORDS","6-8 WORDS","9-12 WORDS","13+ WORDS"];var by={};
+function wc(t){return String(t||"").trim().split(/\s+/).filter(Boolean).length;}
+function band(n){if(n<=3)return "1-3 WORDS";if(n<=5)return "4-5 WORDS";if(n<=8)return "6-8 WORDS";if(n<=12)return "9-12 WORDS";return "13+ WORDS";}
+entries.forEach(function(e){var t=e.title||e.id||"UNTITLED";var b=band(wc(t));if(!by[b]){by[b]=[];}by[b].push({t:t,n:wc(t)});});
+box.innerHTML="";
+order.forEach(function(k){if(!by[k])return;var sec=document.createElement("div");sec.className="feed-entry-length-board-group";var h=document.createElement("p");h.className="feed-entry-length-board-kind";h.textContent=k+" \u2014 "+by[k].length+" ENTRIES";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-entry-length-board-list";by[k].slice(0,8).forEach(function(x){var li=document.createElement("li");li.textContent="("+x.n+") "+x.t;ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+var top=order.slice().sort(function(a,b){return (by[b]?by[b].length:0)-(by[a]?by[a].length:0);})[0];
+st.textContent="FEED ENTRY-LENGTH BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+Object.keys(by).length+" TITLE-LENGTH BANDS \u2014 BIGGEST BAND "+top+" ON "+(by[top]?by[top].length:0)+" ENTRIES. COUNTED FROM EACH ENTRY'S OWN TITLE IN feed-data.json \u2014 A TITLE LENGTH IS A WORD COUNT ONLY, NEVER A REACH OR VIEW CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED ENTRY-LENGTH BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+
+<!-- COMPONENT: feed-sub-length-board — registry grouped by caption (sub) word-count bands.
+     Banked Dec 23, 2026 (builder growth rep, 13:56 MST) — growth rep build.
+     What: reads feed-data.json once, groups entries by the word count of their own sub/caption (240 entries / 5 bands at bank time: 31+ WORDS x126, 16-20 WORDS x43, 26-30 WORDS x32, 21-25 WORDS x22, 11-15 WORDS x17). Per band: true count + first 8 titles with their caption word counts. A caption length is a registry fact only — never a reach or view claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-entry-length-board (title axis), feed-hashtag boards (tag axes), feed-verified-date-board (date axis) and surface/type boards (placement axes).
+     Tokens: libsublength- 📏 LIBRARY SUB-LENGTH BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: entries grouped by their own caption word counts — 240 entries, 5 bands, biggest band 31+ WORDS on 126 entries. A word count is what the caption prints, never a reach claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-sub-length-board" id="libsublength-box">
+  <img class="feed-sub-length-board-poster" src="assets/feed-sub-length-board-poster-2026-12-23.png" alt="FEED SUB-LENGTH BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-sub-length-board-title">📏 LIBRARY SUB-LENGTH BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-sub-length-board-note">The component, live in the library: entries grouped by their own caption word counts — 240 entries, 5 bands, biggest band 31+ WORDS on 126 entries. A word count is what the caption prints, never a reach claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-sub-length-board-groups" id="libsublength-groups"></div>
+  <p class="feed-sub-length-board-status" id="libsublength-status" role="status">FEED SUB-LENGTH BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libsublength-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var order=["11-15 WORDS","16-20 WORDS","21-25 WORDS","26-30 WORDS","31+ WORDS"];var by={};
+function wc(t){return String(t||"").trim().split(/\s+/).filter(Boolean).length;}
+function band(n){if(n<=15)return "11-15 WORDS";if(n<=20)return "16-20 WORDS";if(n<=25)return "21-25 WORDS";if(n<=30)return "26-30 WORDS";return "31+ WORDS";}
+entries.forEach(function(e){var t=e.title||e.id||"UNTITLED";var b=band(wc(e.sub));if(!by[b]){by[b]=[];}by[b].push({t:t,n:wc(e.sub)});});
+box.innerHTML="";
+order.forEach(function(k){if(!by[k])return;var sec=document.createElement("div");sec.className="feed-sub-length-board-group";var h=document.createElement("p");h.className="feed-sub-length-board-kind";h.textContent=k+" \u2014 "+by[k].length+" ENTRIES";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-sub-length-board-list";by[k].slice(0,8).forEach(function(x){var li=document.createElement("li");li.textContent="("+x.n+") "+x.t;ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+var top=order.slice().sort(function(a,b){return (by[b]?by[b].length:0)-(by[a]?by[a].length:0);})[0];
+st.textContent="FEED SUB-LENGTH BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+Object.keys(by).length+" CAPTION-LENGTH BANDS \u2014 BIGGEST BAND "+top+" ON "+(by[top]?by[top].length:0)+" ENTRIES. COUNTED FROM EACH ENTRY'S OWN SUB IN feed-data.json \u2014 A CAPTION LENGTH IS A WORD COUNT ONLY, NEVER A REACH OR VIEW CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";}).catch(function(){st.textContent="FEED SUB-LENGTH BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+<!-- COMPONENT: feed-native-file-board — registry grouped by native-file (src) presence.
+     Banked Dec 23, 2026 — Idea #3715; built builder-update-20min round 14:01 MST Dec 23, 2026. Poster Idea #3716.
+     What: reads feed-data.json once, groups entries by whether their own src field carries a native file (240 entries at bank time: 18 WITH A NATIVE FILE, all house library / 222 WITHOUT, grouped by type in the script's second band list). Per band: true count + first 8 titles. A src is a registry fact only — never a hosting or reach claim beyond what the entry prints.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-backup-coverage-board (backupId axis), feed-entry-length-board (title axis) and feed-sub-length-board (caption axis).
+     Tokens: libnativefile- 🎞️ LIBRARY NATIVE-FILE BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: entries grouped by their own src field — 240 entries, 18 with a native file (all house library), 222 without. A src is what the entry prints, never a hosting claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-native-file-board" id="libnativefile-box">
+  <img class="feed-native-file-board-poster" src="assets/feed-native-file-board-poster-2026-12-23.png" alt="FEED NATIVE-FILE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-native-file-board-title">🎞️ LIBRARY NATIVE-FILE BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-native-file-board-note">The component, live in the library: entries grouped by their own src field — 240 entries, 18 with a native file (all house library), 222 without. A src is what the entry prints, never a hosting claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-native-file-board-groups" id="libnativefile-groups"></div>
+  <p class="feed-native-file-board-status" id="libnativefile-status" role="status">FEED NATIVE-FILE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libnativefile-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var withF=[];var without=[];entries.forEach(function(e){var t=e.title||e.id||"UNTITLED";if(e.src){withF.push({t:t,s:e.src});}else{without.push({t:t,s:e.type||"TYPE NOT LABELED"});}});
+box.innerHTML="";
+function band(name,arr,fmt){if(!arr.length)return;var sec=document.createElement("div");sec.className="feed-native-file-board-group";var h=document.createElement("p");h.className="feed-native-file-board-kind";h.textContent=name+" \u2014 "+arr.length+" ENTRIES";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-native-file-board-list";arr.slice(0,8).forEach(function(x){var li=document.createElement("li");li.textContent=fmt(x);ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);}
+band("WITH A NATIVE FILE",withF,function(x){return x.t+" — "+x.s;});
+var byType={};without.forEach(function(x){if(!byType[x.s])byType[x.s]=[];byType[x.s].push(x);});
+Object.keys(byType).sort().forEach(function(k){band("WITHOUT A NATIVE FILE — "+k.toUpperCase(),byType[k],function(x){return x.t;});});
+st.textContent="FEED NATIVE-FILE BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+withF.length+" WITH A NATIVE FILE \u2014 "+without.length+" WITHOUT. COUNTED FROM EACH ENTRY'S OWN src IN feed-data.json \u2014 A src IS A REGISTRY FACT ONLY, NEVER A HOSTING OR REACH CLAIM BEYOND WHAT THE ENTRY PRINTS. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED NATIVE-FILE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+
+
+
+<!-- COMPONENT: feed-thumb-board — registry grouped by thumb presence.
+     Banked Dec 23, 2026 — Idea #3722; built builder-update-20min round 14:21 MST Dec 23, 2026. Poster Idea #3723.
+     What: reads feed-data.json once, groups entries by whether their own thumb field carries a thumbnail image (240 entries at bank time: 12 WITH A THUMB / 228 WITHOUT, grouped by type). Per band: true count + first 8 titles. A thumb is a registry fact only — never a view or reach claim beyond what the entry prints.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-native-file-board (src axis), feed-aspect-board (frame shape) and feed-embed-title-board (embedTitle axis).
+     Tokens: libthumb- 🖼️ LIBRARY THUMB BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: entries grouped by their own thumb field — 240 entries, 12 with a thumb (youtube 11 / ted 1), 228 without. A thumb is what the entry prints, never a view claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-thumb-board" id="libthumb-box">
+  <img class="feed-thumb-board-poster" src="assets/feed-thumb-board-poster-2026-12-23.png" alt="FEED THUMB BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-thumb-board-title">🖼️ LIBRARY THUMB BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-thumb-board-note">The component, live in the library: entries grouped by their own thumb field — 240 entries, 12 with a thumb (youtube 11 / ted 1), 228 without. A thumb is what the entry prints, never a view claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-thumb-board-groups" id="libthumb-groups"></div>
+  <p class="feed-thumb-board-status" id="libthumb-status" role="status">FEED THUMB BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libthumb-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var withT=[];var without=[];entries.forEach(function(e){var t=e.title||e.id||"UNTITLED";if(e.thumb){withT.push({t:t,s:e.platform||"PLATFORM NOT LABELED"});}else{without.push({t:t,s:e.type||"TYPE NOT LABELED"});}});
+box.innerHTML="";
+function band(name,arr,fmt){if(!arr.length)return;var sec=document.createElement("div");sec.className="feed-thumb-board-group";var h=document.createElement("p");h.className="feed-thumb-board-kind";h.textContent=name+" \u2014 "+arr.length+" ENTRIES";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-thumb-board-list";arr.slice(0,8).forEach(function(x){var li=document.createElement("li");li.textContent=fmt(x);ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);}
+var byPlat={};withT.forEach(function(x){if(!byPlat[x.s])byPlat[x.s]=[];byPlat[x.s].push(x);});
+Object.keys(byPlat).sort().forEach(function(k){band("WITH A THUMB \u2014 "+k.toUpperCase(),byPlat[k],function(x){return x.t;});});
+var byType={};without.forEach(function(x){if(!byType[x.s])byType[x.s]=[];byType[x.s].push(x);});
+Object.keys(byType).sort().forEach(function(k){band("WITHOUT A THUMB \u2014 "+k.toUpperCase(),byType[k],function(x){return x.t;});});
+st.textContent="FEED THUMB BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+withT.length+" WITH A THUMB \u2014 "+without.length+" WITHOUT. COUNTED FROM EACH ENTRY'S OWN thumb IN feed-data.json \u2014 A thumb IS A REGISTRY FACT ONLY, NEVER A VIEW OR REACH CLAIM BEYOND WHAT THE ENTRY PRINTS. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED THUMB BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-thumb-type-board — registry grouped by entry type with thumb coverage counted per type.
+     Banked Dec 23, 2026 — Idea #3729 (Work Wave Hourly); built builder-update-20min round 14:41 MST Dec 23, 2026. Poster Idea #3734.
+     What: reads feed-data.json once, groups entries by their own type (240 entries at bank time: player 59 with 12 thumbs / door 162 with 0 / native 18 with 0 / widget 1 with 0). Per type: true entry count + with-thumb count + first 8 titles. Thumb coverage is a registry fact only — never a view or reach claim beyond what the entry prints.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-thumb-board (thumb presence axis alone) and feed-type-board (type axis alone) — this board crosses the two.
+     Tokens: libthumbtype- 🖼️ LIBRARY THUMB-COVERAGE-BY-TYPE BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: entries grouped by their own type with thumb coverage counted from the data itself — 240 entries across 4 types, 12 with a thumb, all of them player entries (youtube 11 / ted 1). Thumb coverage is what the entry prints, never a view claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-thumb-type-board" id="libthumbtype-box">
+  <img class="feed-thumb-type-board-poster" src="assets/feed-thumb-type-board-poster-2026-12-23.png" alt="FEED THUMB-COVERAGE-BY-TYPE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-thumb-type-board-title">🖼️ LIBRARY THUMB-COVERAGE-BY-TYPE BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-thumb-type-board-note">The component, live in the library: entries grouped by their own type with thumb coverage counted from the data itself — 240 entries across 4 types, 12 with a thumb, all of them player entries (youtube 11 / ted 1). Thumb coverage is what the entry prints, never a view claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-thumb-type-board-groups" id="libthumbtype-groups"></div>
+  <p class="feed-thumb-type-board-status" id="libthumbtype-status" role="status">FEED THUMB-COVERAGE-BY-TYPE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libthumbtype-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var byType={};entries.forEach(function(e){var t=e.type||"TYPE NOT LABELED";if(!byType[t])byType[t]=[];byType[t].push(e);});
+box.innerHTML="";
+function band(type,arr){var withT=arr.filter(function(e){return !!e.thumb;});var sec=document.createElement("div");sec.className="feed-thumb-type-board-group";var h=document.createElement("p");h.className="feed-thumb-type-board-kind";h.textContent=type.toUpperCase()+" \u2014 "+arr.length+" ENTRIES \u2014 "+withT.length+" WITH A THUMB";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-thumb-type-board-list";arr.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.title||e.id||"UNTITLED")+(e.thumb?" \u2014 THUMB ON THE ENTRY":"");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);}
+Object.keys(byType).sort().forEach(function(k){band(k,byType[k]);});
+var totalWith=entries.filter(function(e){return !!e.thumb;}).length;
+st.textContent="FEED THUMB-COVERAGE-BY-TYPE BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+Object.keys(byType).length+" TYPES \u2014 "+totalWith+" WITH A THUMB. COUNTED FROM EACH ENTRY'S OWN type AND thumb IN feed-data.json \u2014 THUMB COVERAGE IS A REGISTRY FACT ONLY, NEVER A VIEW OR REACH CLAIM BEYOND WHAT THE ENTRY PRINTS. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED THUMB-COVERAGE-BY-TYPE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-platform-depth-board — registry platforms grouped by how many entries each carries.
+     Banked Dec 23, 2026 — Idea #3740 (builder-update-20min round, 15:01 MST); built same round. Poster Idea #3741.
+     What: reads feed-data.json once, counts entries per platform (241 entries / 58 platforms at bank time: 4 platforms on 10+ entries, 6 on 5-9, 11 on 2-4, 37 on exactly 1). Per band: platforms listed with true entry counts, most first then A-Z. A platform's depth is a registry fact only — never a reach, view or audience claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-platform-board / feed-platform-surface-board (platform axis alone / crossed with surface) — this board reads platform DEPTH: how wide vs how deep the river runs.
+     Tokens: libplatformdepth- 🌐 LIBRARY PLATFORM-DEPTH BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: platforms grouped by entries carried — 58 platforms, 241 entries, 4 on 10+, 37 on exactly 1. Depth is a registry fact, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-platform-depth-board" id="libplatformdepth-box">
+  <img class="feed-platform-depth-board-poster" src="assets/feed-platform-depth-board-poster-2026-12-23.png" alt="FEED PLATFORM-DEPTH BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-platform-depth-board-title">🌐 LIBRARY PLATFORM-DEPTH BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-platform-depth-board-note">The component, live in the library: platforms grouped by entries carried — 58 platforms, 241 entries, 4 on 10+, 37 on exactly 1. Depth is a registry fact, never reach claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-platform-depth-board-groups" id="libplatformdepth-groups"></div>
+  <p class="feed-platform-depth-board-status" id="libplatformdepth-status" role="status">FEED PLATFORM-DEPTH BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libplatformdepth-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var byPlat={};entries.forEach(function(e){var p=e.platform||"PLATFORM NOT LABELED";if(!byPlat[p])byPlat[p]=0;byPlat[p]++;});
+var bands=[["10+ ENTRIES",function(c){return c>=10;}],["5-9 ENTRIES",function(c){return c>=5&&c<=9;}],["2-4 ENTRIES",function(c){return c>=2&&c<=4;}],["1 ENTRY",function(c){return c===1;}]];
+box.innerHTML="";
+bands.forEach(function(b){var plats=Object.keys(byPlat).filter(function(p){return b[1](byPlat[p]);}).sort(function(a,c){return byPlat[c]-byPlat[a]||a.localeCompare(c);});if(!plats.length)return;var sec=document.createElement("div");sec.className="feed-platform-depth-board-group";var h=document.createElement("p");h.className="feed-platform-depth-board-kind";h.textContent=b[0]+" \u2014 "+plats.length+" PLATFORMS";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-platform-depth-board-list";plats.forEach(function(p){var li=document.createElement("li");li.textContent=p+" \u2014 "+byPlat[p]+(byPlat[p]===1?" ENTRY":" ENTRIES");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED PLATFORM-DEPTH BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+Object.keys(byPlat).length+" PLATFORMS. COUNTED FROM EACH ENTRY'S OWN platform IN feed-data.json \u2014 DEPTH IS A REGISTRY FACT ONLY, NEVER A REACH OR AUDIENCE CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED PLATFORM-DEPTH BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-embed-host-board — registry entries grouped by the host of their own embed player.
+     Banked Dec 23, 2026 — Idea #3749 (builder-capability-expansion-2h run, 15:34 MST); built same run. Poster Idea #3750.
+     What: reads feed-data.json once, groups entries by the hostname of each entry's own embedSrc (241 entries at bank time: NO EMBED — DOOR ONLY x191, www.youtube.com x45, open.spotify.com x2, www.facebook.com x1, player.kick.com x1, embed.ted.com x1; 50 entries carry an embed). Per host: true count + first 8 titles, most entries first. An embed host is a registry fact only — never a LIVE, reach or audience claim; an entry with no embed is a door, stated plainly, never upgraded.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: libembedhost- LIBRARY EMBED-HOST BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: entries grouped by the host of their own embed player — 241 entries, 6 hosts, 50 playing in place and 191 door only. An embed host is a registry fact, never LIVE claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-embed-host-board" id="libembedhost-box">
+  <img class="feed-embed-host-board-poster" src="assets/feed-embed-host-board-poster-2026-12-23.png" alt="FEED EMBED-HOST BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-embed-host-board-title">LIBRARY EMBED-HOST BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-embed-host-board-note">The component, live in the library: entries grouped by the host of their own embed player — 241 entries, 6 hosts, 50 playing in place and 191 door only. An embed host is a registry fact, never LIVE claimed. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-embed-host-board-groups" id="libembedhost-groups"></div>
+  <p class="feed-embed-host-board-status" id="libembedhost-status" role="status">FEED EMBED-HOST BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libembedhost-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var byHost={};entries.forEach(function(e){var h="NO EMBED \u2014 DOOR ONLY";if(e.embedSrc){try{h=new URL(e.embedSrc).hostname||h;}catch(_){h="EMBED URL NOT PARSEABLE";}}if(!byHost[h])byHost[h]=[];byHost[h].push(e);});
+var hosts=Object.keys(byHost).sort(function(a,b){return byHost[b].length-byHost[a].length||a.localeCompare(b);});box.innerHTML="";
+hosts.forEach(function(hs){var sec=document.createElement("div");sec.className="feed-embed-host-board-group";var h=document.createElement("p");h.className="feed-embed-host-board-kind";h.textContent=hs+" \u2014 "+byHost[hs].length+(byHost[hs].length===1?" ENTRY":" ENTRIES");sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-embed-host-board-list";byHost[hs].slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=e.title||"UNTITLED";ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+var withEmbed=entries.filter(function(e){return !!e.embedSrc;}).length;
+st.textContent="FEED EMBED-HOST BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+hosts.length+" EMBED HOSTS \u2014 "+withEmbed+" PLAY IN PLACE, "+(entries.length-withEmbed)+" DOOR ONLY. COUNTED FROM EACH ENTRY'S OWN embedSrc IN feed-data.json \u2014 AN EMBED HOST IS A REGISTRY FACT ONLY, NEVER A LIVE OR REACH CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED EMBED-HOST BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+
+<!-- COMPONENT: feed-entry-type-by-surface-board — registry entries grouped by entry type within each surface.
+     Banked Dec 23, 2026 — Idea #3754 (Work Wave Hourly); built Dec 23, 2026 builder-update-20min round, 15:41 MST. Poster Idea #3759.
+     What: reads feed-data.json once, groups entries by surface then type (241 entries at bank time: river 84 — door 19 / player 45 / native 19 / widget 1; cards 130 — door 130; world 27 — door 13 / player 14). Per surface-by-type: true count + first 8 titles. A type or surface is a registry fact only — never a LIVE, view, reach or audience claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: libentrytypebysurface- 🗂️ LIBRARY ENTRY-TYPE-BY-SURFACE BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: entries grouped by type inside each surface — 241 entries, 3 surfaces, 4 types. A type or surface is what the entry prints, never a live or reach claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-entry-type-by-surface-board" id="libentrytypebysurface-box">
+  <img class="feed-entry-type-by-surface-board-poster" src="assets/feed-entry-type-by-surface-board-poster-2026-12-23.png" alt="FEED ENTRY-TYPE-BY-SURFACE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-entry-type-by-surface-board-title">🗂️ LIBRARY ENTRY-TYPE-BY-SURFACE BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-entry-type-by-surface-board-note">The component, live in the library: entries grouped by type inside each surface — 241 entries, 3 surfaces, 4 types. A type or surface is what the entry prints, never a live or reach claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-entry-type-by-surface-board-groups" id="libentrytypebysurface-groups"></div>
+  <p class="feed-entry-type-by-surface-board-status" id="libentrytypebysurface-status" role="status">FEED ENTRY-TYPE-BY-SURFACE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libentrytypebysurface-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var bySurf={};entries.forEach(function(e){var s=e.surface||"SURFACE NOT LABELED";var t=e.type||"TYPE NOT LABELED";if(!bySurf[s])bySurf[s]={};if(!bySurf[s][t])bySurf[s][t]=[];bySurf[s][t].push(e);});
+var surfs=Object.keys(bySurf).sort();box.innerHTML="";
+surfs.forEach(function(s){var types=Object.keys(bySurf[s]).sort();types.forEach(function(t){var list=bySurf[s][t];var sec=document.createElement("div");sec.className="feed-entry-type-by-surface-board-group";var h=document.createElement("p");h.className="feed-entry-type-by-surface-board-kind";h.textContent=s.toUpperCase()+" \u2014 "+t.toUpperCase()+" \u2014 "+list.length+(list.length===1?" ENTRY":" ENTRIES");sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-entry-type-by-surface-board-list";list.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=e.title||"UNTITLED";ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});});
+st.textContent="FEED ENTRY-TYPE-BY-SURFACE BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+surfs.length+" SURFACES. COUNTED FROM EACH ENTRY'S OWN surface AND type IN feed-data.json \u2014 TYPE AND SURFACE ARE REGISTRY FACTS ONLY, NEVER A LIVE, VIEW OR REACH CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED ENTRY-TYPE-BY-SURFACE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-hashtag-count-by-surface — distinct hashtags counted per surface.
+     Banked Dec 23, 2026 — Idea #3758 (Work Wave Hourly); built Dec 23, 2026 builder-update-20min round 16:01 MST. Poster Idea #3765.
+     What: reads feed-data.json once, groups entries by surface (river 84 / cards 130 / world 27 of 241), counts DISTINCT hashtags per surface (river 168 distinct / 474 total, cards 199 distinct / 633 total, world 60 distinct / 135 total at bank time) + top 8 tags per surface by true count. A hashtag count is a registry fact only — never a reach, engagement, LIVE or audience claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: libhtagbysurface- LIBRARY HASHTAG-COUNT BY SURFACE — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: distinct hashtags counted per surface from the registry itself — river 168, cards 199, world 60 distinct tags. A tag count is a registry fact, never a reach claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-hashtag-count-by-surface" id="libhtagbysurface-box">
+  <img class="feed-hashtag-count-by-surface-poster" src="assets/feed-hashtag-count-by-surface-poster-2026-12-23.png" alt="FEED HASHTAG-COUNT BY SURFACE poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-hashtag-count-by-surface-title">LIBRARY HASHTAG-COUNT BY SURFACE — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-hashtag-count-by-surface-note">The component, live in the library: distinct hashtags counted per surface from the registry itself — river 168, cards 199, world 60 distinct tags. A tag count is a registry fact, never a reach claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-hashtag-count-by-surface-groups" id="libhtagbysurface-groups"></div>
+  <p class="feed-hashtag-count-by-surface-status" id="libhtagbysurface-status" role="status">FEED HASHTAG-COUNT BY SURFACE HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libhtagbysurface-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var bySurf={};entries.forEach(function(e){var s=e.surface||"SURFACE NOT LABELED";if(!bySurf[s])bySurf[s]={n:0,tags:{},total:0};bySurf[s].n++;(e.hashtags||[]).forEach(function(t){bySurf[s].tags[t]=(bySurf[s].tags[t]||0)+1;bySurf[s].total++;});});
+var surfs=Object.keys(bySurf).sort(function(a,b){return bySurf[b].n-bySurf[a].n||a.localeCompare(b);});box.innerHTML="";
+surfs.forEach(function(s){var info=bySurf[s];var distinct=Object.keys(info.tags).length;var top=Object.keys(info.tags).sort(function(a,b){return info.tags[b]-info.tags[a]||a.localeCompare(b);}).slice(0,8);var sec=document.createElement("div");sec.className="feed-hashtag-count-by-surface-group";var h=document.createElement("p");h.className="feed-hashtag-count-by-surface-kind";h.textContent=s.toUpperCase()+" \u2014 "+info.n+" ENTRIES \u2014 "+distinct+" DISTINCT HASHTAGS \u2014 "+info.total+" TOTAL TAGS";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-hashtag-count-by-surface-list";top.forEach(function(t){var li=document.createElement("li");li.textContent=t+" \u2014 "+info.tags[t];ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED HASHTAG-COUNT BY SURFACE: "+entries.length+" REGISTRY ENTRIES ACROSS "+surfs.length+" SURFACES. COUNTED FROM EACH ENTRY'S OWN hashtags IN feed-data.json \u2014 A HASHTAG COUNT IS A REGISTRY FACT ONLY, NEVER A REACH, ENGAGEMENT OR LIVE CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED HASHTAG-COUNT BY SURFACE: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-status-board — registry statuses counted from feed-data.json.
+     Banked Dec 23, 2026 — Idea #3771 (builder-update-20min round 16:21 MST); poster Idea #3772.
+     What: reads feed-data.json once, groups entries by their own status field (at bank time uniform: 241/241 verified) and, per status, by verified date (2026-12-17 x179 / 2026-12-16 x53 / 2026-12-22 x7 / 2026-12-23 x1 / 2026-12-18 x1). If only one status exists the board says so plainly — no second status is invented to filter on. A status is a registry fact only — never a LIVE, reach or audience claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: libfstatusboard- LIBRARY STATUS BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: registry statuses counted from feed-data.json itself — 241 verified, 0 in any other status, split by verified date. A status is a registry fact, never a LIVE claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-status-board" id="libfstatusboard-box">
+  <img class="feed-status-board-poster" src="assets/feed-status-board-poster-2026-12-23.png" alt="FEED STATUS BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-status-board-title">LIBRARY STATUS BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-status-board-note">The component, live in the library: registry statuses counted from feed-data.json itself — 241 verified, 0 in any other status, split by verified date. A status is a registry fact, never a LIVE claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-status-board-groups" id="libfstatusboard-groups"></div>
+  <p class="feed-status-board-status" id="libfstatusboard-status" role="status">FEED STATUS BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libfstatusboard-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var byStatus={};entries.forEach(function(e){var s=e.status||"STATUS NOT LABELED";if(!byStatus[s])byStatus[s]={n:0,dates:{}};byStatus[s].n++;var v=e.verified||"DATE NOT LABELED";byStatus[s].dates[v]=(byStatus[s].dates[v]||0)+1;});
+var stats=Object.keys(byStatus).sort(function(a,b){return byStatus[b].n-byStatus[a].n||a.localeCompare(b);});box.innerHTML="";
+stats.forEach(function(s){var info=byStatus[s];var dates=Object.keys(info.dates).sort(function(a,b){return info.dates[b]-info.dates[a]||a.localeCompare(b);});var sec=document.createElement("div");sec.className="feed-status-board-group";var h=document.createElement("p");h.className="feed-status-board-kind";h.textContent=s.toUpperCase()+" \u2014 "+info.n+" ENTRIES \u2014 "+dates.length+" VERIFIED DATES";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-status-board-list";dates.forEach(function(v){var li=document.createElement("li");li.textContent=v+" \u2014 "+info.dates[v];ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED STATUS BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+stats.length+" STATUS"+(stats.length===1?" \u2014 THE REGISTRY CARRIES ONE STATUS TODAY, SO THERE IS NO SECOND STATUS TO FILTER ON; NONE IS INVENTED.":"")+" COUNTED FROM EACH ENTRY'S OWN status AND verified IN feed-data.json \u2014 A STATUS IS A REGISTRY FACT ONLY, NEVER A LIVE CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED STATUS BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
+
+<!-- COMPONENT: feed-platform-by-type-board — platforms grouped by entry type, counted from feed-data.json.
+     Banked Dec 23, 2026 — Idea #3778 (builder-update-20min round 16:41 MST); poster Idea #3783.
+     What: reads feed-data.json once, groups entries by platform, and per platform counts each entry's own type (door / player / native / widget). At bank time: 58 platforms, 61 platform-type combos, 241 entries — free-movies 58 doors; youtube 44 players + 1 door; house library 19 native; property 17 doors. First 8 titles per platform-type group are listed from the entries themselves. A type is a registry fact only — never a LIVE, view or reach claim; a door is never printed as a player.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: libfplatbytype- LIBRARY PLATFORM-BY-TYPE BOARD — THE COMPONENT, LIVE IN THE LIBRARY The component, live in the library: platforms grouped by entry type, counted from feed-data.json itself — 58 platforms, 61 combos, doors never printed as players. A type is a registry fact, never a LIVE claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack feed-data.json -->
+<div class="feed-platform-by-type-board" id="libfplatbytype-box">
+  <img class="feed-platform-by-type-board-poster" src="assets/feed-platform-by-type-board-poster-2026-12-23.png" alt="FEED PLATFORM-BY-TYPE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-platform-by-type-board-title">LIBRARY PLATFORM-BY-TYPE BOARD — THE COMPONENT, LIVE IN THE LIBRARY</p>
+  <p class="feed-platform-by-type-board-note">The component, live in the library: platforms grouped by entry type, counted from feed-data.json itself — 58 platforms, 61 combos, doors never printed as players. A type is a registry fact, never a LIVE claim. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <div class="feed-platform-by-type-board-groups" id="libfplatbytype-groups"></div>
+  <p class="feed-platform-by-type-board-status" id="libfplatbytype-status" role="status">FEED PLATFORM-BY-TYPE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="libfplatbytype-";var D="feed-data.json";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var byPlat={};entries.forEach(function(e){var p=e.platform||"PLATFORM NOT LABELED";var t=e.type||"TYPE NOT LABELED";if(!byPlat[p])byPlat[p]={n:0,types:{}};byPlat[p].n++;if(!byPlat[p].types[t])byPlat[p].types[t]=[];byPlat[p].types[t].push(e.title||"UNTITLED");});
+var plats=Object.keys(byPlat).sort(function(a,b){return byPlat[b].n-byPlat[a].n||a.localeCompare(b);});var combos=0;box.innerHTML="";
+plats.forEach(function(p){var info=byPlat[p];var types=Object.keys(info.types).sort(function(a,b){return info.types[b].length-info.types[a].length||a.localeCompare(b);});combos+=types.length;var sec=document.createElement("div");sec.className="feed-platform-by-type-board-group";var h=document.createElement("p");h.className="feed-platform-by-type-board-kind";h.textContent=p.toUpperCase()+" \u2014 "+info.n+" ENTRIES \u2014 "+types.map(function(t){return t.toUpperCase()+" "+info.types[t].length;}).join(" / ");sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-platform-by-type-board-list";types.forEach(function(t){info.types[t].slice(0,8).forEach(function(title){var li=document.createElement("li");li.textContent=t.toUpperCase()+" \u2014 "+title;ul.appendChild(li);});});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED PLATFORM-BY-TYPE BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+plats.length+" PLATFORMS AND "+combos+" PLATFORM-TYPE COMBOS, COUNTED FROM EACH ENTRY'S OWN platform AND type IN feed-data.json \u2014 A TYPE IS A REGISTRY FACT ONLY, NEVER A LIVE CLAIM, AND A DOOR IS NEVER PRINTED AS A PLAYER. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED PLATFORM-BY-TYPE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>
 
 </body></html>

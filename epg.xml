@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tv SYSTEM "xmltv.dtd">
+<tv generator-info-name="LOW SQUAD BROADCAST EPG" generator-info-url="https://low-squad-website.com/epg.xml">
+<channel id="lowsquad.broadcast">
+<display-name>LOW SQUAD BROADCAST</display-name>
+<display-name>CH 1</display-name>
+<url>https://low-squad-website.com/tv.html</url>
+</channel>
+<channel id="lowsquad.radio">
+<display-name>LOW SQUAD RADIO</display-name>
+<display-name>CH 2</display-name>
+<url>https://low-squad-website.com/radio.html</url>
+</channel>
+<programme start="20261223070000 +0000" stop="20261223130000 +0000" channel="lowsquad.broadcast">
+<title lang="en">NIGHT OWL REPLAY — LOW SQUAD Videos &amp; Reactions</title>
+<desc lang="en">The house rotation: LOW SQUAD videos, reactions and house films on the 24/7 broadcast.</desc>
+</programme>
+<programme start="20261223130000 +0000" stop="20261223170000 +0000" channel="lowsquad.broadcast">
+<title lang="en">MORNING MOVES — LOW SQUAD Videos &amp; Reactions</title>
+<desc lang="en">The house rotation: LOW SQUAD videos, reactions and house films on the 24/7 broadcast.</desc>
+</programme>
+<programme start="20261223170000 +0000" stop="20261223210000 +0000" channel="lowsquad.broadcast">
+<title lang="en">THE TWO SAGAS — Guardian Realm &amp; Rise of Low-Key</title>
+<desc lang="en">Cinema blocks from the house series: Guardian Realm and Rise of Low-Key.</desc>
+</programme>
+<programme start="20261223210000 +0000" stop="20261224010000 +0000" channel="lowsquad.broadcast">
+<title lang="en">CEO LOW-KEY — Music, Studio Sessions &amp; Reactions</title>
+<desc lang="en">CEO LOW-KEY music, studio sessions and reactions from the house library.</desc>
+</programme>
+<programme start="20261224010000 +0000" stop="20261224030000 +0000" channel="lowsquad.broadcast">
+<title lang="en">STREET FILES &amp; PEER SUPPORT — LOW SQUAD</title>
+<desc lang="en">Street Files and free peer support programming from Elevation Pill Recovery and LOW SQUAD.</desc>
+</programme>
+<programme start="20261224030000 +0000" stop="20261224060000 +0000" channel="lowsquad.broadcast">
+<title lang="en">NIGHT OWL SESSIONS — Live Nightly, 9 PM CT</title>
+<desc lang="en">Night Owl Sessions: LOW SQUAD live nightly at 9 PM Central. When the squad is live, the live takes the channel.</desc>
+</programme>
+<programme start="20261224060000 +0000" stop="20261224070000 +0000" channel="lowsquad.broadcast">
+<title lang="en">LOW SQUAD BROADCAST — The Rotation</title>
+<desc lang="en">The house rotation: LOW SQUAD videos, reactions and house films on the 24/7 broadcast.</desc>
+</programme>
+<programme start="20261223070000 +0000" stop="20261223130000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+<programme start="20261223130000 +0000" stop="20261223190000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+<programme start="20261223190000 +0000" stop="20261224010000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+<programme start="20261224010000 +0000" stop="20261224070000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+<programme start="20261224070000 +0000" stop="20261224130000 +0000" channel="lowsquad.broadcast">
+<title lang="en">NIGHT OWL REPLAY — LOW SQUAD Videos &amp; Reactions</title>
+<desc lang="en">The house rotation: LOW SQUAD videos, reactions and house films on the 24/7 broadcast.</desc>
+</programme>
+<programme start="20261224130000 +0000" stop="20261224170000 +0000" channel="lowsquad.broadcast">
+<title lang="en">MORNING MOVES — LOW SQUAD Videos &amp; Reactions</title>
+<desc lang="en">The house rotation: LOW SQUAD videos, reactions and house films on the 24/7 broadcast.</desc>
+</programme>
+<programme start="20261224170000 +0000" stop="20261224210000 +0000" channel="lowsquad.broadcast">
+<title lang="en">THE TWO SAGAS — Guardian Realm &amp; Rise of Low-Key</title>
+<desc lang="en">Cinema blocks from the house series: Guardian Realm and Rise of Low-Key.</desc>
+</programme>
+<programme start="20261224210000 +0000" stop="20261225010000 +0000" channel="lowsquad.broadcast">
+<title lang="en">CEO LOW-KEY — Music, Studio Sessions &amp; Reactions</title>
+<desc lang="en">CEO LOW-KEY music, studio sessions and reactions from the house library.</desc>
+</programme>
+<programme start="20261225010000 +0000" stop="20261225030000 +0000" channel="lowsquad.broadcast">
+<title lang="en">STREET FILES &amp; PEER SUPPORT — LOW SQUAD</title>
+<desc lang="en">Street Files and free peer support programming from Elevation Pill Recovery and LOW SQUAD.</desc>
+</programme>
+<programme start="20261225030000 +0000" stop="20261225060000 +0000" channel="lowsquad.broadcast">
+<title lang="en">NIGHT OWL SESSIONS — Live Nightly, 9 PM CT</title>
+<desc lang="en">Night Owl Sessions: LOW SQUAD live nightly at 9 PM Central. When the squad is live, the live takes the channel.</desc>
+</programme>
+<programme start="20261225060000 +0000" stop="20261225070000 +0000" channel="lowsquad.broadcast">
+<title lang="en">LOW SQUAD BROADCAST — The Rotation</title>
+<desc lang="en">The house rotation: LOW SQUAD videos, reactions and house films on the 24/7 broadcast.</desc>
+</programme>
+<programme start="20261224070000 +0000" stop="20261224130000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+<programme start="20261224130000 +0000" stop="20261224190000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+<programme start="20261224190000 +0000" stop="20261225010000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+<programme start="20261225010000 +0000" stop="20261225070000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+<programme start="20261225070000 +0000" stop="20261225130000 +0000" channel="lowsquad.broadcast">
+<title lang="en">NIGHT OWL REPLAY — LOW SQUAD Videos &amp; Reactions</title>
+<desc lang="en">The house rotation: LOW SQUAD videos, reactions and house films on the 24/7 broadcast.</desc>
+</programme>
+<programme start="20261225130000 +0000" stop="20261225170000 +0000" channel="lowsquad.broadcast">
+<title lang="en">MORNING MOVES — LOW SQUAD Videos &amp; Reactions</title>
+<desc lang="en">The house rotation: LOW SQUAD videos, reactions and house films on the 24/7 broadcast.</desc>
+</programme>
+<programme start="20261225170000 +0000" stop="20261225210000 +0000" channel="lowsquad.broadcast">
+<title lang="en">THE TWO SAGAS — Guardian Realm &amp; Rise of Low-Key</title>
+<desc lang="en">Cinema blocks from the house series: Guardian Realm and Rise of Low-Key.</desc>
+</programme>
+<programme start="20261225210000 +0000" stop="20261226010000 +0000" channel="lowsquad.broadcast">
+<title lang="en">CEO LOW-KEY — Music, Studio Sessions &amp; Reactions</title>
+<desc lang="en">CEO LOW-KEY music, studio sessions and reactions from the house library.</desc>
+</programme>
+<programme start="20261226010000 +0000" stop="20261226030000 +0000" channel="lowsquad.broadcast">
+<title lang="en">STREET FILES &amp; PEER SUPPORT — LOW SQUAD</title>
+<desc lang="en">Street Files and free peer support programming from Elevation Pill Recovery and LOW SQUAD.</desc>
+</programme>
+<programme start="20261226030000 +0000" stop="20261226060000 +0000" channel="lowsquad.broadcast">
+<title lang="en">NIGHT OWL SESSIONS — Live Nightly, 9 PM CT</title>
+<desc lang="en">Night Owl Sessions: LOW SQUAD live nightly at 9 PM Central. When the squad is live, the live takes the channel.</desc>
+</programme>
+<programme start="20261226060000 +0000" stop="20261226070000 +0000" channel="lowsquad.broadcast">
+<title lang="en">LOW SQUAD BROADCAST — The Rotation</title>
+<desc lang="en">The house rotation: LOW SQUAD videos, reactions and house films on the 24/7 broadcast.</desc>
+</programme>
+<programme start="20261225070000 +0000" stop="20261225130000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+<programme start="20261225130000 +0000" stop="20261225190000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+<programme start="20261225190000 +0000" stop="20261226010000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+<programme start="20261226010000 +0000" stop="20261226070000 +0000" channel="lowsquad.radio">
+<title lang="en">LOW SQUAD RADIO — On Air 24/7</title>
+<desc lang="en">LOW SQUAD Radio: house music and voices, broadcasting around the clock.</desc>
+</programme>
+</tv>
