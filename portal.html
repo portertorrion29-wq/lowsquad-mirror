@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LOW SQUAD — 🌀 THE PORTAL</title><meta name="description" content="THE PORTAL — every door, one way in. The master portal of LOW SQUAD: the live stage, the house search, the full door wall, the free-forever doors, the Boost, the embeds, the voice door and the radio — one page that is the way into everything."><meta property="og:type" content="website"><meta property="og:site_name" content="LOW SQUAD"><meta property="og:title" content="🌀 THE PORTAL — EVERY DOOR, ONE WAY IN"><meta property="og:description" content="One page that is the way into the whole house: live stage, house search, every door on one wall, free-forever doors, the Boost, the voice door, the radio and the Linktree."><meta property="og:url" content="https://www.low-squad-website.com/portal"><meta property="og:image" content="https://www.low-squad-website.com/topdog-og.jpg"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="🌀 THE PORTAL — EVERY DOOR, ONE WAY IN"><meta name="twitter:description" content="The master portal of LOW SQUAD — one page, every door, one way in. Watch, react, go live. Together."><meta name="twitter:image" content="https://www.low-squad-website.com/topdog-og.jpg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="components/club-lights/club-lights.css"><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5049020913329187" crossorigin="anonymous"></script><!-- MONETAG-SW-REG (Dec 20 2026): Monetag push service worker, zoneId 12529937, unparked by Torrion's word --><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script><style>
+/* ===== PORTAL SEARCH (Dec 20, 2026) — the entry search, house scope: same
+   search-index.json, same scoring as FIND and the front-door bar. If the index
+   fails to load, FIND and the world-search door answer — never a dead bar. ===== */
+.entry-search{border-width:3px}
+.es-form{display:flex;gap:8px;flex-wrap:wrap}
+.es-form input{flex:1;min-width:200px;background:#0a0a0a;border:2px solid #9AFF2B;color:#fff;border-radius:999px;padding:14px 22px;font-size:1.1rem;box-sizing:border-box;font-family:inherit}
+.es-form button{background:#9AFF2B;color:#000;border:0;border-radius:999px;padding:14px 28px;font-weight:900;font-size:1.05rem;cursor:pointer;font-family:inherit}
+.es-results{margin-top:14px}
+.es-results:empty{margin-top:0}
+.es-hit{background:#0d0d0d;border:1px solid #2a2a2a;border-radius:12px;padding:12px 14px;margin:8px 0}
+.es-hit a{color:#9AFF2B;font-size:1.08rem;text-decoration:none}
+.es-hit p{margin:6px 0 0;color:#ccc;font-size:.92rem}
+.es-fallback{border:1px dashed #9AFF2B;border-radius:12px;padding:14px;margin:10px 0;color:#fff;background:#0d0d0d}
+.es-note{color:#ccc;font-size:.9rem;margin:12px 0 0}
+.entry-doors{border-width:3px}
+.ed-group{margin:14px 0 6px;color:#9AFF2B;font-weight:900;letter-spacing:.06em}
+.ed-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ed-grid a{background:#0d0d0d;border:1px solid #9AFF2B;color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:700;font-size:.95rem}
+.ed-grid a:hover{background:#9AFF2B;color:#000}
+.ed-grid a.hot{background:#9AFF2B;color:#000}
+.portal-stage iframe,.portal-stage video{width:100%;max-width:860px;aspect-ratio:16/9;height:auto;border:2px solid #9AFF2B;border-radius:12px;background:#000;display:block}
+.portal-stage{position:relative}
+/* STAGE VIEW SWITCH (Dec 20 2026 — Torrion's order): DESKTOP wide whole-screen 16:9 up to 92vh, MOBILE phone full-screen (portrait fills the phone; landscape turns full-bleed wide), VERTICAL 9:16. Auto by screen size at load; buttons force the view, choice sticks in ?view=. Sizing only — the gate-mirror script is untouched. */
+body{overflow-x:hidden;overflow-x:clip}
+.stage-switch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}
+.stage-switch .ss-label{color:#9AFF2B;font-weight:bold;font-size:12px;letter-spacing:1px}
+.stage-switch button{background:#111;color:#fff;border:2px solid #9AFF2B;border-radius:20px;padding:6px 14px;font-weight:bold;font-size:13px;cursor:pointer;font-family:inherit}
+.stage-switch button.on{background:#9AFF2B;color:#000}
+.vjs7-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:96px;height:54px;border-radius:10px;background:rgba(0,0,0,.7);border:2px solid #9AFF2B;color:#9AFF2B;font-size:26px;line-height:1;cursor:pointer;z-index:5;padding:0}
+.vjs7-play:hover{background:rgba(0,0,0,.88)}
+#portal-stage-card.view-desktop .portal-stage video,#portal-stage-card.view-desktop .portal-stage iframe{width:min(100vw,163.6vh);width:min(100vw,163.6dvh);max-width:none;height:auto;max-height:92vh;max-height:92dvh;margin-left:50%;transform:translateX(-50%);position:relative}
+#portal-stage-card.view-mobile .portal-stage video,#portal-stage-card.view-mobile .portal-stage iframe{width:100%;max-width:none;height:100vh;height:100dvh;max-height:100dvh;aspect-ratio:auto;margin-left:0;transform:none}
+#portal-stage-card.view-mobile .portal-stage video{object-fit:cover}
+@media (orientation:landscape){
+#portal-stage-card.view-mobile .portal-stage video,#portal-stage-card.view-mobile .portal-stage iframe{width:100vw;margin-left:50%;transform:translateX(-50%);position:relative}
+}
+#portal-stage-card.view-vertical .portal-stage video,#portal-stage-card.view-vertical .portal-stage iframe{width:min(51.75vh,100%);width:min(51.75dvh,100%);max-width:100%;height:auto;max-height:92vh;max-height:92dvh;aspect-ratio:9/16;object-fit:cover;margin-left:50%;transform:translateX(-50%);position:relative}
+</style><style id="ai-bg-layer">body::before{content:"";position:fixed;inset:0;background:url("assets-backgrounds/bg-night-city.webp") center/cover no-repeat;opacity:.16;z-index:-1;pointer-events:none}</style><!-- MICROSOFT CLARITY — project LOW SQUAD (zx6bs6e7vm), installed Dec 22, 2026 -->
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zx6bs6e7vm");</script>
+<link rel="stylesheet" href="app-install.css"><script src="app-install.js" defer></script></head><body>
+<div class="golive-top"><a class="golive-btn" href="golive.html">🔴 GO LIVE</a><a class="watch-btn" href="watch.html">▶ WATCH</a><span class="golive-note">LOW SQUAD — one press, everywhere</span></div><style>.golive-top{position:sticky;top:0;z-index:999;background:#000;border-bottom:2px solid #9AFF2B;padding:6px 10px;display:flex;gap:10px;align-items:center}.golive-btn{background:#e01b1b;color:#fff;font-weight:bold;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:14px}.watch-btn{background:#9AFF2B;color:#000;font-weight:bold;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:14px}.golive-note{color:#fff;font-size:12px;opacity:.85}</style>
+<nav class="sitenav" aria-label="LOW SQUAD house navigation"><div class="nav-top"><div class="logo">LOW <span>SQUAD</span></div><form class="nav-search" action="find.html" method="get" role="search"><input type="search" name="q" placeholder="SEARCH THE HOUSE" aria-label="Search the house"><button type="submit">GO</button></form></div><div class="nav-tabs"><a href="index.html">HOME BASE</a><a href="feed.html">📱 FEED</a><a href="live.html">LIVE</a><a href="cinema.html">🎬 CINEMA</a><a href="music.html">MUSIC</a><a href="games.html">🎮 GAMES</a><a href="recovery.html">RECOVERY</a><a href="pay.html">💚 MONEY</a><a href="find.html">🔍 ALL PAGES</a><a href="diaj.html">👑 DIAJ HOUSE</a></div><div class="nav-groups"><details class="nav-group"><summary>WATCH / FEED</summary><div class="nav-links"><a href="index.html">HOME BASE</a><a href="feed.html">📱 THE FEED</a><a href="scroll.html">THE SCROLL</a><a href="world.html">🌍 WORLD FEED</a><a href="live.html">LIVE</a><a href="meet.html">🎥 MEET</a><a href="loom.html">🎞️ LOOM</a><a href="channels.html">CHANNELS</a><a href="lineup.html">📋 LINEUP</a><a href="tv.html">TV</a><a href="shorts.html">SHORTS</a><a href="the-two-sagas.html">📚 THE TWO SAGAS</a><a href="tonights-pick.html">📺 TONIGHT'S PICK</a><a href="watch-party.html">🎬 WATCH PARTY</a><a href="night-owl.html">NIGHT OWL</a><a href="schedule.html">🗓️ SCHEDULE</a><a href="save-the-night.html">📅 SAVE THE NIGHT</a><a href="triple-play.html">🎯 TRIPLE PLAY</a><a href="trending.html">📈 TRENDING</a><a href="news.html">🗞️ NEWS</a><a href="morning-brief.html">🌅 MORNING BRIEF</a><a href="intro.html">🎬 THE INTRO DOOR</a><a href="streamyard-vault.html">🗄️ THE VAULT</a><a href="drops.html">📦 DROPS</a><a href="continue.html">▶️ CONTINUE</a></div></details><details class="nav-group"><summary>CINEMA</summary><div class="nav-links"><a href="cinema.html">🎬 CINEMA</a><a href="street-stories.html">🎬 STREET STORIES</a><a href="animation-studio.html">ANIMATION STUDIO</a></div></details><details class="nav-group"><summary>MUSIC & STUDIO</summary><div class="nav-links"><a href="music.html">MUSIC</a><a href="radio.html">RADIO</a><a href="radio-kit.html">📻 RADIO KIT</a><a href="night-owl-radio.html">📻 NIGHT OWL RADIO</a><a href="flow-music.html">🎵 FLOW MUSIC</a><a href="spotify.html">🎧 THE SPOTIFY DOOR</a><a href="sound.html">🔊 THE SOUND DOOR</a><a href="voice-studio.html">VOICE STUDIO</a><a href="one-take.html">🎙️ ONE-TAKE ROOM</a><a href="studio.html">STUDIO</a><a href="studio-floor.html">STUDIO FLOOR</a><a href="cover-maker.html">🎨 COVER MAKER</a><a href="beat-bank.html">🥁 BEAT BANK 100</a><a href="label.html">🏷️ THE LABEL</a><a href="ai-studios.html">🤖 AI STUDIOS</a><a href="squad-mac.html">SQUAD MAC</a></div></details><details class="nav-group"><summary>GAMES</summary><div class="nav-links"><a href="games.html">🎮 ARCADE</a><a href="elevation-city.html">GAMES</a><a href="district-postcards.html">✉️ DISTRICT POSTCARDS</a><a href="guardian-realm.html">🛡️ GUARDIAN REALM</a></div></details><details class="nav-group"><summary>BOOKS & ACADEMY</summary><div class="nav-links"><a href="book.html">THE BOOK</a><a href="book-club.html">📚 BOOK CLUB</a><a href="coloring-books.html">🎨 THE COLORING BOOKS DOOR</a><a href="elevation-academy.html">🎓 ELEVATION ACADEMY</a><a href="academy.html">BOT HQ</a></div></details><details class="nav-group"><summary>RECOVERY & RESOURCES</summary><div class="nav-links"><a href="recovery.html">RECOVERY</a><a href="resources.html">🆘 RESOURCE WALL</a><a href="first-72.html">🆘 FIRST 72 HOURS</a><a href="elevation-pill.html">💊 ELEVATION PILL</a><a href="recovery-map.html">🗺️ RECOVERY MAP</a><a href="care-desk.html">💚 CARE DESK</a><a href="help.html">💚 HELP DESK</a><a href="daily-check-in.html">💚 DAILY CHECK-IN</a><a href="second-chance.html">🔓 SECOND CHANCE</a><a href="squad-house.html">SQUAD HOUSE</a><a href="brick-wall.html">🧱 BRICK BY BRICK</a><a href="grants.html">💚 GRANTS DOOR</a><a href="property-doors.html">🏠 PROPERTY DOORS</a><a href="umbrellas.html">☂️ THE UMBRELLAS</a><a href="elevation-wall.html">🧱 ELEVATION WALL</a><a href="road-to-200.html">🛣️ ROAD TO 200</a></div></details><details class="nav-group"><summary>MONEY & PARTNERS</summary><div class="nav-links"><a href="pay.html">💚 TAP PAY</a><a href="partners.html">🤝 PARTNER DOORS</a><a href="sponsor.html">📣 SPONSOR DOOR</a><a href="merch.html">👕 MERCH DOOR</a><a href="fit-check.html">📏 FIT CHECK</a><a href="patreon.html">💚 THE PATREON DOOR</a><a href="locals.html">💚 THE LOCALS DOOR</a><a href="crypto.html">🪙 FREE CRYPTO LANE</a><a href="linktree.html">🌳 THE LINKTREE DOOR</a><a href="qr.html">📷 QR DOORS</a><a href="embed.html">📥 PUT US ON YOUR SITE</a><a href="feed-embed.html">📥 FEED EMBED</a><a href="share-kit.html">📣 SHARE KIT</a><a href="press-kit.html">📰 PRESS KIT</a><a href="creator-program.html">CREATOR PROGRAM</a></div></details><details class="nav-group"><summary>COMMUNITY & PLATFORMS</summary><div class="nav-links"><a href="communities.html">👥 COMMUNITIES</a><a href="member-profiles.html">MEMBER PROFILES</a><a href="viewer-panel.html">VIEWER PANEL</a><a href="roll-call.html">📣 ROLL CALL</a><a href="respect.html">💚 ONE PACK RESPECT</a><a href="call-in.html">📞 CALL-IN DOOR</a><a href="guest.html">🚪 GUEST DOOR</a><a href="guest-desk.html">🎙️ GUEST DESK</a><a href="pack-kit.html">PACK KIT</a><a href="pack-pages.html">📄 PACK PAGES</a><a href="diaj.html">DIAJ</a><a href="nevada.html">🎰 NEVADA DOOR</a><a href="low-cities.html">🏙️ LOW CITIES</a><a href="dating.html">💚 DATING / LIVE SINGLES</a><a href="everywhere.html">EVERYWHERE</a><a href="pages.html">PAGES</a><a href="instagrams.html">INSTAGRAMS</a><a href="facebook.html">📘 THE FACEBOOK DOOR</a><a href="instagram.html">📸 THE INSTAGRAM DOOR</a><a href="youtube.html">▶️ THE YOUTUBE DOOR</a><a href="tiktok.html">🎵 THE TIKTOK DOOR</a><a href="x.html">𝕏 THE X DOOR</a><a href="threads.html">🧵 THE THREADS DOOR</a><a href="rumble.html">🎬 THE RUMBLE DOOR</a><a href="kick.html">🟢 THE KICK DOOR</a><a href="twitch.html">💜 THE TWITCH DOOR</a><a href="bigo.html">📱 THE BIGO DOOR</a></div></details><details class="nav-group"><summary>MORE — HOUSE SYSTEM</summary><div class="nav-links"><a href="start-here.html">START HERE</a><a href="welcome.html">👋 WELCOME RAIL</a><a href="start.html">🏠 START PAGE</a><a href="find.html">🔍 FIND</a><a href="search.html">🔍 SEARCH</a><a href="pinned.html">📌 PINNED SEARCHES</a><a href="browser.html">BROWSER</a><a href="world-search.html">🌐 WORLD SEARCH</a><a href="builder.html">BUILDER</a><a href="domain.html">DOMAIN</a><a href="weelevate.html">🌱 WEELEVATE</a><a href="chain-map.html">⛓️ CHAIN MAP</a><a href="ceo.html">👑 CEO</a><a href="top-dog.html">🐶 TOP DOG</a><a href="boss-quotes.html">💬 BOSS QUOTES</a><a href="origin.html">🌱 THE ORIGIN</a><a href="archive.html">🗄️ THE ARCHIVE</a><a href="green-room.html">🚪 GREEN ROOM</a><a href="morning-kickoff.html">🌅 MORNING KICKOFF</a><a href="wrap.html">🌙 NIGHTLY WRAP</a><a href="answers.html">💬 ANSWER CARDS</a><a href="hashtag.html">#️⃣ HASHTAG DOOR</a><a href="ypp-clock.html">⏱️ YPP CLOCK</a><a href="tags.html">🏷️ TAG DOORS</a><a href="cards.html">🃏 FREE CARDS</a><a href="card-of-the-week.html">⭐ CARD OF THE WEEK</a><a href="tools.html">🧰 TOOLS LAB</a><a href="components.html">🧩 COMPONENTS</a><a href="desk.html">🗄️ THE WORK DESK</a><a href="free-wire.html">🔌 FREE WIRE</a><a href="direct-wire.html">🔌 DIRECT WIRE</a><a href="checklist.html">✅ ONE LIVE CHECKLIST</a><a href="cards-global.html">🌍 GLOBAL CARDS</a><a href="feed-counts.html">🧾 FEED COUNTS</a><a href="components-receipts.html">🧾 RECEIPTS WALL</a><a href="accountability.html">⚖️ ON THE RECORD</a><a href="family-dedication.html">🕯️ FOR DAD &amp; DUWAYNE</a><a href="old-entertainment.html">📺 OLD ENTERTAINMENT</a><a href="free-template-lowsquad.html">🔗 THE MAIN CONNECTION</a></div></details><details class="nav-group"><summary>THE PACK</summary><div class="nav-links"><a href="pack.html">🐺 PACK RANKS</a><a href="invite.html">🤝 BRING A FRIEND</a><a href="alerts.html">🔔 LIVE ALERTS</a><a href="app.html">📱 GET THE APP</a></div></details></div></nav>
+<div class="wrap">
+<div class="club-lights" aria-hidden="true">
+  <span class="cl-glow"></span>
+  <i class="cl-beam cl-b1"></i>
+  <i class="cl-beam cl-w cl-b2"></i>
+  <i class="cl-beam cl-b3"></i>
+  <i class="cl-beam cl-c cl-b4"></i>
+  <i class="cl-beam cl-b5"></i>
+  <i class="cl-drop cl-d1"></i>
+  <i class="cl-drop cl-w cl-d2"></i>
+  <i class="cl-drop cl-d3"></i>
+  <i class="cl-drop cl-d4"></i>
+  <i class="cl-drop cl-w cl-d5"></i>
+  <i class="cl-drop cl-d6"></i>
+</div>
+<h1>🌀 THE <span>PORTAL</span></h1>
+<p class="tag">Every door, one way in. This is the master portal of the house — the live stage, the search, the whole door wall, the free-forever doors and the master keys, all standing on one page. However you got here, from here you can get everywhere. LOW SQUAD! Watch, react, go live — TOGETHER! WE BUILT DIFFERENT! One pack — nobody gets left behind!</p>
+<img src="topdog-og.jpg" alt="Top Dog — the LOW SQUAD mascot" style="width:180px;height:auto;border:2px solid #9AFF2B;border-radius:12px">
+<div class="card" id="portal-stage-card" style="border-width:3px"><h2>🎙️ THE STAGE — RIGHT NOW, READ FROM HOME</h2>
+<p><span class="stage-status" id="portal-status">CHECKING THE STAGE AT HOME…</span></p>
+<div class="stage-switch" role="group" aria-label="Stage view — desktop, mobile or vertical">
+<span class="ss-label">📐 STAGE VIEW:</span>
+<button type="button" data-view="desktop" aria-pressed="false">🖥 DESKTOP</button>
+<button type="button" data-view="mobile" aria-pressed="false">📱 MOBILE</button>
+<button type="button" data-view="vertical" aria-pressed="false">↕ VERTICAL 9:16</button>
+</div>
+<div class="portal-stage">
+<video id="portal-intro" poster="topdog-og.jpg" src="assets-intro-cards/card-wsa.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="LOW SQUAD intro — plays on the stage whenever LOW SQUAD is not live"></video>
+<iframe id="portal-player" title="LOW SQUAD live player" allowfullscreen hidden></iframe>
+<button class="vjs7-play" id="portal-bigplay" type="button" aria-label="Play the intro">▶</button>
+</div>
+<p id="portal-note">The Portal reads the stage at home — the intro holds here until a live is confirmed, and only then does the live take this stage over.</p>
+<p style="margin-top:10px"><button class="slate-sound-btn" type="button" data-slate-sound="portal-intro" style="background:#000;color:#9AFF2B;border:2px solid #9AFF2B;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer">🔊 TAP FOR SOUND — WHOLE SQUAD ACTIVE</button></p><script>(function(){var b=document.querySelector("[data-slate-sound]");if(!b)return;b.addEventListener("click",function(){var v=document.getElementById(b.getAttribute("data-slate-sound"));if(!v)return;v.muted=!v.muted;if(!v.muted){try{v.play();}catch(e){}}b.textContent=v.muted?"🔊 TAP FOR SOUND — WHOLE SQUAD ACTIVE":"🔇 SOUND ON — TAP TO MUTE";});})();</script>
+<p><a class="btn" href="live.html">🎙️ THE LIVE STAGE</a> <a class="btn" href="https://rumble.com/user/Dequanpee">WATCH ON RUMBLE — @Dequanpee</a></p>
+<p class="feed-stamp">LOW SQUAD · WE BUILT DIFFERENT</p></div>
+<script>
+// STAGE VIEW SWITCH (Dec 20 2026) — DESKTOP / MOBILE / VERTICAL 9:16 frame for the Portal stage.
+// Auto-detect by screen size is only the starting default; a tap forces the view and the
+// choice sticks in the ?view= URL param. Sizing only — the gate-mirror script is untouched.
+// Also wires the Video.js-7-style big play button over the intro (skin only, native controls stay).
+(function () {
+  var root = document.getElementById("portal-stage-card");
+  if (!root) return;
+  var btns = root.querySelectorAll(".stage-switch button");
+  var v = null;
+  try { v = new URLSearchParams(window.location.search).get("view"); } catch (e) {}
+  if (v !== "desktop" && v !== "mobile" && v !== "vertical") {
+    v = window.matchMedia("(max-width: 768px)").matches ? "mobile" : "desktop";
+  }
+  function set(nv) {
+    root.classList.remove("view-desktop", "view-mobile", "view-vertical");
+    root.classList.add("view-" + nv);
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-view") === nv;
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.set("view", nv);
+      window.history.replaceState(null, "", u.toString());
+    } catch (e) {}
+  }
+  for (var i = 0; i < btns.length; i++) {
+    (function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-view")); }); })(btns[i]);
+  }
+  set(v);
+  var vid = document.getElementById("portal-intro");
+  var bp = document.getElementById("portal-bigplay");
+  if (vid && bp) {
+    function sync() {
+      if (vid.hidden) { bp.style.display = "none"; return; }
+      bp.style.display = vid.paused ? "block" : "none";
+    }
+    bp.addEventListener("click", function () { try { vid.play(); } catch (e) {} });
+    vid.addEventListener("play", sync);
+    vid.addEventListener("playing", sync);
+    vid.addEventListener("pause", sync);
+    if (window.MutationObserver) { new MutationObserver(sync).observe(vid, { attributes: true, attributeFilter: ["hidden"] }); }
+    sync();
+  }
+})();
+</script>
+<section class="card entry-search" id="portal-search" aria-label="Search the house">
+<h2>🔍 SEARCH THE HOUSE — FROM THE PORTAL</h2>
+<p>One bar, the whole house: every page, door and drop on our own index — the same FIND engine that runs the front door. Type, and the house answers right here.</p>
+<form class="es-form" id="esForm" role="search">
+<input id="esQ" type="search" placeholder="Search the house…" aria-label="Search the house" autocomplete="off">
+<button type="submit">SEARCH</button>
+</form>
+<div class="es-results" id="esResults" aria-live="polite"></div>
+<p class="es-note">💚 One system, always a backup: the full index also stands on <a href="find.html">FIND</a>, and the <a href="world-search.html">WORLD SEARCH</a> door searches the whole web from inside the house.</p>
+</section>
+<section class="card entry-doors" id="portal-doors" aria-label="Every door on the portal wall">
+<h2>🚪 EVERY DOOR — THE WHOLE WALL ON ONE PAGE</h2>
+<p>Every major room and platform door in the house, standing on the Portal wall — pick one and you're in. The same doors stand on <a href="cards.html">ALL DOORS (CARDS)</a> and <a href="partner-doors.html">PARTNER DOORS</a> too: one system, backed up everywhere.</p>
+<p class="ed-group">🎬 MAIN ROOMS</p>
+<div class="ed-grid">
+<a class="hot" href="portal.html">🌀 THE PORTAL</a>
+<a class="hot" href="live.html">🎙️ LIVE STAGE</a>
+<a class="hot" href="feed.html">📱 THE FEED</a>
+<a href="watch.html">▶ WATCH</a>
+<a href="voice.html">🎙️ VOICE DOOR</a>
+<a href="embed.html">📡 PUT US ON YOUR SITE</a>
+<a href="boost.html">🚀 THE BOOST</a>
+<a href="cinema.html">🎬 CINEMA</a>
+<a href="tv-player.html">📺 LOW SQUAD TV</a>
+<a href="radio.html">📻 RADIO + PODCAST</a>
+<a href="music.html">🎵 MUSIC</a>
+<a href="games.html">🎮 GAMES</a>
+</div>
+<p class="ed-group">🏠 THE HOUSE</p>
+<div class="ed-grid">
+<a href="recovery.html">💚 RECOVERY</a>
+<a href="squad-house.html">🏠 SQUAD HOUSE</a>
+<a href="elevation-academy.html">🎓 ELEVATION ACADEMY</a>
+<a href="book.html">📖 THE BOOK</a>
+<a href="downloads.html">📥 DOWNLOADS</a>
+<a href="accountability.html">⚖️ ON THE RECORD</a>
+<a href="old-entertainment.html">📺 OLD ENTERTAINMENT</a>
+<a href="diaj.html">👑 DIAJ HOUSE</a>
+<a href="pay.html">💚 MONEY</a>
+<a href="merch.html">👕 MERCH</a>
+<a href="start-here.html">👋 START HERE</a>
+</div>
+<p class="ed-group">🌐 EVERY PLATFORM</p>
+<div class="ed-grid">
+<a href="rumble.html">RUMBLE</a>
+<a href="youtube.html">YOUTUBE</a>
+<a href="kick.html">KICK</a>
+<a href="twitch.html">TWITCH</a>
+<a href="tiktok.html">TIKTOK</a>
+<a href="instagram.html">INSTAGRAM</a>
+<a href="facebook.html">FACEBOOK</a>
+<a href="x.html">X</a>
+<a href="threads.html">THREADS</a>
+<a href="spotify.html">SPOTIFY</a>
+<a href="linktree.html">🌳 LINKTREE</a>
+</div>
+<p class="ed-group">🔗 THE FULL WALLS</p>
+<div class="ed-grid">
+<a class="hot" href="cards.html">🚪 ALL DOORS — CARDS</a>
+<a href="partner-doors.html">🤝 PARTNER DOORS</a>
+<a href="find.html">🔍 FIND — EVERY DOOR INDEXED</a>
+<a href="search.html">🔍 LOW SQUAD SEARCH</a>
+<a href="world-search.html">🌍 WORLD SEARCH</a>
+</div>
+
+</section>
+<div class="card"><h2>🚪 OUR FREE-FOREVER DOORS</h2><p>Five front doors the house claimed free and keeps — no rent, no renewal bill, ours. All five walk you straight into this same house — and a sixth door is already built and pointed home, waiting on its free slot:</p><p><b>weelevate.dpdns.org</b> — our first free-forever door: claimed free, ours to keep, walks you home.</p><p><b>lowsquad.dpdns.org</b> — the free door claimed Dec 19: serves the house direct.</p><p><b>lowsquad.kk5.uk</b> — free door claimed Dec 20 through the wwxx registry: serves the house direct.</p><p><b>lowsquadlive.kk5.uk</b> — free door claimed Dec 20 through the wwxx registry: serves the house direct.</p><p><b>lowsquad.xmx.lat</b> — free door claimed Dec 20 through the wwxx registry: serves the house direct.</p><p><b>lowsquadlive.dpdns.org</b> — our next free door: zone built and pointed home, registration lands the moment the next free slot opens.</p><p><a class="btn" href="https://weelevate.dpdns.org/">🚪 WEELEVATE — THE FIRST DOOR</a> <a class="btn" href="https://lowsquad.dpdns.org/">🚪 LOWSQUAD — THE HOUSE DIRECT</a> <a class="btn" href="https://lowsquad.kk5.uk/">🚪 LOWSQUAD.KK5.UK — THE HOUSE DIRECT</a> <a class="btn" href="https://lowsquadlive.kk5.uk/">🚪 LOWSQUADLIVE.KK5.UK — THE HOUSE DIRECT</a> <a class="btn" href="https://lowsquad.xmx.lat/">🚪 LOWSQUAD.XMX.LAT — THE HOUSE DIRECT</a> <a class="btn" href="https://lowsquadlive.dpdns.org/">🚪 LOWSQUADLIVE — THE NEXT DOOR</a></p></div>
+<div class="card" style="border-width:3px"><h2>🗝️ THE MASTER KEYS — THE DOORS THAT OPEN EVERYTHING ELSE</h2>
+<p>· <b>🚀 THE BOOST</b> — the house is a boost platform: real placement for creators, platforms, stations and resources, free. <a class="btn" href="boost.html">🚀 ENTER THE BOOST</a><br>
+· <b>📡 PUT US ON YOUR SITE</b> — the embed package: the live stage, the swipe feed, LOW SQUAD TV, the radio card and the voice door as copy-paste embeds for any site on earth, every one pointing home. <a class="btn" href="embed.html">📡 GET THE FREE EMBEDS</a><br>
+· <b>🎙️ THE VOICE DOOR</b> — say "Squad" and the house answers out loud: roll call, answers and doors opened by voice. <a class="btn" href="voice.html">🎙️ TALK TO SQUAD MUSE</a><br>
+· <b>📻 LOW SQUAD RADIO</b> — the home station: 184 of our own pieces in rotation, around the clock, and every feed plugs into it. <a class="btn" href="radio.html">📻 LOW SQUAD RADIO</a><br>
+· <b>🌳 LINKTREE</b> — every door off the site too, one link: <a class="btn" href="https://linktr.ee/lowsquad">🌳 LINKTR.EE/LOWSQUAD</a> <a class="btn" href="linktree.html">🌳 THE LINKTREE DOOR</a></p>
+<p class="feed-stamp">LOW SQUAD · WE BUILT DIFFERENT</p></div>
+<footer>LOW SQUAD · Elevation Pill Recovery · Porters &amp; Queens · RLPG · DIAJ House<br>"Felons live for those that can't live for theirself." — "We're going to do it regardless. They can watch us or help us or move."</footer>
+</div>
+<style>
+.cd-mesh{background:#000;border-top:3px solid #9AFF2B;border-bottom:3px solid #9AFF2B;padding:22px 16px 18px;margin-top:28px;text-align:center;font-family:inherit}
+.cd-mesh h2{color:#fff;font-size:1.25rem;letter-spacing:.04em;margin:0 0 6px}
+.cd-mesh h2 .cd-lime{color:#9AFF2B}
+.cd-mesh p{color:#cfcfcf;max-width:640px;margin:0 auto 14px;font-size:.95rem;line-height:1.5}
+.cd-core{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 14px}
+.cd-core a{background:#9AFF2B;color:#000;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:999px;letter-spacing:.03em}
+.cd-core a:hover{background:#fff}
+.cd-doors{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px;margin:0 auto}
+.cd-doors a{color:#9AFF2B;border:1px solid #9AFF2B;text-decoration:none;padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:700;letter-spacing:.03em}
+.cd-doors a:hover{background:#9AFF2B;color:#000}
+.cd-mesh .cd-stamp{color:#9AFF2B;font-weight:800;letter-spacing:.14em;margin:16px 0 0;font-size:.85rem}
+</style>
+<section class="cd-mesh" id="connected-doors" aria-label="Every door, connected">
+<h2>🔗 EVERY DOOR, <span class="cd-lime">CONNECTED</span> — ONE HOUSE</h2>
+<p>Every platform door in the house, wired to every other door through these pages — and every road runs home to the stage. Pick any door. You never leave the house.</p>
+<div class="cd-core">
+<a href="live.html">🎙️ THE LIVE STAGE</a>
+<a href="feed.html">📱 THE FEED</a>
+<a href="cards.html">🚪 ALL DOORS</a>
+<a href="studio.html">🎛️ THE STUDIO</a>
+</div>
+<div class="cd-doors">
+<a href="rumble.html">RUMBLE</a>
+<a href="youtube.html">YOUTUBE</a>
+<a href="twitch.html">TWITCH</a>
+<a href="kick.html">KICK</a>
+<a href="instagram.html">INSTAGRAM</a>
+<a href="facebook.html">FACEBOOK</a>
+<a href="tiktok.html">TIKTOK</a>
+<a href="spotify.html">SPOTIFY</a>
+<a href="myspace.html">MYSPACE</a>
+<a href="bigo.html">BIGO</a>
+<a href="locals.html">LOCALS</a>
+<a href="patreon.html">PATREON</a>
+<a href="x.html">X</a>
+<a href="threads.html">THREADS</a>
+<a href="steam.html">STEAM</a>
+<a href="mixcloud.html">MIXCLOUD</a>
+<a href="nimo.html">NIMO</a>
+<a href="younow.html">YOUNOW</a>
+<a href="17live.html">17LIVE</a>
+<a href="talkshoplive.html">TALKSHOP LIVE</a>
+<a href="loom.html">LOOM</a>
+<a href="radio.html">RADIO</a>
+</div>
+<p class="cd-stamp">LOW SQUAD · WE BUILT DIFFERENT</p>
+</section>
+<!-- /CONNECTED DOORS MESH -->
+<div data-ls-share data-title="🌀 THE PORTAL — EVERY DOOR, ONE WAY IN" data-url="https://www.low-squad-website.com/portal"></div>
+<script src="share-pack.js"></script>
+<script>
+/* ===== PORTAL SEARCH (Dec 20, 2026) — house scope, mirrors find.html's proven
+   FIND (same search-index.json, same scoring as the front-door bar). ===== */
+(function(){
+  var form=document.getElementById('esForm'), input=document.getElementById('esQ'),
+      out=document.getElementById('esResults');
+  if(!form||!input||!out) return;
+  var idx=null, idxFailed=false;
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function runHouse(q){
+    q=(q||'').trim().toLowerCase();
+    if(idxFailed){ houseFallback(q); return; }
+    if(!idx){ out.innerHTML='<p>Loading the house index… one second.</p>'; return; }
+    if(q.length<2){ out.innerHTML='<p><strong>'+idx.length+'</strong> pages in the house — start typing and the whole house answers.</p>'; return; }
+    var words=q.split(/\s+/), hits=[];
+    idx.forEach(function(p){
+      var hay=(p.t+' '+p.h+' '+p.x).toLowerCase(), score=0;
+      words.forEach(function(w){ if(p.t.toLowerCase().indexOf(w)>=0)score+=5; if(p.h.toLowerCase().indexOf(w)>=0)score+=3; if(hay.indexOf(w)>=0)score+=1; else score-=10; });
+      if(score>0)hits.push({p:p,s:score});
+    });
+    hits.sort(function(a,b){return b.s-a.s;});
+    if(!hits.length){ out.innerHTML='<p>No match in the house for &ldquo;'+esc(q)+'&rdquo; — open <a href="find.html">FIND — every door indexed</a> or ride the <a href="world-search.html">WORLD SEARCH</a> door.</p>'; return; }
+    out.innerHTML='<p><strong>'+hits.length+'</strong> found in the house:</p>'+hits.slice(0,12).map(function(h){
+      var p=h.p, sn=p.x||'', pos=sn.toLowerCase().indexOf(words[0]);
+      if(pos>60)sn='…'+sn.slice(pos-40,pos+160)+'…'; else sn=sn.slice(0,200)+'…';
+      return '<div class="es-hit"><a href="'+esc(p.u)+'"><strong>'+esc(p.t)+'</strong></a>'+(p.h?'<div style="color:#9AFF2B;font-size:.85rem">'+esc(p.h)+'</div>':'')+'<p>'+esc(sn)+'</p></div>';
+    }).join('');
+  }
+  function houseFallback(q){
+    out.innerHTML='<div class="es-fallback"><strong>🏠 The house index didn\'t load</strong> — one system, always a backup: FIND carries the full door list, and the world search rides inside the house too.<br><br>'+
+    '<a class="btn" href="find.html'+(q?'?q='+encodeURIComponent(q):'')+'">🔍 FIND — EVERY DOOR INDEXED</a> '+
+    '<a class="btn dark" href="world-search.html">🌍 WORLD SEARCH — ALL ENGINES</a></div>';
+  }
+  fetch('search-index.json').then(function(r){return r.json();}).then(function(d){
+    idx=d; runHouse(input.value);
+  }).catch(function(){ idxFailed=true; if(input.value) runHouse(input.value); });
+  input.addEventListener('input',function(){ runHouse(input.value); });
+  form.addEventListener('submit',function(ev){ ev.preventDefault(); runHouse(input.value); });
+})();
+/* ===== PORTAL STAGE (Dec 20, 2026) — mirrors the house gate on live.html, read
+   fresh from home every check, exactly like the live-stage embed. This page
+   NEVER prints LIVE on its own word: it plays the intro until the house's own
+   LOW_SQUAD_LIVE gate reads confirmed with a verified embed URL. ===== */
+(function(){
+  var status=document.getElementById('portal-status'), note=document.getElementById('portal-note'),
+      intro=document.getElementById('portal-intro'), player=document.getElementById('portal-player'),
+      current="";
+  function platformOf(url){
+    if(/rumble\.com/i.test(url)) return "RUMBLE";
+    if(/youtube\.com|youtu\.be/i.test(url)) return "YOUTUBE";
+    if(/kick\.com/i.test(url)) return "KICK";
+    if(/twitch\.tv/i.test(url)) return "TWITCH";
+    return "THE HOUSE STAGE";
+  }
+  function showIntro(){
+    if(current!=="intro"){ current="intro"; player.hidden=true; player.removeAttribute("src"); intro.hidden=false; try{intro.play();}catch(e){} }
+    status.textContent="NOT LIVE RIGHT NOW — THE INTRO IS PLAYING"; status.classList.remove("live");
+    note.textContent="That's the LOW SQUAD intro holding the stage — it loops here until a live is confirmed at home. When the squad goes live, this same stage takes the live over on its own. Night Owl Sessions — live nightly, 9 PM CT.";
+  }
+  function showLive(url){
+    if(current!==url){ current=url; player.src=url; intro.hidden=true; try{intro.pause();}catch(e){} player.hidden=false; }
+    status.textContent="LIVE NOW — CONFIRMED ON "+platformOf(url); status.classList.add("live");
+    note.textContent="LOW SQUAD is LIVE right now — the Portal is carrying the same stage that plays at home. Walk through to the live stage and watch with the pack.";
+  }
+  function check(){
+    fetch("live.html",{cache:"no-store"}).then(function(r){return r.text();}).then(function(html){
+      var m=html.match(/LOW_SQUAD_LIVE\s*=\s*\{\s*confirmed:\s*(true|false)\s*,\s*embedUrl:\s*"([^"]*)"\s*\}/);
+      if(m && m[1]==="true" && m[2]){ showLive(m[2]); } else { showIntro(); }
+    }).catch(function(){ showIntro(); });
+  }
+  check(); setInterval(check, 60000);
+})();
+</script>
+<div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
+<script src="live-banner.js" defer></script></body></html>

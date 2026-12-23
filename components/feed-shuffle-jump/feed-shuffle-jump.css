@@ -1,0 +1,11 @@
+/* feed-shuffle-jump — reference extract. Live rules live in shared style.css as one dated section. */
+.feed-shuffle-jump{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-shuffle-jump-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-shuffle-jump-note{color:#eee;line-height:1.6;margin:0}
+.feed-shuffle-poster{width:100%;height:auto;border-radius:8px;margin:0 0 10px}
+.feed-shuffle-jump-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.feed-shuffle-jump-btn{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:8px;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}
+.feed-shuffle-jump-btn:hover{background:#9AFF2B;color:#000}
+.feed-shuffle-jump-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+.feed-shuffle-demo{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.feed-shuffle-demo-card{border:1px solid #333;border-radius:10px;padding:10px;background:#111}

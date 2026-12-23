@@ -1,0 +1,34 @@
+<!-- COMPONENT: feed-trail-map — the stamped trail as a visual map.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2945).
+     What: MAP scans ONE named shell for cards carrying a .ftstamp-badge
+       (stamped by FEED TRAIL STAMP on the same page) and renders those
+       stops as a visual node strip inside the box — one tappable node per
+       stop in shell order, each node carrying its badge number and the
+       card's own heading. Tapping a node lights that card in place with
+       the lime ring (ftmap-lit) and scrolls to it, instant when the
+       visitor prefers reduced motion. CLEAR MAP empties the strip and
+       lifts the ring. The shell itself is never reordered. A map of
+       stamps already made only: no card removed, hidden, reordered in
+       the shell, or claimed viewed. Lives in the page only — saves
+       nothing, sends nothing, never prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} -->
+<div class="feed-trail-map" id="{{PREFIX}}box">
+  <img class="feed-trail-map-poster" src="assets/feed-trail-map-poster-2026-12-21.png" alt="FEED TRAIL MAP poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-map-title">{{TITLE}}</p>
+  <p class="feed-trail-map-note">{{NOTE}}</p>
+  <div class="feed-trail-map-row"><button type="button" class="feed-trail-map-btn" id="{{PREFIX}}go">BUILD MY MAP</button><button type="button" class="feed-trail-map-btn" id="{{PREFIX}}clear">CLEAR MAP</button></div>
+  <div class="feed-trail-map-nodes" id="{{PREFIX}}nodes"></div>
+  <p class="feed-trail-map-status" id="{{PREFIX}}status" role="status">FEED TRAIL MAP HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var go=document.getElementById(P+"go");var cl=document.getElementById(P+"clear");var nodes=document.getElementById(P+"nodes");var st=document.getElementById(P+"status");if(!shell||!go||!cl||!nodes||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function stampedEls(){var r=[];cards().forEach(function(el){var bd=el.querySelector(".ftstamp-badge");if(bd)r.push({el:el,badge:(bd.textContent||"").trim(),t:heading(el)});});return r;}
+function lift(){cards().forEach(function(el){el.classList.remove("ftmap-lit");});}
+function paint(msg){var n=stampedEls().length;var base="FEED TRAIL MAP READY — "+n+" STAMPED STOP"+(n===1?"":"S")+" COUNTED FROM THE SHELL ITSELF. A MAP OF STAMPS ONLY — THE SHELL ITSELF IS NEVER REORDERED, NOTHING REMOVED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+function build(){lift();nodes.innerHTML="";var r=stampedEls();if(!r.length){paint("NO STAMPS YET — USE FEED TRAIL MARK, THEN FEED TRAIL STAMP, THEN BUILD YOUR MAP.");return;}r.forEach(function(x,j){var b=document.createElement("button");b.type="button";b.className="feed-trail-map-node";b.textContent=(x.badge||("TRAIL #"+(j+1)))+" — "+x.t;b.addEventListener("click",function(){lift();x.el.classList.add("ftmap-lit");var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;x.el.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"});paint("STOP "+(j+1)+" OF "+r.length+" LIT ON THE MAP — "+x.t+".");});nodes.appendChild(b);});paint("MAP BUILT IN THE BOX — TAP A NODE TO LIGHT ITS CARD.");}
+go.addEventListener("click",build);
+cl.addEventListener("click",function(){nodes.innerHTML="";lift();paint("MAP CLEARED — YOUR STAMPS ON THE CARDS STAY AS THEY ARE.");});
+paint();})();
+</script>

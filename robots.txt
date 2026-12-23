@@ -1,0 +1,4 @@
+# LOW SQUAD - robots.txt (live domain, updated 2026-12-17)
+User-agent: *
+Allow: /
+Sitemap: https://www.low-squad-website.com/sitemap.xml

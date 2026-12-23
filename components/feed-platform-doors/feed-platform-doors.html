@@ -1,0 +1,27 @@
+<!-- COMPONENT: feed-platform-doors — one verified door card per registry platform, doors from the entries' own URLs.
+     Banked as Idea #2668 Dec 21, 2026; built Dec 21, 2026 (builder-update-20min round, queued-next named in the feed-search README).
+     What: reads the house feed registry (feed-data.json, same origin), groups its entries by the platform
+       string each entry itself carries, and renders ONE door card per platform. Each card's door is taken
+       from that platform's own entries in order — first button href, then sourceUrl, then embedSrc, then
+       the native src — resolved absolute against the page. The count on each card is counted from the
+       data itself. A platform whose entries carry no URL at all gets no card and is named in the status
+       line instead — never a guessed door.
+     Honest limits, printed in the part itself: registry facts only; a door card never claims its remote
+       player is alive; never prints LIVE unverified; saves nothing, sends nothing off-origin.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-platform-doors" id="{{PREFIX}}box">
+  <p class="feed-platform-doors-title">{{TITLE}}</p>
+  <p class="feed-platform-doors-note">{{NOTE}}</p>
+  <div class="feed-platform-doors-grid" id="{{PREFIX}}grid"></div>
+  <p class="feed-platform-doors-status" id="{{PREFIX}}status" role="status">FEED PLATFORM DOORS HAVE NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var grid=document.getElementById(P+"grid");var st=document.getElementById(P+"status");if(!grid||!st)return;
+function doorOf(e){var bs=e.buttons||[];for(var i=0;i<bs.length;i++){if(bs[i]&&bs[i].href)return{href:bs[i].href,label:bs[i].label||""};}if(e.sourceUrl)return{href:e.sourceUrl,label:""};if(e.embedSrc)return{href:e.embedSrc,label:""};if(e.src)return{href:e.src,label:""};return null;}
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){var entries=(d&&d.entries)?d.entries:[];var groups={};var order=[];for(var i=0;i<entries.length;i++){var e=entries[i];var p=e.platform||"UNNAMED PLATFORM";if(!groups[p]){groups[p]={count:0,door:null};order.push(p);}groups[p].count++;if(!groups[p].door){var dr=doorOf(e);if(dr)groups[p].door=dr;}}
+var names=order.slice().sort(function(a,b){return groups[b].count-groups[a].count||a.localeCompare(b);});var shown=0;var skipped=[];
+for(var k=0;k<names.length;k++){var name=names[k];var g=groups[name];if(!g.door){skipped.push(name.toUpperCase());continue;}shown++;var card=document.createElement("div");card.className="feed-platform-doors-card";var h=document.createElement("p");h.className="feed-platform-doors-name";h.textContent=name.toUpperCase()+" \u00b7 "+g.count+(g.count===1?" ENTRY":" ENTRIES");card.appendChild(h);var a=document.createElement("a");a.className="feed-platform-doors-link";try{a.href=new URL(g.door.href,document.baseURI).href;}catch(err){a.href=g.door.href;}a.textContent=g.door.label||("OPEN THE "+name.toUpperCase()+" DOOR");card.appendChild(a);grid.appendChild(card);}
+st.textContent="FEED PLATFORM DOORS: "+shown+" PLATFORM DOORS FROM "+entries.length+" REGISTRY ENTRIES \u2014 EVERY DOOR TAKEN FROM THE ENTRIES' OWN VERIFIED URLs IN feed-data.json, COUNTS COUNTED FROM THE DATA ITSELF."+(skipped.length?" NO DOOR CARD FOR: "+skipped.join(", ")+" \u2014 THEIR ENTRIES CARRY NO URL, NONE INVENTED.":" EVERY PLATFORM IN THE REGISTRY CARRIES A DOOR.")+" REGISTRY FACTS ONLY \u2014 A DOOR NEVER CLAIMS A REMOTE PLAYER ALIVE, NEVER LIVE UNVERIFIED.";}).catch(function(){st.textContent="FEED PLATFORM DOORS: THE REGISTRY DID NOT ANSWER \u2014 NO DOORS CLAIMED, THE RIVER STANDS AS LOADED.";});
+})();
+</script>

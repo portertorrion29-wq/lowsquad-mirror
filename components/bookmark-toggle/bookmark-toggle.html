@@ -1,0 +1,22 @@
+<!-- COMPONENT: bookmark-toggle — a one-tap on-device bookmark for a page's own door.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #25, following share-count-receipt).
+     What: one tap keeps THIS page's door on the visitor's own on-device list
+     (localStorage under the instance key, a JSON list of {door, href} the visitor's
+     own taps built); tap again removes this door from that list. The status counts
+     ONLY from the visitor's own list read back from storage on that device —
+     this door kept (1) or not kept (0), plus the list total read back. It NEVER
+     prints a house bookmark count or a number of members who kept the door —
+     the house never receives the list and cannot prove either.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DOOR}} {{HREF}} {{KEY}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers); COUNTED ONLY
+     FROM THE VISITOR'S OWN LIST READ BACK; SAVES ON THE VISITOR'S DEVICE ONLY,
+     SENDS NOTHING; never print LIVE unverified. -->
+<div class="bookmark-toggle" id="{{PREFIX}}box">
+  <p class="bookmark-toggle-title">{{TITLE}}</p>
+  <p class="bookmark-toggle-note">{{NOTE}}</p>
+  <button class="bookmark-toggle-btn" type="button" aria-pressed="false">KEEP THIS DOOR ON MY DEVICE</button>
+  <p class="bookmark-toggle-status" id="{{PREFIX}}status" role="status">BOOKMARKS COUNTED ONLY FROM YOUR OWN LIST ON YOUR OWN DEVICE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var KEY="{{KEY}}";var DOOR="{{DOOR}}";var HREF="{{HREF}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;var btn=box.querySelector(".bookmark-toggle-btn");function read(){try{var raw=localStorage.getItem(KEY);var list=raw?JSON.parse(raw):[];return Array.isArray(list)?list:[];}catch(e){return[];}}function has(list){return list.some(function(x){return x&&x.href===HREF;});}function render(){var list=read();var kept=has(list)?1:0;if(btn){btn.textContent=kept?"REMOVE THIS DOOR FROM MY DEVICE LIST":"KEEP THIS DOOR ON MY DEVICE";btn.setAttribute("aria-pressed",kept?"true":"false");}st.textContent="THIS DOOR KEPT ON YOUR DEVICE "+kept+" — YOUR OWN LIST HOLDS "+list.length+" DOOR"+(list.length===1?"":"S")+", COUNTED FROM YOUR OWN LIST READ BACK ON THIS DEVICE. THE HOUSE NEVER RECEIVES YOUR LIST.";}if(btn){btn.addEventListener("click",function(){var list=read();if(has(list)){list=list.filter(function(x){return !(x&&x.href===HREF);});}else{list.push({door:DOOR,href:HREF});}try{localStorage.setItem(KEY,JSON.stringify(list));}catch(e){st.textContent="BOOKMARK DID NOT LAND — YOUR BROWSER BLOCKED ON-DEVICE SAVING. NOTHING WAS SENT ANYWHERE.";return;}render();});}render();})();
+</script>

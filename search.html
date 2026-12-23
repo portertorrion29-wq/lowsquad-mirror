@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LOW SQUAD — SEARCH</title><link rel="stylesheet" href="style.css"><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>
+/* ===== LOW SQUAD SEARCH (search.html) ===== */
+.srch-hero{text-align:center;padding:52px 16px 8px}
+.srch-mark{font-size:clamp(2.6em,9vw,4.6em);font-weight:900;letter-spacing:.02em;color:#fff;line-height:1}
+.srch-mark span{color:#9AFF2B}
+.srch-mark em{font-style:normal;color:#9AFF2B;font-size:.42em;letter-spacing:.35em;display:block;margin-top:10px}
+.srch-sub{color:#ccc;max-width:640px;margin:14px auto 0}
+.srch-form{display:flex;gap:8px;max-width:680px;margin:26px auto 0}
+.srch-form input{flex:1;background:#0a0a0a;border:2px solid #9AFF2B;color:#fff;border-radius:999px;padding:14px 22px;font-size:1.1em;box-sizing:border-box}
+.srch-form button{background:#9AFF2B;color:#000;border:0;border-radius:999px;padding:14px 28px;font-weight:900;font-size:1.05em;cursor:pointer}
+.srch-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px auto 0}
+.srch-chip{background:#0d0d0d;color:#fff;border:1px solid #2a2a2a;border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:700}
+.srch-chip.on{border-color:#9AFF2B;color:#9AFF2B}
+.srch-houserow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px auto 0}
+.srch-houserow a{background:#0d0d0d;border:1px solid #9AFF2B;color:#9AFF2B;border-radius:10px;padding:10px 20px;text-decoration:none;font-weight:900}
+.srch-numbers{color:#ccc;margin:18px auto 0}
+.srch-numbers b{color:#9AFF2B}
+.srch-results-head{color:#9AFF2B;margin:4px 0 10px}
+.srch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.srch-card{display:block;background:#0d0d0d;border:1px solid #2a2a2a;border-radius:12px;padding:14px;text-decoration:none;color:#fff;cursor:pointer}
+.srch-card:hover{border-color:#9AFF2B}
+.srch-card h3{color:#9AFF2B;margin:0 0 6px;font-size:1em}
+.srch-card p{margin:0 0 10px;font-size:.85em;color:#ccc}
+.srch-card .srch-open{background:#9AFF2B;color:#000;border:0;border-radius:8px;padding:6px 12px;font-weight:900;cursor:pointer}
+.srch-card .srch-full{color:#9AFF2B;font-size:.8em;margin-left:10px}
+.srch-doorbox{background:#0d0d0d;border:1px solid #2a2a2a;border-radius:12px;padding:18px;margin:0 0 14px}
+.srch-doorbox h3{color:#9AFF2B;margin:0 0 8px}
+.srch-doorbox p{color:#ccc}
+
+/* ===== TAB SYSTEM (components/tab-system) — browser-style tabs for the house ===== */
+.lstab-wrap{margin:26px 0 0}
+.lstab-bar{display:flex;align-items:flex-end;gap:6px}
+.lstab-strip{display:flex;gap:6px;overflow-x:auto;flex:1;padding-bottom:2px;scrollbar-width:thin}
+.lstab-chip{display:flex;align-items:center;gap:7px;background:#111;border:1px solid #2a2a2a;border-bottom:0;border-radius:10px 10px 0 0;color:#ccc;padding:8px 10px;cursor:pointer;white-space:nowrap;max-width:220px;flex:0 0 auto}
+.lstab-chip.on{background:#0d0d0d;color:#fff;border-color:#9AFF2B}
+.lstab-mark{background:#9AFF2B;color:#000;font-weight:900;border-radius:4px;width:18px;height:18px;line-height:18px;text-align:center;font-size:.8em;flex:0 0 auto}
+.lstab-title{overflow:hidden;text-overflow:ellipsis;font-size:.9em}
+.lstab-close{background:none;border:0;color:#999;font-size:1.05em;cursor:pointer;padding:0 2px;line-height:1}
+.lstab-close:hover{color:#9AFF2B}
+.lstab-add{background:#9AFF2B;color:#000;border:0;border-radius:10px 10px 0 0;padding:8px 14px;font-weight:900;cursor:pointer;flex:0 0 auto}
+.lstab-panes{border:1px solid #9AFF2B;border-radius:0 12px 12px 12px;background:#070707;padding:14px;min-height:300px}
+.lstab-pane{display:none}
+.lstab-pane.on{display:block}
+.lstab-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.lstab-toolbar .lstab-t{color:#9AFF2B;font-weight:900}
+.lstab-toolbar a{color:#9AFF2B;font-size:.85em}
+.lstab-frame{width:100%;height:70vh;border:1px solid #2a2a2a;border-radius:10px;background:#000}
+.lstab-door{background:#0d0d0d;border:1px solid #2a2a2a;border-radius:12px;padding:22px;text-align:center}
+.lstab-door h3{color:#9AFF2B;margin:0 0 8px}
+.lstab-door p{color:#ccc;max-width:560px;margin:0 auto 14px}
+.lstab-door .btn{display:inline-block}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5049020913329187" crossorigin="anonymous"></script><!-- MONETAG-SW-REG (Dec 20 2026): Monetag push service worker, zoneId 12529937, unparked by Torrion's word --><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script><style id="ai-bg-layer">body::before{content:"";position:fixed;inset:0;background:url("assets-backgrounds/bg-night-city.webp") center/cover no-repeat;opacity:.16;z-index:-1;pointer-events:none}</style><!-- MICROSOFT CLARITY — project LOW SQUAD (zx6bs6e7vm), installed Dec 22, 2026 -->
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zx6bs6e7vm");</script>
+<link rel="stylesheet" href="app-install.css"><script src="app-install.js" defer></script></head><body>
+<div class="golive-top"><a class="golive-btn" href="golive.html">🔴 GO LIVE</a><a class="watch-btn" href="watch.html">▶ WATCH</a><span class="golive-note">LOW SQUAD — one press, everywhere</span></div><style>.golive-top{position:sticky;top:0;z-index:999;background:#000;border-bottom:2px solid #9AFF2B;padding:6px 10px;display:flex;gap:10px;align-items:center}.golive-btn{background:#e01b1b;color:#fff;font-weight:bold;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:14px}.watch-btn{background:#9AFF2B;color:#000;font-weight:bold;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:14px}.golive-note{color:#fff;font-size:12px;opacity:.85}</style>
+<nav class="sitenav" aria-label="LOW SQUAD house navigation"><div class="nav-top"><div class="logo">LOW <span>SQUAD</span></div><form class="nav-search" action="find.html" method="get" role="search"><input type="search" name="q" placeholder="SEARCH THE HOUSE" aria-label="Search the house"><button type="submit">GO</button></form></div><div class="nav-tabs"><a href="index.html">HOME BASE</a><a href="feed.html">📱 FEED</a><a href="live.html">LIVE</a><a href="cinema.html">🎬 CINEMA</a><a href="music.html">MUSIC</a><a href="games.html">🎮 GAMES</a><a href="recovery.html">RECOVERY</a><a href="pay.html">💚 MONEY</a><a href="find.html">🔍 ALL PAGES</a><a href="diaj.html">👑 DIAJ HOUSE</a></div><div class="nav-groups"><details class="nav-group"><summary>WATCH / FEED</summary><div class="nav-links"><a href="index.html">HOME BASE</a><a href="feed.html">📱 THE FEED</a><a href="scroll.html">THE SCROLL</a><a href="world.html">🌍 WORLD FEED</a><a href="live.html">LIVE</a><a href="meet.html">🎥 MEET</a><a href="loom.html">🎞️ LOOM</a><a href="channels.html">CHANNELS</a><a href="lineup.html">📋 LINEUP</a><a href="tv.html">TV</a><a href="shorts.html">SHORTS</a><a href="the-two-sagas.html">📚 THE TWO SAGAS</a><a href="tonights-pick.html">📺 TONIGHT'S PICK</a><a href="watch-party.html">🎬 WATCH PARTY</a><a href="night-owl.html">NIGHT OWL</a><a href="schedule.html">🗓️ SCHEDULE</a><a href="save-the-night.html">📅 SAVE THE NIGHT</a><a href="triple-play.html">🎯 TRIPLE PLAY</a><a href="trending.html">📈 TRENDING</a><a href="news.html">🗞️ NEWS</a><a href="morning-brief.html">🌅 MORNING BRIEF</a><a href="intro.html">🎬 THE INTRO DOOR</a><a href="streamyard-vault.html">🗄️ THE VAULT</a><a href="drops.html">📦 DROPS</a><a href="continue.html">▶️ CONTINUE</a></div></details><details class="nav-group"><summary>CINEMA</summary><div class="nav-links"><a href="cinema.html">🎬 CINEMA</a><a href="street-stories.html">🎬 STREET STORIES</a><a href="animation-studio.html">ANIMATION STUDIO</a></div></details><details class="nav-group"><summary>MUSIC & STUDIO</summary><div class="nav-links"><a href="music.html">MUSIC</a><a href="radio.html">RADIO</a><a href="radio-kit.html">📻 RADIO KIT</a><a href="night-owl-radio.html">📻 NIGHT OWL RADIO</a><a href="flow-music.html">🎵 FLOW MUSIC</a><a href="spotify.html">🎧 THE SPOTIFY DOOR</a><a href="sound.html">🔊 THE SOUND DOOR</a><a href="voice-studio.html">VOICE STUDIO</a><a href="one-take.html">🎙️ ONE-TAKE ROOM</a><a href="studio.html">STUDIO</a><a href="studio-floor.html">STUDIO FLOOR</a><a href="cover-maker.html">🎨 COVER MAKER</a><a href="beat-bank.html">🥁 BEAT BANK 100</a><a href="label.html">🏷️ THE LABEL</a><a href="ai-studios.html">🤖 AI STUDIOS</a><a href="squad-mac.html">SQUAD MAC</a></div></details><details class="nav-group"><summary>GAMES</summary><div class="nav-links"><a href="games.html">🎮 ARCADE</a><a href="arcade-queue.html">🕹️ ARCADE QUEUE</a><a href="elevation-city.html">GAMES</a><a href="district-postcards.html">✉️ DISTRICT POSTCARDS</a><a href="guardian-realm.html">🛡️ GUARDIAN REALM</a></div></details><details class="nav-group"><summary>BOOKS & ACADEMY</summary><div class="nav-links"><a href="book.html">THE BOOK</a><a href="book-club.html">📚 BOOK CLUB</a><a href="coloring-books.html">🎨 THE COLORING BOOKS DOOR</a><a href="elevation-academy.html">🎓 ELEVATION ACADEMY</a><a href="academy.html">BOT HQ</a></div></details><details class="nav-group"><summary>RECOVERY & RESOURCES</summary><div class="nav-links"><a href="recovery.html">RECOVERY</a><a href="resources.html">🆘 RESOURCE WALL</a><a href="first-72.html">🆘 FIRST 72 HOURS</a><a href="elevation-pill.html">💊 ELEVATION PILL</a><a href="recovery-map.html">🗺️ RECOVERY MAP</a><a href="care-desk.html">💚 CARE DESK</a><a href="help.html">💚 HELP DESK</a><a href="daily-check-in.html">💚 DAILY CHECK-IN</a><a href="second-chance.html">🔓 SECOND CHANCE</a><a href="squad-house.html">SQUAD HOUSE</a><a href="brick-wall.html">🧱 BRICK BY BRICK</a><a href="grants.html">💚 GRANTS DOOR</a><a href="property-doors.html">🏠 PROPERTY DOORS</a><a href="umbrellas.html">☂️ THE UMBRELLAS</a><a href="elevation-wall.html">🧱 ELEVATION WALL</a><a href="road-to-200.html">🛣️ ROAD TO 200</a></div></details><details class="nav-group"><summary>MONEY & PARTNERS</summary><div class="nav-links"><a href="pay.html">💚 TAP PAY</a><a href="partners.html">🤝 PARTNER DOORS</a><a href="sponsor.html">📣 SPONSOR DOOR</a><a href="merch.html">👕 MERCH DOOR</a><a href="fit-check.html">📏 FIT CHECK</a><a href="patreon.html">💚 THE PATREON DOOR</a><a href="locals.html">💚 THE LOCALS DOOR</a><a href="crypto.html">🪙 FREE CRYPTO LANE</a><a href="linktree.html">🌳 THE LINKTREE DOOR</a><a href="qr.html">📷 QR DOORS</a><a href="embed.html">📥 PUT US ON YOUR SITE</a><a href="feed-embed.html">📥 FEED EMBED</a><a href="share-kit.html">📣 SHARE KIT</a><a href="press-kit.html">📰 PRESS KIT</a><a href="creator-program.html">CREATOR PROGRAM</a></div></details><details class="nav-group"><summary>COMMUNITY & PLATFORMS</summary><div class="nav-links"><a href="communities.html">👥 COMMUNITIES</a><a href="member-profiles.html">MEMBER PROFILES</a><a href="viewer-panel.html">VIEWER PANEL</a><a href="roll-call.html">📣 ROLL CALL</a><a href="respect.html">💚 ONE PACK RESPECT</a><a href="call-in.html">📞 CALL-IN DOOR</a><a href="guest.html">🚪 GUEST DOOR</a><a href="guest-desk.html">🎙️ GUEST DESK</a><a href="pack-kit.html">PACK KIT</a><a href="pack-pages.html">📄 PACK PAGES</a><a href="diaj.html">DIAJ</a><a href="nevada.html">🎰 NEVADA DOOR</a><a href="low-cities.html">🏙️ LOW CITIES</a><a href="dating.html">💚 DATING / LIVE SINGLES</a><a href="everywhere.html">EVERYWHERE</a><a href="pages.html">PAGES</a><a href="instagrams.html">INSTAGRAMS</a><a href="facebook.html">📘 THE FACEBOOK DOOR</a><a href="instagram.html">📸 THE INSTAGRAM DOOR</a><a href="youtube.html">▶️ THE YOUTUBE DOOR</a><a href="tiktok.html">🎵 THE TIKTOK DOOR</a><a href="x.html">𝕏 THE X DOOR</a><a href="threads.html">🧵 THE THREADS DOOR</a><a href="rumble.html">🎬 THE RUMBLE DOOR</a><a href="kick.html">🟢 THE KICK DOOR</a><a href="twitch.html">💜 THE TWITCH DOOR</a><a href="bigo.html">📱 THE BIGO DOOR</a></div></details><details class="nav-group"><summary>MORE — HOUSE SYSTEM</summary><div class="nav-links"><a href="start-here.html">START HERE</a><a href="welcome.html">👋 WELCOME RAIL</a><a href="start.html">🏠 START PAGE</a><a href="find.html">🔍 FIND</a><a href="search.html" class="nav-self" aria-current="page">🔍 SEARCH</a><a href="pinned.html">📌 PINNED SEARCHES</a><a href="browser.html">BROWSER</a><a href="world-search.html">🌐 WORLD SEARCH</a><a href="builder.html">BUILDER</a><a href="domain.html">DOMAIN</a><a href="weelevate.html">🌱 WEELEVATE</a><a href="chain-map.html">⛓️ CHAIN MAP</a><a href="ceo.html">👑 CEO</a><a href="top-dog.html">🐶 TOP DOG</a><a href="boss-quotes.html">💬 BOSS QUOTES</a><a href="origin.html">🌱 THE ORIGIN</a><a href="archive.html">🗄️ THE ARCHIVE</a><a href="green-room.html">🚪 GREEN ROOM</a><a href="morning-kickoff.html">🌅 MORNING KICKOFF</a><a href="wrap.html">🌙 NIGHTLY WRAP</a><a href="answers.html">💬 ANSWER CARDS</a><a href="hashtag.html">#️⃣ HASHTAG DOOR</a><a href="ypp-clock.html">⏱️ YPP CLOCK</a><a href="tags.html">🏷️ TAG DOORS</a><a href="cards.html">🃏 FREE CARDS</a><a href="card-of-the-week.html">⭐ CARD OF THE WEEK</a><a href="tools.html">🧰 TOOLS LAB</a><a href="components.html">🧩 COMPONENTS</a><a href="desk.html">🗄️ THE WORK DESK</a><a href="free-wire.html">🔌 FREE WIRE</a><a href="direct-wire.html">🔌 DIRECT WIRE</a><a href="checklist.html">✅ ONE LIVE CHECKLIST</a><a href="cards-global.html">🌍 GLOBAL CARDS</a><a href="feed-counts.html">🧾 FEED COUNTS</a><a href="components-receipts.html">🧾 RECEIPTS WALL</a><a href="accountability.html">⚖️ ON THE RECORD</a><a href="family-dedication.html">🕯️ FOR DAD &amp; DUWAYNE</a><a href="old-entertainment.html">📺 OLD ENTERTAINMENT</a><a href="free-template-lowsquad.html">🔗 THE MAIN CONNECTION</a></div></details><details class="nav-group"><summary>THE PACK</summary><div class="nav-links"><a href="pack.html">🐺 PACK RANKS</a><a href="invite.html">🤝 BRING A FRIEND</a><a href="alerts.html">🔔 LIVE ALERTS</a><a href="app.html">📱 GET THE APP</a></div></details></div></nav>
+<div class="house-ad"></div>
+<div class="wrap"><style>.ls-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.ls-tabs a{padding:9px 16px;border:2px solid #9AFF2B;border-radius:22px;color:#fff;text-decoration:none;font-weight:bold;font-size:14px}.ls-tabs a.on{background:#9AFF2B;color:#000}</style><div class="ls-tabs"><a href="find.html" class="on">🏠 HOUSE SEARCH</a><a href="world-search.html">🌍 WORLD SEARCH</a><a href="browser.html">🔍 HOUSE BROWSER</a></div>
+<div class="srch-hero">
+<div class="srch-mark">LOW <span>SQUAD</span><em>SEARCH</em></div>
+<p class="srch-sub">Not just a page — <b>a search domain.</b> One box, five scopes. Search the house and stay in the house; search the web and it opens honest. This is our Google, built on our own ground.</p>
+<form class="srch-form" id="srchForm" role="search">
+<input id="srchQ" type="search" placeholder="Search the house — or the whole web…" aria-label="Search">
+<button type="submit">SEARCH</button>
+</form>
+<div class="srch-chips" role="group" aria-label="Search scope">
+<button type="button" class="srch-chip on" data-scope="house">🏠 HOUSE</button>
+<button type="button" class="srch-chip" data-scope="web">🌐 WEB</button>
+<button type="button" class="srch-chip" data-scope="videos">▶️ VIDEOS</button>
+<button type="button" class="srch-chip" data-scope="music">🎧 MUSIC</button>
+<button type="button" class="srch-chip" data-scope="audio">🎙️ AUDIO</button>
+</div>
+<div class="srch-houserow">
+<a href="feed.html">📱 FEED</a><a href="live.html">🚪 LIVE</a><a href="meet.html">🎥 MEET</a><a href="radio.html">📻 RADIO</a><a href="games.html">🎮 GAMES</a>
+</div>
+<p class="srch-numbers">🎧 Spotify <b>334</b> episodes · 🎬 DROPS <b>64 of 200</b> · 📺 <b>204</b> free channels · 👥 Facebook Group <b>408</b></p>
+</div>
+
+<div class="lstab-wrap" id="lstabWrap">
+<div class="lstab-bar"><div class="lstab-strip" id="lstabStrip"></div><button type="button" class="lstab-add" id="lstabAdd">+ NEW TAB</button></div>
+<div class="lstab-panes" id="lstabPanes"></div>
+</div>
+<p id="tabtestResult" style="color:#9AFF2B"></p>
+
+<div class="card feedbox-card">
+<h2>📱 THE FEED BOX — THE RIVER, IN THIS ROOM</h2>
+<p>The newest verified cards off our own platforms — the same river that runs THE FEED, boxed for every room in the house. Tap a card and you are in the scroll; the feed never stops.</p>
+<div class="feedbox-shell" data-feedbox="1">
+<a class="feedbox-mini" href="feed.html#card-1"><span class="fb-badge">🎵 TIKTOK — @dequanpeee</span><span class="fb-cap">⚡ LEVELING UP</span><span class="fb-sub">The newest verified TikTok — straight off our own shelf, leading the river.</span><span class="fb-go">WATCH IN THE FEED →</span></a>
+<a class="feedbox-mini" href="feed.html#card-3"><span class="fb-badge">🎵 TIKTOK — @dequanpeee</span><span class="fb-cap">💚 PEER SUPPORT CIRCLE</span><span class="fb-sub">The recovery room, posted to TikTok — certified peer support, lived experience.</span><span class="fb-go">WATCH IN THE FEED →</span></a>
+<div class="feedbox-mini"><video src="feed/morning-moves.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="fb-badge">🏠 HOUSE LIBRARY</span><span class="fb-cap">☀️ MORNING MOVES</span><span class="fb-sub">Up before the city — the CEO's morning run, from the house shelf.</span><span class="fb-go">PLAYING HERE — FULL CLIP IN THE FEED</span></div>
+<div class="feedbox-mini"><span class="fb-badge">▶️ YOUTUBE — @LOWSQUAD602</span><iframe src="https://www.youtube.com/embed/LBEIi7N9CPI" title="LOW SQUAD on YouTube" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:2px solid #9AFF2B;border-radius:10px;background:#000;display:block"></iframe><span class="fb-go">PLAYS RIGHT HERE</span></div>
+<a class="feedbox-mini fb-door" href="feed.html"><span class="fb-cap">📱 OPEN THE FULL FEED</span><span class="fb-sub">Every platform, one scroll — TikTok, YouTube, Spotify, the live rooms and the whole river.</span><span class="fb-go">ENTER THE FEED →</span></a>
+</div>
+<p class="feedbox-note">Pulled from the verified registry (FEED-SOURCES.md) and refreshed every cycle — a dead source swaps out, never shows dead. States stay honest: nothing here prints LIVE unless a live is verified.</p>
+</div>
+<div class="card"><h2>🔍 HOW THE SCOPES WORK — STATED PLAIN</h2>
+<p><b>🏠 HOUSE</b> — our own index of every door in the house, searched and rendered right here on the page. Search from inside, stay inside: a result opens as a new tab in the tab bar above, never bouncing you off our ground.</p>
+<p><b>🌐 WEB</b> — THE ENGINES SHELF: every major public search engine wired into ours as a door — Google, Bing, DuckDuckGo (the default web door), Brave Search, Yahoo, Ecosia, Startpage, Mojeek and Yandex. Each engine's framing headers were probed on its own search endpoint (Dec 17, 2026): every one blocks framing or bars it in its terms, so every engine opens in a full window carrying your exact search — never faked into a frame. The full verdict per engine stands on the shelf card below.</p>
+<p><b>▶️ VIDEOS</b> — the house video doors open inside tabs; YouTube search and the @LOWSQUAD602 channel search ride as honest full-window doors.</p>
+<p><b>🎧 MUSIC</b> — the house music doors open inside tabs; SoundCloud and Spotify search ride as honest full-window doors.</p>
+<p><b>🎙️ AUDIO</b> — search the squad's voices by title: the episodes and tracks the house holds verified — CEO LOW-KEY's four RouteNote singles (UPCs printed on the cards), the six Flow Music lab tracks (in-house use only until rights are confirmed), and The Rise of Low-Key audiobook. Every result opens as an in-house tab on the shelf that holds it — the Spotify door, the Sound door, MUSIC, THE LABEL, FLOW MUSIC, or THE BOOK. No title is listed that the house does not hold verified; the 334-episode Spotify shelf is searched through its door, never by invented episode titles.</p>
+<p><b>🗂️ TABS</b> — open as many as you want: + NEW TAB, a tab per search, a tab per door. Tabs remember themselves for your session only, and only the tab you are looking at loads — the rest wait light.</p>
+</div>
+<div class="card"><h2>🌐 THE ENGINES SHELF — EVERY MAJOR ENGINE, WIRED INTO OURS</h2>
+<p>LOW SQUAD SEARCH is not one engine — it is the shelf every engine stands on. Search here in the WEB scope and your words ride out through nine doors at once; each door below runs the same search (LOW SQUAD) on that engine, in a full window. Why doors and not frames? Every engine was probed on its own search endpoint on Dec 17, 2026, and every verdict is printed next to its name — the house frames only its own pages, and it never fakes a frame an engine forbids.</p>
+<p><b style="color:#9AFF2B">GOOGLE</b> — <a href="https://www.google.com/search?q=LOW+SQUAD" target="_blank" rel="noopener">google.com/search</a> — frame-blocked: X-Frame-Options: SAMEORIGIN.</p>
+<p><b style="color:#9AFF2B">BING</b> — <a href="https://www.bing.com/search?q=LOW+SQUAD" target="_blank" rel="noopener">bing.com/search</a> — door by terms: the probe returned no frame-blocking header, but Microsoft's terms bar framing/mirroring its service.</p>
+<p><b style="color:#9AFF2B">DUCKDUCKGO</b> — <a href="https://html.duckduckgo.com/html/?q=LOW+SQUAD" target="_blank" rel="noopener">html.duckduckgo.com/html</a> — frame-blocked: X-Frame-Options: SAMEORIGIN + CSP frame-ancestors 'self'. The house default web door — the WEB scope opens it directly.</p>
+<p><b style="color:#9AFF2B">BRAVE SEARCH</b> — <a href="https://search.brave.com/search?q=LOW+SQUAD" target="_blank" rel="noopener">search.brave.com/search</a> — frame-blocked: CSP frame-ancestors 'self'.</p>
+<p><b style="color:#9AFF2B">YAHOO</b> — <a href="https://search.yahoo.com/search?p=LOW+SQUAD" target="_blank" rel="noopener">search.yahoo.com/search</a> — door: the probe met Yahoo's bot-verification wall, so its framing headers could not be read from here; unverified framing doors, never frames.</p>
+<p><b style="color:#9AFF2B">ECOSIA</b> — <a href="https://www.ecosia.org/search?q=LOW+SQUAD" target="_blank" rel="noopener">ecosia.org/search</a> — frame-blocked: X-Frame-Options: SAMEORIGIN.</p>
+<p><b style="color:#9AFF2B">STARTPAGE</b> — <a href="https://www.startpage.com/sp/search?query=LOW+SQUAD" target="_blank" rel="noopener">startpage.com/sp/search</a> — frame-blocked: X-Frame-Options: SAMEORIGIN + CSP frame-ancestors 'self'.</p>
+<p><b style="color:#9AFF2B">MOJEEK</b> — <a href="https://www.mojeek.com/search?q=LOW+SQUAD" target="_blank" rel="noopener">mojeek.com/search</a> — frame-blocked: CSP frame-ancestors 'none' — the hardest block on the shelf.</p>
+<p><b style="color:#9AFF2B">YANDEX</b> — <a href="https://yandex.com/search/?text=LOW+SQUAD" target="_blank" rel="noopener">yandex.com/search</a> — door: the probe met Yandex's captcha wall, so its framing headers could not be read from here; unverified framing doors, never frames.</p>
+<p>OUT, named plain: <b>framing itself</b> — for all nine engines. No engine is out as a door; a door is a link to a public search page, and every one of the nine takes it.</p>
+</div>
+<div class="card"><h2>💚 THE SQUAD'S RULE</h2>
+<p>"We don't shade nobody. Some places — some people — talk bad about us. We still put them here, and we still talk good about them. That's elevation: you don't have to like us for us to point you toward help. Nobody gets left behind means NOBODY."</p></div>
+<div class="card"><h2>🏠 TWO PARTS — ONE HOUSE</h2>
+<p>This page lives at home base in our own code. The hub at www.low-squad-website.com and the DBMG side are the same house — LOW SQUAD is the movement side, DBMG (Dope Boy Music Group) is the business side, WEELEVATE is the umbrella over both, and every door runs both ways.</p>
+<p><a class="btn dark" href="https://www.low-squad-website.com">THE HUB</a> <a class="btn dark" href="index.html">HOME BASE</a> <a class="btn dark" href="find.html">🔍 FIND</a></p></div>
+</div>
+<script>window.LS_INDEX = [{"t": "AI STUDIOS", "d": "THE AI STUDIOS — the house workshop under one front door: make music, make movies, make your voice heard — the LOW SQUAD way.", "h": "ai-studios.html"}, {"t": "ALL 8 FACEBOOK PAGES", "d": "Every Page, inside the house. Watch, react, go live. Together.", "h": "pages.html"}, {"t": "ALL THE INSTAGRAMS", "d": "Every Instagram, inside the house. Watch, react, go live. Together.", "h": "instagrams.html"}, {"t": "ANIMATION STUDIO", "d": "Cinematic spin-offs only — more cinema, more hood, real stories, arc pointing up. Grown adults only. No little cartoon clips.", "h": "animation-studio.html"}, {"t": "BEAT BANK 100", "d": "BEAT BANK 100 — the playable bank, in the open: 13 playable today, 87 to go, one real beat at a time.", "h": "beat-bank.html"}, {"t": "BOT HQ", "d": "Torrion → Squad Muse → the bots. 15 site bots (Promo, Hashtag, Welcome, Schedule, Answer, TV Guide, Drops, Search, Game, Studio, Merch, News Desk,…", "h": "academy.html"}, {"t": "BROWSER", "d": "The house is the home page. Search the house first — then the whole web.", "h": "browser.html"}, {"t": "THE TOOLS LAB", "d": "Free creator tools built in the house — Hashtag Builder, Hook/Title Forge, Thumbnail Board, Post Planner.", "h": "tools.html"}, {"t": "📅 SAVE THE NIGHT — real calendar files built in your browser", "d": "📅 SAVE THE NIGHT — real calendar files built in your browser for the standing rhythm: Night Owl Sessions (nightly 9 PM CT), the Tuesday Green Room, and the morning Daily Check-In.", "h": "save-the-night.html"}, {"t": "LIVING TAG DOORS", "d": "Every hashtag lane is a door — its sets, episodes and doors in one place.", "h": "tags.html"}, {"t": "PICK YOUR LANE — WELCOME RAIL", "d": "Pick Watch, Recover, Build or Earn — the house walks you through your doors in order.", "h": "welcome.html"}, {"t": "CARE DESK", "d": "THE CARE DESK — the front desk for free peer support through Elevation Pill Recovery: lived experience, $0, never licensed therapy. Sessions are…", "h": "care-desk.html"}, {"t": "CEO LOW-KEY — LOW SQUAD", "d": "The founder. The face. The voice. Built into this house — not squeezed into a corner.", "h": "ceo.html"}, {"t": "CHANNELS + EVERYWHERE", "d": "The full free-TV shelf lives on the main site — 204 channels, free for everybody.", "h": "channels.html"}, {"t": "COLORING BOOKS", "d": "COLORING BOOKS — LOW SQUAD coloring books, built in the house and published through Amazon publishing, wired into the website and the app under…", "h": "coloring-books.html"}, {"t": "CREATOR PROGRAM", "d": "Everybody can be a streamer — and in this house, creators get paid for what they build.", "h": "creator-program.html"}, {"t": "DATING / LIVE SINGLES", "d": "LOW SQUAD's own dating lane — grown folks, real talk, live in the room. Adults 18+ only.", "h": "dating.html"}, {"t": "DESTINATION ROLL CALL", "d": "ONE LIVE — EVERYWHERE AT ONCE. The pre-show ritual that calls every door by name before Night Owl Sessions, so the pack picks their door before…", "h": "roll-call.html"}, {"t": "DIAJ HOUSE — LOW SQUAD", "d": "DIAJ House is Torrion's wife's fashion brand — diajhouse.com — run as a family mission alongside LOW SQUAD. It gets its own big showcase here, in…", "h": "diaj.html"}, {"t": "DOMAIN BUILDER — Make Your Own Domain — LOW SQUAD", "d": "The house's one true deed. Registered July 2, 2026 · expires July 2, 2027 · auto-renew ON · Domain Guard active. Everything the house runs answers…", "h": "domain.html"}, {"t": "Elevation Pill Recovery — LOW SQUAD", "d": "Peer support is free ($0), from somebody who has been there — never licensed therapy, and we say so plainly. The Pill is whatever gives you the…", "h": "recovery.html"}, {"t": "EVERYWHERE", "d": "One pack. Every platform. Every door runs back to home base.", "h": "everywhere.html"}, {"t": "FLOW MUSIC", "d": "FLOW MUSIC — the house music lab: a fresh batch of tracks made in the house every day, on the free tier, named and timed true.", "h": "flow-music.html"}, {"t": "GAMES / ELEVATION CITY", "d": "Build, release, play, test, fix, upgrade, repeat — public alpha, always live.", "h": "elevation-city.html"}, {"t": "GRANTS DOOR", "d": "THE GRANTS DOOR — funding for the work, run both routes at once: founder and project grants the house can take today, and nonprofit grants reached…", "h": "grants.html"}, {"t": "HASHTAG DOOR", "d": "THE HASHTAG DOOR — the house rotation, in the open: the Hashtag Bank turns in order on every post, a few targeted tags at a time, never the same…", "h": "hashtag.html"}, {"t": "HOME BASE", "d": "Watch, react, go live. Together.", "h": "index.html"}, {"t": "LIVE", "d": "One live. Every door it can reach, it reaches.", "h": "live.html"}, {"t": "MEMBER PROFILES", "d": "Your own profile, on your own email, on our own ground — like, comment and react right here at home base.", "h": "member-profiles.html"}, {"t": "MORNING KICKOFF", "d": "THE MORNING KICKOFF — every day in this house starts in the open: take your Pill, check in plain, and show up for the squad.", "h": "morning-kickoff.html"}, {"t": "MUSIC", "d": "CEO LOW-KEY's own shelf — the singles, the show, and the doors, all in one place at home base.", "h": "music.html"}, {"t": "NEWS", "d": "THE HOUSE'S OWN NEWS OUTLET — free, across every platform. Squad news, street news, recovery news and music news, reported the LOW SQUAD way:…", "h": "news.html"}, {"t": "NIGHT OWL RADIO", "d": "NIGHT OWL RADIO — the house's radio-style AI video series: numbered as episodes land, made the LOW SQUAD way, shelved here on our own ground.", "h": "night-owl-radio.html"}, {"t": "NIGHT OWL SESSIONS", "d": "Every night at 9 PM CT — watch, react, go live. Together.", "h": "night-owl.html"}, {"t": "NIGHTLY WRAP", "d": "THE NIGHTLY WRAP — every Night Owl night ends in the open: what ran, what landed, and where it lives now.", "h": "wrap.html"}, {"t": "ONE PACK RESPECT", "d": "The respect board — earned in the open, never bought, never faked.", "h": "respect.html"}, {"t": "OUR CHANNELS 1–13 — THE LINEUP", "d": "The thirteen doors of the house, in house order. Ours stands first.", "h": "lineup.html"}, {"t": "PACK KIT", "d": "Start your own pack page — your own email, your own accounts, the house supplies the kit.", "h": "pack-kit.html"}, {"t": "PACK PAGES WALL", "d": "PACK PAGES WALL — pack members run their own pages, on their own accounts, and the house features the best of them here.", "h": "pack-pages.html"}, {"t": "Property Doors — LOW SQUAD", "d": "Every free & forgotten door, one house — the twin of the bank and government home stores, built on our own side.", "h": "property-doors.html"}, {"t": "RADIO", "d": "Night Owl Radio front and center — our station page, playing our catalog.", "h": "radio.html"}, {"t": "RECOVERY MAP", "d": "THE RECOVERY MAP — every help door in the house on one card, so a person who needs a door can find it in one tap.", "h": "recovery-map.html"}, {"t": "ROAD TO 200", "d": "ROAD TO 200 — the DROPS climb, in the open: 64 published, 136 to go, one real DROP at a time.", "h": "road-to-200.html"}, {"t": "SHORTS VAULT", "d": "The vertical clips we already ship — shelved at home, newest first. Every short funnels to its full DROP.", "h": "shorts.html"}, {"t": "SQUAD LOOM — SQUAD MESSAGES", "d": "SQUAD LOOM — record it, send it, no other platform in the middle. Video messages recorded in the browser, saved as your file.", "h": "loom.html"}, {"t": "SQUAD MEET", "d": "SQUAD MEET — our own meeting room on our own server. Camera check in the browser, rooms by invite, no other platform in the middle.", "h": "meet.html"}, {"t": "Squad House Residence — LOW SQUAD", "d": "Trailer homes for people on the street — built by Elevation Pill Recovery, the nonprofit arm of LOW SQUAD.", "h": "squad-house.html"}, {"t": "SQUAD MAC", "d": "Squad's Music Dome — six real CEO LOW-KEY tracks, honest playable state only.", "h": "squad-mac.html"}, {"t": "START HERE", "d": "New to the house? Three steps — watch, join, go live. Everybody can be a streamer.", "h": "start-here.html"}, {"t": "STREET STORIES", "d": "STREET STORIES — the house's cinematic lane: real, unfiltered stories told as cinema, the arc always pointing up.", "h": "street-stories.html"}, {"t": "STUDIO", "d": "The studios evolve daily — that is standing law, not a slogan: every day the studio run advances the rooms, the shelves, and the pipeline. The AI…", "h": "studio.html"}, {"t": "STUDIO FLOOR", "d": "The whole workshop on one page — every studio room, one front desk.", "h": "studio-floor.html"}, {"t": "TAP PAY", "d": "TAP PAY — PAY CEO LOW-KEY ON ONEPAY. No middleman, no checkout line: open the OnePay app, tap One to One, send — it lands in his OnePay account…", "h": "pay.html"}, {"t": "THE ARCADE", "d": "Three games. Public alpha, open to play — play, test, report, we fix and upgrade.", "h": "games.html"}, {"t": "THE ARCHIVE", "d": "THE ARCHIVE — find anything in the house: every drop, episode, chapter and door, on our own ground.", "h": "archive.html"}, {"t": "THE BIGO DOOR", "d": "THE BIGO DOOR — LOW SQUAD on BIGO: BIGO ID 1016p — the app door of the house, where the squad shows up live through the app.", "h": "bigo.html"}, {"t": "THE BOOK CLUB DOOR", "d": "Listen together, talk it out together — one chapter at a time.", "h": "book-club.html"}, {"t": "THE BOSS QUOTE BOARD", "d": "THE BOSS QUOTE BOARD — the CEO's own lines, in his exact words, on one board the whole house can quote back right.", "h": "boss-quotes.html"}, {"t": "THE CALL-IN DOOR", "d": "Your voice, in the room — voice notes and real call-ins, the LOW SQUAD way.", "h": "call-in.html"}, {"t": "THE CHAIN MAP", "d": "One live. Every door it can reach, it reaches — the whole hook-up, drawn plain.", "h": "chain-map.html"}, {"t": "THE COMMUNITIES", "d": "LOW SQUAD is the house. RLPG and Porters & Queens are communities that live in it — everybody in, nobody left behind.", "h": "communities.html"}, {"t": "THE DAILY CHECK-IN BOARD", "d": "Show up, say it plain, nobody checks in alone — a standing board for the squad, every day.", "h": "daily-check-in.html"}, {"t": "THE DIRECT WIRE", "d": "THE DIRECT WIRE — Kick + Twitch, wired straight to us: our own server relay carries the dressed feed to both doors, even off Studio.", "h": "direct-wire.html"}, {"t": "THE ELEVATION PILL", "d": "The mindset that gets you up in the morning — and keeps you up. One pill, taken daily: show up.", "h": "elevation-pill.html"}, {"t": "THE ELEVATION WALL", "d": "Real people, real steps up — the house honors the climb, out loud, together.", "h": "elevation-wall.html"}, {"t": "THE FACEBOOK DOOR", "d": "THE FACEBOOK DOOR — LOW SQUAD on Facebook: eight Pages plus the Group behind one door, where the POST ONCE fan-out lands and the pack talks back.", "h": "facebook.html"}, {"t": "THE FEED", "d": "THE FEED — the TikTok build, on our own ground. Full-screen vertical cards, one per screen — our own posts sourced straight in from TikTok,…", "h": "feed.html"}, {"t": "THE FREE CRYPTO LANE", "d": "Crypto and trading, learned the free way first — knowledge before a single dime moves.", "h": "crypto.html"}, {"t": "THE FREE WIRE", "d": "THE FREE WIRE — everything the house can wire and connect that's free, wired: official routes only, $0 all the way.", "h": "free-wire.html"}, {"t": "THE FREE CARDS SHELF", "d": "THE FREE CARDS SHELF — the free cards other sites wire in, scouted and verified $0 all the way: weather, the Night Owl countdown, the SoundCloud player and the share kit live; chat, wall, tips, donations and booking standing as honest door cards.", "h": "cards.html"}, {"t": "THE GREEN ROOM", "d": "THE GREEN ROOM — the squad's Tuesday room: invite-only, in the open about everything except the door code.", "h": "green-room.html"}, {"t": "THE GUARDIAN REALM", "d": "Book One of the Guardian Realm Saga — a whole second world, written by the CEO, homed on our own ground.", "h": "guardian-realm.html"}, {"t": "THE GUEST DOOR", "d": "Everybody can be a streamer — plain steps for a first-time guest, no jargon.", "h": "guest.html"}, {"t": "THE HELP DESK", "d": "One door for every kind of help the house gives — ask, and the house answers. Nobody gets left behind.", "h": "help.html"}, {"t": "THE INSTAGRAM DOOR", "d": "THE INSTAGRAM DOOR — LOW SQUAD on Instagram: four verified accounts, one main door @dequanpee — clips, Reels, and the nightly call, on one door.", "h": "instagram.html"}, {"t": "THE INTRO DOOR", "d": "THE INTRO DOOR — the 40-second opener the CEO himself sent: it opens every video the house posts, and it holds the stage whenever the squad is not…", "h": "intro.html"}, {"t": "THE KICK DOOR", "d": "THE KICK DOOR — LOW SQUAD on Kick (Torrion29): a first-class live door wired straight to the house, on the direct wire even off Studio.", "h": "kick.html"}, {"t": "THE LABEL", "d": "LOW SQUAD — our own independent record label. The imprint behind CEO LOW-KEY, stood up free and run from home base.", "h": "label.html"}, {"t": "THE LINKTREE DOOR", "d": "THE LINKTREE DOOR — every LOW SQUAD door rides one hub link: https://linktr.ee/lowsquad — the link carried in every promo, every email, and every…", "h": "linktree.html"}, {"t": "THE LOCALS DOOR", "d": "THE LOCALS DOOR — LOW SQUAD's live community room on Locals: approved, public, and free to join — the room where the pack gathers on its own ground.", "h": "locals.html"}, {"t": "THE LOW CITIES DOOR", "d": "Every remixed city in the Elevation City Street Story campaign — one map, on our own ground.", "h": "low-cities.html"}, {"t": "THE LOW SQUAD BUILDER — LOW SQUAD", "d": "A private website builder that runs on the house's own stack. Pages are built from the house's real blocks — heroes, door grids, the channel…", "h": "builder.html"}, {"t": "THE MERCH DOOR", "d": "Wear the house — the shop, the doors, and the honest state, all in one place.", "h": "merch.html"}, {"t": "THE NEVADA DOOR", "d": "Salt Lake City is home today. Nevada is the next ground — and this door is already open.", "h": "nevada.html"}, {"t": "THE ONE LIVE CHECKLIST", "d": "Tonight we go live — the night, walked in order, every night.", "h": "checklist.html"}, {"t": "THE ORIGIN", "d": "THE ORIGIN — where the CEO comes from, in the house's own record: Phoenix to Salt Lake, and the work that started in 2023.", "h": "origin.html"}, {"t": "THE PATREON DOOR", "d": "THE PATREON DOOR — LOW SQUAD on Patreon: live and fully free, with the $1 DOLLAR PACK as an optional door for members who want to put a dollar…", "h": "patreon.html"}, {"t": "THE PRESS KIT DOOR", "d": "One page press & partners can quote — the house, stated straight.", "h": "press-kit.html"}, {"t": "THE RISE OF LOW-KEY — LOW SQUAD", "d": "Expanded edition — 12,001 words. Foreword + 15 chapters = 16 parts, all live now , Season 1, Episodes 1–16 of the LOW SQUAD Podcast.", "h": "book.html"}, {"t": "THE RUMBLE DOOR", "d": "THE RUMBLE DOOR — LOW SQUAD on Rumble (@Dequanpee): the house's main live hub, where the nightly live runs and the chain fires to every door it…", "h": "rumble.html"}, {"t": "THE SCHEDULE", "d": "The week at a glance — when the house gathers, posts, and builds. Show up on rhythm.", "h": "schedule.html"}, {"t": "THE SCROLL", "d": "Every LOW SQUAD video in one feed — scroll it like TikTok, right here in the house, organized into four lanes: FLAGSHIP, LIVE CLIPS, TIKTOK and…", "h": "scroll.html"}, {"t": "THE SECOND CHANCE DOOR", "d": "Accepted, enrolled, and going in the open — a free second-chance classroom for people building a business after a record.", "h": "second-chance.html"}, {"t": "THE SHARE KIT DOOR", "d": "One tap, and the house travels — every member a door.", "h": "share-kit.html"}, {"t": "THE SOUND DOOR", "d": "THE SOUND DOOR — CEO LOW-KEY's SoundCloud shelf: the free listening door the house already holds, given a home of its own.", "h": "sound.html"}, {"t": "THE SPONSOR DOOR", "d": "Businesses belong in the house too — tasteful placements, stated openly, that help pay the creators and keep every door free.", "h": "sponsor.html"}, {"t": "THE SPOTIFY DOOR", "d": "THE SPOTIFY DOOR — LOW SQUAD on Spotify: the talking shelf — 334 episodes, talking only, Spotify first — on one door.", "h": "spotify.html"}, {"t": "THE THREADS DOOR", "d": "THE THREADS DOOR — LOW SQUAD on Threads: @dequanpee — the fast text wire of the house, where the nightly call and the day's drops land in words first.", "h": "threads.html"}, {"t": "THE TIKTOK DOOR", "d": "THE TIKTOK DOOR — LOW SQUAD on TikTok: the short-video discovery engine where the clips land first and point everybody home, on one door.", "h": "tiktok.html"}, {"t": "THE TWITCH DOOR", "d": "THE TWITCH DOOR — LOW SQUAD on Twitch (lowhancho): a first-class live door wired straight to the house, on the direct wire even off Studio.", "h": "twitch.html"}, {"t": "The Umbrellas — LOW SQUAD", "d": "Six nonprofits under one roof — WEELEVATE. We all elevate.", "h": "umbrellas.html"}, {"t": "THE WATCH PARTY DOOR", "d": "Watch, react, go live. Together. — the house watches together, in the open, on our own ground.", "h": "watch-party.html"}, {"t": "THE X DOOR", "d": "THE X DOOR — LOW SQUAD on X: the short-post wire where every house post lands and every live gets called, on one door.", "h": "x.html"}, {"t": "THE YOUTUBE DOOR", "d": "THE YOUTUBE DOOR — LOW SQUAD on YouTube: the flagship shelf and the live channel, two doors on one page, named plain.", "h": "youtube.html"}, {"t": "TONIGHT'S PICK", "d": "TONIGHT'S PICK — one channel from the house's 204-channel shelf, featured each night with why we're pointing at it.", "h": "tonights-pick.html"}, {"t": "TOP DOG", "d": "The mascot of the house — the mark you remember before you remember a single number.", "h": "top-dog.html"}, {"t": "TRENDING", "d": "What the pack is actually watching — counted, never invented.", "h": "trending.html"}, {"t": "TV", "d": "204 free channels — LOW SQUAD's own channels first, then the free shelf. Free for everybody.", "h": "tv.html"}, {"t": "VIEWER PANEL", "d": "The crew watches like real viewers — all the way through — and tells the CEO straight what can be better.", "h": "viewer-panel.html"}, {"t": "VOICE STUDIO", "d": "The beat bank at home — hear what is actually playable, download it, build on it. Only playable counts.", "h": "voice-studio.html"}, {"t": "WEELEVATE", "d": "THE UMBRELLA DOOR — WEELEVATE is the platform name and umbrella brand over the house: LOW SQUAD the movement, Elevation Pill Recovery the heart,…", "h": "weelevate.html"}, {"t": "🎬 CINEMA", "d": "LOW SQUAD on YouTube — @LOWSQUAD602. Subscribe with the official button, and the uploads playlist below carries the channel's latest videos…", "h": "cinema.html"}, {"t": "📦 DROPS", "d": "Every drop lands here first. Then it goes everywhere.", "h": "drops.html"}, {"t": "THE WORK DESK", "d": "THE WORK DESK — run your whole day from inside the house: notes, the day board, every door one click away. People stay because everything is here — never traps.", "h": "desk.html"}, {"t": "THE WORLD FEED", "d": "THE WORLD FEED — the whole planet’s platforms, one scroll, our card, our house. Official embeds and official doors only — nothing ripped, nothing re-hosted.", "h": "world.html"}, {"t": "THE COMPONENT LIBRARY", "d": "THE COMPONENT LIBRARY — our own builder’s parts shelf: every reusable pattern banked with a usage note, assembled into real pages the same run.", "h": "components.html"}];
+</script>
+<script>
+/* ===== TAB SYSTEM (components/tab-system) =====
+   Browser-style tabs: many open at once, each holding its own state
+   (a search, a house page in a lazy frame, or an honest door card).
+   State persists in sessionStorage — the visitor's own browser session only.
+   HONESTY RULE: third-party pages that block framing never get a frame —
+   they get a door tab ("opens in a full window") with a button. */
+(function(){
+  var strip = document.getElementById('lstabStrip');
+  var panes = document.getElementById('lstabPanes');
+  if(!strip || !panes) return;
+  var KEY = 'lowsquad-search-tabs-v1';
+  var INDEX = window.LS_INDEX || [];
+  var seq = 0, tabs = [], activeId = null;
+
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function byId(id){ for(var i=0;i<tabs.length;i++) if(tabs[i].id===id) return tabs[i]; return null; }
+  function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify({tabs:tabs, activeId:activeId})); }catch(e){} }
+  function load(){ try{ var raw = sessionStorage.getItem(KEY); if(!raw) return false; var d = JSON.parse(raw); if(!d.tabs || !d.tabs.length) return false; tabs = d.tabs; activeId = d.activeId; for(var i=0;i<tabs.length;i++) if(tabs[i].id>seq) seq = tabs[i].id; return true; }catch(e){ return false; } }
+  function paneEl(id){ return panes.querySelector('[data-pane="' + id + '"]'); }
+
+  function renderStrip(){
+    strip.innerHTML = '';
+    tabs.forEach(function(t){
+      var chip = document.createElement('div');
+      chip.className = 'lstab-chip' + (t.id === activeId ? ' on' : '');
+      chip.innerHTML = '<span class="lstab-mark">L</span><span class="lstab-title"></span><button type="button" class="lstab-close" aria-label="Close tab">&times;</button>';
+      chip.querySelector('.lstab-title').textContent = t.title;
+      chip.addEventListener('click', function(){ activate(t.id); });
+      chip.querySelector('.lstab-close').addEventListener('click', function(ev){ ev.stopPropagation(); closeTab(t.id); });
+      strip.appendChild(chip);
+    });
+    var on = strip.querySelector('.lstab-chip.on');
+    if(on && on.scrollIntoView) on.scrollIntoView({inline:'nearest'});
+  }
+
+  function resultCard(item){
+    return '<div class="srch-card" data-href="' + esc(item.h) + '" data-title="' + esc(item.t) + '">' +
+      '<h3>' + esc(item.t) + '</h3><p>' + esc(item.d) + '</p>' +
+      '<button type="button" class="srch-open">+ OPEN IN A TAB</button>' +
+      '<a class="srch-full" href="' + esc(item.h) + '" target="_blank" rel="noopener">full window &#8599;</a></div>';
+  }
+  function wireCards(pane){
+    var cards = pane.querySelectorAll('.srch-card');
+    Array.prototype.forEach.call(cards, function(c){
+      c.addEventListener('click', function(){ spawnPageTab(c.getAttribute('data-href'), c.getAttribute('data-title')); });
+      var a = c.querySelector('.srch-full');
+      if(a) a.addEventListener('click', function(ev){ ev.stopPropagation(); });
+    });
+  }
+  function matchIdx(list, q){
+    if(!q) return list.slice();
+    var toks = q.toLowerCase().split(/\s+/);
+    return list.filter(function(it){
+      var hay = (it.t + ' ' + it.d + ' ' + it.h).toLowerCase();
+      return toks.every(function(tok){ return hay.indexOf(tok) !== -1; });
+    });
+  }
+  var VIDEO_HREFS = {'feed.html':1,'scroll.html':1,'cinema.html':1,'youtube.html':1,'shorts.html':1,'tv.html':1,'live.html':1,'watch-party.html':1,'drops.html':1,'tiktok.html':1};
+  var MUSIC_HREFS = {'music.html':1,'radio.html':1,'night-owl-radio.html':1,'spotify.html':1,'sound.html':1,'squad-mac.html':1,'flow-music.html':1,'beat-bank.html':1,'voice-studio.html':1,'label.html':1};
+  /* AUDIO INDEX (Idea #202, Dec 17, 2026) — episodes + tracks searchable BY TITLE from the
+     house's own Spotify/SoundCloud door indexes. ONLY titles the house holds verified:
+     the 4 RouteNote singles with their real UPCs, the 6 Flow Music free-tier tracks with
+     their real lengths (in-house use only until rights are confirmed), The Rise of Low-Key
+     audiobook (live on Spotify), and the two shelf doors themselves. Each result opens as
+     an in-house tab (resultCard/wireCards), exactly like the HOUSE scope. */
+  var AUDIO_INDEX = [
+    {t:'Doing My Dance — CEO LOW-KEY', d:'🎙️ SINGLE · RouteNote single · UPC 5064208683217 · on the MUSIC shelf and THE LABEL door.', h:'music.html'},
+    {t:'Lotta People — CEO LOW-KEY', d:'🎙️ SINGLE · RouteNote single · UPC 5064209816942 · on the MUSIC shelf and THE LABEL door.', h:'music.html'},
+    {t:"They Ain't Gon' Die For You — CEO LOW-KEY", d:'🎙️ SINGLE · RouteNote single · UPC 5064208061503 · on the MUSIC shelf and THE LABEL door.', h:'music.html'},
+    {t:'Recovery Squad — CEO LOW-KEY', d:'🎙️ SINGLE · RouteNote single · UPC 5064208198247 · on the MUSIC shelf and THE LABEL door.', h:'music.html'},
+    {t:'Nobody Left Behind — Flow Music', d:'🎙️ TRACK · Flow Music lab · 2:42 · free-tier batch Dec 16, 2026 · in-house use only until rights are confirmed.', h:'flow-music.html'},
+    {t:'Night Owl Elevation — Flow Music', d:'🎙️ TRACK · Flow Music lab · 3:27 · free-tier batch Dec 16, 2026 · in-house use only until rights are confirmed.', h:'flow-music.html'},
+    {t:'Salt Lake To Nevada — Flow Music', d:'🎙️ TRACK · Flow Music lab · 3:18 · free-tier batch Dec 16, 2026 · in-house use only until rights are confirmed.', h:'flow-music.html'},
+    {t:'Recovery Season — Flow Music', d:'🎙️ TRACK · Flow Music lab · 3:03 · free-tier batch Dec 16, 2026 · in-house use only until rights are confirmed.', h:'flow-music.html'},
+    {t:'Low-Key CEO — Flow Music', d:'🎙️ TRACK · Flow Music lab · 3:06 · free-tier batch Dec 16, 2026 · in-house use only until rights are confirmed.', h:'flow-music.html'},
+    {t:'Low Squad Instrumental Beat — Flow Music', d:'🎙️ TRACK · Flow Music lab · 3:07 · free-tier batch Dec 16, 2026 · in-house use only until rights are confirmed.', h:'flow-music.html'},
+    {t:'The Rise of Low-Key — Audiobook', d:'🎙️ AUDIOBOOK · The Rise of Low-Key, live on Spotify · opens THE BOOK door; the Spotify shelf carries the listening.', h:'book.html'},
+    {t:'LOW SQUAD on Spotify — 334 Episodes', d:'🎙️ SHELF · 334 episodes, talking-only on Spotify · search the shelf through its own door — no episode title is printed that the house does not hold verified.', h:'spotify.html'},
+    {t:'CEO LOW-KEY on SoundCloud', d:'🎙️ SHELF · The SoundCloud door (torrion-porter-524286564) — CEO LOW-KEY\'s music outside the streaming stores, linked from the house record.', h:'sound.html'}
+  ];
+  function ddg(q){ return 'https://html.duckduckgo.com/html/?q=' + encodeURIComponent(q); }
+  /* THE ENGINES SHELF (Dec 17, 2026) — every major public search engine as a door.
+     Framing probed Dec 17, 2026 (response headers read off each engine's own search
+     endpoint); every engine blocks framing or bars it in its terms, so every engine
+     rides as an honest full-window door — never a faked frame. */
+  var ENGINES = [
+    {n:'GOOGLE', u:function(q){ return 'https://www.google.com/search?q=' + encodeURIComponent(q); }, v:'frame-blocked \u2014 X-Frame-Options: SAMEORIGIN (probed Dec 17, 2026)'},
+    {n:'BING', u:function(q){ return 'https://www.bing.com/search?q=' + encodeURIComponent(q); }, v:'door by terms \u2014 the probe returned no frame-blocking header, but Microsoft\u2019s terms bar framing/mirroring its service, so Bing doors like the rest'},
+    {n:'DUCKDUCKGO', u:function(q){ return ddg(q); }, v:'frame-blocked \u2014 X-Frame-Options: SAMEORIGIN + CSP frame-ancestors \u2018self\u2019 (tested Dec 16, re-confirmed Dec 17, 2026); the house default web door'},
+    {n:'BRAVE SEARCH', u:function(q){ return 'https://search.brave.com/search?q=' + encodeURIComponent(q); }, v:'frame-blocked \u2014 CSP frame-ancestors \u2018self\u2019 (probed Dec 17, 2026)'},
+    {n:'YAHOO', u:function(q){ return 'https://search.yahoo.com/search?p=' + encodeURIComponent(q); }, v:'door \u2014 the probe met Yahoo\u2019s bot-verification wall, so its framing headers could not be read from here; unverified framing doors, it never frames'},
+    {n:'ECOSIA', u:function(q){ return 'https://www.ecosia.org/search?q=' + encodeURIComponent(q); }, v:'frame-blocked \u2014 X-Frame-Options: SAMEORIGIN (probed Dec 17, 2026)'},
+    {n:'STARTPAGE', u:function(q){ return 'https://www.startpage.com/sp/search?query=' + encodeURIComponent(q); }, v:'frame-blocked \u2014 X-Frame-Options: SAMEORIGIN + CSP frame-ancestors \u2018self\u2019 (probed Dec 17, 2026)'},
+    {n:'MOJEEK', u:function(q){ return 'https://www.mojeek.com/search?q=' + encodeURIComponent(q); }, v:'frame-blocked \u2014 CSP frame-ancestors \u2018none\u2019, the hardest block on the shelf (probed Dec 17, 2026)'},
+    {n:'YANDEX', u:function(q){ return 'https://yandex.com/search/?text=' + encodeURIComponent(q); }, v:'door \u2014 the probe met Yandex\u2019s captcha wall, so its framing headers could not be read from here; unverified framing doors, it never frames'}
+  ];
+
+  function fillSearch(pane, tab){
+    var q = tab.query || '';
+    var html = '';
+    if(tab.scope === 'house'){
+      var m = matchIdx(INDEX, q);
+      html = '<p class="srch-results-head">' + m.length + ' house door' + (m.length === 1 ? '' : 's') + (q ? ' match &quot;' + esc(q) + '&quot;' : ' in the house') + ' — tap a card and it opens as its own tab, right here.</p><div class="srch-grid">' + m.map(resultCard).join('') + '</div>';
+    } else if(tab.scope === 'videos'){
+      var vids = matchIdx(INDEX.filter(function(it){ return VIDEO_HREFS[it.h]; }), q);
+      var yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q || 'LOW SQUAD');
+      var ytc = 'https://www.youtube.com/@LOWSQUAD602/search?query=' + encodeURIComponent(q || 'LOW SQUAD');
+      html = '<div class="srch-doorbox"><h3>&#9654;&#65038; VIDEO SEARCH DOORS</h3><p>YouTube search opens in a full window — YouTube blocks framing, so we door it honestly instead of faking a player.</p>' +
+        '<p><a class="btn" href="' + yt + '" target="_blank" rel="noopener">SEARCH YOUTUBE — ' + esc(q || 'LOW SQUAD') + '</a> <a class="btn dark" href="' + ytc + '" target="_blank" rel="noopener">SEARCH OUR CHANNEL @LOWSQUAD602</a></p></div>' +
+        '<p class="srch-results-head">' + vids.length + ' house video door' + (vids.length === 1 ? '' : 's') + ' — these open INSIDE a tab:</p><div class="srch-grid">' + vids.map(resultCard).join('') + '</div>';
+    } else if(tab.scope === 'music'){
+      var mus = matchIdx(INDEX.filter(function(it){ return MUSIC_HREFS[it.h]; }), q);
+      var sc = 'https://soundcloud.com/search?q=' + encodeURIComponent(q || 'CEO LOW-KEY');
+      var sp = 'https://open.spotify.com/search/' + encodeURIComponent(q || 'LOW SQUAD');
+      html = '<div class="srch-doorbox"><h3>&#127911; MUSIC SEARCH DOORS</h3><p>SoundCloud and Spotify search open in a full window — their search pages block framing, so they ride as honest doors.</p>' +
+        '<p><a class="btn" href="' + sc + '" target="_blank" rel="noopener">SEARCH SOUNDCLOUD — ' + esc(q || 'CEO LOW-KEY') + '</a> <a class="btn dark" href="' + sp + '" target="_blank" rel="noopener">SEARCH SPOTIFY — ' + esc(q || 'LOW SQUAD') + '</a></p></div>' +
+        '<p class="srch-results-head">' + mus.length + ' house music door' + (mus.length === 1 ? '' : 's') + ' — these open INSIDE a tab:</p><div class="srch-grid">' + mus.map(resultCard).join('') + '</div>';
+    } else if(tab.scope === 'audio'){
+      var aud = matchIdx(AUDIO_INDEX, q);
+      html = '<div class="srch-doorbox"><h3>&#127908; AUDIO — SEARCH THE SQUAD\'S VOICES</h3><p>Episodes and tracks by title, from the house\'s own Spotify and SoundCloud door indexes. Only verified titles stand here — the four RouteNote singles with their UPCs, the six Flow Music tracks, and the audiobook. Tap a card and its shelf opens INSIDE a tab, right here.</p></div>' +
+        '<p class="srch-results-head">' + aud.length + ' audio title' + (aud.length === 1 ? '' : 's') + (q ? ' match &quot;' + esc(q) + '&quot;' : ' in the house index') + ' — these open INSIDE a tab:</p><div class="srch-grid">' + aud.map(resultCard).join('') + '</div>';
+    } else { /* web — THE ENGINES SHELF */
+      var qq = q || 'LOW SQUAD';
+      var btns = ENGINES.map(function(e){ return '<a class="btn dark" href="' + e.u(qq) + '" target="_blank" rel="noopener">' + e.n + ' &#8599;</a>'; }).join(' ');
+      var rows = ENGINES.map(function(e){ return '<p style="margin:4px 0"><b style="color:#9AFF2B">' + e.n + '</b> — ' + esc(e.v) + '</p>'; }).join('');
+      html = '<div class="srch-doorbox"><h3>&#127760; THE ENGINES SHELF — &quot;' + esc(qq) + '&quot; ON EVERY ENGINE</h3>' +
+        '<p>Every major search engine, one door each, all carrying your search. Every engine on this shelf blocks framing (or bars it in its terms), so each opens in a full window — the door is the honest way in, and the house stays one tap back. DuckDuckGo stays the default web door: submitting the WEB scope opens it directly.</p>' +
+        '<p>' + btns + '</p>' + rows + '</div>';
+    }
+    pane.innerHTML = html;
+    wireCards(pane);
+  }
+
+  function createPane(tab){
+    var pane = document.createElement('div');
+    pane.className = 'lstab-pane';
+    pane.setAttribute('data-pane', tab.id);
+    if(tab.kind === 'page'){
+      pane.innerHTML = '<div class="lstab-toolbar"><span class="lstab-t"></span><a href="' + esc(tab.href) + '" target="_blank" rel="noopener">OPEN FULL WINDOW &#8599;</a><span style="color:#888;font-size:.85em">a house page, living inside this tab</span></div>' +
+        '<iframe class="lstab-frame" data-src="' + esc(tab.href) + '" title=""></iframe>';
+      pane.querySelector('.lstab-t').textContent = tab.title;
+      pane.querySelector('iframe').setAttribute('title', tab.title);
+    } else if(tab.kind === 'door'){
+      pane.innerHTML = '<div class="lstab-door"><h3></h3><p></p><p><a class="btn" target="_blank" rel="noopener">OPEN IN A FULL WINDOW &#8599;</a></p><p style="font-size:.85em">This site blocks framing — the door is the honest way in. Nothing here is a faked frame.</p></div>';
+      pane.querySelector('h3').textContent = tab.title;
+      pane.querySelector('p').textContent = tab.note || '';
+      var a = pane.querySelector('a.btn'); a.setAttribute('href', tab.url);
+    } else {
+      fillSearch(pane, tab);
+    }
+    panes.appendChild(pane);
+  }
+
+  function activate(id){
+    if(!byId(id)) return;
+    activeId = id;
+    tabs.forEach(function(t){
+      var p = paneEl(t.id);
+      if(p) p.className = 'lstab-pane' + (t.id === id ? ' on' : '');
+    });
+    var pane = paneEl(id);
+    if(pane){
+      var f = pane.querySelector('iframe.lst-frame, iframe.lstab-frame');
+      if(f && !f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src')); /* lazy: frame loads only when its tab is first opened */
+    }
+    renderStrip(); save();
+  }
+  function addTab(tab){
+    tab.id = ++seq;
+    tabs.push(tab);
+    createPane(tab);
+    activate(tab.id);
+    return tab;
+  }
+  function closeTab(id){
+    var i = tabs.findIndex(function(t){ return t.id === id; });
+    if(i === -1) return;
+    tabs.splice(i, 1);
+    var p = paneEl(id); if(p) p.parentNode.removeChild(p);
+    if(!tabs.length){ addTab({kind:'search', scope:'house', query:'', title:'SEARCH'}); return; }
+    if(activeId === id) activate(tabs[Math.min(i, tabs.length - 1)].id);
+    else { renderStrip(); save(); }
+  }
+  function spawnPageTab(href, title){ return addTab({kind:'page', href:href, title:title || href}); }
+  function spawnDoorTab(title, url, note){ return addTab({kind:'door', title:title, url:url, note:note || ''}); }
+  function applySearch(scope, query){
+    if(scope === 'web' && query){ window.open(ddg(query), '_blank'); }
+    var t = byId(activeId);
+    if(t && t.kind === 'search'){
+      t.scope = scope; t.query = query;
+      t.title = query ? query.slice(0, 20) : (scope === 'house' ? 'SEARCH' : scope.toUpperCase());
+      var p = paneEl(t.id); if(p) fillSearch(p, t);
+      renderStrip(); save();
+    } else {
+      addTab({kind:'search', scope:scope, query:query, title: query ? query.slice(0, 20) : 'SEARCH'});
+    }
+  }
+
+  /* init: restore the visitor's session tabs, or open one fresh search tab */
+  var restored = load();
+  if(restored){ tabs.forEach(createPane); if(!byId(activeId)) activeId = tabs[0].id; activate(activeId); }
+  else { tabs = []; addTab({kind:'search', scope:'house', query:'', title:'SEARCH'}); }
+
+  var addBtn = document.getElementById('lstabAdd');
+  if(addBtn) addBtn.addEventListener('click', function(){ addTab({kind:'search', scope:'house', query:'', title:'NEW SEARCH'}); });
+
+  window.LSTABS = { applySearch: applySearch, spawnPageTab: spawnPageTab, spawnDoorTab: spawnDoorTab,
+    newSearchTab: function(){ return addTab({kind:'search', scope:'house', query:'', title:'NEW SEARCH'}); },
+    count: function(){ return tabs.length; }, active: function(){ return byId(activeId); } };
+
+  /* QA hook: #tabtest exercises create / switch / close / many-tabs in a real browser */
+  if(location.hash.indexOf('tabtest') !== -1){
+    var start = tabs.length;
+    for(var i = 0; i < 12 && i < INDEX.length; i++) spawnPageTab(INDEX[i].h, INDEX[i].t);
+    spawnDoorTab('DOOR TEST', 'https://example.com/', 'test door');
+    var before = tabs.length;
+    activate(tabs[2].id);
+    var actOk = !!(window.LSTABS.active() && window.LSTABS.active().id === tabs[2].id);
+    closeTab(tabs[tabs.length - 1].id); closeTab(tabs[tabs.length - 1].id); closeTab(tabs[tabs.length - 1].id);
+    var pass = (before === start + 13) && (tabs.length === before - 3) && actOk;
+    var out = document.getElementById('tabtestResult');
+    if(out) out.textContent = 'TABTEST ' + (pass ? 'PASS' : 'FAIL') + ' — started ' + start + ', opened to ' + before + ' tabs at once, closed 3, now ' + tabs.length + ', switch ' + (actOk ? 'ok' : 'FAILED');
+  }
+})();
+
+</script>
+<script>
+/* ===== LOW SQUAD SEARCH — hero wiring ===== */
+(function(){
+  var form = document.getElementById('srchForm');
+  var input = document.getElementById('srchQ');
+  var scope = 'house';
+  var chips = document.querySelectorAll('.srch-chip');
+  Array.prototype.forEach.call(chips, function(ch){
+    ch.addEventListener('click', function(){
+      scope = ch.getAttribute('data-scope');
+      Array.prototype.forEach.call(chips, function(c){ c.className = 'srch-chip' + (c === ch ? ' on' : ''); });
+      input.focus();
+    });
+  });
+  if(form) form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if(window.LSTABS) window.LSTABS.applySearch(scope, input.value.trim());
+    var tabsEl = document.getElementById('lstabWrap');
+    if(tabsEl) tabsEl.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  var q = new URLSearchParams(location.search).get('q');
+  if(q){ input.value = q; if(window.LSTABS) window.LSTABS.applySearch('house', q); }
+})();
+
+</script>
+<script src="feed-engine.js"></script>
+
+<!-- DBMG MIRROR FILL · Dec 17, 2026 · builder-side content folded into our page, face unchanged -->
+<div class="card"><h2>🪞 FROM THE BUILDER SIDE — THE DBMG MIRROR</h2><p>Everything the DBMG builder side carries on /search, folded into this page so the whole house stands on our ground too. Our page above stays exactly as it was — this section only fills what was missing. WE BUILT DIFFERENT.</p></div>
+<div class="card"><p>Got a website, a blog or a link page? Paste one of these and your visitors see our card and a link back to the squad. Free, and nothing is tracked.</p>
+<p>result results  inside LOW SQUAD. Tap one to jump to it.</p>
+<p>Showing the best 24. Add a word to narrow it down.</p>
+<p>`,r,' ',u,'  These are their public search pages, so some may ask you to sign in.</p>
+<p>span se-mark aria-hidden true h3 sfl-name p sfl-text No public search page, so this opens the front door and you search inside. span sfl-go Open the front door → Open the results →</p>
+<p>Snapchat and BIGO don't have a public search page we can open from here, so those two open their front door and you search inside.</p>
+<p>Your search as a hashtag:  strong se-tag # . Each row opens that platform's own hashtag page.</p>
+<p>Type letters or numbers and the hashtag doors appear here.</p></div>
+<div class="card"><h2>THE SQUAD PORTAL  span — every platform's door, from our house.</h2>
+<p>Type your search once. We show our own house first, then open every platform's own search, and the hashtag back door.</p>
+<p>/sources SEARCH + ALL SOURCES : one box for our pages, DROPS, bots, the TV guide and every platform.</p>
+<p>/search Clear the search  to see the Search Us Everywhere wall.</p>
+</div>
+
+<!-- /DBMG MIRROR FILL -->
+<!-- CONNECTED DOORS MESH · Dec 17, 2026 · every door wired to every door, every road runs home -->
+<style>
+.cd-mesh{background:#000;border-top:3px solid #9AFF2B;border-bottom:3px solid #9AFF2B;padding:22px 16px 18px;margin-top:28px;text-align:center;font-family:inherit}
+.cd-mesh h2{color:#fff;font-size:1.25rem;letter-spacing:.04em;margin:0 0 6px}
+.cd-mesh h2 .cd-lime{color:#9AFF2B}
+.cd-mesh p{color:#cfcfcf;max-width:640px;margin:0 auto 14px;font-size:.95rem;line-height:1.5}
+.cd-core{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 14px}
+.cd-core a{background:#9AFF2B;color:#000;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:999px;letter-spacing:.03em}
+.cd-core a:hover{background:#fff}
+.cd-doors{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px;margin:0 auto}
+.cd-doors a{color:#9AFF2B;border:1px solid #9AFF2B;text-decoration:none;padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:700;letter-spacing:.03em}
+.cd-doors a:hover{background:#9AFF2B;color:#000}
+.cd-mesh .cd-stamp{color:#9AFF2B;font-weight:800;letter-spacing:.14em;margin:16px 0 0;font-size:.85rem}
+</style>
+<section class="cd-mesh" id="connected-doors" aria-label="Every door, connected">
+<h2>🔗 EVERY DOOR, <span class="cd-lime">CONNECTED</span> — ONE HOUSE</h2>
+<p>Every platform door in the house, wired to every other door through these pages — and every road runs home to the stage. Pick any door. You never leave the house.</p>
+<div class="cd-core">
+<a href="live.html">🎙️ THE LIVE STAGE</a>
+<a href="feed.html">📱 THE FEED</a>
+<a href="cards.html">🚪 ALL DOORS</a>
+<a href="studio.html">🎛️ THE STUDIO</a>
+</div>
+<div class="cd-doors">
+<a href="rumble.html">RUMBLE</a>
+<a href="youtube.html">YOUTUBE</a>
+<a href="twitch.html">TWITCH</a>
+<a href="kick.html">KICK</a>
+<a href="instagram.html">INSTAGRAM</a>
+<a href="facebook.html">FACEBOOK</a>
+<a href="tiktok.html">TIKTOK</a>
+<a href="spotify.html">SPOTIFY</a>
+<a href="myspace.html">MYSPACE</a>
+<a href="bigo.html">BIGO</a>
+<a href="locals.html">LOCALS</a>
+<a href="patreon.html">PATREON</a>
+<a href="x.html">X</a>
+<a href="threads.html">THREADS</a>
+<a href="steam.html">STEAM</a>
+<a href="mixcloud.html">MIXCLOUD</a>
+<a href="nimo.html">NIMO</a>
+<a href="younow.html">YOUNOW</a>
+<a href="17live.html">17LIVE</a>
+<a href="talkshoplive.html">TALKSHOP LIVE</a>
+<a href="loom.html">LOOM</a>
+<a href="radio.html">RADIO</a>
+</div>
+<p class="cd-stamp">LOW SQUAD · WE BUILT DIFFERENT</p>
+</section>
+<!-- /CONNECTED DOORS MESH -->
+<script src="house-ads.js"></script><script src="https://glanceia.com/widget.js" data-bot-id="6b26bcc6f617042953b18451" defer></script><div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
+<script src="live-banner.js" defer></script></body></html>

@@ -1,0 +1,11 @@
+# COMPONENT — feed-creator-filter
+
+**What:** Filter the whole river by who made the card. It reads the house feed registry (`feed-data.json`, same origin) once, groups entries by the `creator` string each entry itself carries, renders one chip per creator with its count counted from the data itself plus an ALL chip (chips ordered most-entries first); tap a chip and only that creator's entries list in place (first 25, true total in the status line). Banked Dec 21, 2026 (builder-capability-expansion-2h run, 23:34 MST) — a real feed capability, deliberately NOT another count/receipt recursion link.
+
+**Files:** `feed-creator-filter.html` (tokenized snippet + filter script) · `feed-creator-filter.css` (reference extract — live `.feed-creator-filter*` rules sit in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** registry facts only; listing an entry never claims its remote player is alive; never prints LIVE unverified; saves nothing, sends nothing off-origin, carries no phone numbers. Distinct from `feed-platform-filter` (platform), `feed-type-filter` (card type), `feed-hashtag-filter` (hashtags) and `feed-shelf-filter` (DOM shelf) on purpose: this one groups by the entry's own creator — the house library, a handle, or a credited collaborator — so credit stays visible and findable (credit law).
+
+**Used by:** feed.html — FEED CREATOR FILTER instance (prefix `fcreator-`, data `feed-data.json`) + components.html — LIBRARY CREATOR FILTER instance (prefix `libcreator-`, data `feed-data.json`) — banked and used in the same run, Dec 21, 2026, with the FEED CREATOR FILTER POSTER wired atop both instances. This run's live-feed capability gain: the river is now filterable by creator from inside the feed page itself.
+
+**Meter note:** no gap closes — feed-creator-filter is a client-side filter pattern over the registry already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: feed-status-filter (verified / door-only entries from the registry's own status field), or the next platform in the live-feed rotation after Scoopz.

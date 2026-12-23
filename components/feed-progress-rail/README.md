@@ -1,0 +1,11 @@
+# COMPONENT — feed-progress-rail
+
+**What:** The progress rail for THE FEED — it tracks the card the visitor is on in one named shell and paints a fill bar, a position line (CARD X OF Y — Z% THROUGH THIS SHELL), and a row of segment buttons that glide the river straight to that card. When the shell holds more than the segment cap the segments step (every Nth card, plus first/current/last) and the step is printed in the status line. An IntersectionObserver over the shell keeps position in step with scrolling; a MutationObserver picks up cards the feed engine adds live; reduced-motion visitors get instant jumps. Banked Dec 21, 2026 (builder-capability-expansion-2h run) — a real live-feed capability, deliberately NOT another count/receipt recursion link.
+
+**Files:** `feed-progress-rail.html` (tokenized snippet + rail script) · `feed-progress-rail.css` (reference extract — live rules in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** one shell per instance; position and counts come from the shell's own cards only, never a viewing claim; saves nothing, sends nothing; never prints LIVE unverified; no phone numbers.
+
+**Used by:** feed.html — FEED PROGRESS instance (prefix `fpr-`, shell `feedShell`, selector `section.feed-card2`, max segments 24) + components.html — LIBRARY PROGRESS instance (prefix `libpr-`, shell `libpr-shell`, selector `.feed-progress-rail-demo-card` over a 4-card demo shelf) — banked and used in the same run, Dec 21, 2026. This run's live-feed capability gain: a scroller always knows how far through the river they are and can jump to any stretch of it in one tap — the position lane up-next (next cards), key-nav (keys) and river-nav (prev/next buttons) did not cover.
+
+**Meter note:** no gap closes — feed-progress-rail is a client-side pattern over cards already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: a feed-loop-guard is NOT next (up-next already doors back to card 1); next real lane is a registry-driven feed-shelf filter for the world.html worldwide shelf, or the next platform in the live-feed rotation after Scoopz.

@@ -1,0 +1,3 @@
+/* COMPONENT: stats-strip — canonical extract. The live rule is in shared style.css
+   (.stats b). This file is the reference copy for surfaces that do not load style.css. */
+.stats b { color:#9AFF2B; font-size:19px; }

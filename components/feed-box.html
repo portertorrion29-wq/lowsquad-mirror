@@ -1,0 +1,32 @@
+<!-- COMPONENT: THE FEED BOX — the compact river strip that throws the feed further.
+     A horizontal snap strip of the newest VERIFIED river cards, banked Dec 16, 2026
+     (Torrion's 23:29 MST order: "throw the feed more, make it lighter, pull it in
+     more places"). Place it on any major house page that lacks a feed presence;
+     never duplicate it on a page that already carries a river (index.html has the
+     homepage river strip; feed.html IS the river).
+     Sourcing law: minis pull ONLY from the verified registry (FEED-SOURCES.md) —
+     the same IDs that ride feed.html. Every builder cycle re-pulls; a dead source
+     swaps out of the box the same cycle — the box never shows a dead card.
+     Weight law: TikTok minis are POSTER DOORS into the anchored river card
+     (feed.html#card-N) — TikTok's embed needs full width and its script never
+     rides a host page. The YouTube mini is a click-to-play FACADE (host page must
+     carry the facade script — the __lsFacade block). The house clip plays native,
+     muted, metadata-preload only.
+     AUTO-FEED (Dec 16, 2026, 23:35 MST): the shell carries data-feedbox="1" — feed-engine.js
+     rebuilds the minis from feed-data.json on load and every 10 minutes on any host page that
+     includes the engine script. The static minis below are the baked-in fallback (and the
+     pre-engine refresh path): when the river's lead cards rotate, update the two TikTok minis'
+     captions + anchors and the YouTube mini's data-embed-src/img in the same edit. -->
+<div class="card feedbox-card">
+<h2>📱 THE FEED BOX — THE RIVER, IN THIS ROOM</h2>
+<p>The newest verified cards off our own platforms — the same river that runs THE FEED, boxed for every room in the house. Tap a card and you are in the scroll; the feed never stops.</p>
+<div class="feedbox-shell" data-feedbox="1">
+<a class="feedbox-mini" href="feed.html#card-1"><span class="fb-badge">🎵 TIKTOK — @dequanpeee</span><span class="fb-cap">⚡ LEVELING UP</span><span class="fb-sub">The newest verified TikTok — straight off our own shelf, leading the river.</span><span class="fb-go">WATCH IN THE FEED →</span></a>
+<a class="feedbox-mini" href="feed.html#card-3"><span class="fb-badge">🎵 TIKTOK — @dequanpeee</span><span class="fb-cap">💚 PEER SUPPORT CIRCLE</span><span class="fb-sub">The recovery room, posted to TikTok — certified peer support, lived experience.</span><span class="fb-go">WATCH IN THE FEED →</span></a>
+<div class="feedbox-mini"><video src="feed/morning-moves.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="fb-badge">🏠 HOUSE LIBRARY</span><span class="fb-cap">☀️ MORNING MOVES</span><span class="fb-sub">Up before the city — the CEO's morning run, from the house shelf.</span><span class="fb-go">PLAYING HERE — FULL CLIP IN THE FEED</span></div>
+<div class="feedbox-mini"><span class="fb-badge">▶️ YOUTUBE — @LOWSQUAD602</span><div class="embed-facade" data-embed-src="https://www.youtube.com/embed/LBEIi7N9CPI" data-embed-title="LOW SQUAD on YouTube" data-embed-allow="accelerometer; encrypted-media; picture-in-picture" role="button" tabindex="0" aria-label="Load player: LOW SQUAD on YouTube"><img src="https://i.ytimg.com/vi/LBEIi7N9CPI/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="facade-badge">▶️ YOUTUBE</span><span class="facade-play" aria-hidden="true">▶</span><span class="facade-label">TAP TO PLAY — AFTER DARK (TEASER)</span></div><span class="fb-go">PLAYS RIGHT HERE</span></div>
+<a class="feedbox-mini fb-door" href="cards.html#ccard-52"><span class="fb-badge">🌐 WAVE 4 — NEW DOORS</span><span class="fb-cap">🃏 ODYSEE · AUDIUS · TIDAL · TUMBLR</span><span class="fb-sub">Four new official embed routes sourced Dec 17, 2026 — every code deploys house-wide: this box, the partner embed, and the Free Cards shelf.</span><span class="fb-go">OPEN THE NEW DOORS →</span></a>
+<a class="feedbox-mini fb-door" href="feed.html"><span class="fb-cap">📱 OPEN THE FULL FEED</span><span class="fb-sub">Every platform, one scroll — TikTok, YouTube, Spotify, the live rooms and the whole river.</span><span class="fb-go">ENTER THE FEED →</span></a>
+</div>
+<p class="feedbox-note">Pulled from the verified registry (FEED-SOURCES.md) and refreshed every cycle — a dead source swaps out, never shows dead. States stay honest: nothing here prints LIVE unless a live is verified.</p>
+</div>

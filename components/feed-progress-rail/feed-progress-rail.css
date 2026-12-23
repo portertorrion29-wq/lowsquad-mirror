@@ -1,0 +1,12 @@
+/* feed-progress-rail — reference extract. Live rules live in shared style.css as one dated section. */
+.feed-progress-rail{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-progress-rail-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-progress-rail-note{color:#eee;line-height:1.6;margin:0}
+.feed-progress-rail-track{height:14px;border:1px solid #9AFF2B;border-radius:8px;background:#1a1d1b;margin:12px 0 8px;overflow:hidden}
+.feed-progress-rail-fill{height:100%;background:#9AFF2B;width:0%}
+.feed-progress-rail-pos{color:#fff;font-weight:800;margin:0 0 8px}
+.feed-progress-rail-segs{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.feed-progress-rail-seg{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:8px;color:#fff;padding:6px 10px;font-weight:700;cursor:pointer}
+.feed-progress-rail-seg:hover{background:#9AFF2B;color:#000}
+.feed-progress-rail-seg[aria-current="true"]{background:#9AFF2B;color:#000}
+.feed-progress-rail-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

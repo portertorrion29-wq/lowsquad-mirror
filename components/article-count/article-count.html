@@ -1,0 +1,18 @@
+<!-- COMPONENT: article-count — a plain count of the articles actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following section-count). Idea #842 banked in the idea surge before building.
+     What: the script counts every article element actually on the page it runs on and prints
+     the classes counted from the page itself: total articles, articles carrying an id,
+     articles carrying a class, and articles carrying a heading. It is a count of the PAGE's
+     articles only — never a claim that anybody read, opened, or visited one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE ARTICLES ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="article-count" id="{{PREFIX}}box">
+  <p class="article-count-title">{{TITLE}}</p>
+  <p class="article-count-note">{{NOTE}}</p>
+  <p class="article-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE ARTICLES ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var arts=document.querySelectorAll("article");var withId=0;var withClass=0;var withHeading=0;for(var i=0;i<arts.length;i++){if(arts[i].id)withId++;if(arts[i].className)withClass++;if(arts[i].querySelector("h1,h2,h3,h4,h5,h6"))withHeading++;}st.textContent="THIS PAGE CARRIES "+arts.length+" ARTICLES IN ALL \u2014 "+withId+" ARTICLES CARRYING AN ID, "+withClass+" ARTICLES CARRYING A CLASS AND "+withHeading+" ARTICLES CARRYING A HEADING \u2014 COUNTED FROM THE ARTICLES ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S ARTICLES ONLY \u2014 NO READING, OPENING OR VISITING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

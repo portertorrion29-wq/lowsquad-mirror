@@ -1,0 +1,24 @@
+/* lightbox — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — lightbox). Keep both in sync. */
+.lightbox{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.lightbox-label{font-weight:700;display:block;margin-bottom:8px}
+.lightbox-gallery{display:flex;gap:8px;flex-wrap:wrap}
+.lightbox-item{background:#111;color:#fff;border:1px solid #9AFF2B;border-radius:8px;padding:8px;font:inherit;font-weight:700;cursor:pointer;max-width:220px;text-align:left}
+.lightbox-item:hover{border-color:#fff}
+.lightbox-item img{width:100%;height:auto;display:block;border-radius:6px;background:#000}
+.lightbox-item-title{display:block;margin-top:6px}
+.lightbox-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+.lightbox-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center}
+.lightbox-overlay[hidden]{display:none}
+.lightbox-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.88)}
+.lightbox-panel{position:relative;background:#0d0f0e;border:2px solid #9AFF2B;border-radius:12px;padding:14px;max-width:min(680px,92vw);max-height:92vh;overflow:auto}
+.lightbox-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.lightbox-count{font-weight:700;color:#9AFF2B}
+.lightbox-tools{display:flex;gap:6px;flex-wrap:wrap}
+.lightbox-btn{background:#111;color:#fff;border:1px solid #9AFF2B;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.lightbox-btn:hover{background:#9AFF2B;color:#000}
+.lightbox-img{width:100%;height:auto;display:block;border-radius:8px;background:#000}
+.lightbox-img[hidden]{display:none}
+.lightbox-title{margin:10px 0 4px}
+.lightbox-caption{color:#ccc;line-height:1.5;margin:0 0 8px}
+.lightbox-door{color:#9AFF2B;font-weight:700}

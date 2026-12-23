@@ -1,0 +1,6 @@
+/* tunnel-status — reference extract. Live rules are in shared style.css (dated section Dec 20, 2026 — tunnel-status). */
+.tunnel-status{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.tunnel-status-title{font-weight:800;color:#fff;margin:0 0 10px}
+.tunnel-status-note{color:#eee;line-height:1.6;margin:0}
+.tunnel-status-list{color:#eee;line-height:1.6;margin:10px 0 0;padding-left:20px}
+.tunnel-status-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

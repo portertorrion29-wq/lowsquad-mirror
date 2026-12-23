@@ -1,0 +1,29 @@
+<!-- COMPONENT: feed-trail-replay — step through the shell in order.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2852).
+     What: STEP FORWARD / STEP BACK walk the cards actually in ONE named shell
+       in their own order (wrapping at the ends), light the current card with
+       the lime ring in place, scroll respecting prefers-reduced-motion, and
+       name the current card + its position. RESET lifts the ring. A guided
+       walk only: no card is hidden, deleted, reordered or claimed viewed.
+       Saves nothing, sends nothing, never prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}}
+     Rules: ONE SHELL PER INSTANCE; REPLAY NEVER REMOVES A CARD. -->
+<div class="feed-trail-replay" id="{{PREFIX}}box">
+  <img class="feed-trail-replay-poster" src="assets/feed-trail-replay-poster-2026-12-21.png" alt="FEED TRAIL REPLAY poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-replay-title">{{TITLE}}</p>
+  <p class="feed-trail-replay-note">{{NOTE}}</p>
+  <div class="feed-trail-replay-row"><button type="button" class="feed-trail-replay-btn" id="{{PREFIX}}back">◀ STEP BACK</button><button type="button" class="feed-trail-replay-btn" id="{{PREFIX}}go">▶ STEP FORWARD — WALK THE RIVER</button><button type="button" class="feed-trail-replay-btn" id="{{PREFIX}}reset">RESET WALK</button></div>
+  <p class="feed-trail-replay-status" id="{{PREFIX}}status" role="status">FEED TRAIL REPLAY HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var f=document.getElementById(P+"go");var bk=document.getElementById(P+"back");var r=document.getElementById(P+"reset");var st=document.getElementById(P+"status");if(!shell||!f||!bk||!r||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+var steps=0,pos=-1;
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function paint(){var cs=cards();var n=cs.length;st.textContent=pos<0?("FEED TRAIL REPLAY READY — "+n+" CARDS IN THIS SHELL, COUNTED FROM THE SHELL ITSELF. NO VIEW IS CLAIMED; NOTHING IS SAVED OR SENT."):("FEED TRAIL REPLAY: CARD "+(pos+1)+" OF "+n+" IS LIT — \u201C"+heading(cs[pos])+"\u201D — "+steps+" STEP"+(steps===1?"":"S")+" THIS VISIT, COUNTED FROM THE BUTTONS THEMSELVES. A GUIDED WALK ONLY — NOTHING REMOVED, REORDERED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED OR SENT.");}
+function light(i){var cs=cards();if(!cs.length)return;pos=((i%cs.length)+cs.length)%cs.length;cs.forEach(function(el){el.classList.remove("freplay-lit");});cs[pos].classList.add("freplay-lit");var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;cs[pos].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});paint();}
+f.addEventListener("click",function(){steps++;light(pos+1);});
+bk.addEventListener("click",function(){steps++;light(pos-1);});
+r.addEventListener("click",function(){cards().forEach(function(el){el.classList.remove("freplay-lit");});pos=-1;paint();});
+paint();})();
+</script>

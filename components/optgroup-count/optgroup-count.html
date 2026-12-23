@@ -1,0 +1,17 @@
+<!-- COMPONENT: optgroup-count — a plain count of the optgroup elements actually on the page.
+     Banked Dec 18, 2026 (builder-capability-expansion-2h run, following option-count). Idea #1107 banked in the idea surge before building (named as queued-next in the option-count README).
+     What: the script counts every optgroup element actually on the page it runs on and prints
+     the classes counted from the page itself: total optgroup elements (optgroup), optgroup elements carrying a title attribute, and optgroup elements carrying text. It is a count of the PAGE's
+     optgroup elements only — never a claim that anybody chose one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE OPTGROUP ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="optgroup-count" id="{{PREFIX}}box">
+  <p class="optgroup-count-title">{{TITLE}}</p>
+  <p class="optgroup-count-note">{{NOTE}}</p>
+  <p class="optgroup-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE OPTGROUP ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("optgroup");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length>0)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" OPTGROUP ELEMENTS IN ALL \u2014 "+withTitle+" OPTGROUP ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" OPTGROUP ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE OPTGROUP ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S OPTGROUP ELEMENTS ONLY \u2014 NO CHOICE BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

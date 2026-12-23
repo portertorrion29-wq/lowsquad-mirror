@@ -1,0 +1,20 @@
+<!-- COMPONENT: reading-progress — a slim progress bar counted only from the visitor's own scroll.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #26, following bookmark-toggle).
+     What: as the visitor scrolls the page this part runs on, the bar fills and the
+     status prints the percent scrolled — counted live from that visitor's own
+     scroll position on that device (scroll depth over the page's own scrollable
+     height). It NEVER claims the visitor read, understood, or finished anything
+     past that scroll — scrolling is all it can prove, and scrolling is all it prints.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE VISITOR'S OWN SCROLL; SAVES NOTHING, SENDS NOTHING;
+     never print LIVE unverified. -->
+<div class="reading-progress" id="{{PREFIX}}box">
+  <p class="reading-progress-title">{{TITLE}}</p>
+  <p class="reading-progress-note">{{NOTE}}</p>
+  <div class="reading-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="{{PREFIX}}track"><div class="reading-progress-fill" id="{{PREFIX}}fill"></div></div>
+  <p class="reading-progress-status" id="{{PREFIX}}status" role="status">PROGRESS COUNTED ONLY FROM YOUR OWN SCROLL ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");var fill=document.getElementById(P+"fill");var track=document.getElementById(P+"track");if(!box||!st||!fill)return;function pct(){var h=document.documentElement;var max=h.scrollHeight-window.innerHeight;if(max<=0)return 100;var y=window.scrollY||h.scrollTop||0;var p=Math.round((y/max)*100);return p<0?0:(p>100?100:p);}function render(){var p=pct();fill.style.width=p+"%";if(track)track.setAttribute("aria-valuenow",String(p));st.textContent="YOU HAVE SCROLLED "+p+"% OF THIS PAGE \u2014 COUNTED ONLY FROM YOUR OWN SCROLL ON THIS DEVICE. NO READING IS CLAIMED PAST THAT SCROLL, AND NOTHING IS SAVED OR SENT.";}window.addEventListener("scroll",render,{passive:true});window.addEventListener("resize",render);render();})();
+</script>

@@ -1,0 +1,84 @@
+<!-- COMPONENT: modal-dialog — an in-page dialog that opens over the page.
+     Banked Dec 18, 2026 (builder-capability-expansion-2h run #15, following pagination).
+     What: a button on the page opens a dialog panel over the page —
+     the visitor never leaves the house (stay-inside). Focus moves
+     INTO the dialog on open, Tab cycles only inside it while it is
+     open (focus trap), Esc / close button / backdrop closes it, and
+     focus returns to the button that opened it. The dialog lives in
+     the DOM closed — closed is hidden, never deleted.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}      unique id prefix per instance, e.g. dlg-
+       {{OPEN_LABEL}}  the open button's label
+       {{TITLE}}       the dialog's title (heading inside the panel)
+       {{BODY}}        the dialog's body markup (house copy + real doors)
+     Rules:
+       - STAY INSIDE: the dialog opens over the same page; its doors
+         are real house doors or verified platform doors only.
+       - FOCUS TRUE: focus enters the dialog on open, Tab stays
+         trapped inside while open, and focus returns to the opener
+         on close. Native buttons only; role="dialog" aria-modal.
+       - HIDDEN IS NEVER DELETED: the closed dialog stays in the DOM
+         with the hidden attribute; nothing is removed, ever.
+       - COUNTED, NEVER TYPED: the status line counts OPENS this
+         visit from the opens themselves — never typed in ahead.
+       - NO STORAGE, NO SEND: the part saves nothing, sends nothing,
+         and never prints LIVE unverified.
+     Styles: .modal-dialog* rules live in shared style.css (dated
+     section Dec 18, 2026 — modal-dialog); modal-dialog.css here is
+     the extract. -->
+<div class="modal-dialog" id="{{PREFIX}}box">
+  <button type="button" class="modal-dialog-open" id="{{PREFIX}}open">{{OPEN_LABEL}}</button>
+  <div class="modal-dialog-backdrop" id="{{PREFIX}}backdrop" hidden>
+    <div class="modal-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="{{PREFIX}}title">
+      <div class="modal-dialog-head">
+        <h3 class="modal-dialog-title" id="{{PREFIX}}title">{{TITLE}}</h3>
+        <button type="button" class="modal-dialog-close" id="{{PREFIX}}close" aria-label="Close dialog">✕</button>
+      </div>
+      <div class="modal-dialog-body">
+        {{BODY}}
+      </div>
+    </div>
+  </div>
+  <p class="modal-dialog-status" id="{{PREFIX}}status" role="status">DIALOG CLOSED — IT WAITS ON THIS PAGE, HIDDEN, NEVER DELETED.</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var openBtn = document.getElementById(P + "open");
+  var backdrop = document.getElementById(P + "backdrop");
+  var closeBtn = document.getElementById(P + "close");
+  var status = document.getElementById(P + "status");
+  if (!openBtn || !backdrop || !closeBtn || !status) return;
+  var panel = backdrop.querySelector(".modal-dialog-panel");
+  var opens = 0;
+  var lastFocus = null;
+  function focusables() {
+    return Array.prototype.slice.call(panel.querySelectorAll("a[href], button:not([disabled])"));
+  }
+  function open() {
+    opens++;
+    lastFocus = document.activeElement;
+    backdrop.removeAttribute("hidden");
+    status.textContent = "DIALOG OPEN — OPENED " + opens + (opens === 1 ? " TIME" : " TIMES") + " THIS VISIT, COUNTED FROM THE OPENS THEMSELVES. YOU ARE STILL ON THIS PAGE — THE HOUSE STAYS ONE TAP BACK.";
+    closeBtn.focus();
+  }
+  function close() {
+    backdrop.setAttribute("hidden", "");
+    status.textContent = "DIALOG CLOSED — OPENED " + opens + (opens === 1 ? " TIME" : " TIMES") + " THIS VISIT. IT WAITS ON THIS PAGE, HIDDEN — NEVER DELETED.";
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); } else { openBtn.focus(); }
+  }
+  openBtn.addEventListener("click", open);
+  closeBtn.addEventListener("click", close);
+  backdrop.addEventListener("click", function (e) { if (e.target === backdrop) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (backdrop.hasAttribute("hidden")) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab") return;
+    var f = focusables();
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+})();
+</script>

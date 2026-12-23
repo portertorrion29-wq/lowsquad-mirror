@@ -1,0 +1,8 @@
+/* feed-auto-pull — reference extract. Live rules are in shared style.css (dated section Dec 21, 2026 — feed-auto-pull). */
+.feed-auto-pull{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-auto-pull-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-auto-pull-note{color:#eee;line-height:1.6;margin:0}
+.feed-auto-pull-list{color:#eee;line-height:1.6;margin:10px 0 0;padding-left:20px}
+.feed-auto-pull-actions{margin:12px 0 0}
+.feed-auto-pull-btn{background:#9AFF2B;color:#000;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer}
+.feed-auto-pull-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

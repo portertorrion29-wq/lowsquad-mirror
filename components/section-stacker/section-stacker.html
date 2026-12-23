@@ -1,0 +1,114 @@
+<!-- COMPONENT: section-stacker — the on-device page composer.
+     Banked Dec 17, 2026 (home-base-build-advance-daily, BUILDER capability run #8).
+     What: the reusable pattern that follows the edit-mode board — where
+     edit-mode rearranges sections a page already has, the stacker lets a
+     visitor COMPOSE a stack of their own: pick blocks from the page's
+     PALETTE, add them to THE STACK, reorder them (up / down buttons —
+     keyboard-safe, no drag library), and remove them back to the palette.
+     The stack saves ONLY on the visitor's own device (localStorage).
+     RESET restores the shipped default stack.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}       unique id prefix per instance, e.g. stack-
+       {{STORAGE_KEY}}  localStorage key, e.g. lowsquad-section-stacker-v1
+       {{STACK_TITLE}}  stacker heading
+       {{DEFAULT_IDS}}  comma-separated catalog ids in the shipped stack
+       {{CATALOG}}      JS array of blocks: {id, badge, title, body, href, cta}
+     Rules:
+       - HONEST SCOPE: the stack changes THIS visitor's view on THIS device
+         only. It never publishes, never saves to a server, and never changes
+         the page for anyone else. Publishing stays build -> checkpoint ->
+         verify.
+       - REMOVE IS NOT DELETE: a removed block returns to the palette and
+         can be re-added any time. Nothing is ever deleted.
+       - A block can ride the stack only once — the palette button disables
+         while its block is stacked.
+       - Catalog copy is the page's own true copy: real doors only, true
+         numbers only, no phone numbers, never print LIVE unverified.
+       - Saved state is block ids + order only. Never store credentials,
+         phone numbers, or private data in the stacker.
+     Styles: .section-stacker* rules live in shared style.css (dated section
+     Dec 17, 2026 — section-stacker); section-stacker.css here is the extract. -->
+<div class="section-stacker" id="{{PREFIX}}board">
+  <div class="section-stacker-bar">
+    <span class="section-stacker-label">{{STACK_TITLE}}</span>
+    <span class="section-stacker-tools">
+      <button class="section-stacker-btn" type="button" id="{{PREFIX}}reset">↩️ RESET STACK</button>
+    </span>
+  </div>
+  <p class="section-stacker-status" id="{{PREFIX}}status" role="status">SHIPPED STACK — add blocks from the palette, move them up or down, or send them back to the palette. Your stack saves on this device only and never publishes.</p>
+  <p class="section-stacker-palettelabel">PALETTE — TAP + ADD TO STACK A BLOCK:</p>
+  <div class="section-stacker-palette" id="{{PREFIX}}palette"></div>
+  <p class="section-stacker-palettelabel">YOUR STACK:</p>
+  <div class="section-stacker-stack" id="{{PREFIX}}stack"></div>
+  <p class="section-stacker-empty" id="{{PREFIX}}empty" hidden>YOUR STACK IS EMPTY — every block is back in the palette above. Nothing was deleted; add any block to start stacking again.</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}", KEY = "{{STORAGE_KEY}}";
+  var CATALOG = {{CATALOG}};
+  var DEFAULTS = "{{DEFAULT_IDS}}".split(",").filter(function (s) { return s; });
+  var board = document.getElementById(P + "board");
+  if (!board) return;
+  var palette = document.getElementById(P + "palette"), stackEl = document.getElementById(P + "stack");
+  var st = document.getElementById(P + "status"), empty = document.getElementById(P + "empty");
+  var byId = {}; CATALOG.forEach(function (b) { byId[b.id] = b; });
+  var stack = DEFAULTS.slice();
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(stack)); } catch (e) {}
+    if (st) st.textContent = "STACK SAVED ON THIS DEVICE ONLY — NOT PUBLISHED, NOT SENT. RESET restores the shipped stack.";
+  }
+  function render() {
+    palette.innerHTML = ""; stackEl.innerHTML = "";
+    CATALOG.forEach(function (b) {
+      var btn = document.createElement("button");
+      btn.className = "section-stacker-btn"; btn.type = "button";
+      btn.textContent = "+ ADD — " + b.title;
+      btn.disabled = stack.indexOf(b.id) > -1;
+      btn.setAttribute("data-stack-add", b.id);
+      palette.appendChild(btn);
+    });
+    stack.forEach(function (id, i) {
+      var b = byId[id]; if (!b) return;
+      var sec = document.createElement("section");
+      sec.className = "section-stacker-block"; sec.setAttribute("data-stack-block", id);
+      sec.innerHTML = '<div class="section-stacker-controls">' +
+        '<button class="section-stacker-btn" type="button" data-stack-move="up">↑ UP</button>' +
+        '<button class="section-stacker-btn" type="button" data-stack-move="down">↓ DOWN</button>' +
+        '<button class="section-stacker-btn" type="button" data-stack-remove="1">↩ BACK TO PALETTE</button></div>' +
+        '<span class="section-stacker-badge"></span><h3></h3><p></p>' +
+        '<p><a class="section-stacker-door"></a></p>';
+      sec.querySelector(".section-stacker-badge").textContent = b.badge;
+      sec.querySelector("h3").textContent = b.title;
+      sec.querySelector("p").textContent = b.body;
+      var a = sec.querySelector(".section-stacker-door");
+      a.href = b.href; a.textContent = b.cta;
+      sec.querySelectorAll("button").forEach(function (btn) { btn.setAttribute("data-stack-id", id); });
+      stackEl.appendChild(sec);
+    });
+    if (empty) empty.hidden = stack.length !== 0;
+  }
+  function restore() {
+    var d = null; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (Array.isArray(d)) {
+      var ok = d.filter(function (id) { return byId[id] && d.indexOf(id) === d.lastIndexOf(id); });
+      stack = ok;
+      if (st) st.textContent = "YOUR SAVED STACK IS BACK — ON THIS DEVICE ONLY, NOT PUBLISHED.";
+    }
+    render();
+  }
+  board.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("button") : null; if (!btn) return;
+    var add = btn.getAttribute("data-stack-add");
+    if (add) { if (stack.indexOf(add) === -1) { stack.push(add); save(); render(); } return; }
+    var id = btn.getAttribute("data-stack-id"); if (!id) return;
+    var i = stack.indexOf(id); if (i === -1) return;
+    if (btn.hasAttribute("data-stack-remove")) { stack.splice(i, 1); save(); render(); return; }
+    var mv = btn.getAttribute("data-stack-move"); if (!mv) return;
+    if (mv === "up" && i > 0) { stack.splice(i, 1); stack.splice(i - 1, 0, id); }
+    if (mv === "down" && i < stack.length - 1) { stack.splice(i, 1); stack.splice(i + 1, 0, id); }
+    save(); render();
+  });
+  document.getElementById(P + "reset").addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) {} stack = DEFAULTS.slice(); save(); render(); });
+  restore();
+})();
+</script>

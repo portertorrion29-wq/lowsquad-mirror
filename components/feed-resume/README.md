@@ -1,0 +1,11 @@
+# COMPONENT — feed-resume
+
+**What:** Pick THE FEED back up where you left it — on your device only. Reads the house feed registry (`feed-data.json`, same origin, cache-bypassed), lists its entries in registry order with counted positions, and lets the visitor MARK MY PLACE on any of the first 8 listed entries. The entry id + title are kept ONLY in the visitor's own browser storage (key `lowsquad-feed-resume-v1`) and count only after a matching read-back. On a later visit the card prints the saved place, its position counted fresh from the registry itself, and how many verified entries sit after it in registry order. If the saved entry has left the registry, the card says so plainly and claims no place. CLEAR MY PLACE removes it on-device. Banked as Idea #2551 Dec 21, 2026; built Dec 21, 2026 (builder-update-20min round) — the queued-next named by the feed-new-since run (Idea #2542), a real live-feed capability, not another count/receipt recursion link.
+
+**Files:** `feed-resume.html` (tokenized snippet + resume script) · `feed-resume.css` (reference extract — live rules in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** device-only memory — a new device or cleared storage starts with no place; positions are registry order counted from the data itself, never a scroll or viewing claim; registry facts only, never a remote-player-alive claim; never prints LIVE unverified; sends nothing anywhere; no phone numbers.
+
+**Used by:** feed.html — FEED RESUME instance (prefix `frs-`, data `feed-data.json`) + components.html — LIBRARY RESUME instance (prefix `libfrs-`, data `feed-data.json`) — banked and used in the same round, Dec 21, 2026. This round's live-feed capability gain: a returning visitor lands back on the exact river card they left, with the memory living only on their own device.
+
+**Meter note:** no gap closes — feed-resume is a client-side pattern over the registry already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: feed-bookmark — save a single river card on-device to a personal shelf (Idea #2553).

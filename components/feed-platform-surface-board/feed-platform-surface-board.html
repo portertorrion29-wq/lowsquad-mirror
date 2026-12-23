@@ -1,0 +1,23 @@
+<!-- COMPONENT: feed-platform-surface-board — every platform in the registry crossed with the surfaces its entries ride.
+     Banked Dec 22, 2026 (builder-update-20min round, 14:21 MST) — Idea #3442, a real live-feed capability.
+     What: reads feed-data.json once, groups entries by their own platform (58 platforms at bank time) and, inside each platform, counts how its entries split across the surfaces they actually ride (river 76 / cards 130 / world 27 of 233) plus the platform's top entry type. Top 25 platforms ranked by entry count: per platform, entry count, surface split, top type, first 6 entries listed.
+     Honest limits printed in the part: registry facts only; a platform or surface count is never upgraded into a click, reach, audience, view or live claim; never prints LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-surface-board (surfaces alone) and feed-platform-size-board (platforms banded by size alone) — this board crosses the two.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-platform-surface-board" id="{{PREFIX}}box">
+  <img class="feed-platform-surface-board-poster" src="assets/feed-platform-surface-board-poster-2026-12-22.png" alt="FEED PLATFORM-SURFACE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-platform-surface-board-title">{{TITLE}}</p>
+  <p class="feed-platform-surface-board-note">{{NOTE}}</p>
+  <div class="feed-platform-surface-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-platform-surface-board-status" id="{{PREFIX}}status" role="status">FEED PLATFORM-SURFACE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];
+var H={};
+entries.forEach(function(e){var k=e.platform||"UNNAMED PLATFORM";if(!H[k])H[k]={items:[],surfs:{},types:{}};H[k].items.push(e);var s=e.surface||"UNLABELED SURFACE";H[k].surfs[s]=(H[k].surfs[s]||0)+1;var t=e.type||"UNLABELED TYPE";H[k].types[t]=(H[k].types[t]||0)+1;});
+var keys=Object.keys(H).sort(function(a,b){return H[b].items.length-H[a].items.length||(a<b?-1:1);});
+box.innerHTML="";
+keys.slice(0,25).forEach(function(k){var g=H[k];var sec=document.createElement("div");sec.className="feed-platform-surface-board-group";var hd=document.createElement("p");hd.className="feed-platform-surface-board-kind";hd.textContent=k.toUpperCase()+" \u2014 "+g.items.length+" ENTRIES";sec.appendChild(hd);var sm=Object.keys(g.surfs).sort(function(a,b){return g.surfs[b]-g.surfs[a];}).map(function(x){return x+" "+g.surfs[x];}).join(" \u00b7 ");var tm=Object.keys(g.types).sort(function(a,b){return g.types[b]-g.types[a];})[0];var pp=document.createElement("p");pp.className="feed-platform-surface-board-mix";pp.textContent="SURFACES: "+sm+" \u00b7 TOP TYPE: "+tm+" "+g.types[tm];sec.appendChild(pp);var ul=document.createElement("ul");ul.className="feed-platform-surface-board-list";g.items.slice(0,6).forEach(function(e){var li=document.createElement("li");li.textContent=(e.title||e.id||"UNTITLED")+" \u2014 "+(e.surface||"UNLABELED SURFACE");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED PLATFORM-SURFACE BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+keys.length+" PLATFORMS \u2014 TOP 25 PLATFORMS RANKED ABOVE WITH EACH PLATFORM'S OWN SURFACE SPLIT, THE REST COUNTED IN THIS TOTAL. REGISTRY FACTS ONLY \u2014 NEVER A CLICK, REACH, AUDIENCE, VIEW OR LIVE CLAIM, NEVER LIVE UNVERIFIED.";}).catch(function(){st.textContent="FEED PLATFORM-SURFACE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

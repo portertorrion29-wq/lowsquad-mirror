@@ -1,0 +1,13 @@
+/* feed-spotlight-trail — reference extract. Live rules live in shared style.css as one dated section. */
+.feed-spotlight-trail{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-spotlight-trail-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-spotlight-trail-note{color:#eee;line-height:1.6;margin:0}
+.feed-spotlight-trail-poster{width:100%;height:auto;border-radius:8px;margin:0 0 10px}
+.feed-spotlight-trail-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.feed-spotlight-trail-btn{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:8px;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}
+.feed-spotlight-trail-btn:hover{background:#9AFF2B;color:#000}
+.feed-spotlight-trail-list{color:#eee;line-height:1.6;margin:10px 0 0 18px;padding:0}
+.feed-spotlight-trail-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+.fstrail-lit{outline:3px solid #9AFF2B!important;box-shadow:0 0 0 6px rgba(154,255,43,.25)}
+.feed-spotlight-trail-demo{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.feed-spotlight-trail-demo-card{border:1px solid #333;border-radius:10px;padding:10px;background:#111}

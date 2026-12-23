@@ -1,0 +1,17 @@
+<!-- COMPONENT: mark-count — a plain count of the mark elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following progress-count). Idea #960 banked in the idea surge before building.
+     What: the script counts every mark element actually on the page it runs on and prints
+     the classes counted from the page itself: total mark elements (mark), and mark elements carrying text. It is a count of the PAGE's
+     mark elements only — never a claim that anybody read, noticed, or acted on a highlight.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE MARK ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="mark-count" id="{{PREFIX}}box">
+  <p class="mark-count-title">{{TITLE}}</p>
+  <p class="mark-count-note">{{NOTE}}</p>
+  <p class="mark-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE MARK ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("mark");var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].textContent&&ds[i].textContent.trim().length)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" MARK ELEMENTS IN ALL \u2014 "+withText+" MARK ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE MARK ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S MARK ELEMENTS ONLY \u2014 NO READING, NOTICING, OR ACTING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

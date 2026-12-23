@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOW SQUAD — Voice Door | LIVE-FIRST</title>
+<style>
+  :root{ --lime:#9AFF2B; --black:#000; --char:#161616; --white:#fff; --muted:#bdbdbd; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--black); color:var(--white); font-family:Arial,Helvetica,sans-serif; }
+  .wrap{ max-width:880px; margin:0 auto; padding:28px 18px 48px; }
+  .brand{ font-weight:900; letter-spacing:.06em; font-size:2rem; text-transform:uppercase; }
+  .brand .low{ color:var(--white); } .brand .squad{ color:var(--lime); }
+  .stamp{ display:inline-block; margin-top:10px; border:2px solid var(--lime); color:var(--lime); padding:5px 10px; font-weight:900; letter-spacing:.12em; font-size:.8rem; }
+  h1{ font-size:1.35rem; margin:22px 0 6px; }
+  p{ color:var(--muted); line-height:1.55; }
+  .stage{ background:var(--char); border:1px solid #2b2b2b; border-left:6px solid var(--lime); border-radius:12px; padding:18px; margin:20px 0; }
+  .stage-label{ color:var(--lime); font-weight:900; letter-spacing:.12em; font-size:.78rem; text-transform:uppercase; }
+  #liveState{ font-size:1.5rem; font-weight:900; margin:8px 0 4px; color:var(--white); }
+  #status{ min-height:1.4em; color:var(--white); font-weight:700; }
+  #heard{ min-height:1.4em; color:var(--muted); font-size:.95rem; }
+  button{ cursor:pointer; border:0; border-radius:999px; font-weight:900; }
+  #startBtn{ background:var(--lime); color:#000; padding:16px 26px; font-size:1.05rem; width:100%; }
+  #startBtn[disabled]{ opacity:.55; cursor:default; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+  @media(max-width:560px){ .grid{ grid-template-columns:1fr; } }
+  .door{ background:#101010; color:var(--white); border:1px solid #2b2b2b; padding:15px; text-align:left; font-size:1rem; border-radius:12px; }
+  .door span{ display:block; color:var(--muted); font-weight:400; font-size:.88rem; margin-top:4px; }
+  .door strong{ color:var(--lime); }
+  .note{ font-size:.92rem; border:1px dashed #333; border-radius:12px; padding:14px 16px; margin-top:20px; }
+  code{ color:var(--lime); }
+  a{ color:var(--lime); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><span class="low">LOW</span> <span class="squad">SQUAD</span></div>
+  <div><span class="stamp">WE BUILT DIFFERENT</span></div>
+
+  <h1>Voice Door — LIVE-FIRST</h1>
+  <p>Built for live nights: stage state first, chat doors second, mini-clip doors right after. Say the wake words, then one command.</p>
+
+  <!-- Stage state is displayed here, but it is NEVER guessed. It only ever shows LIVE_STATE below. -->
+  <section class="stage" aria-live="polite">
+    <div class="stage-label">Stage State</div>
+    <div id="liveState">NOT LIVE RIGHT NOW</div>
+    <div id="status">Not listening yet.</div>
+    <div id="heard"></div>
+  </section>
+
+  <button id="startBtn" type="button">🎙️ START LISTENING</button>
+  <p>Tap once to start — browsers require a tap before they will let a page listen or speak. That tap is a browser rule, not a LOW SQUAD rule.</p>
+  <button id="meetBtn" type="button" style="background:#101010;color:#9AFF2B;border:2px solid #9AFF2B;padding:14px 22px;font-size:1rem;width:100%;margin-top:6px;">MEET THE SQUAD</button>
+  <p>Say just <code>squad</code> or <code>hey squad</code> (nothing else) for the crew roll call. Ask the squad an open question — like <code>what's your take squad</code> — for a round-robin of takes.</p>
+
+  <h2>Try these commands</h2>
+  <p>Wake word: any phrase containing <code>squad</code> — <code>squad muse</code>, <code>hey squad muse</code>, <code>yo squad muse</code>, or squad plus a command in one phrase. Then one command: <code>are we live</code>, <code>open live</code>, <code>watch</code>, <code>chat</code>, <code>clips</code>, <code>go live page</code>, <code>radio</code>.</p>
+
+  <div class="grid" aria-label="Tappable doors">
+    <button class="door" type="button" data-cmd="are we live"><strong>Are We Live?</strong><span>Ask for the current stage state</span></button>
+    <button class="door" type="button" data-cmd="open live"><strong>Open Live</strong><span>Go to /live</span></button>
+    <button class="door" type="button" data-cmd="watch"><strong>Watch</strong><span>Go to /watch</span></button>
+    <button class="door" type="button" data-cmd="chat"><strong>Chat — Rumble</strong><span>Opens the Rumble chat door in a new tab</span></button>
+    <button class="door" type="button" data-cmd="chat kick"><strong>Chat — Kick</strong><span>Opens the Kick chat door in a new tab</span></button>
+    <button class="door" type="button" data-cmd="clips"><strong>Mini Clips</strong><span>Go to the clips / shorts door</span></button>
+    <button class="door" type="button" data-cmd="go live page"><strong>Go Live Page</strong><span>Go to /golive</span></button>
+    <button class="door" type="button" data-cmd="radio"><strong>Radio</strong><span>Go to /radio</span></button>
+  </div>
+
+  <div class="note">
+    <strong style="color:#fff;">Honest limits:</strong>
+    Works best in Chrome. Tap once to start. Your browser handles the listening — nothing is recorded or sent anywhere by this page. This page uses only the browser-native Web Speech API, with no backend and no keys. If voice recognition is not available in your browser, the tappable buttons above still work.
+  </div>
+
+  <p style="font-size:.9rem;">Chat doors: <a href="https://rumble.com/user/Dequanpee" target="_blank" rel="noopener">Rumble</a> · <a href="https://kick.com/torrion29" target="_blank" rel="noopener">Kick</a></p>
+</main>
+
+<script>
+"use strict";
+
+// PLACEHOLDER — parent wires the real watcher gate value at ship time.
+// This page must NEVER print or speak LIVE unless this value is set to a
+// verified live state by that gate. Default stays honest: not live.
+const LIVE_STATE = "NOT LIVE RIGHT NOW";
+
+const RUMBLE_CHAT_URL = "https://rumble.com/user/Dequanpee";
+const KICK_CHAT_URL = "https://kick.com/torrion29";
+
+const statusEl = document.getElementById("status");
+const heardEl = document.getElementById("heard");
+const liveStateEl = document.getElementById("liveState");
+const startBtn = document.getElementById("startBtn");
+
+liveStateEl.textContent = LIVE_STATE;
+
+function setStatus(text) { statusEl.textContent = text; }
+function setHeard(text) { heardEl.textContent = text ? ("Heard: “" + text + "”") : ""; }
+
+function getEnUSVoices() {
+  try {
+    const all = window.speechSynthesis.getVoices() || [];
+    // en-US only — NEVER en-GB (explicitly excluded).
+    return all.filter(function (x) {
+      return x.lang && x.lang.replace("_", "-").indexOf("en-US") === 0 && x.lang.indexOf("en-GB") !== 0;
+    });
+  } catch (e) { return []; }
+}
+
+function speak(text) {
+  try {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; // en-US only — never en-GB
+    u.rate = 1.0;
+    const voices = getEnUSVoices();
+    if (voices.length) u.voice = voices[0];
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* speech is best-effort; buttons still work */ }
+}
+
+// --- Crew: distinct en-US voice per member ---
+// Voice assignment: each member gets a DIFFERENT en-US voice from
+// getVoices() (index into the en-US list). If en-US voices are scarce
+// (fewer than crew members), voices repeat by necessity, so each member
+// ALSO gets a distinct rate/pitch pair — the member still sounds distinct.
+// No voice is ever en-GB.
+const CREW = [
+  { name: "Squad Muse", intro: "Squad Muse — right hand, runs the internet side.", rate: 1.0, pitch: 1.0 },
+  { name: "BUILDER", intro: "BUILDER — builds the website and games.", rate: 0.95, pitch: 0.85 },
+  { name: "Squad Code", intro: "Squad Code — builder trainee.", rate: 1.05, pitch: 1.15 },
+  { name: "Squad Bot", intro: "Squad Bot — posts and schedule.", rate: 0.98, pitch: 0.7 }
+];
+
+function crewUtterance(crewIndex, text) {
+  const member = CREW[crewIndex];
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; // en-US only — never en-GB
+  u.rate = member.rate;
+  u.pitch = member.pitch;
+  const voices = getEnUSVoices();
+  if (voices.length) u.voice = voices[crewIndex % voices.length];
+  return u;
+}
+
+// Chain utterances sequentially via onend (not queued blindly), so the
+// crew speaks one at a time, in order.
+function speakCrewSequence(items) {
+  // items: [{ crew: index, text: string }]
+  if (!("speechSynthesis" in window)) {
+    setStatus(items.map(function (it) { return CREW[it.crew].name + ": " + it.text; }).join(" "));
+    return;
+  }
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  let i = 0;
+  function next() {
+    if (i >= items.length) return;
+    const item = items[i];
+    i++;
+    setStatus(CREW[item.crew].name + ": " + item.text);
+    const u = crewUtterance(item.crew, item.text);
+    u.onend = next;
+    u.onerror = next;
+    try { window.speechSynthesis.speak(u); } catch (e) { next(); }
+  }
+  next();
+}
+
+function runRollCall() {
+  setStatus("Crew roll call.");
+  const items = [];
+  // All crew voices say "What's up," — one by one, each in their own voice.
+  CREW.forEach(function (m, idx) { items.push({ crew: idx, text: "What's up," }); });
+  // Then one-by-one introductions, each in their own voice.
+  CREW.forEach(function (m, idx) { items.push({ crew: idx, text: m.intro }); });
+  // Squad Muse closes.
+  items.push({ crew: 0, text: "The whole squad's here. What do you need?" });
+  speakCrewSequence(items);
+}
+
+// --- Round-robin of takes: 3 rotating lines per member, one sentence each ---
+// HOUSE FACTS ONLY, leaned to live nights for this LIVE-FIRST variant.
+const TAKES = [
+  [ // Squad Muse — lead
+    "Live nights run through Night Owl Sessions at 9 PM Central, so the whole plan builds around that stage.",
+    "Rumble Studio is the go-live button, so we keep everything else ready before that press.",
+    "When the live ends, mini-clips after the live keep the night moving."
+  ],
+  [ // BUILDER — build
+    "The stage flips itself when the live starts, so the website door has to be ready before 9 PM Central.",
+    "I keep the live and watch doors built clean so the stage flip lands without extra steps.",
+    "After the live, I make sure the clips door is ready for the mini-clips."
+  ],
+  [ // Squad Code — building / trainee
+    "I'm learning the build by helping keep the live-night pages ready to flip on time.",
+    "My lane is practice and support, so I check the doors the squad will use live.",
+    "Trainee note: simple and tested beats fancy on a live night."
+  ],
+  [ // Squad Bot — posts / schedule
+    "Posts and schedule carry the live, so the Night Owl Sessions time goes out ahead of the night.",
+    "I line up the posts so the clips after the live are scheduled, not scrambled for.",
+    "Schedule first means the live night is announced before Rumble Studio goes live."
+  ]
+];
+let takeRound = 0;
+function runTakes() {
+  const pick = takeRound % 3;
+  takeRound++;
+  setStatus("Squad takes — round-robin.");
+  const items = TAKES.map(function (lines, idx) { return { crew: idx, text: lines[pick] }; });
+  speakCrewSequence(items);
+}
+
+function isOpenQuestion(text) {
+  const t = (text || "").toLowerCase();
+  return t.includes("what's your take") || t.includes("whats your take") ||
+    t.includes("what is your take") || t.includes("your take squad") ||
+    t.includes("what angle") || t.includes("angle you guys") ||
+    t.includes("what do you guys think") || t.includes("what do you guys") ||
+    t.includes("what do you think") || t.includes("you guys think") ||
+    t.includes("y'all think") || t.includes("you all think");
+}
+
+function isSquadAlone(text) {
+  const t = (text || "").toLowerCase().replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim();
+  return t === "squad" || t === "hey squad" || t === "yo squad" ||
+    t === "squad muse" || t === "hey squad muse" || t === "yo squad muse";
+}
+if ("speechSynthesis" in window) {
+  try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.getVoices(); }; } catch (e) {}
+}
+
+function go(path) { window.location.href = path; }
+function openTab(url) { window.open(url, "_blank", "noopener"); }
+
+function handleCommand(raw) {
+  const cmd = (raw || "").toLowerCase().trim();
+  setHeard(raw);
+
+  // Open questions to the squad run the round-robin of takes, before any door command.
+  if (isOpenQuestion(cmd)) { runTakes(); return; }
+  // "Squad" with nothing else runs the crew roll call.
+  if (cmd && isSquadAlone(cmd)) { runRollCall(); return; }
+
+  // LIVE-FIRST priority 1: stage state — speak the placeholder value verbatim-ish, never upgrade it.
+  if (cmd.includes("are we live") || cmd.includes("who's live") || cmd.includes("whos live") || cmd.includes("who is live") || cmd === "stage" || cmd.includes("stage")) {
+    setStatus("Stage state: " + LIVE_STATE);
+    speak(LIVE_STATE);
+    return;
+  }
+
+  // Chat doors — external, new tab, speak which one.
+  if (cmd.includes("chat kick") || cmd.includes("kick chat") || cmd.includes("kick")) {
+    setStatus("Opening Kick chat in a new tab.");
+    speak("Opening Kick chat.");
+    openTab(KICK_CHAT_URL);
+    return;
+  }
+  if (cmd.includes("chat") || cmd.includes("open chat")) {
+    setStatus("Opening Rumble chat in a new tab.");
+    speak("Opening Rumble chat.");
+    openTab(RUMBLE_CHAT_URL);
+    return;
+  }
+
+  // Mini clips — choice: /watch is the site's clips/shorts door for this variant.
+  if (cmd.includes("mini clips") || cmd.includes("mini clip") || cmd.includes("clips") || cmd.includes("clip") || cmd.includes("shorts")) {
+    setStatus("Opening mini clips.");
+    speak("Opening mini clips.");
+    go("/watch"); // clips/shorts door choice: /watch
+    return;
+  }
+
+  if (cmd.includes("go live page") || cmd.includes("golive") || cmd.includes("go live")) {
+    setStatus("Opening the go live page.");
+    speak("Opening the go live page.");
+    go("/golive");
+    return;
+  }
+
+  if (cmd.includes("open live")) {
+    setStatus("Opening live.");
+    speak("Opening live.");
+    go("/live");
+    return;
+  }
+  if (cmd.includes("watch")) {
+    setStatus("Opening watch.");
+    speak("Opening watch.");
+    go("/watch");
+    return;
+  }
+
+  if (cmd.includes("radio")) {
+    setStatus("Opening radio.");
+    speak("Opening radio.");
+    go("/radio");
+    return;
+  }
+
+  setStatus("Did not catch a matching command. Try: are we live, open live, chat, clips, go live page, or radio.");
+  speak("I did not catch a matching command. Try are we live, open live, chat, clips, go live page, or radio.");
+}
+
+// Tappable fallback — always available, with or without SpeechRecognition.
+document.querySelectorAll("[data-cmd]").forEach(function (btn) {
+  btn.addEventListener("click", function () { handleCommand(btn.getAttribute("data-cmd")); });
+});
+
+// MEET THE SQUAD — tappable roll call, same sequence as saying just "squad".
+document.getElementById("meetBtn").addEventListener("click", runRollCall);
+
+// --- Voice: continuous wake-word listening, then ONE command ---
+const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let listening = false;
+let awaitingCommand = false;
+
+function normalize(text) { return (text || "").toLowerCase().trim(); }
+// WAKE REFINEMENT: wake = ANY recognized phrase CONTAINING the word "squad".
+function hasWakeWord(text) {
+  return /(^|\s)squad(\s|$)/.test(" " + normalize(text).replace(/[^a-z' ]/g, " ") + " ");
+}
+function stripWakeWord(text) {
+  // Remove the wake portion (hey/yo + squad muse / squad) and return the rest as the command.
+  return normalize(text)
+    .replace("hey squad muse", "").replace("yo squad muse", "").replace("squad muse", "")
+    .replace("hey squad", "").replace("yo squad", "").replace("squad", "")
+    .replace(/\s+/g, " ").trim();
+}
+
+function processTranscript(transcript) {
+  setHeard(transcript);
+  // Open questions anywhere in the phrase run the takes round-robin first.
+  if (isOpenQuestion(transcript)) { runTakes(); return; }
+  // "Squad" with nothing else = roll call.
+  if (isSquadAlone(transcript)) { runRollCall(); return; }
+  if (awaitingCommand) {
+    awaitingCommand = false;
+    setStatus("Command mode: handling your command, then back to wake-word listening.");
+    handleCommand(transcript);
+    return;
+  }
+  if (hasWakeWord(transcript)) {
+    const rest = stripWakeWord(transcript);
+    if (rest) {
+      // "Squad" + command in one phrase = wake + execute that one command.
+      if (isOpenQuestion(rest)) { runTakes(); return; }
+      handleCommand(rest);
+    } else {
+      // Wake phrase with no command attached and not squad-alone phrasing:
+      // acknowledge, then listen for ONE command.
+      awaitingCommand = true;
+      setStatus("Wake word heard. Say one command now.");
+      speak("I am here. Say one command.");
+    }
+  }
+}
+
+function startRecognition() {
+  if (!SpeechRecognitionCtor) {
+    setStatus("Voice recognition is not available in this browser. Use the tappable buttons above — they work the same.");
+    speak("Voice recognition is not available in this browser. Please use the buttons on this page.");
+    return;
+  }
+  if (listening) return;
+  recognition = new SpeechRecognitionCtor();
+  recognition.lang = "en-US";
+  recognition.continuous = true;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onresult = function (event) {
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      if (!event.results[i].isFinal) continue;
+      const transcript = event.results[i][0].transcript || "";
+      processTranscript(transcript);
+    }
+  };
+  recognition.onerror = function (event) {
+    if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+      listening = false;
+      setStatus("Microphone permission was blocked. Allow the mic in your browser, or use the tappable buttons.");
+    }
+    // Other errors (no-speech, network, aborted) fall through to onend restart handling.
+  };
+  recognition.onend = function () {
+    if (listening) {
+      try { recognition.start(); } catch (e) { /* already restarting */ }
+    }
+  };
+  listening = true;
+  try {
+    recognition.start();
+    setStatus("Listening for “squad”. Say squad alone for the roll call, squad plus a command to open a door, or ask the squad a question for takes.");
+  } catch (e) {
+    listening = false;
+    setStatus("Could not start listening. Use the tappable buttons above.");
+  }
+}
+
+startBtn.addEventListener("click", function () {
+  // One tap satisfies the browser gesture requirement for listening + speech.
+  speak("Voice door on. Listening for squad.");
+  startRecognition();
+  startBtn.disabled = true;
+  startBtn.textContent = "LISTENING — SAY “SQUAD”";
+});
+
+if (!SpeechRecognitionCtor) {
+  setStatus("Voice recognition is not available in this browser. The tappable buttons above still work.");
+}
+</script>
+</body>
+</html>

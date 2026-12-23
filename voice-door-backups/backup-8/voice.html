@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOW SQUAD — Voice Door: Numbers Desk</title>
+<style>
+  :root{
+    --lime:#9AFF2B;
+    --black:#000000;
+    --white:#ffffff;
+    --charcoal:#1a1a1a;
+    --charcoal2:#242424;
+    --muted:#bdbdbd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:Arial,Helvetica,sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:24px 16px 48px;
+  }
+  .brand{
+    text-align:center;
+    margin-bottom:8px;
+  }
+  .brand .low{color:var(--white);font-weight:900;letter-spacing:2px;}
+  .brand .squad{color:var(--lime);font-weight:900;letter-spacing:2px;}
+  .brand h1{font-size:2.4rem;line-height:1.1;}
+  .stamp{
+    display:inline-block;
+    margin-top:10px;
+    border:2px solid var(--lime);
+    color:var(--lime);
+    padding:4px 14px;
+    font-weight:900;
+    letter-spacing:3px;
+    font-size:.8rem;
+    transform:rotate(-2deg);
+  }
+  .desk-title{
+    margin-top:28px;
+    font-size:1.6rem;
+    font-weight:900;
+    letter-spacing:1px;
+    text-align:center;
+  }
+  .desk-title span{color:var(--lime);}
+  .sub{
+    color:var(--muted);
+    text-align:center;
+    max-width:560px;
+    margin-top:10px;
+    line-height:1.5;
+    font-size:.98rem;
+  }
+  .panel{
+    background:var(--charcoal);
+    border:1px solid var(--charcoal2);
+    border-radius:14px;
+    max-width:640px;
+    width:100%;
+    margin-top:26px;
+    padding:22px;
+  }
+  #startBtn{
+    display:block;
+    width:100%;
+    background:var(--lime);
+    color:var(--black);
+    border:none;
+    border-radius:10px;
+    padding:18px 16px;
+    font-size:1.15rem;
+    font-weight:900;
+    letter-spacing:1px;
+    cursor:pointer;
+  }
+  #startBtn:disabled{opacity:.55;cursor:default;}
+  #startBtn.listening{outline:3px solid var(--white);}
+  .status{
+    margin-top:16px;
+    text-align:center;
+    min-height:1.4em;
+    color:var(--lime);
+    font-weight:700;
+  }
+  .transcript{
+    margin-top:10px;
+    background:var(--black);
+    border:1px solid var(--charcoal2);
+    border-radius:8px;
+    padding:12px 14px;
+    min-height:52px;
+    color:var(--white);
+    line-height:1.45;
+    font-size:.95rem;
+  }
+  .transcript .label{color:var(--muted);font-size:.75rem;letter-spacing:2px;display:block;margin-bottom:4px;}
+  .numbers-strip{
+    max-width:640px;
+    width:100%;
+    margin-top:26px;
+  }
+  .numbers-strip h2{
+    font-size:.85rem;
+    letter-spacing:3px;
+    color:var(--lime);
+    margin-bottom:12px;
+    text-align:center;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:10px;
+  }
+  .card{
+    background:var(--charcoal);
+    border:1px solid var(--charcoal2);
+    border-left:4px solid var(--lime);
+    border-radius:8px;
+    padding:14px;
+  }
+  .card .num{font-size:1.5rem;font-weight:900;color:var(--white);}
+  .card .what{color:var(--muted);font-size:.85rem;margin-top:4px;line-height:1.4;}
+  .qa{max-width:640px;width:100%;margin-top:30px;}
+  .qa h2{font-size:.85rem;letter-spacing:3px;color:var(--lime);margin-bottom:12px;text-align:center;}
+  .qa-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+  .qa-buttons button{
+    background:var(--charcoal2);
+    color:var(--white);
+    border:1px solid var(--lime);
+    border-radius:999px;
+    padding:10px 16px;
+    font-size:.9rem;
+    cursor:pointer;
+  }
+  .qa-buttons button:hover{background:var(--lime);color:var(--black);font-weight:700;}
+  .nav-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px;}
+  .nav-row a{
+    color:var(--lime);
+    border:1px solid var(--charcoal2);
+    background:var(--charcoal);
+    border-radius:8px;
+    padding:10px 18px;
+    text-decoration:none;
+    font-weight:700;
+  }
+  .limits{
+    max-width:640px;
+    width:100%;
+    margin-top:30px;
+    color:var(--muted);
+    font-size:.88rem;
+    line-height:1.6;
+    background:var(--charcoal);
+    border-radius:10px;
+    padding:16px 18px;
+  }
+  .limits strong{color:var(--white);}
+  footer{margin-top:34px;color:var(--muted);font-size:.8rem;text-align:center;line-height:1.6;}
+  footer .low{color:var(--white);font-weight:900;}
+  footer .squad{color:var(--lime);font-weight:900;}
+</style>
+</head>
+<body>
+
+  <div class="brand">
+    <h1><span class="low">LOW</span> <span class="squad">SQUAD</span></h1>
+    <div class="stamp">WE BUILT DIFFERENT</div>
+  </div>
+
+  <h2 class="desk-title">NUMBERS <span>DESK</span></h2>
+  <p class="sub">Ask out loud for the house's true numbers — episodes, posts, members, the goal, and where we stand. Real figures only, even when the figure is zero.</p>
+
+  <div class="panel">
+    <button id="startBtn" type="button">🎤 START LISTENING</button>
+    <div class="status" id="status">Not listening yet. Tap START LISTENING to begin.</div>
+    <div class="transcript"><span class="label">WHAT WE HEARD / SAID</span><span id="transcript">Nothing yet.</span></div>
+  </div>
+
+  <section class="numbers-strip" aria-label="True numbers">
+    <h2>THE TRUE NUMBERS</h2>
+    <div class="grid" id="numbersGrid"></div>
+  </section>
+
+  <section class="qa" aria-label="Tap a question">
+    <h2>OR TAP A QUESTION</h2>
+    <div class="qa-buttons" id="qaButtons"></div>
+    <div class="nav-row">
+      <a href="/radio">RADIO</a>
+      <a href="/live">LIVE</a>
+      <a href="/cards">CARDS</a>
+    </div>
+  </section>
+
+  <div class="limits">
+    <strong>Honest limits:</strong> This voice door works best in Chrome. It uses your browser's built-in speech tools (the Web Speech API) — your browser handles the listening, and nothing is recorded or sent anywhere by this page. There is no backend and no account needed. Browsers require a tap to start listening, so voice starts with the START LISTENING button above — it cannot listen before you tap. Any phrase containing the word <strong>"squad"</strong> wakes the desk: say <strong>"squad"</strong> on its own for the crew roll call, add a numbers question to get an answer, or ask an open question like <strong>"what's your take, squad"</strong> to hear a take from each crew member. If voice recognition is not available in your browser, use the tappable question buttons instead.
+  </div>
+
+  <footer>
+    <span class="low">LOW</span> <span class="squad">SQUAD</span> — Watch, react, go live. Together.<br>
+    Numbers Desk — true numbers only, no overclaiming.
+  </footer>
+
+<script>
+"use strict";
+
+/* ============================================================
+   HOUSE_NUMBERS — the single source of truth for every figure
+   on this page (spoken and written).
+   Parent updates these from the true-numbers strip at ship
+   time — never hardcode stale numbers elsewhere.
+   Seeded: Dec 19–20, 2026.
+   ============================================================ */
+const HOUSE_NUMBERS = {
+  spotifyTotal: 337,
+  spotifyPublished: 325,
+  tiktokPosts: 1418,
+  youtubeSubscribers: 260,
+  youtubeVideos: 1291,
+  facebookGroupMembers: 408,
+  dropsDone: 64,
+  dropsTotal: 200,
+  squadHouseGoal: 65000,
+  squadHouseRaised: 0,
+  podcastEpisodes: 67,
+  workBankTasks: 7532
+};
+
+/* LIVE_STATE — placeholder only.
+   Parent wires the real live gate here at ship time.
+   Do not claim LIVE from this default. */
+const LIVE_STATE = {
+  isLive: false,
+  note: "Live state not wired yet."
+};
+
+/* Wake refinement (Dec 20): ANY recognized phrase containing the
+   word "squad" is a wake. "Squad" alone = crew roll call.
+   "Squad" + a numbers question = wake + answer in one phrase. */
+function containsSquad(text) {
+  return /\bsquad\b/.test((text || "").toLowerCase());
+}
+function isBareSquad(text) {
+  const words = (text || "").toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+  const filler = ["hey", "yo", "hi", "hello", "ok", "okay", "please"];
+  const core = words.filter(function (w) { return filler.indexOf(w) === -1; });
+  if (core.length === 1 && core[0] === "squad") { return true; }
+  if (core.length === 2 && core[0] === "squad" && core[1] === "muse") { return true; }
+  return false;
+}
+function isOpenQuestion(text) {
+  const t = (text || "").toLowerCase();
+  const patterns = [
+    "what's your take", "whats your take", "what is your take", "your take",
+    "what angle", "angle you guys", "angle are you",
+    "what do you guys think", "what do you think", "do you guys think", "you guys think",
+    "your thoughts", "what's the take", "takes on"
+  ];
+  return patterns.some(function (p) { return t.indexOf(p) !== -1; });
+}
+
+function fmt(n) {
+  return n.toLocaleString("en-US");
+}
+function money(n) {
+  return "$" + n.toLocaleString("en-US");
+}
+
+/* ---------- Spoken answers, all built from HOUSE_NUMBERS ---------- */
+function spotifyAnswer() {
+  return "On Spotify we have " + fmt(HOUSE_NUMBERS.spotifyTotal) + " total episodes, with " + fmt(HOUSE_NUMBERS.spotifyPublished) + " published.";
+}
+function tiktokAnswer() {
+  return "On TikTok we have " + fmt(HOUSE_NUMBERS.tiktokPosts) + " posts.";
+}
+function youtubeAnswer() {
+  return "On the flagship YouTube channel we have " + fmt(HOUSE_NUMBERS.youtubeSubscribers) + " subscribers and " + fmt(HOUSE_NUMBERS.youtubeVideos) + " videos.";
+}
+function facebookAnswer() {
+  return "The Facebook Group has " + fmt(HOUSE_NUMBERS.facebookGroupMembers) + " members.";
+}
+function squadHouseAnswer() {
+  return "Squad House Residence: the goal is " + money(HOUSE_NUMBERS.squadHouseGoal) + ", and raised so far is " + money(HOUSE_NUMBERS.squadHouseRaised) + ". That is the true number, said plainly: zero raised so far, and the push continues.";
+}
+function podcastAnswer() {
+  return "The podcast has " + fmt(HOUSE_NUMBERS.podcastEpisodes) + " episodes.";
+}
+function dropsAnswer() {
+  return "Drops: " + fmt(HOUSE_NUMBERS.dropsDone) + " of " + fmt(HOUSE_NUMBERS.dropsTotal) + " done.";
+}
+function workBankAnswer() {
+  return "The work bank stands at " + fmt(HOUSE_NUMBERS.workBankTasks) + " tasks.";
+}
+function allNumbersAnswer() {
+  return "Here are all the numbers. " +
+    spotifyAnswer() + " " +
+    tiktokAnswer() + " " +
+    youtubeAnswer() + " " +
+    facebookAnswer() + " " +
+    dropsAnswer() + " " +
+    squadHouseAnswer() + " " +
+    podcastAnswer() + " " +
+    workBankAnswer();
+}
+function liveAnswer() {
+  if (LIVE_STATE.isLive) {
+    return "Yes — we are live right now. Head to the live page to watch.";
+  }
+  return "We are not live right now. " + LIVE_STATE.note + " Check the live page for the stage.";
+}
+
+/* ---------- Question routing ---------- */
+function answerFor(rawText) {
+  const text = (rawText || "").toLowerCase();
+
+  // Navigation commands
+  if (/\bradio\b/.test(text)) {
+    return { say: "Opening the radio.", go: "/radio" };
+  }
+  if (/\blive\b/.test(text) && !/are we live/.test(text)) {
+    return { say: "Opening the live page.", go: "/live" };
+  }
+  if (/\bcards?\b/.test(text)) {
+    return { say: "Opening the cards.", go: "/cards" };
+  }
+
+  if (text.indexOf("are we live") !== -1 || text.indexOf("is it live") !== -1 || text.indexOf("we live") !== -1) {
+    return { say: liveAnswer() };
+  }
+  if (text.indexOf("all the numbers") !== -1 || text.indexOf("the numbers") !== -1 || text.indexOf("all numbers") !== -1) {
+    return { say: allNumbersAnswer() };
+  }
+  if (text.indexOf("spotify") !== -1) {
+    return { say: spotifyAnswer() };
+  }
+  if (text.indexOf("tiktok") !== -1 || text.indexOf("tik tok") !== -1) {
+    return { say: tiktokAnswer() };
+  }
+  if (text.indexOf("youtube") !== -1 || text.indexOf("you tube") !== -1) {
+    return { say: youtubeAnswer() };
+  }
+  if (text.indexOf("facebook") !== -1) {
+    return { say: facebookAnswer() };
+  }
+  if (text.indexOf("squad house") !== -1 || text.indexOf("the goal") !== -1 || text.indexOf("raised") !== -1 || text.indexOf("goal") !== -1) {
+    return { say: squadHouseAnswer() };
+  }
+  if (text.indexOf("podcast") !== -1) {
+    return { say: podcastAnswer() };
+  }
+  if (text.indexOf("drop") !== -1) {
+    return { say: dropsAnswer() };
+  }
+  if (text.indexOf("work bank") !== -1 || text.indexOf("tasks") !== -1 || text.indexOf("work") !== -1) {
+    return { say: workBankAnswer() };
+  }
+
+  return { say: "I did not catch a numbers question in that. Try asking: how many Spotify episodes, the TikTok numbers, YouTube, the Facebook Group, Squad House, the podcast, or just say: all the numbers." };
+}
+
+/* ---------- Crew & voice assignment (en-US voices only) ----------
+   Each member gets a DISTINCT en-US voice from getVoices()
+   (member.voiceIndex into the en-US voice list). If en-US voices
+   are scarce and members share a voice, each member still keeps a
+   distinct rate/pitch pair, so the voices sound different. */
+const CREW = [
+  { id: "muse",    name: "Squad Muse", role: "right hand, runs the internet side", voiceIndex: 0, rate: 1.0,  pitch: 1.0 },
+  { id: "builder", name: "BUILDER",    role: "builds the website and games",       voiceIndex: 1, rate: 0.92, pitch: 0.8 },
+  { id: "code",    name: "Squad Code", role: "builder trainee",                    voiceIndex: 2, rate: 1.08, pitch: 1.2 },
+  { id: "bot",     name: "Squad Bot",  role: "posts and schedule",                 voiceIndex: 3, rate: 0.88, pitch: 0.65 }
+];
+function crewMember(id) {
+  return CREW.find(function (m) { return m.id === id; }) || CREW[0];
+}
+function enUSVoices() {
+  if (!("speechSynthesis" in window)) { return []; }
+  const all = window.speechSynthesis.getVoices() || [];
+  return all.filter(function (v) {
+    const lang = (v.lang || "").toLowerCase().replace("_", "-");
+    return lang.indexOf("en-us") === 0;
+  });
+}
+function voiceFor(member) {
+  const voices = enUSVoices();
+  if (!voices.length) { return null; }
+  return voices[member.voiceIndex % voices.length];
+}
+
+/* ---------- Speech synthesis: sequential onend chaining ---------- */
+let speakSeqId = 0;
+function speakSequence(items) {
+  const out = document.getElementById("transcript");
+  if (out) {
+    out.textContent = items.map(function (i) { return i.member.name + ": " + i.text; }).join("  |  ");
+  }
+  if (!("speechSynthesis" in window) || !items.length) { return; }
+  const seq = ++speakSeqId;
+  try { window.speechSynthesis.cancel(); } catch (e) { /* nothing to cancel */ }
+  let idx = 0;
+  function next() {
+    if (seq !== speakSeqId) { return; }
+    if (idx >= items.length) { return; }
+    const item = items[idx];
+    idx++;
+    try {
+      const utter = new SpeechSynthesisUtterance(item.text);
+      utter.lang = "en-US";
+      const voice = voiceFor(item.member);
+      if (voice) { utter.voice = voice; }
+      utter.rate = item.member.rate;
+      utter.pitch = item.member.pitch;
+      utter.onend = next;
+      utter.onerror = next;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      next();
+    }
+  }
+  next();
+}
+function speak(text) {
+  speakSequence([{ member: crewMember("muse"), text: text }]);
+}
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = function () { /* voices warm-up */ };
+}
+
+/* ---------- Crew roll call: bare "squad" / MEET THE SQUAD button ---------- */
+function runRollCall() {
+  const items = [];
+  CREW.forEach(function (m) { items.push({ member: m, text: "What's up," }); });
+  CREW.forEach(function (m) {
+    items.push({ member: m, text: "I'm " + m.name + " — " + m.role + "." });
+  });
+  items.push({ member: crewMember("muse"), text: "The whole squad's here. What do you need?" });
+  if (typeof setStatus === "function") { setStatus("Crew roll call — meet the squad."); }
+  speakSequence(items);
+}
+
+/* ---------- Round-robin of takes (open questions) ----------
+   HOUSE FACTS ONLY for this Numbers Desk variant: every take is
+   built from HOUSE_NUMBERS, one sentence, one number per member
+   from their lane. 3 rotating lines per member. */
+function takesFor(memberId) {
+  const N = HOUSE_NUMBERS;
+  if (memberId === "muse") {
+    return [
+      "Lead take: " + fmt(N.spotifyPublished) + " of " + fmt(N.spotifyTotal) + " Spotify episodes are published, and that catalog is the front door.",
+      "Lead take: the work bank is at " + fmt(N.workBankTasks) + " tasks, so the machine behind the numbers is not slowing down.",
+      "Lead take: Squad House stands at " + money(N.squadHouseRaised) + " raised toward " + money(N.squadHouseGoal) + ", said plainly, and the push continues."
+    ];
+  }
+  if (memberId === "builder") {
+    return [
+      "Build take: the flagship YouTube holds " + fmt(N.youtubeVideos) + " videos, so the site and games have a deep bench to feature.",
+      "Build take: DROPS are " + fmt(N.dropsDone) + " of " + fmt(N.dropsTotal) + " built out, and the rest of the build list is clear.",
+      "Build take: the podcast shelf is " + fmt(N.podcastEpisodes) + " episodes deep, ready to wire into every new page."
+    ];
+  }
+  if (memberId === "code") {
+    return [
+      "Trainee take: I am learning on a catalog with " + fmt(N.podcastEpisodes) + " podcast episodes, so there is real material to practice on.",
+      "Trainee take: flagship YouTube is at " + fmt(N.youtubeSubscribers) + " subscribers, and every build I ship is aimed at that next subscriber.",
+      "Trainee take: with DROPS at " + fmt(N.dropsDone) + " of " + fmt(N.dropsTotal) + ", I have " + fmt(N.dropsTotal - N.dropsDone) + " more drops to learn from."
+    ];
+  }
+  return [
+    "Posts take: TikTok is carrying " + fmt(N.tiktokPosts) + " posts, so the schedule stays fed every single day.",
+    "Posts take: the Facebook Group is at " + fmt(N.facebookGroupMembers) + " members, and every post points that room back home.",
+    "Posts take: " + fmt(N.spotifyPublished) + " Spotify episodes are published and queued into the posting rotation."
+  ];
+}
+let takesRound = 0;
+function runRoundRobin() {
+  const round = takesRound;
+  takesRound++;
+  const items = CREW.map(function (m) {
+    const lines = takesFor(m.id);
+    return { member: m, text: lines[round % lines.length] };
+  });
+  if (typeof setStatus === "function") { setStatus("Round-robin — one take from each crew member."); }
+  speakSequence(items);
+}
+
+/* ---------- Render the visible numbers strip from HOUSE_NUMBERS ---------- */
+function renderNumbers() {
+  const grid = document.getElementById("numbersGrid");
+  if (!grid) { return; }
+  const cards = [
+    { num: fmt(HOUSE_NUMBERS.spotifyPublished) + " / " + fmt(HOUSE_NUMBERS.spotifyTotal), what: "Spotify episodes published / total" },
+    { num: fmt(HOUSE_NUMBERS.tiktokPosts), what: "TikTok posts" },
+    { num: fmt(HOUSE_NUMBERS.youtubeSubscribers) + " subs", what: "Flagship YouTube subscribers · " + fmt(HOUSE_NUMBERS.youtubeVideos) + " videos" },
+    { num: fmt(HOUSE_NUMBERS.facebookGroupMembers), what: "Facebook Group members" },
+    { num: fmt(HOUSE_NUMBERS.dropsDone) + " / " + fmt(HOUSE_NUMBERS.dropsTotal), what: "DROPS done" },
+    { num: money(HOUSE_NUMBERS.squadHouseRaised) + " of " + money(HOUSE_NUMBERS.squadHouseGoal), what: "Squad House Residence raised / goal" },
+    { num: fmt(HOUSE_NUMBERS.podcastEpisodes), what: "Podcast episodes" },
+    { num: fmt(HOUSE_NUMBERS.workBankTasks), what: "Work bank tasks" }
+  ];
+  grid.innerHTML = "";
+  cards.forEach(function (c) {
+    const div = document.createElement("div");
+    div.className = "card";
+    const n = document.createElement("div");
+    n.className = "num";
+    n.textContent = c.num;
+    const w = document.createElement("div");
+    w.className = "what";
+    w.textContent = c.what;
+    div.appendChild(n);
+    div.appendChild(w);
+    grid.appendChild(div);
+  });
+}
+
+/* ---------- Tappable fallback question buttons ---------- */
+const QA_BUTTONS = [
+  { label: "MEET THE SQUAD", action: "rollcall" },
+  { label: "What's your take, squad?", action: "takes" },
+  { label: "How many Spotify episodes?", q: "how many spotify episodes" },
+  { label: "Spotify numbers", q: "spotify numbers" },
+  { label: "TikTok", q: "tiktok" },
+  { label: "YouTube", q: "youtube" },
+  { label: "Facebook Group", q: "facebook group" },
+  { label: "Squad House / the goal", q: "squad house the goal" },
+  { label: "Podcast", q: "podcast" },
+  { label: "All the numbers", q: "all the numbers" },
+  { label: "Are we live?", q: "are we live" }
+];
+
+function renderButtons() {
+  const wrap = document.getElementById("qaButtons");
+  if (!wrap) { return; }
+  QA_BUTTONS.forEach(function (item) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = item.label;
+    btn.addEventListener("click", function () {
+      if (item.action === "rollcall") { runRollCall(); return; }
+      if (item.action === "takes") { runRoundRobin(); return; }
+      handleQuestion(item.q);
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function isRoutable(text) {
+  const t = (text || "").toLowerCase();
+  const keys = ["radio", "live", "card", "spotify", "tiktok", "tik tok", "youtube", "you tube",
+    "facebook", "squad house", "goal", "raised", "podcast", "drop", "work bank", "tasks",
+    "the numbers", "all the numbers", "all numbers"];
+  return keys.some(function (k) { return t.indexOf(k) !== -1; });
+}
+
+function handleQuestion(text) {
+  if (isBareSquad(text)) { runRollCall(); return; }
+  if (isOpenQuestion(text)) { runRoundRobin(); return; }
+  const result = answerFor(text);
+  speak(result.say);
+  if (result.go) {
+    window.setTimeout(function () { window.location.href = result.go; }, 900);
+  }
+}
+
+/* ---------- Speech recognition: wake word, then ONE question ---------- */
+const startBtn = document.getElementById("startBtn");
+const statusEl = document.getElementById("status");
+const transcriptEl = document.getElementById("transcript");
+const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+let recognition = null;
+let listening = false;
+let awaitingQuestion = false;
+
+function setStatus(text) {
+  if (statusEl) { statusEl.textContent = text; }
+}
+
+function hasWakeWord(text) {
+  return containsSquad(text);
+}
+
+function handleHeard(heard) {
+  // Awaiting a follow-up question after a bare wake acknowledgement.
+  if (awaitingQuestion) {
+    awaitingQuestion = false;
+    setStatus("Got it. Say squad again for the crew, or squad plus a question.");
+    handleQuestion(heard);
+    return;
+  }
+  if (!containsSquad(heard)) {
+    setStatus("Listening for the word squad — say squad, or squad plus a numbers question.");
+    return;
+  }
+  if (isBareSquad(heard)) {
+    setStatus("That's the whole crew — roll call.");
+    runRollCall();
+    return;
+  }
+  if (isOpenQuestion(heard)) {
+    setStatus("Open question — one take from each crew member.");
+    runRoundRobin();
+    return;
+  }
+  if (isRoutable(heard)) {
+    // "Squad" + a numbers question in one phrase: wake + answer.
+    setStatus("Heard you — answering now.");
+    handleQuestion(heard);
+    return;
+  }
+  awaitingQuestion = true;
+  setStatus("Heard you. Ask me one numbers question now.");
+  speak("I am here. Ask me a numbers question.");
+}
+
+function startListening() {
+  if (!SpeechRecognitionCtor) {
+    setStatus("Voice recognition is not available in this browser. Use the tappable question buttons below.");
+    speak("Voice recognition is not available in this browser. Please use the question buttons on this page.");
+    return;
+  }
+  if (listening) { return; }
+
+  recognition = new SpeechRecognitionCtor();
+  recognition.lang = "en-US";
+  recognition.continuous = true;
+  recognition.interimResults = false;
+
+  recognition.onresult = function (event) {
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      if (!event.results[i].isFinal) { continue; }
+      const heard = event.results[i][0].transcript.trim();
+      if (!heard) { continue; }
+      if (transcriptEl) { transcriptEl.textContent = "You said: " + heard; }
+      handleHeard(heard);
+    }
+  };
+
+  recognition.onerror = function (event) {
+    if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+      listening = false;
+      startBtn.disabled = false;
+      startBtn.classList.remove("listening");
+      setStatus("Microphone permission was not given. You can still use the tappable question buttons below.");
+    } else if (event.error !== "no-speech" && event.error !== "aborted") {
+      setStatus("Listening hit a snag (" + event.error + "). Still listening — or use the buttons below.");
+    }
+  };
+
+  recognition.onend = function () {
+    if (listening) {
+      try { recognition.start(); } catch (e) { /* already restarting */ }
+    }
+  };
+
+  try {
+    recognition.start();
+    listening = true;
+    startBtn.disabled = true;
+    startBtn.classList.add("listening");
+    startBtn.textContent = "LISTENING… SAY “SQUAD”";
+    setStatus("Listening. Say squad on its own for the crew roll call, or squad plus a numbers question.");
+  } catch (e) {
+    setStatus("Could not start listening. Use the tappable question buttons below.");
+  }
+}
+
+if (startBtn) {
+  startBtn.addEventListener("click", startListening);
+}
+
+if (!SpeechRecognitionCtor) {
+  setStatus("Voice recognition is not available in this browser — the tappable question buttons below work everywhere.");
+}
+
+renderNumbers();
+renderButtons();
+</script>
+</body>
+</html>

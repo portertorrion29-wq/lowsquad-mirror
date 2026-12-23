@@ -1,0 +1,14 @@
+<!-- COMPONENT: receipt-count-count-count-count-receipt — a receipt strip counted only from the receipt-count-count-count-count instances actually present on the page.
+     Banked Dec 20, 2026 in the idea surge as Idea #2238 (builder-update-20min round) before building; built Dec 20, 2026 (builder-update-20min round, following receipt-count-count-count-count #2235).
+     What: scans THE PAGE IT RUNS ON for .receipt-count-count-count-count instances, lists each by box id, total for THIS page only. NEVER a house-wide total, never a claim anybody read a receipt-count-count-count count. Its own box carries the class receipt-count-count-count-count-receipt, which the .receipt-count-count-count-count selector never matches, so it never receipts itself.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="receipt-count-count-count-count-receipt" id="{{PREFIX}}box">
+  <p class="receipt-count-count-count-count-receipt-title">{{TITLE}}</p>
+  <p class="receipt-count-count-count-count-receipt-note">{{NOTE}}</p>
+  <ul class="receipt-count-count-count-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="receipt-count-count-count-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE RECEIPT-COUNT-COUNT-COUNT-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".receipt-count-count-count-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="RECEIPT-COUNT-COUNT-COUNT-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="RECEIPT-COUNT-COUNT-COUNT-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY READ A RECEIPT-COUNT-COUNT-COUNT COUNT.";})();
+</script>

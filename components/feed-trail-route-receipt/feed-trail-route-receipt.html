@@ -1,0 +1,16 @@
+<!-- COMPONENT: feed-trail-route-receipt — a pass-1 receipt counted only from the feed-trail-route instances actually on the page.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2959, follow-on to feed-trail-route #2957).
+     What: scans THE PAGE IT RUNS ON for .feed-trail-route instances, lists each by box id, total for THIS page only.
+     Honest limits: NEVER a house-wide total, never claims anybody walked a route or viewed a stop; saves/sends nothing.
+     Tokens: {{PREFIX}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="feed-trail-route-receipt" id="{{PREFIX}}box">
+  <img class="feed-trail-route-receipt-poster" src="assets/feed-trail-route-receipt-poster-2026-12-21.png" alt="FEED TRAIL ROUTE RECEIPT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-route-receipt-title">🧾 FEED TRAIL ROUTE RECEIPT — PASS 1</p>
+  <p class="feed-trail-route-receipt-note">This pass-1 receipt counts only the feed-trail-route instances actually on this page, listed by box id. Total for this page only — never a house-wide total, never a claim anybody walked a route or viewed a stop. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #FeedTrailRoute #LOWSQUAD #OnePack</p>
+  <ul class="feed-trail-route-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-trail-route-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".feed-trail-route");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="FEED TRAIL ROUTE INSTANCE "+(ds[i].id||"(no id)")+" — COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="FEED TRAIL ROUTE INSTANCES ON THIS PAGE: "+ds.length+" — COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY WALKED A ROUTE OR VIEWED A STOP.";})();
+</script>

@@ -1,0 +1,18 @@
+<!-- COMPONENT: address-count — a plain count of the address elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following landmark-count). Idea #894 banked in the idea surge before building.
+     What: the script counts every address element actually on the page it runs on and prints
+     the classes counted from the page itself: total address elements (address), address elements carrying text,
+     and address elements carrying a link. It is a count of the PAGE's
+     address elements only — never a claim that anybody contacted one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE ADDRESS ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="address-count" id="{{PREFIX}}box">
+  <p class="address-count-title">{{TITLE}}</p>
+  <p class="address-count-note">{{NOTE}}</p>
+  <p class="address-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE ADDRESS ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var as=document.querySelectorAll("address");var withText=0;var withLink=0;for(var i=0;i<as.length;i++){if(as[i].textContent&&as[i].textContent.trim().length)withText++;if(as[i].querySelector("a"))withLink++;}st.textContent="THIS PAGE CARRIES "+as.length+" ADDRESS ELEMENTS IN ALL \u2014 "+withText+" ADDRESS ELEMENTS CARRYING TEXT AND "+withLink+" ADDRESS ELEMENTS CARRYING A LINK \u2014 COUNTED FROM THE ADDRESS ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S ADDRESS ELEMENTS ONLY \u2014 NO CONTACT BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

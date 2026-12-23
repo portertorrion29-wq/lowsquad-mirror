@@ -1,0 +1,13 @@
+/* pagination — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — pagination). Keep both in sync. */
+.pagination{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.pagination-items{display:grid;gap:10px}
+.pagination-item{border:1px solid #9AFF2B;border-radius:10px;padding:10px;background:#111}
+.pagination-item[hidden]{display:none}
+.pagination-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.pagination-btn{background:#111;color:#9AFF2B;border:1px solid #9AFF2B;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.pagination-btn:hover:not(:disabled){background:#9AFF2B;color:#000}
+.pagination-btn:disabled{opacity:.4;cursor:default}
+.pagination-current{background:#9AFF2B;color:#000}
+.pagination-doors{display:inline-flex;flex-wrap:wrap;gap:8px}
+.pagination-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

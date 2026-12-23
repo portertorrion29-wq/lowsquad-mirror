@@ -1,0 +1,14 @@
+<!-- COMPONENT: span-count-receipt — a receipt strip counted only from the span-count instances actually present on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1399 before building; built Dec 19, 2026 (home-base-build-advance-daily run, following div-count-receipt #1398).
+     What: the script scans THE PAGE IT RUNS ON for span-count instances (.span-count) actually present, lists each instance by its box id, and prints the total for THIS page only. It NEVER prints a house-wide span total or a claim anybody read or used one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="span-count-receipt" id="{{PREFIX}}box">
+  <p class="span-count-receipt-title">{{TITLE}}</p>
+  <p class="span-count-receipt-note">{{NOTE}}</p>
+  <ul class="span-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="span-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE SPAN-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".span-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="SPAN-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="SPAN-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY READ OR USED ONE.";})();
+</script>

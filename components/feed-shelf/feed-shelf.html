@@ -1,0 +1,30 @@
+<!-- COMPONENT: feed-shelf — a registry-driven shelf for partner-doors: one card per platform, newest registry entry first.
+     Banked as Idea #2705 Dec 21, 2026; queued-next named by the feed-up-next run (registry-driven feed-shelf for partner-doors.html).
+     What: reads feed-data.json (same origin), groups entries by the platform string each entry itself carries,
+       takes each platform's FIRST entry in registry order as its shelf card (badge + title + hashtags read from
+       that entry itself), and renders the cards as a horizontal shelf. Each card's door is taken from that
+       entry's own URLs — first button href, then sourceUrl, then embedSrc, then native src — never guessed.
+       A platform whose entries carry no URL gets a card with NO door link and is named in the status line.
+     Honest limits, printed in the part itself: registry facts only; never prints LIVE unverified; a shelf
+       card never claims a remote player is alive; saves nothing, sends nothing off-origin.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-shelf" id="{{PREFIX}}box">
+  <p class="feed-shelf-title">{{TITLE}}</p>
+  <p class="feed-shelf-note">{{NOTE}}</p>
+  <img class="feed-shelf-poster" src="assets/feed-shelf-poster-2026-12-21.png" alt="FEED SHELF poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <div class="feed-shelf-row" id="{{PREFIX}}row"></div>
+  <p class="feed-shelf-status" id="{{PREFIX}}status" role="status">FEED SHELF HAS NOT RUN YET ON THIS PAGE.</p>
+  <p class="feed-shelf-tags">#TunnelEverything #TunnelVision #PartnerDoors #LOWSQUAD #OnePack</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var row=document.getElementById(P+"row");var st=document.getElementById(P+"status");if(!row||!st)return;
+function doorOf(e){var bs=e.buttons||[];for(var i=0;i<bs.length;i++){if(bs[i]&&bs[i].href)return{href:bs[i].href,label:bs[i].label||""};}if(e.sourceUrl)return{href:e.sourceUrl,label:""};if(e.embedSrc)return{href:e.embedSrc,label:""};if(e.src)return{href:e.src,label:""};return null;}
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){var entries=(d&&d.entries)?d.entries:[];var seen={};var cards=[];var nodoor=[];
+for(var i=0;i<entries.length;i++){var e=entries[i];var p=e.platform||"UNNAMED PLATFORM";if(seen[p])continue;seen[p]=1;var dr=doorOf(e);cards.push({platform:p,entry:e,door:dr});if(!dr)nodoor.push(p.toUpperCase());}
+cards.forEach(function(c){var card=document.createElement("div");card.className="feed-shelf-card";card.setAttribute("data-platform",c.platform);var b=document.createElement("p");b.className="feed-shelf-badge";b.textContent=c.entry.badge||c.platform.toUpperCase();card.appendChild(b);var t=document.createElement("p");t.className="feed-shelf-card-title";t.textContent=c.entry.title||c.platform.toUpperCase();card.appendChild(t);var tags=document.createElement("p");tags.className="feed-shelf-card-tags";tags.textContent=((c.entry.hashtags||[]).join(" "));card.appendChild(tags);
+if(c.door){var a=document.createElement("a");a.className="feed-shelf-link";try{a.href=new URL(c.door.href,document.baseURI).href;}catch(err){a.href=c.door.href;}a.textContent=c.door.label||("OPEN THE "+c.platform.toUpperCase()+" DOOR");card.appendChild(a);}else{var s=document.createElement("p");s.className="feed-shelf-nodoor";s.textContent="NO DOOR URL IN THE REGISTRY FOR THIS PLATFORM — NONE INVENTED.";card.appendChild(s);}
+row.appendChild(card);});
+st.textContent="FEED SHELF: "+cards.length+" PLATFORM CARDS FROM "+entries.length+" REGISTRY ENTRIES — ONE CARD PER PLATFORM, FIRST ENTRY IN REGISTRY ORDER, BADGE, TITLE, HASHTAGS AND DOOR ALL READ FROM THAT ENTRY ITSELF IN feed-data.json."+(nodoor.length?" NO DOOR LINK FOR: "+nodoor.join(", ")+".":" EVERY PLATFORM CARD CARRIES A DOOR FROM ITS OWN ENTRY.")+" REGISTRY FACTS ONLY — NEVER LIVE UNVERIFIED, NOTHING SAVED OR SENT.";}).catch(function(){st.textContent="FEED SHELF: THE REGISTRY DID NOT ANSWER — NO CARDS CLAIMED, THIS PAGE STANDS AS LOADED.";});
+})();
+</script>

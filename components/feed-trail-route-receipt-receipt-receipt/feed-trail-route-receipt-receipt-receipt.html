@@ -1,0 +1,16 @@
+<!-- COMPONENT: feed-trail-route-receipt-receipt-receipt — a pass-3 receipt counted only from the feed-trail-route-receipt-receipt instances actually on the page.
+     Built Dec 21, 2026 (builder-capability-expansion-2h run, Idea #2972, follow-on to feed-trail-route-receipt-receipt #2966).
+     What: scans THE PAGE IT RUNS ON for .feed-trail-route-receipt-receipt instances, lists each by box id, total for THIS page only.
+     Honest limits: NEVER a house-wide total, never claims anybody read a receipt or walked a route; saves/sends nothing.
+     Tokens: {{PREFIX}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="feed-trail-route-receipt-receipt-receipt" id="{{PREFIX}}box">
+  <img class="feed-trail-route-receipt-receipt-receipt-poster" src="assets/feed-trail-route-receipt-receipt-receipt-poster-2026-12-21.png" alt="FEED TRAIL ROUTE RECEIPT PASS 3 poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-route-receipt-receipt-receipt-title">🧾 FEED TRAIL ROUTE RECEIPT — PASS 3</p>
+  <p class="feed-trail-route-receipt-receipt-receipt-note">This pass-3 receipt counts only the feed-trail-route-receipt-receipt instances actually on this page, listed by box id. Total for this page only — never a house-wide total, never a claim anybody read a receipt or walked a route. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #TheFeed #FeedTrailRoute #LOWSQUAD #OnePack</p>
+  <ul class="feed-trail-route-receipt-receipt-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-trail-route-receipt-receipt-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".feed-trail-route-receipt-receipt");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="FEED TRAIL ROUTE RECEIPT PASS 2 INSTANCE "+(ds[i].id||"(no id)")+" — COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="FEED TRAIL ROUTE RECEIPT PASS 2 INSTANCES ON THIS PAGE: "+ds.length+" — COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY READ A RECEIPT OR WALKED A ROUTE.";})();
+</script>

@@ -1,0 +1,17 @@
+<!-- COMPONENT: col-count — a plain count of the col elements actually on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1307 before building; built Dec 19, 2026 (builder-update-20min round, following area-count href variant #1301).
+     What: the script counts every col element actually on the page it runs on and prints
+     the classes counted from the page itself: total col elements (col), col elements carrying a title attribute, and col elements carrying a span attribute. A col element is a void table-column marker and carries no text, so no text class is counted. It is a count of the PAGE's
+     col elements only — never a claim that anybody used one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE COL ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="col-count" id="{{PREFIX}}box">
+  <p class="col-count-title">{{TITLE}}</p>
+  <p class="col-count-note">{{NOTE}}</p>
+  <p class="col-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE COL ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("col");var withTitle=0;var withSpan=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("span"))withSpan++;}st.textContent="THIS PAGE CARRIES "+ds.length+" COL ELEMENTS IN ALL \u2014 "+withTitle+" COL ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withSpan+" COL ELEMENTS CARRYING A SPAN ATTRIBUTE \u2014 COUNTED FROM THE COL ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S COL ELEMENTS ONLY \u2014 NO USING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

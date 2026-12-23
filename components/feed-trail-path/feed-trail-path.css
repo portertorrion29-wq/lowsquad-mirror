@@ -1,0 +1,10 @@
+/* feed-trail-path — reference extract. Live rules live in shared style.css as one dated section. */
+.feed-trail-path{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-trail-path-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-trail-path-note{color:#eee;line-height:1.6;margin:0}
+.feed-trail-path-poster{width:100%;height:auto;border-radius:8px;margin:0 0 10px}
+.feed-trail-path-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.feed-trail-path-btn{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:8px;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}
+.feed-trail-path-btn:hover{background:#9AFF2B;color:#000}
+.feed-trail-path-out{width:100%;min-height:110px;margin:10px 0 0;background:#111;color:#eee;border:1px solid #444;border-radius:8px;padding:10px;box-sizing:border-box}
+.feed-trail-path-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

@@ -1,0 +1,17 @@
+<!-- COMPONENT: map-count — a plain count of the map elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following area-count). Idea #1125 banked in the idea surge before building (named as queued-next in the area-count README; renumbered from #1120, already taken).
+     What: the script counts every map element actually on the page it runs on and prints
+     the classes counted from the page itself: total map elements (map), map elements carrying a title attribute, and map elements carrying a name attribute. It is a count of the PAGE's
+     map elements only — never a claim that anybody clicked an image map.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE MAP ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="map-count" id="{{PREFIX}}box">
+  <p class="map-count-title">{{TITLE}}</p>
+  <p class="map-count-note">{{NOTE}}</p>
+  <p class="map-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE MAP ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("map");var withTitle=0;var withName=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("name"))withName++;}st.textContent="THIS PAGE CARRIES "+ds.length+" MAP ELEMENTS IN ALL \u2014 "+withTitle+" MAP ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withName+" MAP ELEMENTS CARRYING A NAME ATTRIBUTE \u2014 COUNTED FROM THE MAP ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S MAP ELEMENTS ONLY \u2014 NO CLICK ON AN IMAGE MAP BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

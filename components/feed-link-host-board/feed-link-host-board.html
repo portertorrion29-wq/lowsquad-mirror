@@ -1,0 +1,24 @@
+<!-- COMPONENT: feed-link-host-board — every outbound link in the registry grouped by its exact host.
+     Banked Dec 22, 2026 (builder-update-20min round, 14:01 MST) — Idea #3435, a real live-feed capability.
+     What: reads feed-data.json once, collects every entry's own outbound links (buttons + sourceUrl — 519 links at bank time) and groups each link by its exact host (relative links grouped as HOUSE PAGES — 176 links across 148 entries; 149 distinct hosts in all). Top 25 hosts ranked: per host, link count, entries carrying at least one such link, platform mix top 3, first 6 entries listed.
+     Honest limits printed in the part: registry facts only; a host count is never upgraded into a click, reach, audience, view or live claim; never prints LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-tunnel-board (links classed HOME/LINKTREE/EXTERNAL) and feed-source-board (sourceUrl host only).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-link-host-board" id="{{PREFIX}}box">
+  <img class="feed-link-host-board-poster" src="assets/feed-link-host-board-poster-2026-12-22.png" alt="FEED LINK-HOST BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-link-host-board-title">{{TITLE}}</p>
+  <p class="feed-link-host-board-note">{{NOTE}}</p>
+  <div class="feed-link-host-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-link-host-board-status" id="{{PREFIX}}status" role="status">FEED LINK-HOST BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];
+function hostOf(h){if(h.indexOf("http")!==0)return "HOUSE PAGES (relative)";try{var x=new URL(h).hostname.toLowerCase();return x||"HOUSE PAGES (relative)";}catch(e){return "UNPARSED LINK";}}
+var H={};var tot=0;
+entries.forEach(function(e){var hrefs=[];(e.buttons||[]).forEach(function(b){if(b&&b.href)hrefs.push(b.href);});if(e.sourceUrl)hrefs.push(e.sourceUrl);var seen={};hrefs.forEach(function(h){var k=hostOf(h);tot++;if(!H[k])H[k]={links:0,items:[],plats:{}};H[k].links++;if(!seen[k]){seen[k]=1;H[k].items.push(e);var pl=e.platform||"UNNAMED PLATFORM";H[k].plats[pl]=(H[k].plats[pl]||0)+1;}});});
+var keys=Object.keys(H).sort(function(a,b){return H[b].links-H[a].links||(a<b?-1:1);});
+box.innerHTML="";
+keys.slice(0,25).forEach(function(k){var g=H[k];var sec=document.createElement("div");sec.className="feed-link-host-board-group";var hd=document.createElement("p");hd.className="feed-link-host-board-kind";hd.textContent=k+" \u2014 "+g.links+" LINKS ACROSS "+g.items.length+" ENTRIES";sec.appendChild(hd);var pm=Object.keys(g.plats).sort(function(a,b){return g.plats[b]-g.plats[a];}).slice(0,3).map(function(x){return x+" "+g.plats[x];}).join(" \u00b7 ");var pp=document.createElement("p");pp.className="feed-link-host-board-mix";pp.textContent="PLATFORMS: "+pm;sec.appendChild(pp);var ul=document.createElement("ul");ul.className="feed-link-host-board-list";g.items.slice(0,6).forEach(function(e){var li=document.createElement("li");li.textContent=(e.title||e.id||"UNTITLED")+" \u2014 "+(e.platform||"UNNAMED PLATFORM");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED LINK-HOST BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+tot+" OUTBOUND LINKS COUNTED FROM EACH ENTRY'S OWN BUTTONS + SOURCE URL ACROSS "+keys.length+" DISTINCT HOSTS \u2014 TOP 25 HOSTS RANKED ABOVE, THE REST COUNTED IN THIS TOTAL. REGISTRY FACTS ONLY \u2014 NEVER A CLICK, REACH, AUDIENCE, VIEW OR LIVE CLAIM, NEVER LIVE UNVERIFIED.";}).catch(function(){st.textContent="FEED LINK-HOST BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

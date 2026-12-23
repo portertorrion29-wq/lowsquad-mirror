@@ -1,0 +1,18 @@
+<!-- COMPONENT: bdi-count — a plain count of the bdi elements actually on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1522 before building; built Dec 19, 2026 (builder-update-20min round, following pre-count-receipt).
+     What: the script counts every bdi element actually on the page it runs on and prints
+     the classes counted from the page itself: total bdi elements (bdi), bdi elements carrying a class,
+     and bdi elements carrying text. It is a count of the PAGE's
+     bdi elements only — never a claim that anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE BDI ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="bdi-count" id="{{PREFIX}}box">
+  <p class="bdi-count-title">{{TITLE}}</p>
+  <p class="bdi-count-note">{{NOTE}}</p>
+  <p class="bdi-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE BDI ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("bdi");var withClass=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("class"))withClass++;if(ds[i].textContent&&ds[i].textContent.trim().length)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" BDI ELEMENTS IN ALL \u2014 "+withClass+" BDI ELEMENTS CARRYING A CLASS AND "+withText+" BDI ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE BDI ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S BDI ELEMENTS ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

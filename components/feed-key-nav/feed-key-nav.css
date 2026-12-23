@@ -1,0 +1,7 @@
+/* feed-key-nav — reference extract. Live rules live in shared style.css as one dated section. */
+.feed-key-nav{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-key-nav-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-key-nav-note{color:#eee;line-height:1.6;margin:0}
+.feed-key-nav-keys{color:#eee;line-height:1.8;margin:10px 0 0}
+.feed-key-nav-keys kbd{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:6px;color:#9AFF2B;padding:1px 7px;font-weight:800}
+.feed-key-nav-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

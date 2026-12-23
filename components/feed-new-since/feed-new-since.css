@@ -1,0 +1,8 @@
+/* Dec 21, 2026 — feed-new-since component (builder-capability-expansion-2h run, Idea #2542) */
+.feed-new-since{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-new-since-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-new-since-note{color:#eee;line-height:1.6;margin:0}
+.feed-new-since-list{color:#eee;line-height:1.6;margin:10px 0 0;padding-left:20px}
+.feed-new-since-actions{margin:12px 0 0}
+.feed-new-since-btn{background:#9AFF2B;color:#000;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer}
+.feed-new-since-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

@@ -1,0 +1,18 @@
+<!-- COMPONENT: copy-button — a one-tap copy door for a page's own true copy-ready lines.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #19, following sticky-door-bar).
+     What: each row carries one copy-ready line in a readonly field plus a COPY
+     button. The button prints COPIED only after the clipboard write actually
+     resolves (navigator.clipboard.writeText, with a select-and-copy fallback);
+     on failure it prints a plain did-not-land line — never a fake COPIED.
+     The status counts successful copies this visit from the copies themselves.
+     Tokens: {{PREFIX}} {{TITLE}} {{ROWS}}
+     Rules: TRUE LINES ONLY (house doors / verified copy, no phone numbers);
+     COPIED ONLY WHEN IT LANDS; NO STORAGE NO SEND; never print LIVE unverified. -->
+<div class="copy-button" id="{{PREFIX}}box">
+  <p class="copy-button-title">{{TITLE}}</p>
+  <div class="copy-button-rows">{{ROWS}}</div>
+  <p class="copy-button-status" id="{{PREFIX}}status" role="status">COPIES COUNTED FROM SUCCESSFUL COPIES THIS VISIT.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;var done=0;function render(){st.textContent="COPIES "+done+" — COUNTED FROM SUCCESSFUL COPIES THIS VISIT. COPIED PRINTS ONLY WHEN THE COPY ACTUALLY LANDS.";}box.querySelectorAll(".copy-button-btn").forEach(function(btn){btn.addEventListener("click",function(){var row=btn.closest(".copy-button-row");var field=row?row.querySelector(".copy-button-field"):null;if(!field)return;function ok(){done++;btn.textContent="COPIED ✓";render();setTimeout(function(){btn.textContent="COPY";},2000);}function fail(){btn.textContent="SELECT THE LINE";field.focus();field.select();}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(field.value).then(ok,fail);}else{field.focus();field.select();try{if(document.execCommand("copy")){ok();}else{fail();}}catch(e){fail();}}});});render();})();
+</script>

@@ -1,0 +1,15 @@
+<!-- COMPONENT: feed-verified-filter-receipt-receipt-receipt-receipt — a pass-4 receipt counted only from the feed-verified-filter-receipt-receipt-receipt pass-3 instances actually on the page.
+     Banked as Idea #3173 Dec 22, 2026; built Dec 22, 2026 (builder-update-20min round, 04:01 MST, queued-next from pass-3 Idea #3172).
+     What: scans THE PAGE IT RUNS ON for .feed-verified-filter-receipt-receipt-receipt instances, lists each by box id, total for THIS page only.
+     Honest limits: NEVER a house-wide total, never claims anybody used the filter or read a receipt; saves/sends nothing.
+     Tokens: {{PREFIX}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="feed-verified-filter-receipt-receipt-receipt-receipt" id="{{PREFIX}}box">
+  <p class="feed-verified-filter-receipt-receipt-receipt-receipt-title">🧾 FEED VERIFIED FILTER RECEIPT — PASS 4</p>
+  <p class="feed-verified-filter-receipt-receipt-receipt-receipt-note">This pass-4 receipt counts only the feed-verified-filter-receipt pass-3 instances actually on this page, listed by box id. Total for this page only — never a house-wide total, never a claim anybody used the filter or read a receipt. Saves nothing, sends nothing. Hashtags: #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <ul class="feed-verified-filter-receipt-receipt-receipt-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-verified-filter-receipt-receipt-receipt-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".feed-verified-filter-receipt-receipt-receipt");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="FEED VERIFIED FILTER RECEIPT PASS 3 INSTANCE "+(ds[i].id||"(no id)")+" — COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="FEED VERIFIED FILTER RECEIPT PASS 3 INSTANCES ON THIS PAGE: "+ds.length+" — COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY USED THE FILTER OR READ A RECEIPT.";})();
+</script>

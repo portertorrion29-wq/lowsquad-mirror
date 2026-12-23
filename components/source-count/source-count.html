@@ -1,0 +1,17 @@
+<!-- COMPONENT: source-count — a plain count of the source elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following param-count). Idea #1147 banked in the idea surge before building (named as queued-next in the param-count README).
+     What: the script counts every source element actually on the page it runs on and prints
+     the classes counted from the page itself: total source elements (source), source elements carrying a title attribute, and source elements carrying a src attribute. It is a count of the PAGE's
+     source elements only — never a claim that anybody played one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE SOURCE ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="source-count" id="{{PREFIX}}box">
+  <p class="source-count-title">{{TITLE}}</p>
+  <p class="source-count-note">{{NOTE}}</p>
+  <p class="source-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE SOURCE ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("source");var withTitle=0;var withSrc=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("src"))withSrc++;}st.textContent="THIS PAGE CARRIES "+ds.length+" SOURCE ELEMENTS IN ALL \u2014 "+withTitle+" SOURCE ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withSrc+" SOURCE ELEMENTS CARRYING A SRC ATTRIBUTE \u2014 COUNTED FROM THE SOURCE ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S SOURCE ELEMENTS ONLY \u2014 NO PLAY OF A SOURCE BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

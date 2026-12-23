@@ -1,0 +1,17 @@
+<!-- COMPONENT: link-element-count — a plain count of the link elements actually on the page.
+     Banked Dec 19, 2026 (builder-update-20min round) as Idea #1277 in the idea surge before building; built Dec 19, 2026 (builder-update-20min round, following style-count).
+     What: the script counts every link element (the HTML <link> element) actually on the page it runs on and prints
+     the classes counted from the page itself: total link elements (link), link elements carrying a title attribute, and link elements carrying text. It is a count of the PAGE's
+     link elements only — never a claim that anybody followed one. Distinct from the Dec 18, 2026 link-count component, which counts a[href] anchor links (prefixes lc-/flc-).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE LINK ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="link-element-count" id="{{PREFIX}}box">
+  <p class="link-element-count-title">{{TITLE}}</p>
+  <p class="link-element-count-note">{{NOTE}}</p>
+  <p class="link-element-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE LINK ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("link");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length>0)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" LINK ELEMENTS IN ALL \u2014 "+withTitle+" LINK ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" LINK ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE LINK ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S LINK ELEMENTS ONLY \u2014 NO FOLLOWING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

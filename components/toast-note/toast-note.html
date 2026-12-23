@@ -1,0 +1,65 @@
+<!-- COMPONENT: toast-note — the small in-page confirmation note.
+     Banked Dec 17, 2026 (builder round, following progress-steps).
+     What: a small note that appears in place when a visitor taps something
+     on their own device, says plainly what just happened ON THAT DEVICE,
+     and dismisses itself (auto-dismiss, close button, Esc). The status
+     line counts the notes shown, counted from the notes themselves.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}    unique id prefix per instance, e.g. toast-
+       {{TITLE}}     board heading
+       {{BUTTONS}}   trigger buttons (pattern below)
+     Button pattern:
+       <button class="toast-btn" type="button" data-toast-msg="TRUE PLAIN MESSAGE">BUTTON LABEL</button>
+     Rules:
+       - PLAIN AND TRUE: the note says only what happened on the visitor's
+         own device — never that anything reached the house, was submitted,
+         was saved server-side, or was seen by the crew.
+       - SELF-DISMISSING: the note closes itself after a few seconds; the
+         close button and Esc close it sooner. One note at a time.
+       - ACCESSIBLE: the note is a role="status" live region; triggers are
+         native buttons.
+       - TRANSIENT: the part saves nothing — no localStorage, no counters
+         kept past the visit.
+       - NEVER LIVE UNVERIFIED, no phone numbers, true copy only.
+     Styles: .toast* rules live in shared style.css (dated section
+     Dec 17, 2026 — toast-note); toast-note.css here is the extract. -->
+<div class="toast" id="{{PREFIX}}box">
+  <span class="toast-label">{{TITLE}}</span>
+  <div class="toast-btns">
+  <!-- {{BUTTONS}} -->
+  </div>
+  <div class="toast-note" id="{{PREFIX}}note" role="status" hidden>
+    <span class="toast-msg" id="{{PREFIX}}msg"></span>
+    <button class="toast-close" type="button" id="{{PREFIX}}close" aria-label="Close note">✕</button>
+  </div>
+  <p class="toast-status" id="{{PREFIX}}status">NO NOTE SHOWN YET THIS VISIT — TAP A BUTTON AND THE NOTE SAYS PLAINLY WHAT HAPPENED, RIGHT HERE ON YOUR DEVICE.</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var box = document.getElementById(P + "box");
+  var note = document.getElementById(P + "note");
+  var msg = document.getElementById(P + "msg");
+  var status = document.getElementById(P + "status");
+  if (!box || !note || !msg) return;
+  var shown = 0, timer = null;
+  function hide() {
+    note.hidden = true;
+    if (timer) { clearTimeout(timer); timer = null; }
+  }
+  function show(text) {
+    shown += 1;
+    msg.textContent = text;
+    note.hidden = false;
+    if (status) status.textContent = "NOTE " + shown + " SHOWN THIS VISIT — EVERY NOTE ON THIS PAGE HAPPENED ONLY ON YOUR DEVICE. NOTHING WAS SENT TO THE HOUSE.";
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(hide, 6000);
+  }
+  Array.prototype.slice.call(box.querySelectorAll("[data-toast-msg]")).forEach(function (b) {
+    b.addEventListener("click", function () { show(b.getAttribute("data-toast-msg")); });
+  });
+  var close = document.getElementById(P + "close");
+  if (close) close.addEventListener("click", hide);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !note.hidden) hide(); });
+})();
+</script>

@@ -1,0 +1,35 @@
+<!-- COMPONENT: feed-trail-dedupe — dedupe the marked trail by heading.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2912).
+     What: DEDUPE scans ONE named shell for cards carrying the ftmark-marked
+       class (set by FEED TRAIL MARK on the same page), keeps the FIRST marked
+       card for each distinct heading (case-insensitive, whitespace-trimmed),
+       and writes ONLY that unique plain-text trail into a read-only box,
+       counting duplicates skipped from the shell itself. COPY copies with the
+       visitor's own clipboard and prints COPIED only after the write
+       resolves; fallback selects the text and says so. CLEAR empties the box.
+       The shell itself is never reordered. A unique view of marks already
+       made only: no card removed, hidden, reordered in the shell, or claimed
+       viewed. Lives in the page only — saves nothing, sends nothing, never
+       prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} -->
+<div class="feed-trail-dedupe" id="{{PREFIX}}box">
+  <img class="feed-trail-dedupe-poster" src="assets/feed-trail-dedupe-poster-2026-12-21.png" alt="FEED TRAIL DEDUPE poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-dedupe-title">{{TITLE}}</p>
+  <p class="feed-trail-dedupe-note">{{NOTE}}</p>
+  <div class="feed-trail-dedupe-row"><button type="button" class="feed-trail-dedupe-btn" id="{{PREFIX}}go">DEDUPE MY TRAIL</button><button type="button" class="feed-trail-dedupe-btn" id="{{PREFIX}}copy">COPY UNIQUE</button><button type="button" class="feed-trail-dedupe-btn" id="{{PREFIX}}clear">CLEAR</button></div>
+  <textarea class="feed-trail-dedupe-out" id="{{PREFIX}}out" readonly placeholder="Your marked trail, each card once, will appear here as plain text."></textarea>
+  <p class="feed-trail-dedupe-status" id="{{PREFIX}}status" role="status">FEED TRAIL DEDUPE HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var go=document.getElementById(P+"go");var cp=document.getElementById(P+"copy");var cl=document.getElementById(P+"clear");var out=document.getElementById(P+"out");var st=document.getElementById(P+"status");if(!shell||!go||!cp||!cl||!out||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function marked(){var cs=cards();var r=[];cs.forEach(function(el,i){if(el.classList.contains("ftmark-marked"))r.push({i:i,n:cs.length,t:heading(el)});});return r;}
+function unique(){var m=marked();var seen={},u=[],dup=0;m.forEach(function(x){var k=x.t.toLowerCase().replace(/\s+/g," ");if(seen[k]){dup++;}else{seen[k]=1;u.push(x);}});return{m:m,u:u,dup:dup};}
+function paint(msg){var r=unique();var base="FEED TRAIL DEDUPE READY — "+r.m.length+" MARKED CARD"+(r.m.length===1?"":"S")+", "+r.u.length+" UNIQUE, "+r.dup+" DUPLICATE"+(r.dup===1?"":"S")+" SKIPPED, COUNTED FROM THE SHELL ITSELF. A UNIQUE VIEW OF MARKS ONLY — THE SHELL ITSELF IS NEVER REORDERED, NOTHING REMOVED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+function build(){var r=unique();if(!r.m.length){out.value="";paint("NO MARKS YET — USE FEED TRAIL MARK ABOVE TO MARK CARDS FIRST, THEN DEDUPE.");return;}var lines=["LOW SQUAD — MY FEED TRAIL, DEDUPED ("+r.u.length+" unique of "+r.m.length+" marked, "+r.dup+" duplicates skipped)"];r.u.forEach(function(x,j){lines.push((j+1)+". Card "+(x.i+1)+" of "+x.n+" — "+x.t);});lines.push("");lines.push("From THE FEED at low-squad-website.com — Watch, react, go live. Together.");out.value=lines.join("\n");paint("DEDUPED TRAIL BUILT IN THE BOX. COPY IT OR CLEAR IT.");}
+go.addEventListener("click",build);
+cp.addEventListener("click",function(){if(!out.value){paint("DEDUPE YOUR TRAIL FIRST, THEN COPY IT.");return;}function done(){paint("COPIED — YOUR DEDUPED TRAIL IS ON YOUR CLIPBOARD.");}function fallback(){out.focus();out.select();paint("CLIPBOARD UNAVAILABLE HERE — THE DEDUPED TRAIL IS SELECTED, COPY IT MANUALLY.");}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(done,fallback);}else{fallback();}});
+cl.addEventListener("click",function(){out.value="";paint("DEDUPED TRAIL CLEARED — YOUR MARKS ON THE CARDS STAY AS THEY ARE.");});
+paint();})();
+</script>

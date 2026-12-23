@@ -1,0 +1,6 @@
+/* ruby-count-receipt component — reference extract. Live rules are the .ruby-count-receipt* section in shared style.css (Dec 19, 2026 — ruby-count-receipt, Idea #1492). */
+.ruby-count-receipt{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.ruby-count-receipt-title{font-weight:800;color:#fff;margin:0 0 10px}
+.ruby-count-receipt-note{color:#eee;line-height:1.6;margin:0}
+.ruby-count-receipt-list{color:#eee;line-height:1.6}
+.ruby-count-receipt-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

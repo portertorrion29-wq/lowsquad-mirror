@@ -1,0 +1,19 @@
+<!-- COMPONENT: spotify-routing-receipt — a receipt for the SPOTIFY ROUTING LAW.
+     Banked Dec 22, 2026 as Idea #3453; built Dec 22, 2026 (builder-capability-expansion-2h run, 15:34 MST).
+     What: prints Torrion's Spotify routing law (Dec 22, 2026, ~13:44 MST) exactly as ordered — from now on ALL scheduled/queued Spotify uploads and batches go to the NEW show, LOW SQUAD Podcast (the 42, open.spotify.com/show/4GZAhuYLv8QeDcfXKBlwFL, 51 episodes at law time: Guardian Realm complete 35 + Rise of Low-Key 16); the old show (7u7QqjFqAwVIlSfOm41Xmy, 334 episodes) gets nothing new and stays up as backup, never deleted. The component re-reads feed-data.json and re-counts the Spotify entries the registry itself carries (2 of 233 at bank time, 1 of them the house old-show player card) — routing is UPLOAD routing: this receipt does not rewrite the registry player card, and it claims no upload happened.
+     Honest limits printed in the part: routing law + registry counts only; never an upload, play or live claim; never prints LIVE unverified; saves/sends nothing; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="spotify-routing-receipt" id="{{PREFIX}}box">
+  <img class="spotify-routing-receipt-poster" src="assets/spotify-routing-receipt-poster-2026-12-22.png" alt="SPOTIFY ROUTING RECEIPT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="spotify-routing-receipt-title">{{TITLE}}</p>
+  <p class="spotify-routing-receipt-note">{{NOTE}}</p>
+  <p class="spotify-routing-receipt-line" id="{{PREFIX}}line">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+  <p class="spotify-routing-receipt-status" id="{{PREFIX}}status" role="status">SPOTIFY ROUTING RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var ln=document.getElementById(P+"line");var st=document.getElementById(P+"status");if(!ln||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var sp=0,old=0;
+entries.forEach(function(e){if((e.platform||"").toLowerCase()==="spotify"){sp++;if((e.embedSrc||"").indexOf("7u7QqjFqAwVIlSfOm41Xmy")>-1)old++;}});
+ln.textContent="RECEIPT \u2014 ALL NEW SPOTIFY UPLOADS ROUTE TO THE NEW SHOW \u00b7 LOW SQUAD PODCAST (THE 42) 4GZAhuYLv8QeDcfXKBlwFL \u00b7 51 EPISODES AT LAW TIME (GUARDIAN REALM 35 + RISE OF LOW-KEY 16) \u00b7 OLD SHOW BACKUP ONLY \u00b7 REGISTRY: SPOTIFY "+sp+" OF "+entries.length+" ENTRIES, HOUSE OLD-SHOW PLAYER "+old;
+st.textContent="SPOTIFY ROUTING RECEIPT: TORRION'S ROUTING LAW (DEC 22, 2026) \u2014 EVERY SCHEDULED AND QUEUED SPOTIFY UPLOAD AND BATCH GOES TO THE NEW SHOW, LOW SQUAD PODCAST, UNDER THE 42; THE OLD SHOW GETS NOTHING NEW AND STAYS UP AS BACKUP, NEVER DELETED. THE NEW-SHOW DOOR STANDS VERIFIED ON THE HOUSE FRONT PAGE (THE NEW HOUSE + THE 42 ERA CARDS). REGISTRY COUNTS RE-COUNTED TRUE FROM THE REGISTRY THIS PAGE LOADS; THE REGISTRY PLAYER CARD IS NOT REWRITTEN BY THIS RECEIPT AND NO UPLOAD IS CLAIMED. SAVES NOTHING, SENDS NOTHING.";}).catch(function(){st.textContent="SPOTIFY ROUTING RECEIPT: THE REGISTRY DID NOT ANSWER \u2014 NO RECEIPT CLAIMED.";ln.textContent="RECEIPT HAS NOT RUN \u2014 THE REGISTRY DID NOT ANSWER.";});})();
+</script>

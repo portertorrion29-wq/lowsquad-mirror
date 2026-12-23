@@ -1,0 +1,17 @@
+<!-- COMPONENT: p-count — a plain count of the p elements actually on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1385 before building; built Dec 19, 2026 (builder-update-20min round, following th-count #1365).
+     What: the script counts every p element actually on the page it runs on and prints
+     the classes counted from the page itself: total p elements (p), p elements carrying a title attribute, and p elements carrying a class attribute. It is a count of the PAGE's
+     p elements only — never a claim that anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE P ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="p-count" id="{{PREFIX}}box">
+  <p class="p-count-title">{{TITLE}}</p>
+  <p class="p-count-note">{{NOTE}}</p>
+  <p class="p-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE P ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("p");var withTitle=0;var withClass=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("class"))withClass++;}st.textContent="THIS PAGE CARRIES "+ds.length+" P ELEMENTS IN ALL \u2014 "+withTitle+" P ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withClass+" P ELEMENTS CARRYING A CLASS ATTRIBUTE \u2014 COUNTED FROM THE P ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S P ELEMENTS ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

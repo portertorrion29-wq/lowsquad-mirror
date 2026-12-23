@@ -1,0 +1,17 @@
+<!-- COMPONENT: template-count — a plain count of the template elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following track-count). Idea #1164 banked in the idea surge before building (named as queued-next in the track-count README under #1159; that number was already taken by the audio-count component, so banked under 1164 — component unchanged).
+     What: the script counts every template element actually on the page it runs on and prints
+     the classes counted from the page itself: total template elements (template), template elements carrying a title attribute, and template elements carrying an id attribute. It is a count of the PAGE's
+     template elements only — never a claim that anybody used one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE TEMPLATE ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="template-count" id="{{PREFIX}}box">
+  <p class="template-count-title">{{TITLE}}</p>
+  <p class="template-count-note">{{NOTE}}</p>
+  <p class="template-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE TEMPLATE ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("template");var withTitle=0;var withId=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("id"))withId++;}st.textContent="THIS PAGE CARRIES "+ds.length+" TEMPLATE ELEMENTS IN ALL \u2014 "+withTitle+" TEMPLATE ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withId+" TEMPLATE ELEMENTS CARRYING AN ID ATTRIBUTE \u2014 COUNTED FROM THE TEMPLATE ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S TEMPLATE ELEMENTS ONLY \u2014 NO USE OF A TEMPLATE BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

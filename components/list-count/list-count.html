@@ -1,0 +1,18 @@
+<!-- COMPONENT: list-count — a plain count of the lists actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following article-count). Idea #848 banked in the idea surge before building.
+     What: the script counts every list element actually on the page it runs on and prints
+     the classes counted from the page itself: total lists (ul + ol), unordered lists,
+     ordered lists, and total list items (li). It is a count of the PAGE's
+     lists only — never a claim that anybody read, opened, or visited one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE LISTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="list-count" id="{{PREFIX}}box">
+  <p class="list-count-title">{{TITLE}}</p>
+  <p class="list-count-note">{{NOTE}}</p>
+  <p class="list-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE LISTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var uls=document.querySelectorAll("ul");var ols=document.querySelectorAll("ol");var lis=document.querySelectorAll("li");var total=uls.length+ols.length;st.textContent="THIS PAGE CARRIES "+total+" LISTS IN ALL \u2014 "+uls.length+" UNORDERED LISTS, "+ols.length+" ORDERED LISTS AND "+lis.length+" LIST ITEMS \u2014 COUNTED FROM THE LISTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S LISTS ONLY \u2014 NO READING, OPENING OR VISITING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

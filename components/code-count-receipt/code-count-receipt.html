@@ -1,0 +1,10 @@
+<!-- COMPONENT: code-count-receipt — receipt strip counted only from code-count instances on the page. Idea #1572, Dec 19 2026. Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}. Page-only total, never house-wide, never claims anybody read/copied/ran code; saves/sends nothing; never prints LIVE unverified. -->
+<div class="code-count-receipt" id="{{PREFIX}}box">
+  <p class="code-count-receipt-title">{{TITLE}}</p>
+  <p class="code-count-receipt-note">{{NOTE}}</p>
+  <ul class="code-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="code-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE CODE-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".code-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="CODE-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="CODE-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY READ, COPIED, OR RAN A CODE ELEMENT.";})();
+</script>

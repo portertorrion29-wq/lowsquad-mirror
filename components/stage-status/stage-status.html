@@ -1,0 +1,28 @@
+<!-- COMPONENT: stage-status — the stage's own honest state line.
+     Banked as Idea #2434 Dec 20, 2026; built Dec 21, 2026 (builder-update-20min round, 23:48 MST scheduled run).
+     What: reads ONLY its own page's stage elements — the status pill (#lx-status), the intro
+       slate video (#lx-intro), and the live player (#lx-player) — and prints the state those
+       elements actually show: intro holding (player hidden / no src) or live player set.
+     Honest limits, printed in the part itself: page-only, never a house-wide claim,
+       never prints LIVE unverified — it reports the gate's own reading, and when the player
+       is not set it says NOT LIVE CLAIMED in plain words.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: READS ONLY ITS OWN PAGE; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers). -->
+<div class="stage-status" id="{{PREFIX}}box">
+  <p class="stage-status-title">{{TITLE}}</p>
+  <p class="stage-status-note">{{NOTE}}</p>
+  <ul class="stage-status-list" id="{{PREFIX}}list"></ul>
+  <p class="stage-status-status" id="{{PREFIX}}status" role="status">STAGE STATUS HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;
+function render(){list.innerHTML="";function line(t){var li=document.createElement("li");li.textContent=t;list.appendChild(li);}
+var pill=document.getElementById("lx-status");var intro=document.getElementById("lx-intro");var player=document.getElementById("lx-player");
+line("STATUS PILL ON THIS PAGE: "+(pill?("PRESENT — READS \u201C"+pill.textContent.trim()+"\u201D"):"NOT FOUND — NO STATE CLAIMED"));
+line("INTRO SLATE VIDEO ON THIS PAGE: "+(intro?"PRESENT":"NOT FOUND"));
+line("LIVE PLAYER ON THIS PAGE: "+(player?"PRESENT":"NOT FOUND"));
+var liveSet=!!(player&&!player.hidden&&player.getAttribute("src"));
+if(liveSet){line("STAGE STATE READ FROM THIS PAGE: LIVE PLAYER SET — THE GATE ON THIS PAGE HAS SET A PLAYER.");st.textContent="STAGE STATUS: LIVE PLAYER SET ON THIS PAGE ONLY — READ FROM THIS PAGE'S OWN GATE, NEVER A HOUSE-WIDE CLAIM.";}
+else{line("STAGE STATE READ FROM THIS PAGE: INTRO SLATE HOLDING — NO LIVE PLAYER SET.");st.textContent="STAGE STATUS: INTRO HOLDING ON THIS PAGE — NOT LIVE CLAIMED, NEVER LIVE UNVERIFIED.";}}
+render();setInterval(render,5000);})();
+</script>

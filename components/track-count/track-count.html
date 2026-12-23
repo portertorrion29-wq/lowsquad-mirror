@@ -1,0 +1,17 @@
+<!-- COMPONENT: track-count — a plain count of the track elements actually on the page.
+     Banked Dec 18, 2026 (builder-capability-expansion-2h run, following source-count). Idea #1153 banked in the idea surge before building (named as queued-next in the source-count README).
+     What: the script counts every track element actually on the page it runs on and prints
+     the classes counted from the page itself: total track elements (track), track elements carrying a title attribute, and track elements carrying a src attribute. It is a count of the PAGE's
+     track elements only — never a claim that anybody read or used one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE TRACK ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="track-count" id="{{PREFIX}}box">
+  <p class="track-count-title">{{TITLE}}</p>
+  <p class="track-count-note">{{NOTE}}</p>
+  <p class="track-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE TRACK ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("track");var withTitle=0;var withSrc=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("src"))withSrc++;}st.textContent="THIS PAGE CARRIES "+ds.length+" TRACK ELEMENTS IN ALL \u2014 "+withTitle+" TRACK ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withSrc+" TRACK ELEMENTS CARRYING A SRC ATTRIBUTE \u2014 COUNTED FROM THE TRACK ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S TRACK ELEMENTS ONLY \u2014 NO READ OR USE OF A TRACK BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

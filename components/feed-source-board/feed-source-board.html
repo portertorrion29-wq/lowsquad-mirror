@@ -1,0 +1,23 @@
+<!-- COMPONENT: feed-source-board — the registry grouped by the host each entry's own sourceUrl points at.
+     Banked Dec 22, 2026 (builder-update-20min round, 10:41 MST) — Idea #3350, a real feed capability.
+     Why: queued feed-status-filter checked again — registry status still uniform, all 233 "verified", so it lands the first run the registry carries a second status.
+     What: reads feed-data.json once, groups by the hostname of each entry's own sourceUrl (130 distinct hosts of 233 entries; entries with no sourceUrl counted honestly as NO SOURCE URL — house-held/native), per host true count, play-in-place vs door-only split (embedSrc/src/tkId rule), platform mix top 5, first 6 listed per host, top 25 hosts ranked.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-playability-board (per platform), feed-type-board (per type), feed-timeline (per date), feed-creator-board (per creator).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-source-board" id="{{PREFIX}}box">
+  <img class="feed-source-board-poster" src="assets/feed-source-board-poster-2026-12-22.png" alt="FEED SOURCE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-source-board-title">{{TITLE}}</p>
+  <p class="feed-source-board-note">{{NOTE}}</p>
+  <div class="feed-source-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-source-board-status" id="{{PREFIX}}status" role="status">FEED SOURCE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};
+entries.forEach(function(e){var h="NO SOURCE URL — HOUSE-HELD / NATIVE";if(e.sourceUrl){try{h=new URL(e.sourceUrl).hostname||h;}catch(x){h="SOURCE URL NOT PARSEABLE";}}if(!by[h]){by[h]={items:[],plats:{},play:0,door:0};}by[h].items.push(e);var pl=e.platform||"UNNAMED PLATFORM";by[h].plats[pl]=(by[h].plats[pl]||0)+1;if(e.embedSrc||e.src||e.tkId){by[h].play++;}else{by[h].door++;}});
+var hosts=Object.keys(by).sort(function(a,b){return by[b].items.length-by[a].items.length;});box.innerHTML="";
+hosts.slice(0,25).forEach(function(h){var g=by[h];var sec=document.createElement("div");sec.className="feed-source-board-group";var hd=document.createElement("p");hd.className="feed-source-board-host";hd.textContent=h.toUpperCase()+" \u2014 "+g.items.length+" ENTRIES \u2014 "+g.play+" PLAY IN PLACE / "+g.door+" DOOR ONLY";sec.appendChild(hd);var mix=Object.keys(g.plats).sort(function(a,b){return g.plats[b]-g.plats[a];}).slice(0,5).map(function(k){return k+" "+g.plats[k];}).join(" \u00b7 ");var mp=document.createElement("p");mp.className="feed-source-board-mix";mp.textContent="PLATFORM MIX: "+mix;sec.appendChild(mp);var ul=document.createElement("ul");ul.className="feed-source-board-list";g.items.slice(0,6).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED")+" \u2014 "+(e.creator||"UNNAMED CREATOR");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+var tp=0,td=0;hosts.forEach(function(h){tp+=by[h].play;td+=by[h].door;});
+st.textContent="FEED SOURCE BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+hosts.length+" SOURCE HOSTS \u2014 TOP HOSTS: "+hosts.slice(0,5).map(function(h){return h+" "+by[h].items.length;}).join(" / ")+" \u2014 "+tp+" PLAY IN PLACE / "+td+" DOOR ONLY \u2014 TOP 25 HOSTS RANKED, FIRST 6 LISTED PER HOST, TRUE TOTALS IN EACH HOST HEADING. GROUPED FROM EACH ENTRY'S OWN sourceUrl IN feed-data.json \u2014 REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";}).catch(function(){st.textContent="FEED SOURCE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

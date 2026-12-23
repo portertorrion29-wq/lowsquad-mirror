@@ -1,0 +1,17 @@
+<!-- COMPONENT: object-count — a plain count of the object elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following map-count). Idea #1130 banked in the idea surge before building (named as queued-next in the map-count README).
+     What: the script counts every object element actually on the page it runs on and prints
+     the classes counted from the page itself: total object elements (object), object elements carrying a title attribute, and object elements carrying a data attribute. It is a count of the PAGE's
+     object elements only — never a claim that anybody loaded or used one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE OBJECT ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="object-count" id="{{PREFIX}}box">
+  <p class="object-count-title">{{TITLE}}</p>
+  <p class="object-count-note">{{NOTE}}</p>
+  <p class="object-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE OBJECT ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("object");var withTitle=0;var withData=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("data"))withData++;}st.textContent="THIS PAGE CARRIES "+ds.length+" OBJECT ELEMENTS IN ALL \u2014 "+withTitle+" OBJECT ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withData+" OBJECT ELEMENTS CARRYING A DATA ATTRIBUTE \u2014 COUNTED FROM THE OBJECT ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S OBJECT ELEMENTS ONLY \u2014 NO LOAD OR USE OF AN OBJECT BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

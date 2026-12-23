@@ -1,0 +1,37 @@
+<!-- COMPONENT: feed-health — dead-card detector over feed-data.json.
+     Banked Dec 20, 2026 (builder-capability-expansion-2h run, 23:34 MST) as the queued-next named by the video-wall run.
+     What: fetches the house feed registry (feed-data.json, same origin) and checks every entry the way QA checks it by hand:
+       (1) structure — every entry carries an id + title, no duplicate ids, status reads verified;
+       (2) target — every entry carries at least one target (native src, official embedSrc, sourceUrl, or door buttons);
+       (3) native files — every relative native src / relative embed target is probed with a same-origin HEAD request;
+           a target that does not answer OK is FLAGGED BY ID on the page, never silently hidden.
+     Honest limits, printed in the part itself: cross-origin embeds are checked structurally only (https + present) —
+     the part NEVER claims a remote platform player is alive, and never prints LIVE unverified.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA_URL}}
+     Rules: READS ONLY THE HOUSE REGISTRY; SAVES/SENDS NOTHING (HEAD probes go to our own origin only); TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-health" id="{{PREFIX}}box">
+  <p class="feed-health-title">{{TITLE}}</p>
+  <p class="feed-health-note">{{NOTE}}</p>
+  <ul class="feed-health-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-health-status" id="{{PREFIX}}status" role="status">FEED HEALTH CHECK HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;
+function line(t){var li=document.createElement("li");li.textContent=t;list.appendChild(li);}
+fetch("{{DATA_URL}}",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("registry");return r.json();}).then(function(d){
+var es=(d&&d.entries)||[];var seen={};var dup=0;var notarget=0;var unverified=0;var rel=[];
+for(var i=0;i<es.length;i++){var x=es[i];if(seen[x.id])dup++;seen[x.id]=1;
+if(x.status!=="verified")unverified++;
+var hasTarget=!!(x.src||x.embedSrc||x.sourceUrl||(x.buttons&&x.buttons.length));
+if(!hasTarget)notarget++;
+var t=x.src||x.embedSrc;if(t&&!/^https?:\/\//.test(t))rel.push({id:x.id,url:t});}
+line("ENTRIES IN THE REGISTRY: "+es.length+" — COUNTED FROM feed-data.json ITSELF.");
+line("DUPLICATE IDS: "+dup+" · ENTRIES WITH NO TARGET: "+notarget+" · ENTRIES NOT MARKED VERIFIED: "+unverified+".");
+var bad=[];var done=0;
+function finish(){line("RELATIVE HOUSE TARGETS PROBED: "+rel.length+" · NOT ANSWERING: "+bad.length+(bad.length?(" — FLAGGED: "+bad.join(", ")):" — NO DEAD HOUSE CARDS FOUND."));
+st.textContent="FEED HEALTH: "+es.length+" ENTRIES CHECKED ON THIS PAGE. CROSS-ORIGIN EMBEDS ARE CHECKED STRUCTURALLY ONLY (PRESENT + HTTPS) — THIS CHECK NEVER CLAIMS A REMOTE PLAYER IS ALIVE AND NEVER PRINTS LIVE UNVERIFIED.";}
+if(!rel.length){finish();return;}
+rel.forEach(function(item){fetch(item.url,{method:"HEAD",cache:"no-store"}).then(function(r){if(!r.ok)bad.push(item.id);}).catch(function(){bad.push(item.id);}).then(function(){done++;if(done===rel.length)finish();});});
+}).catch(function(){st.textContent="FEED HEALTH: THE REGISTRY DID NOT LOAD ON THIS PAGE — FLAGGED, NOT HIDDEN. THE RIVER ITSELF IS UNCHANGED.";});
+})();
+</script>

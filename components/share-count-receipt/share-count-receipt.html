@@ -1,0 +1,20 @@
+<!-- COMPONENT: share-count-receipt — a receipt strip counted only from the share-lane instances actually present on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #24, following playlist / save-button).
+     What: the script scans THE PAGE IT RUNS ON for the share-lane instances actually present —
+     share-card rows (.share-card), copy-button (.copy-button), print-button (.print-button),
+     download-button (.download-button), save-button (.save-button) — counts each lane from the
+     instances themselves, and prints each lane's count plus the total. A lane with no instance
+     on the page counts 0, printed plain. It NEVER prints a house-wide share total, a number of
+     shares made, or a number of people reached — a page cannot prove any of those.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers);
+     never print LIVE unverified. -->
+<div class="share-count-receipt" id="{{PREFIX}}box">
+  <p class="share-count-receipt-title">{{TITLE}}</p>
+  <p class="share-count-receipt-note">{{NOTE}}</p>
+  <ul class="share-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="share-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!box||!list||!st)return;var lanes=[["SHARE ROWS",".share-card"],["COPY DOORS",".copy-button"],["PRINT DOORS",".print-button"],["DOWNLOAD DOORS",".download-button"],["SAVE DOORS",".save-button"]];var total=0;lanes.forEach(function(l){var n=document.querySelectorAll(l[1]).length;total+=n;var li=document.createElement("li");li.textContent=l[0]+" "+n+" — COUNTED FROM THIS PAGE.";list.appendChild(li);});st.textContent="SHARE-LANE INSTANCES ON THIS PAGE "+total+" — COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE SHARE TOTAL, A NUMBER OF SHARES MADE, OR PEOPLE REACHED — THIS PAGE CANNOT PROVE THOSE.";})();
+</script>

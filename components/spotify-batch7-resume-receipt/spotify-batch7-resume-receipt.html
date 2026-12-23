@@ -1,0 +1,19 @@
+<!-- COMPONENT: spotify-batch7-resume-receipt — a receipt for the parked Spotify Batch 7 resume on the NEW show.
+     Banked Dec 22, 2026 as Idea #3477; built Dec 22, 2026 (builder-update-20min, 17:01 MST).
+     What: prints the Batch 7 queue record exactly as banked — NEW show LOW SQUAD Podcast (the 42, open.spotify.com/show/4GZAhuYLv8QeDcfXKBlwFL, 51 episodes as banked: Guardian Realm complete 35 + Rise of Low-Key 16), Batch 7 parked for morning resume, Batches 1–3/8–11 remain, old show untouched as backup, never deleted, and all queued uploads routed to the new show only under Torrion's Dec 22 routing law. The public new-show page was verified live this pass (name/author/description present); its fetched text did not display an episode count, so 51 is printed AS BANKED, not as a re-counted live count. The component also re-counts Spotify entries from feed-data.json itself.
+     Honest limits printed in the part: queue record + registry counts only; never an upload, play, view or live claim; never prints LIVE unverified; saves/sends nothing; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="spotify-batch7-resume-receipt" id="{{PREFIX}}box">
+  <img class="spotify-batch7-resume-receipt-poster" src="assets/spotify-batch7-resume-receipt-poster-2026-12-22.png" alt="SPOTIFY BATCH 7 RESUME RECEIPT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="spotify-batch7-resume-receipt-title">{{TITLE}}</p>
+  <p class="spotify-batch7-resume-receipt-note">{{NOTE}}</p>
+  <p class="spotify-batch7-resume-receipt-line" id="{{PREFIX}}line">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+  <p class="spotify-batch7-resume-receipt-status" id="{{PREFIX}}status" role="status">SPOTIFY BATCH 7 RESUME RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var ln=document.getElementById(P+"line");var st=document.getElementById(P+"status");if(!ln||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var sp=0;
+entries.forEach(function(e){if((e.platform||"").toLowerCase()==="spotify")sp++;});
+ln.textContent="RECEIPT \u2014 SPOTIFY BATCH 7 RESUME \u00b7 NEW SHOW LOW SQUAD PODCAST (THE 42) 4GZAhuYLv8QeDcfXKBlwFL \u00b7 51 EPISODES AS BANKED (GUARDIAN REALM 35 + RISE OF LOW-KEY 16) \u00b7 BATCH 7 PARKED FOR MORNING RESUME \u00b7 BATCHES 1-3/8-11 REMAIN \u00b7 OLD SHOW UNTOUCHED AS BACKUP \u00b7 REGISTRY: SPOTIFY "+sp+" OF "+entries.length+" ENTRIES";
+st.textContent="SPOTIFY BATCH 7 RESUME RECEIPT: THE BATCH STATE IS PRINTED EXACTLY AS THE QUEUE RECORD STATES IT \u2014 BATCH 7 PARKED FOR MORNING RESUME, BATCHES 1-3 AND 8-11 REMAIN, THE OLD SHOW STAYS UP AS BACKUP AND GETS NOTHING NEW, AND ALL QUEUED UPLOADS ROUTE TO THE NEW SHOW ONLY UNDER TORRION'S DEC 22 ROUTING LAW. THE PUBLIC NEW-SHOW PAGE WAS VERIFIED LIVE THIS PASS; 51 EPISODES IS PRINTED AS BANKED. QUEUE RECORD ONLY \u2014 NO UPLOAD, PLAY, VIEW OR LIVE CLAIM. SAVES NOTHING, SENDS NOTHING.";}).catch(function(){st.textContent="SPOTIFY BATCH 7 RESUME RECEIPT: THE REGISTRY DID NOT ANSWER \u2014 NO RECEIPT CLAIMED.";ln.textContent="RECEIPT HAS NOT RUN \u2014 THE REGISTRY DID NOT ANSWER.";});})();
+</script>

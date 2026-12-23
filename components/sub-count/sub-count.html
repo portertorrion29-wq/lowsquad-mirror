@@ -1,0 +1,17 @@
+<!-- COMPONENT: sub-count — a plain count of the sub elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following s-count). Idea #1025 banked in the idea surge before building.
+     What: the script counts every sub element actually on the page it runs on and prints
+     the classes counted from the page itself: total sub elements (sub), sub elements carrying a title attribute, and sub elements carrying text. It is a count of the PAGE's
+     sub elements only — never a claim that anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE SUB ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="sub-count" id="{{PREFIX}}box">
+  <p class="sub-count-title">{{TITLE}}</p>
+  <p class="sub-count-note">{{NOTE}}</p>
+  <p class="sub-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE SUB ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("sub");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" SUB ELEMENTS IN ALL \u2014 "+withTitle+" SUB ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" SUB ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE SUB ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S SUB ELEMENTS ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

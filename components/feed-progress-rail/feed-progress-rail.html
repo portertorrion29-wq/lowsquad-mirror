@@ -1,0 +1,35 @@
+<!-- COMPONENT: feed-progress-rail — how far through the river you are, and a tap-rail to anywhere in it.
+     Built Dec 21, 2026 (builder-capability-expansion-2h run).
+     What: a progress rail over ONE named shell on the page it runs on. It tracks the card the
+       visitor is on (IntersectionObserver over the same shell) and paints three honest things:
+       a fill bar, a position line (CARD X OF Y — Z% THROUGH THIS SHELL), and a row of segment
+       buttons that glide the river straight to that card. When the shell holds more than
+       {{MAXSEGS}} cards the segments step (every Nth card, plus the first, the current and the
+       last) so the rail stays tappable — the step is printed in the status line, never hidden.
+       New cards the feed engine adds are picked up by a MutationObserver. Reduced-motion
+       visitors get instant jumps. Saves nothing, sends nothing, never prints LIVE
+       unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} {{MAXSEGS}}
+     Rules: ONE SHELL PER INSTANCE; POSITION AND COUNT READ FROM THE CARDS THEMSELVES. -->
+<div class="feed-progress-rail" id="{{PREFIX}}box">
+  <p class="feed-progress-rail-title">{{TITLE}}</p>
+  <p class="feed-progress-rail-note">{{NOTE}}</p>
+  <div class="feed-progress-rail-track" aria-hidden="true"><div class="feed-progress-rail-fill" id="{{PREFIX}}fill"></div></div>
+  <p class="feed-progress-rail-pos" id="{{PREFIX}}pos">FEED PROGRESS HAS NOT RUN YET ON THIS PAGE.</p>
+  <div class="feed-progress-rail-segs" id="{{PREFIX}}segs"></div>
+  <p class="feed-progress-rail-status" id="{{PREFIX}}status" role="status">FEED PROGRESS HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var M={{MAXSEGS}};var shell=document.getElementById(T);var fill=document.getElementById(P+"fill");var pos=document.getElementById(P+"pos");var segs=document.getElementById(P+"segs");var st=document.getElementById(P+"status");if(!shell||!fill||!pos||!segs||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+var cur=0;
+function go(i){var cs=cards();if(!cs.length)return;cur=Math.max(0,Math.min(cs.length-1,i));var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;cs[cur].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});paint();}
+function paint(){var cs=cards();segs.innerHTML="";if(!cs.length){pos.textContent="FEED PROGRESS: NO CARDS IN THIS SHELL YET.";st.textContent="FEED PROGRESS: NO CARDS IN THIS SHELL YET.";fill.style.width="0%";return;}
+cur=Math.max(0,Math.min(cs.length-1,cur));var pct=cs.length===1?100:Math.round((cur/(cs.length-1))*100);fill.style.width=pct+"%";pos.textContent="CARD "+(cur+1)+" OF "+cs.length+" — "+pct+"% THROUGH THIS SHELL";
+var step=cs.length>M?Math.ceil(cs.length/M):1;var shown={};for(var i=0;i<cs.length;i+=step)shown[i]=1;shown[0]=1;shown[cur]=1;shown[cs.length-1]=1;
+Object.keys(shown).map(Number).sort(function(a,b){return a-b;}).forEach(function(i){var btn=document.createElement("button");btn.type="button";btn.className="feed-progress-rail-seg";btn.textContent=String(i+1);btn.setAttribute("aria-label","GO TO CARD "+(i+1));if(i===cur)btn.setAttribute("aria-current","true");btn.addEventListener("click",function(){go(i);});segs.appendChild(btn);});
+st.textContent="FEED PROGRESS: ON CARD "+(cur+1)+" OF "+cs.length+" — "+pct+"% THROUGH THIS SHELL — SEGMENTS STEP BY "+step+" SO THE RAIL STAYS TAPPABLE — POSITION AND COUNT READ FROM THE CARDS THEMSELVES. NO VIEW IS CLAIMED; NOTHING IS SAVED OR SENT.";}
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var i=cards().indexOf(en.target);if(i>=0&&i!==cur){cur=i;paint();}}});},{root:shell,threshold:0.6});cards().forEach(function(c){io.observe(c);});
+if(window.MutationObserver){new MutationObserver(function(){cards().forEach(function(c){io.observe(c);});paint();}).observe(shell,{childList:true,subtree:true});}}
+paint();})();
+</script>

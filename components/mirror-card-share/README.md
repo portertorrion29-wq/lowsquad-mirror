@@ -1,0 +1,11 @@
+# COMPONENT — mirror-card-share
+
+**What:** Per-tile share for THE MIRROR — every tile in the mirror river carries its own door out. A client-side enhancer walks one named shell on its own page, reads each tile's OWN verified door URL (door link first, then embed src, then house video src resolved absolute) and its own label from the tile itself, and attaches a share row: official share intents only (X intent, Facebook sharer, WhatsApp) plus a COPY button that prints COPIED only after the clipboard write resolves (on failure it prints the URL to copy by hand). THE MIRROR appends tiles as the visitor scrolls, so the enhancer re-scans on MutationObserver and rows land on new tiles as they arrive. The house never posts for the visitor — the share opens in the visitor's own account. Banked as Idea #2603 Dec 21, 2026; built Dec 21, 2026 (builder-update-20min round) — the queued-next named by the feed-card-share run (Idea #2601).
+
+**Files:** `mirror-card-share.html` (tokenized snippet + enhancer script) · `mirror-card-share.css` (reference extract — live `.mirror-card-share*` rules sit in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** one shell per instance; the status counts share rows attached FROM the shell's own tiles only (X OF Y), never a share or view claim; a tile with no door at all gets no row and is counted as such; saves nothing, sends nothing; never prints LIVE unverified; no phone numbers.
+
+**Used by:** mirror.html — MIRROR CARD SHARE instance (prefix `mcs-`, shell `river`, selector `.tile`) + components.html — LIBRARY MIRROR SHARE instance (prefix `libmcs-`, shell `libmcs-shell`, selector `.mirror-card-share-demo-tile` over a 3-tile demo shelf: a verified YouTube embed tile, the MySpace house door tile, and HOME BASE) — banked and used in the same run, Dec 21, 2026. Creative Surge poster: assets/mirror-card-share-poster-2026-12-21.png (Idea #2609), wired atop both instances.
+
+**Meter note:** no gap closes — mirror-card-share is a client-side pattern over tiles already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: mirror-card-share-receipt (Idea #2610).

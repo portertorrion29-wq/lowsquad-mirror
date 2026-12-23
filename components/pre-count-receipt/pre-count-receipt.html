@@ -1,0 +1,14 @@
+<!-- COMPONENT: pre-count-receipt — a receipt strip counted only from the pre-count instances actually present on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1520; built Dec 19, 2026 (builder-update-20min round, following pre-count #1519).
+     What: scans THE PAGE IT RUNS ON for .pre-count instances, lists each by box id, total for THIS page only. NEVER a house-wide total, never a claim anybody read or used one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="pre-count-receipt" id="{{PREFIX}}box">
+  <p class="pre-count-receipt-title">{{TITLE}}</p>
+  <p class="pre-count-receipt-note">{{NOTE}}</p>
+  <ul class="pre-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="pre-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE PRE-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".pre-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="PRE-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="PRE-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY READ OR USED ONE.";})();
+</script>

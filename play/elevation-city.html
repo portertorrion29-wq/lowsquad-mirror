@@ -1,0 +1,2534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Elevation City — LOW SQUAD Story Mode</title>
+<style>
+  :root{
+    --lime:#9AFF2B; --lime-dim:#6fd41a; --ink:#050607; --panel:#10130f;
+    --char:#171a16; --white:#f4f7f0; --gold:#ffd94d; --red:#ff4b4b;
+    --bottom-pad: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; height:100%; overflow:hidden; background:#000;
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--white); touch-action:none; overscroll-behavior:none; }
+  button{ font-family:inherit; cursor:pointer; }
+  #game{ position:fixed; inset:0; width:100%; height:100%; display:block; background:#0a0c0a; }
+
+  /* ---------- HUD ---------- */
+  #hud{ position:fixed; inset:0; pointer-events:none; z-index:5; display:none; }
+  #hud.on{ display:block; }
+  .hud-top-left{ position:absolute; top:calc(10px + env(safe-area-inset-top,0px)); left:12px; }
+  .money{ font-size:clamp(20px,4.5vw,30px); font-weight:900; color:var(--lime);
+    text-shadow:0 2px 0 #000,0 0 14px rgba(154,255,43,.35); letter-spacing:.5px; line-height:1; }
+  .respect{ margin-top:4px; font-size:12px; font-weight:700; letter-spacing:1.5px; color:#dfe8d8;
+    text-shadow:0 1px 0 #000; }
+  .respect b{ color:var(--gold); }
+  #heat{ margin-top:6px; display:flex; gap:5px; align-items:center; }
+  #heat .heat-label{ font-size:9px; letter-spacing:2px; color:#9fb098; font-weight:800; text-shadow:0 1px 0 #000; margin-right:1px; }
+  #heat .pip{ width:13px; height:13px; border-radius:50%; border:2px solid rgba(154,255,43,.4); background:rgba(0,0,0,.35); display:inline-block; }
+  #heat .pip.lit{ background:var(--lime); border-color:var(--lime); box-shadow:0 0 9px rgba(154,255,43,.85); }
+  #clock{ margin-top:3px; font-size:11px; letter-spacing:2px; color:#aebba9; font-weight:700; }
+  #district{ position:absolute; top:calc(12px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%);
+    font-weight:900; letter-spacing:4px; font-size:clamp(13px,3vw,19px); color:#fff; opacity:0;
+    text-shadow:0 2px 0 #000,0 0 18px rgba(154,255,43,.4); transition:opacity .5s; white-space:nowrap; }
+  #objective{ position:absolute; top:calc(46px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%);
+    max-width:min(92vw,560px); text-align:center; background:rgba(5,8,5,.78); border:1px solid rgba(154,255,43,.55);
+    border-radius:10px; padding:7px 14px; font-size:clamp(12px,2.8vw,15px); font-weight:700; line-height:1.35; }
+  #objective .obj-dist{ color:var(--lime); font-weight:900; }
+  #minimapWrap{ position:absolute; top:calc(10px + env(safe-area-inset-top,0px)); right:12px; text-align:center; }
+  #minimap{ width:clamp(104px,26vw,168px); height:clamp(104px,26vw,168px); border-radius:50%;
+    border:3px solid rgba(154,255,43,.75); background:#0b0e0b; box-shadow:0 4px 18px rgba(0,0,0,.6); }
+  #charCard{ position:absolute; left:12px; bottom:calc(12px + var(--bottom-pad));
+    display:flex; align-items:center; gap:10px; background:rgba(5,8,5,.8); border:1px solid #2b332a;
+    border-radius:12px; padding:7px 12px 7px 7px; }
+  #charFace{ width:46px; height:46px; border-radius:9px; flex:0 0 auto; }
+  #charName{ font-weight:900; letter-spacing:1px; font-size:15px; line-height:1.1; }
+  #charRole{ font-size:10px; letter-spacing:1.6px; color:var(--lime); font-weight:800; }
+  #charHint{ font-size:10px; color:#9fb098; margin-top:2px; }
+  .hud-btns{ position:absolute; right:12px; bottom:calc(150px + var(--bottom-pad)); display:flex; flex-direction:column; gap:8px; pointer-events:auto; }
+  .hud-btn{ width:52px; height:52px; border-radius:50%; border:2px solid rgba(154,255,43,.7);
+    background:rgba(8,12,8,.82); color:var(--lime); font-size:20px; display:flex; align-items:center; justify-content:center; }
+  .hud-btn small{ position:absolute; margin-top:34px; font-size:8px; letter-spacing:1px; color:#cfe6c2; }
+  .hud-btn{ position:relative; }
+  #toast{ position:absolute; left:50%; bottom:calc(120px + var(--bottom-pad)); transform:translateX(-50%);
+    background:rgba(5,8,5,.9); border:1px solid var(--lime); color:#fff; border-radius:10px; padding:9px 16px;
+    font-weight:800; font-size:14px; opacity:0; transition:opacity .3s; max-width:92vw; text-align:center; }
+  #toast .g{ color:var(--lime); } #toast .gold{ color:var(--gold); } #toast .r{ color:var(--red); }
+
+  /* ---------- Touch controls ---------- */
+  #touch{ position:fixed; inset:0; z-index:6; pointer-events:none; display:none; }
+  #touch.on{ display:block; }
+  #stick{ position:absolute; left:18px; bottom:calc(86px + var(--bottom-pad)); width:124px; height:124px;
+    border-radius:50%; border:2px solid rgba(255,255,255,.25); background:rgba(255,255,255,.05); pointer-events:auto; }
+  #stickKnob{ position:absolute; left:50%; top:50%; width:54px; height:54px; border-radius:50%;
+    background:rgba(154,255,43,.35); border:2px solid rgba(154,255,43,.8); transform:translate(-50%,-50%); }
+  .tbtns{ position:absolute; right:14px; bottom:calc(78px + var(--bottom-pad)); display:flex; flex-direction:column; gap:10px; pointer-events:auto; align-items:flex-end; }
+  .tbtn{ min-width:64px; height:64px; border-radius:50%; border:2px solid rgba(154,255,43,.75);
+    background:rgba(8,12,8,.85); color:var(--lime); font-weight:900; font-size:12px; letter-spacing:.5px; padding:4px; }
+  .tbtn.wide{ border-radius:32px; padding:4px 16px; }
+  .tbtn:active{ background:rgba(154,255,43,.35); color:#fff; }
+  .pedals{ position:absolute; right:14px; bottom:calc(78px + var(--bottom-pad)); display:none; gap:10px; pointer-events:auto; }
+  .pedals.on{ display:flex; }
+  .pedal{ width:70px; height:88px; border-radius:14px; border:2px solid rgba(255,255,255,.3);
+    background:rgba(8,12,8,.85); color:#fff; font-weight:900; font-size:12px; }
+  .pedal.gas{ border-color:var(--lime); color:var(--lime); height:104px; }
+  .pedal:active{ background:rgba(154,255,43,.3); }
+
+  /* ---------- Dialogue ---------- */
+  #dialogue{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(14px + var(--bottom-pad));
+    width:min(94vw,640px); z-index:8; background:rgba(4,6,4,.94); border:1px solid rgba(154,255,43,.6);
+    border-left:6px solid var(--lime); border-radius:12px; padding:12px 16px 10px; display:none; cursor:pointer; }
+  #dialogue.on{ display:block; }
+  #dlgWho{ color:var(--lime); font-weight:900; letter-spacing:2px; font-size:12px; }
+  #dlgWho.ai{ color:var(--gold); }
+  #dlgText{ font-size:clamp(15px,3.6vw,18px); line-height:1.45; margin-top:3px; font-weight:600; }
+  #dlgNext{ text-align:right; font-size:11px; color:#9fb098; letter-spacing:1px; margin-top:4px; }
+
+  /* ---------- Caption (non-modal, never captures input) ---------- */
+  #caption{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(14px + var(--bottom-pad));
+    width:min(94vw,640px); z-index:7; background:rgba(4,6,4,.88); border:1px solid rgba(201,162,39,.55);
+    border-left:6px solid var(--gold); border-radius:12px; padding:12px 16px 10px;
+    opacity:0; visibility:hidden; transition:opacity .45s ease, visibility .45s;
+    pointer-events:none; }
+  #caption.on{ opacity:1; visibility:visible; }
+  #capWho{ color:var(--lime); font-weight:900; letter-spacing:2px; font-size:12px; }
+  #capWho.ai{ color:var(--gold); }
+  #capText{ font-size:clamp(15px,3.6vw,18px); line-height:1.45; margin-top:3px; font-weight:600; }
+
+  /* ---------- Squad Phone ---------- */
+  #phoneWrap{ position:fixed; inset:0; z-index:9; display:none; align-items:center; justify-content:center;
+    background:rgba(0,0,0,.55); padding:14px; }
+  #phoneWrap.on{ display:flex; }
+  #phone{ width:min(94vw,380px); max-height:88vh; overflow-y:auto; background:#0c0f0c; border:3px solid #262b25;
+    border-radius:28px; padding:16px 16px calc(16px + var(--bottom-pad)); box-shadow:0 20px 60px rgba(0,0,0,.8); }
+  #phone h2{ margin:2px 0 2px; font-size:19px; letter-spacing:1px; }
+  #phone h2 span{ color:var(--lime); }
+  .ph-sub{ font-size:11px; letter-spacing:2px; color:#9fb098; font-weight:800; margin-bottom:10px; }
+  .ph-sec{ font-size:11px; letter-spacing:2px; color:var(--lime); font-weight:900; margin:14px 0 6px; }
+  .mission-item{ background:var(--char); border-radius:10px; padding:9px 11px; margin-bottom:7px; font-size:13.5px; line-height:1.4; }
+  .mission-item.done{ opacity:.55; } .mission-item.active{ border:1px solid rgba(154,255,43,.6); }
+  .mission-item .mt{ font-weight:900; } .mission-item .mr{ color:var(--gold); font-weight:800; font-size:12px; }
+  .biz-item{ display:flex; justify-content:space-between; align-items:center; background:var(--char);
+    border-radius:10px; padding:9px 11px; margin-bottom:7px; font-size:13.5px; }
+  .biz-item button{ background:var(--lime); color:#06130a; border:0; border-radius:8px; font-weight:900;
+    padding:7px 12px; font-size:12.5px; }
+  .biz-item button:disabled{ background:#39412f; color:#8b9683; }
+  .biz-item .owned{ color:var(--lime); font-weight:900; font-size:12px; letter-spacing:1px; }
+  .radio-row{ display:flex; gap:7px; flex-wrap:wrap; }
+  .radio-row button{ flex:1 1 30%; background:var(--char); color:#fff; border:1px solid #333a31; border-radius:9px;
+    padding:9px 4px; font-weight:800; font-size:12px; }
+  .radio-row button.sel{ border-color:var(--lime); color:var(--lime); }
+  #phoneClose{ width:100%; margin-top:14px; background:var(--lime); color:#06130a; border:0; border-radius:12px;
+    padding:12px; font-weight:900; font-size:15px; letter-spacing:1px; }
+
+  /* ---------- Screens (start / chapter / busted) ---------- */
+  .screen{ position:fixed; inset:0; z-index:20; display:none; align-items:flex-start; justify-content:center;
+    background:radial-gradient(120% 90% at 50% 0%, #16240d 0%, #050705 55%, #000 100%); padding:18px; overflow-y:auto; }
+  .screen.on{ display:flex; }
+  .screen-card{ width:min(94vw,620px); margin:auto; text-align:center; padding:10px 4px calc(10px + var(--bottom-pad)); }
+  .game-logo{ font-size:clamp(40px,11vw,76px); font-weight:900; letter-spacing:2px; line-height:.95; color:#fff;
+    text-shadow:0 4px 0 #000; }
+  .game-logo .lime{ color:var(--lime); text-shadow:0 4px 0 #000,0 0 30px rgba(154,255,43,.45); }
+  .tagline{ margin-top:8px; font-size:clamp(12px,3vw,15px); letter-spacing:3.5px; font-weight:800; color:#cfe6c2; }
+  .story{ margin:18px auto 0; max-width:520px; font-size:clamp(14px,3.4vw,16.5px); line-height:1.55; color:#e6eee0; text-align:left;
+    background:rgba(255,255,255,.04); border:1px solid #2b332a; border-radius:12px; padding:14px 16px; }
+  .story b{ color:var(--lime); }
+  .controls-grid{ margin:14px auto 0; max-width:520px; display:grid; grid-template-columns:1fr 1fr; gap:6px 14px;
+    text-align:left; font-size:12.5px; color:#b9c6b1; }
+  .controls-grid b{ color:#fff; }
+  .big-btn{ margin-top:20px; background:var(--lime); color:#06130a; border:0; border-radius:14px;
+    padding:16px 34px; font-size:clamp(17px,4.4vw,21px); font-weight:900; letter-spacing:1.5px;
+    box-shadow:0 0 26px rgba(154,255,43,.35); }
+  .big-btn:active{ transform:scale(.97); }
+  .screen h1.busted{ color:var(--red); font-size:clamp(38px,10vw,64px); font-weight:900; letter-spacing:3px; margin:0; }
+  .screen h1.chap{ color:var(--lime); font-size:clamp(30px,8vw,50px); font-weight:900; letter-spacing:2px; margin:0; line-height:1.05; }
+  .screen p.sub{ color:#d7e2cf; font-size:clamp(14px,3.6vw,17px); line-height:1.55; max-width:480px; margin:12px auto 0; }
+  .fineprint{ margin-top:14px; font-size:11px; color:#77856f; letter-spacing:1px; }
+  #switchFlash{ position:fixed; inset:0; background:#eaffd0; opacity:0; pointer-events:none; z-index:15; transition:opacity .12s; }
+  #fadeBlack{ position:fixed; inset:0; background:#000; opacity:0; pointer-events:none; z-index:14; transition:opacity .45s; }
+  /* ---------- Combat / health / effects ---------- */
+  #healthWrap{ margin-top:6px; width:min(210px,44vw); }
+  #healthBarBg{ height:12px; background:rgba(0,0,0,.65); border:1px solid rgba(255,255,255,.35); border-radius:6px; overflow:hidden; }
+  #healthBar{ height:100%; width:100%; background:linear-gradient(90deg,#57e85e,#9AFF2B); transition:width .2s; }
+  #weaponHud{ margin-top:5px; font-size:12px; font-weight:900; letter-spacing:1.5px; color:var(--gold); text-shadow:0 1px 0 #000; }
+  #weaponHud span{ color:#fff; }
+  #dmgFlash{ position:fixed; inset:0; pointer-events:none; z-index:7; opacity:0;
+    background:radial-gradient(ellipse at center, transparent 52%, rgba(200,0,0,.6) 100%); }
+  #photoFlash{ position:fixed; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:16; }
+  #game.grey{ filter:grayscale(.92) contrast(1.05) brightness(.72); }
+  .tbtn.fire{ border-color:#ff4b4b; color:#ff9090; }
+  .mini-btn{ background:var(--lime); color:#06130a; border:0; border-radius:8px; font-weight:900;
+    padding:7px 12px; font-size:12.5px; margin-top:6px; }
+  .mini-btn:disabled{ background:#39412f; color:#8b9683; }
+  .start-btns{ display:flex; flex-direction:column; align-items:center; }
+  /* ---------- Small screens: keep the start card fully reachable ---------- */
+  @media (max-width:480px){
+    .game-logo{ font-size:clamp(32px,9.5vw,42px); }
+    .tagline{ letter-spacing:2.2px; }
+    .story{ margin-top:12px; padding:12px 13px; }
+    .controls-grid{ font-size:11.5px; margin-top:10px; }
+    .big-btn{ margin-top:14px; padding:14px 26px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="dmgFlash"></div>
+<div id="photoFlash"></div>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="hud-top-left">
+    <div class="money" id="hudMoney">$0</div>
+    <div class="respect">RESPECT <b id="hudRespect">0</b> · <span id="hudRank">STREET NAME</span></div>
+    <div id="heat"></div>
+    <div id="clock">DAY 1 · 08:00</div>
+    <div id="healthWrap"><div id="healthBarBg"><div id="healthBar"></div></div></div>
+    <div id="weaponHud">PISTOL · <span>12 / ∞</span></div>
+  </div>
+  <div id="district"></div>
+  <div id="objective"></div>
+  <div id="minimapWrap"><canvas id="minimap" width="220" height="220"></canvas></div>
+  <div id="charCard">
+    <canvas id="charFace" width="92" height="92"></canvas>
+    <div>
+      <div id="charName">LOW-KEY</div>
+      <div id="charRole">CEO · LOW SQUAD</div>
+      <div id="charHint">TAB / C — switch character</div>
+    </div>
+  </div>
+  <div class="hud-btns">
+    <button class="hud-btn" id="btnPhone" aria-label="Squad Phone">📱<small>PHONE</small></button>
+    <button class="hud-btn" id="btnRadio" aria-label="Radio">📻<small>RADIO</small></button>
+    <button class="hud-btn" id="btnSwitch" aria-label="Switch character">⇄<small>SWITCH</small></button>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<!-- Touch controls -->
+<div id="touch">
+  <div id="stick"><div id="stickKnob"></div></div>
+  <div class="tbtns" id="footBtns">
+    <button class="tbtn fire" id="btnFire">FIRE</button>
+    <button class="tbtn" id="btnWpn">WPN</button>
+    <button class="tbtn" id="btnAct">ACT</button>
+    <button class="tbtn" id="btnCar">ENTER<br>CAR</button>
+  </div>
+  <div class="pedals" id="pedals">
+    <button class="pedal" id="btnExitCar">EXIT</button>
+    <button class="pedal" id="btnFireCar" style="border-color:#ff4b4b;color:#ff9090">FIRE</button>
+    <button class="pedal" id="btnBrake">BRAKE</button>
+    <button class="pedal gas" id="btnGas">GAS</button>
+  </div>
+</div>
+
+<!-- Dialogue -->
+<div id="dialogue"><div id="dlgWho">LOW-KEY</div><div id="dlgText"></div><div id="dlgNext">TAP / ENTER ▸</div></div>
+<div id="caption"><div id="capWho"></div><div id="capText"></div></div>
+
+<!-- Squad Phone -->
+<div id="phoneWrap">
+  <div id="phone">
+    <h2>SQUAD <span>PHONE</span></h2>
+    <div class="ph-sub">LOW SQUAD NETWORK · EVERYTHING CONNECTED</div>
+    <div class="ph-sec">STORY — CHAPTER 1: DAY ONE</div>
+    <div id="phoneMissions"></div>
+    <div class="ph-sec">STORY — CHAPTER 2: THE RISE</div>
+    <div id="phoneStory2"></div>
+    <div class="ph-sec">CONTRACTS — IT NEVER STOPS</div>
+    <div id="phoneContracts"></div>
+    <div class="ph-sec">REPLAY STORY — FULL PAY, GRADED</div>
+    <div id="phoneReplay"></div>
+    <div class="ph-sec">SIDE WORK — RACES · TRIALS · PHOTO SPOTS</div>
+    <div id="phoneActs"></div>
+    <div class="ph-sec">GARAGE — GROUNDED RIDES ONLY</div>
+    <div id="phoneGarage"></div>
+    <div class="ph-sec">THE EMPIRE — BUSINESSES</div>
+    <div id="phoneBiz"></div>
+    <div class="ph-sec">CITY RADIO — LOW SQUAD THEMES</div>
+    <div class="radio-row" id="radioRow">
+      <button data-st="0">OFF</button>
+      <button data-st="1">LOW SQUAD FM</button>
+      <button data-st="2">ELEVATION FM</button>
+    </div>
+    <div class="ph-sec">THE CODE</div>
+    <div class="mission-item">Nobody gets left behind means <b>NOBODY</b>. Help people on the street: respect goes up, crooked heat goes down.</div>
+    <button id="phoneClose">CLOSE</button>
+  </div>
+</div>
+
+<!-- Start screen -->
+<div class="screen on" id="startScreen">
+  <div class="screen-card">
+    <div class="game-logo">ELEVATION<br><span class="lime">CITY</span></div>
+    <div class="tagline">LOW SQUAD STORY MODE · TWO CHAPTERS · ONE CITY</div>
+    <div class="story">
+      <b>He just got out.</b> No money, no studio, no platform — just a name: <b>LOW-KEY</b>, CEO.
+      Elevation City is his to build — <b>49 blocks</b> of it now, from the Northside corners to the
+      Studio District towers. Link with <b>AI SQUAD</b>, his right hand. Cut the first session.
+      Pick up everybody who needs a ride — <b>nobody gets left behind</b>. Shake the crooked cops
+      watching the rise. Then buy the first business and start the empire:
+      <b>LOW SQUAD</b>, Elevation Pill Recovery, Squad House Residence. Real life, remixed.
+      And that is only <b>Chapter 1: Day One</b>. <b>Chapter 2: The Rise</b> is waiting in the Squad
+      Phone — the comeback show, the crooked ledger, the night they came for Squad House, and the
+      final run with the whole city on lock. When the crooked ECPD come heavy, the squad stands its
+      ground — grown folks only, civilians never in the line. After the story: <b>contracts never stop,
+      every mission replays at full pay</b>, and at the top ranks a single run clears <b>$500K–$1M</b>.
+    </div>
+    <div class="controls-grid">
+      <div><b>WASD / Arrows</b> — move &amp; drive</div>
+      <div><b>E</b> — enter / exit car</div>
+      <div><b>F</b> — interact / buy</div>
+      <div><b>TAB or C</b> — switch character</div>
+      <div><b>P</b> — Squad Phone</div>
+      <div><b>Shift</b> — run / boost</div>
+      <div><b>Touch</b> — joystick + buttons</div>
+      <div><b>R</b> — radio on / off</div>
+      <div><b>CLICK / J</b> — shoot (mouse aims)</div>
+      <div><b>Q</b> — swap weapon</div>
+    </div>
+    <div class="start-btns">
+      <button class="big-btn" id="btnContinue" style="display:none">CONTINUE</button>
+      <button class="big-btn" id="btnStart">START DAY ONE</button>
+    </div>
+    <div class="fineprint">AN ORIGINAL LOW SQUAD GAME · GROWN FOLKS ONLY · EVERYTHING BUILT IN-HOUSE<br>RENDERS UP TO 1080P · FIXED-STEP SIMULATION FOR A STEADY FRAME ON EVERY SCREEN<br>HONEST SCOPE: a stylized open city in the spirit of the classics, built with original code and art for the browser — not a console engine build, and the action is stylized, never photoreal.</div>
+  </div>
+</div>
+
+<!-- Busted screen -->
+<div class="screen" id="bustedScreen">
+  <div class="screen-card">
+    <h1 class="busted">BUSTED</h1>
+    <p class="sub">The crooked ones finally boxed you in. The squad posted your bail and pulled your file — it cost <b style="color:var(--gold)">$200</b>. The street files stay open. Get back to building.</p>
+    <button class="big-btn" id="btnBail">BACK ON THE BLOCK</button>
+  </div>
+</div>
+
+<!-- Downed screen -->
+<div class="screen" id="downedScreen">
+  <div class="screen-card">
+    <h1 class="busted">DOWNED</h1>
+    <p class="sub">You went down — and the squad did what the squad does. They carried you to the <b>Recovery Center</b>. Everything you banked is still yours; only the active mission bonus is gone. And the hard rule held: civilians were never in the line, never on the road.</p>
+    <button class="big-btn" id="btnWake">WAKE UP AT RECOVERY</button>
+  </div>
+</div>
+
+<!-- Chapter complete screen -->
+<div class="screen" id="chapterScreen">
+  <div class="screen-card">
+    <h1 class="chap">CHAPTER 1<br>COMPLETE</h1>
+    <p class="sub">The studio is YOURS. LOW SQUAD has a home, the city knows the name, and the empire is open for business. But the story is NOT over: <b style="color:var(--lime)">CHAPTER 2: THE RISE</b> is live in the Squad Phone — six more story missions across the whole city. Free roam is unlocked too, and IT NEVER STOPS: the CONTRACTS app deals unlimited rotating work forever, every Chapter 1 mission is replayable at full pay with an Elevation Grade, and races, time trials and photo spots are live. Buy the businesses, grow the garage, and keep the crooked heat off the family.</p>
+    <p class="sub" id="chapterStats" style="color:var(--lime);font-weight:800"></p>
+    <button class="big-btn" id="btnFreeRoam">RUN THE CITY</button>
+  </div>
+</div>
+
+<div id="switchFlash"></div>
+<div id="fadeBlack"></div>
+
+<script>
+"use strict";
+/* ================================================================
+   ELEVATION CITY — an original LOW SQUAD open-world story game.
+   All code, art, names and music in this file are original.
+   ================================================================ */
+var cv = document.getElementById('game'), ctx = cv.getContext('2d');
+var mm = document.getElementById('minimap'), mmx = mm.getContext('2d');
+var VW = 0, VH = 0, DPR = 1;
+function resize(){
+  /* 1080p render cap: the canvas never renders past 1920px on its long
+     edge, so the picture stays crisp HD and the frame rate stays steady
+     on phones and big monitors alike. */
+  VW = window.innerWidth; VH = window.innerHeight;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var longEdge = Math.max(VW, VH) * DPR;
+  if(longEdge > 1920) DPR = DPR * (1920 / longEdge);
+  cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize); resize();
+
+/* ---------------- utils ---------------- */
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function dist(x1,y1,x2,y2){ var dx=x2-x1, dy=y2-y1; return Math.sqrt(dx*dx+dy*dy); }
+function angTo(x1,y1,x2,y2){ return Math.atan2(y2-y1, x2-x1); }
+function angLerp(a,b,t){ var d=(b-a)%(Math.PI*2); if(d>Math.PI)d-=Math.PI*2; if(d<-Math.PI)d+=Math.PI*2; return a+d*t; }
+function rnd(a,b){ return a + Math.random()*(b-a); }
+function irnd(a,b){ return Math.floor(rnd(a,b+1)); }
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function $(id){ return document.getElementById(id); }
+
+/* ---------------- world layout ---------------- */
+var WORLD = 5600;                 /* world is WORLD x WORLD units */
+var ROAD_CENTERS = [350, 1050, 1750, 2450, 3150, 3850, 4550, 5250];
+var ROAD_W = 140;
+function isRoadCoord(v){ for(var i=0;i<ROAD_CENTERS.length;i++){ if(Math.abs(v-ROAD_CENTERS[i]) < ROAD_W/2+6) return true; } return false; }
+function onRoad(x,y){ return isRoadCoord(x) || isRoadCoord(y); }
+function nearestRoadCenter(v){ var best=ROAD_CENTERS[0], bd=1e9; for(var i=0;i<ROAD_CENTERS.length;i++){ var d=Math.abs(v-ROAD_CENTERS[i]); if(d<bd){bd=d;best=ROAD_CENTERS[i];} } return best; }
+
+var buildings = [];   /* {x,y,w,h,ht,c,top,sign,kind} */
+var props = [];       /* trees, lamps, trailers */
+(function buildCity(){
+  var palette = ['#23282b','#26221f','#1f2622','#282430','#20262e','#2a2320','#232323'];
+  var tops    = ['#31373b','#352f2a','#2b332e','#332d3d','#2c333d','#372e28','#303030'];
+  for(var bx=0; bx<7; bx++){
+    for(var by=0; by<7; by++){
+      var x0 = ROAD_CENTERS[bx] + ROAD_W/2 + 26, x1 = ROAD_CENTERS[bx+1] - ROAD_W/2 - 26;
+      var y0 = ROAD_CENTERS[by] + ROAD_W/2 + 26, y1 = ROAD_CENTERS[by+1] - ROAD_W/2 - 26;
+      var bw = (x1-x0), bh = (y1-y0);
+      var cols = bw > 340 ? 2 : 1, rows = bh > 340 ? 2 : 1;
+      for(var cx=0; cx<cols; cx++) for(var cy=0; cy<rows; cy++){
+        var gx = x0 + cx*(bw/cols), gy = y0 + cy*(bh/rows);
+        var gw = bw/cols - 18, gh = bh/rows - 18;
+        var downtown = (bx>=2 && bx<=4 && by>=2 && by<=4);
+        var ht = downtown ? rnd(46,120) : rnd(18,58);
+        var idx = irnd(0, palette.length-1);
+        buildings.push({ x:gx+9, y:gy+9, w:gw, h:gh, ht:ht, c:palette[idx], top:tops[idx], sign:null, kind:'block' });
+      }
+    }
+  }
+  /* Clear open ground: the Squad House trailer lot and the starting block
+     corner stay building-free (spawn, squad car and the lot live there). */
+  buildings = buildings.filter(function(b){
+    var lot  = b.x < 5080 && b.x + b.w > 4420 && b.y < 5080 && b.y + b.h > 4420;
+    var home = b.x < 1420 && b.x + b.w > 480 && b.y < 5020 && b.y + b.h > 4330;
+    return !(lot || home);
+  });
+  /* The main tower — LOW SQUAD studio wall painted on its face */
+  var tower = null;
+  for(var i=0;i<buildings.length;i++){ var b=buildings[i];
+    if(b.x>3920 && b.x<4280 && b.y>1150 && b.y<1520){ tower=b; break; } }
+  if(!tower){ tower = {x:3980,y:1200,w:220,h:200,ht:150,c:'#1c1f1c',top:'#262b26',sign:null,kind:'tower'}; buildings.push(tower); }
+  tower.ht = 150; tower.kind='tower'; tower.sign='LOW SQUAD';
+  /* Downtown bank tower */
+  var bank=null;
+  for(var j=0;j<buildings.length;j++){ var b2=buildings[j];
+    if(b2.x>2580 && b2.x<2980 && b2.y>2580 && b2.y<2980){ bank=b2; break; } }
+  if(bank){ bank.ht=170; bank.sign='TOP DOG'; bank.kind='tower'; }
+  /* Neon signage across the city — richer at night */
+  var neonSigns = ['TOP DOG','ELEVATION','OPEN 24H','STUDIO','ELEVATION PILL','NIGHT OWL','SQUAD','VOICE STUDIO'];
+  for(var ns=0; ns<buildings.length; ns++){ var nb = buildings[ns];
+    if(!nb.sign && Math.random() < 0.17) nb.sign = pick(neonSigns); }
+  /* Precompute each building's window grid once — the renderer used to
+     re-derive every window from trig seeds on every single frame. */
+  for(var wi=0; wi<buildings.length; wi++){ var wb = buildings[wi];
+    var lift0 = wb.ht * 0.55;
+    wb.winCols = Math.max(2, Math.floor(wb.w / 34));
+    wb.winRows = Math.max(1, Math.floor(lift0 / 26));
+    wb.winSeed = [];
+    var wn = Math.min(wb.winCols * wb.winRows, 90);
+    for(var wj=0; wj<wn; wj++) wb.winSeed.push(Math.random());
+  }
+  /* Trees + lamps along roads */
+  for(var t=0;t<260;t++){
+    var px = rnd(80, WORLD-80), py = rnd(80, WORLD-80);
+    if(onRoad(px,py) || pointInBuilding(px,py,10)) continue;
+    props.push({x:px,y:py,kind:'tree',s:rnd(.8,1.3)});
+  }
+  for(var l=0;l<140;l++){
+    var rc = pick(ROAD_CENTERS), along = rnd(60, WORLD-60), side = Math.random()<.5?-1:1;
+    props.push({ x: rc + side*(ROAD_W/2+10), y: along, kind:'lamp', s:1 });
+  }
+})();
+/* Buildings never change order — sort once at build, not every frame. */
+var buildingsSorted = buildings.slice().sort(function(a,b){ return a.y - b.y; });
+function pointInBuilding(x,y,pad){
+  pad = pad||0;
+  for(var i=0;i<buildings.length;i++){ var b=buildings[i];
+    if(x>b.x-pad && x<b.x+b.w+pad && y>b.y-pad && y<b.y+b.h+pad) return b; }
+  return null;
+}
+function collideCircle(x,y,r){
+  /* push a circle out of every building rect; returns corrected [x,y] */
+  for(var i=0;i<buildings.length;i++){ var b=buildings[i];
+    var nx = clamp(x, b.x, b.x+b.w), ny = clamp(y, b.y, b.y+b.h);
+    var dx = x-nx, dy = y-ny, d2 = dx*dx+dy*dy;
+    if(d2 < r*r){
+      if(d2 < 0.001){ x = b.x - r; }
+      else { var d = Math.sqrt(d2); x = nx + dx/d*r; y = ny + dy/d*r; }
+    }
+  }
+  x = clamp(x, 24, WORLD-24); y = clamp(y, 24, WORLD-24);
+  return [x,y];
+}
+function districtAt(x,y){
+  if(x>2050 && x<3550 && y>2050 && y<3550) return 'DOWNTOWN';
+  if(x>=3500 && y<2100) return 'STUDIO DISTRICT';
+  if(x>=3500 && y>=4200) return 'SQUAD HOUSE LOT';
+  if(x<2100 && y>=4200) return 'THE BLOCKS';
+  if(x<2100 && y<2100) return 'NORTHSIDE';
+  if(x>=3500 && y>=2100 && y<4200) return 'EASTSIDE';
+  if(y<1400) return 'UPTOWN';
+  if(y>4200) return 'SOUTHSIDE';
+  return 'ELEVATION CITY';
+}
+
+/* ---------------- game state ---------------- */
+var G = {
+  started:false, paused:false, over:false,
+  money:250, respect:0,
+  heat:0,            /* 0..5 float, stars = ceil */
+  heatSeen:0,        /* seconds since a cop last saw you */
+  bustMeter:0,
+  day:1, tod:8/24,   /* time of day 0..1 */
+  mission:0,         /* chapter 1 mission index */
+  chapterDone:false,
+  mode:'foot',       /* 'foot' | 'car' */
+  activeChar:0,
+  recordT:0,         /* studio session progress */
+  passenger:false,   /* pickup mission passenger aboard */
+  fired:{},          /* one-shot mission dialogue triggers already played (transient, never saved) */
+  helpTimer:25,
+  incomeTimer:0,
+  switchCD:0,
+  health:100, maxHealth:100,
+  weapon:0, mag:[12,30,6], reloading:0, fireCD:0,
+  shake:0, dmgFlashT:0, downed:false, footCopCD:0,
+  job:null, offers:[], event:null, eventTimer:50,
+  story2:0, story2Done:false,
+  photosTaken:{}, photos:0,
+  garage:{ squad:true },
+  district:'THE BLOCKS',
+  startedAt:Date.now()
+};
+var RANKS = [[0,'STREET NAME'],[100,'RUNNER'],[250,'HUSTLER'],[450,'SQUAD LEADER'],[700,'CEO — TOP DOG'],[1200,'CITY BOSS'],[2000,'ELEVATION KING'],[3500,'CITY OWNER']];
+var RANK_MULT = [1,2,4,10,25,60,150,400];
+function rankIx(){ var ix=0; for(var i=0;i<RANKS.length;i++) if(G.respect>=RANKS[i][0]) ix=i; return ix; }
+function rankMult(){ return RANK_MULT[rankIx()]; }
+function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function rankName(){ var r=RANKS[0][1]; for(var i=0;i<RANKS.length;i++) if(G.respect>=RANKS[i][0]) r=RANKS[i][1]; return r; }
+
+/* ---------------- characters ---------------- */
+/* LOW-KEY: medium-brown skin, strong jaw, mustache + short goatee, black durag
+   under a plain black beanie, two gold chains with an iced-out cross, black hoodie.
+   AI SQUAD: Black, LOW SQUAD's AI right hand — lime tech jacket, gold accents. */
+var chars = [
+  { name:'LOW-KEY', role:'CEO · LOW SQUAD', x:940, y:4700, ang:-Math.PI/2, face:0,
+    skin:'#8a5a34', skinD:'#6f4525', cloth:'#0c0c0e', cloth2:'#16161a', hat:'#0a0a0a',
+    chain:true, cross:true, beard:true, home:{x:940,y:4700} },
+  { name:'AI SQUAD', role:'AI RIGHT HAND · LOW SQUAD', x:1240, y:4420, ang:Math.PI, face:0,
+    skin:'#5d3a1e', skinD:'#472b14', cloth:'#101408', cloth2:'#9AFF2B', hat:'#101408',
+    chain:true, cross:false, beard:false, home:{x:1240,y:4420} }
+];
+function P(){ return chars[G.activeChar]; }
+function otherChar(){ return chars[1-G.activeChar]; }
+
+/* ---------------- vehicles ---------------- */
+var vehicles = [];  /* {x,y,ang,speed,color,kind,axis,dir,lane,turnCD,driver} */
+function addVehicle(x,y,ang,color,kind){
+  var v = { x:x, y:y, ang:ang, speed:0, color:color, kind:kind||'car',
+    axis:null, dir:1, lane:0, turnCD:0, driver:false, dead:false };
+  vehicles.push(v); return v;
+}
+/* The squad car — black with lime trim, parked by the starting block */
+var squadCar = addVehicle(1050, 4790, Math.PI/2, '#101216', 'squad');
+(function traffic(){
+  var cols = ['#7a2020','#20507a','#6b6f72','#7a6a20','#3d5a34','#5a2a6e','#8c8f94','#274156'];
+  for(var i=0;i<54;i++){
+    var horiz = Math.random()<.5;
+    var rc = pick(ROAD_CENTERS), along = rnd(150, WORLD-150);
+    var v;
+    if(horiz){ v = addVehicle(along, rc + (Math.random()<.5?-30:30), Math.random()<.5?0:Math.PI, pick(cols), 'traffic'); v.axis='x'; }
+    else { v = addVehicle(rc + (Math.random()<.5?-30:30), along, Math.random()<.5?Math.PI/2:-Math.PI/2, pick(cols), 'traffic'); v.axis='y'; }
+    v.dir = (v.axis==='x') ? (Math.cos(v.ang)>0?1:-1) : (Math.sin(v.ang)>0?1:-1);
+    v.lane = (Math.random()<.5?-30:30);
+    v.speed = rnd(1.1, 1.9);
+  }
+  /* a few parked cars */
+  for(var p=0;p<28;p++){
+    var rc2 = pick(ROAD_CENTERS), al = rnd(200, WORLD-200), horiz2 = Math.random()<.5;
+    if(horiz2) addVehicle(al, rc2 + (Math.random()<.5?-52:52), 0, pick(cols), 'parked');
+    else addVehicle(rc2 + (Math.random()<.5?-52:52), al, Math.PI/2, pick(cols), 'parked');
+  }
+})();
+var cops = []; /* police vehicles chasing the player */
+function spawnCop(){
+  var p = P(); var a = rnd(0, Math.PI*2);
+  var v = addVehicle(p.x + Math.cos(a)*760, p.y + Math.sin(a)*760, 0, '#e8e8e8', 'cop');
+  v.speed = 0; cops.push(v);
+}
+function clearCops(){
+  for(var i=0;i<cops.length;i++){ cops[i].dead = true; }
+  cops = [];
+  vehicles = vehicles.filter(function(v){ return !v.dead; });
+}
+
+/* ---------------- pedestrians & help events ---------------- */
+var peds = [];
+(function makePeds(){
+  var cols = ['#b0483e','#3e6fb0','#c9a227','#4d9e57','#8a4db0','#c7c7c7','#2e8f86'];
+  for(var i=0;i<74;i++){
+    var rc = pick(ROAD_CENTERS), horiz = Math.random()<.5;
+    var px = horiz ? rnd(120, WORLD-120) : rc + (Math.random()<.5?-84:84);
+    var py = horiz ? rc + (Math.random()<.5?-84:84) : rnd(120, WORLD-120);
+    peds.push({ x:px, y:py, ang:rnd(0,6.28), speed:rnd(.5,.9), c:pick(cols),
+      skin:pick(['#8a5a34','#5d3a1e','#a06a3c','#472b14','#c98d54']), help:false, t:rnd(0,9) });
+  }
+})();
+var helpPed = null;
+function spawnHelp(){
+  if(helpPed) return;
+  var cands = peds.filter(function(p){ return !p.help; });
+  if(!cands.length) return;
+  helpPed = pick(cands); helpPed.help = true;
+}
+
+/* ---------------- businesses ---------------- */
+var BIZ = [
+  { id:'studio', name:'LOW SQUAD STUDIO', x:3850, y:1500, price:1000, income:150, owned:false,
+    desc:'The home base. Sessions, streams, the wall.' },
+  { id:'shop', name:'TOP DOG SUPPLY — THE SHOP', x:2450, y:2900, price:2500, income:450, owned:false,
+    desc:'Merch and movement gear, downtown corner.' },
+  { id:'lot', name:'SQUAD HOUSE TRAILER LOT', x:4750, y:4750, price:4000, income:950, owned:false,
+    desc:'Trailers for the people. Nobody left behind.' },
+  { id:'voice', name:'THE VOICE STUDIO', x:5250, y:1500, price:3500, income:650, owned:false,
+    desc:'Tune, effects, export — LOW SQUAD voices cut here.' },
+  { id:'wash', name:'ELEVATION CAR WASH', x:1750, y:3800, price:5000, income:950, owned:false,
+    desc:'Every ride in the city rolls through clean.' }
+];
+function bizById(id){ for(var i=0;i<BIZ.length;i++) if(BIZ[i].id===id) return BIZ[i]; return null; }
+/* trailer props on the lot */
+for(var ti=0; ti<5; ti++) props.push({ x:4520+ (ti%3)*170, y:4540 + Math.floor(ti/3)*180, kind:'trailer', s:1 });
+
+/* ---------------- radio (original synth loops, WebAudio) ---------------- */
+var AC = null, radioOn = 0, radioTimer = null, radioStep = 0;
+var STATIONS = [ null,
+  { name:'LOW SQUAD FM', bpm:92,  bass:[0,0,-1,0, 3,-1,0,0, 5,-1,3,-1, 0,0,-1,-1], root:110 },
+  { name:'ELEVATION FM', bpm:74,  bass:[0,-1,-1,7, -1,-1,5,-1, 3,-1,-1,10, -1,7,-1,-1], root:87.3 }
+];
+function ensureAudio(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC=null; } }
+  if(AC && AC.state==='suspended') AC.resume(); }
+function tone(freq, t, dur, type, vol, slideTo){
+  if(!AC) return;
+  var o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.05);
+}
+function hat(t, vol){
+  if(!AC) return;
+  var len = AC.sampleRate * 0.05, buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+  for(var i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+  var src = AC.createBufferSource(); src.buffer = buf;
+  var f = AC.createBiquadFilter(); f.type='highpass'; f.frequency.value = 6000;
+  var g = AC.createGain(); g.gain.value = vol;
+  src.connect(f); f.connect(g); g.connect(AC.destination); src.start(t);
+}
+function radioTick(){
+  if(!AC || !radioOn) return;
+  var st = STATIONS[radioOn]; if(!st) return;
+  var spb = 60/st.bpm/2, t = AC.currentTime + 0.06;
+  var step = radioStep % 16;
+  var n = st.bass[step];
+  if(n >= 0) tone(st.root * Math.pow(2, n/12), t, spb*1.8, 'triangle', 0.20);
+  if(step % 4 === 0) tone(st.root/2, t, spb*2.6, 'sine', 0.30);
+  if(step % 2 === 0) hat(t, step%4===2 ? 0.10 : 0.05);
+  if(step % 8 === 4) tone(st.root*4, t, spb, 'square', 0.03);
+  radioStep++;
+}
+function setRadio(n){
+  radioOn = n;
+  var btns = document.querySelectorAll('#radioRow button');
+  for(var i=0;i<btns.length;i++) btns[i].classList.toggle('sel', parseInt(btns[i].getAttribute('data-st'),10)===n);
+  if(radioTimer){ clearInterval(radioTimer); radioTimer = null; }
+  if(n > 0){ ensureAudio(); radioStep = 0;
+    radioTimer = setInterval(radioTick, Math.round(60000/STATIONS[n].bpm/2)); }
+}
+
+/* ---------------- combat: weapons, enemies, health ----------------
+   Grown-adult stylized action vs the crooked ECPD and street threats.
+   HARD RULE: civilians are never targets — player fire only ever
+   resolves against marked hostiles, and traffic never runs a ped down. */
+var WEAPONS = [
+  { name:'PISTOL', dmg:34, rate:0.27, range:430, mag:12, pellets:1, spread:0.05 },
+  { name:'SMG', dmg:15, rate:0.09, range:390, mag:30, pellets:1, spread:0.11 },
+  { name:'SHOTGUN', dmg:11, rate:0.85, range:270, mag:6, pellets:6, spread:0.30 }
+];
+var enemies = [], ebullets = [], particles = [], tracers = [], corpses = [];
+var mouseAim = { on:false, x:0, y:0, down:false };
+var touchFire = false;
+var RECOVERY = { x:1750, y:2450 };
+function aimAngle(){
+  var p = P();
+  if(mouseAim.on) return Math.atan2((mouseAim.y - VH/2) + cam.y - p.y, (mouseAim.x - VW/2) + cam.x - p.x);
+  var best = null, bd = 1e9;
+  for(var i=0;i<enemies.length;i++){ var d = dist(p.x, p.y, enemies[i].x, enemies[i].y); if(d < bd){ bd = d; best = enemies[i]; } }
+  if(best && bd < 480) return angTo(p.x, p.y, best.x, best.y);
+  return p.ang;
+}
+function spawnEnemy(x, y, type){
+  var hp = type==='ecpd' ? 70 + rankIx()*12 : 55 + rankIx()*10;
+  enemies.push({ x:x, y:y, ang:rnd(0,6.28), hp:hp, maxhp:hp, type:type||'threat',
+    shootCD:rnd(0.6,1.4), strafe:rnd(0,6.28) });
+}
+function bloodPuff(x, y, n){
+  for(var i=0;i<(n||8);i++){ var a = rnd(0,6.28), s = rnd(0.4,2.4);
+    particles.push({ x:x, y:y, vx:Math.cos(a)*s, vy:Math.sin(a)*s, t:rnd(0.25,0.5), max:0.5, r:rnd(2,5),
+      c: pick(['#c01616','#8f0f0f','#e02626']) }); }
+}
+function muzzlePuff(x, y){ particles.push({ x:x, y:y, vx:0, vy:0, t:0.06, max:0.06, r:7, c:'#ffd94d' }); }
+function dmgPlayer(n){
+  if(G.downed) return;
+  var v = playerVehicle();
+  if(G.mode==='car' && v) n *= (v.vdef && v.vdef.armor) ? 0.15 : ((v.vdef && v.vdef.bike) ? 1 : 0.4);
+  G.health -= n; G.dmgFlashT = 0.25; G.shake = Math.min(9, G.shake + 2.5);
+  $('dmgFlash').style.opacity = 0.9;
+  if(G.health <= 0){ G.health = 0; downed(); }
+}
+function cycleWeapon(){
+  if(!G.started) return;
+  G.weapon = (G.weapon + 1) % WEAPONS.length; G.reloading = 0;
+  toast('WEAPON · <span class="gold">' + WEAPONS[G.weapon].name + '</span>', 1100);
+  updateHUD();
+}
+function tryFire(dt){
+  G.fireCD -= dt;
+  var w = WEAPONS[G.weapon];
+  if(G.reloading > 0){ G.reloading -= dt; if(G.reloading <= 0){ G.mag[G.weapon] = w.mag; updateHUD(); } return; }
+  var want = mouseAim.down || touchFire || keys['j'];
+  if(!want || dlgOpen() || G.fireCD > 0) return;
+  if(G.mag[G.weapon] <= 0){ G.reloading = 1.1; updateHUD(); return; }
+  G.fireCD = w.rate; G.mag[G.weapon]--;
+  var p = P(), a = aimAngle();
+  var ox = p.x + Math.cos(a)*20, oy = p.y + Math.sin(a)*20;
+  muzzlePuff(ox, oy);
+  ensureAudio(); if(AC) tone(w.name==='SHOTGUN' ? 90 : 150, AC.currentTime, 0.09, 'sawtooth', 0.05);
+  G.shake = Math.min(7, G.shake + (w.name==='SHOTGUN' ? 3 : 0.8));
+  if(copNear(p.x, p.y, 380)) addHeat(0.12);
+  for(var s=0; s<w.pellets; s++){
+    var sa = a + rnd(-w.spread, w.spread);
+    var hit = null, hd = w.range;
+    for(var i=0;i<enemies.length;i++){ var e = enemies[i];
+      var d = dist(p.x, p.y, e.x, e.y); if(d > w.range) continue;
+      var ea = angTo(p.x, p.y, e.x, e.y);
+      var diff = Math.abs(((ea - sa + Math.PI*3) % (Math.PI*2)) - Math.PI);
+      var tol = Math.atan2(16, Math.max(d, 1)) + 0.03;
+      if(diff < tol && d < hd){ hd = d; hit = e; }
+    }
+    var ex = p.x + Math.cos(sa) * (hit ? hd : w.range), ey = p.y + Math.sin(sa) * (hit ? hd : w.range);
+    tracers.push({ x1:ox, y1:oy, x2:ex, y2:ey, t:0.07 });
+    if(hit){ hit.hp -= w.dmg; bloodPuff(hit.x, hit.y, w.name==='SHOTGUN' ? 5 : 8);
+      if(hit.hp <= 0) killEnemy(hit); }
+  }
+  updateHUD();
+}
+function killEnemy(e){
+  e.dead = true;
+  corpses.push({ x:e.x, y:e.y, ang:e.ang, t:7, type:e.type });
+  bloodPuff(e.x, e.y, 16);
+  G.respect += 4;
+  if(G.job && (G.job.kind==='contract' || G.job.kind==='story2') && G.job.type==='defense') G.job.kills++;
+  if(G.event && G.event.type==='threat') G.event.kills++;
+  enemies = enemies.filter(function(q){ return !q.dead; });
+}
+function downed(){
+  if(G.downed) return;
+  G.downed = true;
+  cv.classList.add('grey');
+  if(G.job){ toast('<span class="r">DOWNED — the mission bonus is gone.</span>', 2600); G.job = null; }
+  enemies = []; ebullets = [];
+  setTimeout(function(){ $('downedScreen').classList.add('on'); }, 1100);
+}
+$('btnWake').addEventListener('click', function(){
+  $('downedScreen').classList.remove('on');
+  cv.classList.remove('grey');
+  G.downed = false; G.health = G.maxHealth; G.heat = 0; G.bustMeter = 0; clearCops();
+  if(G.mode==='car'){ var v = playerVehicle(); if(v) v.driver = false; G.mode = 'foot'; syncControlUI(); }
+  var p = P(); p.x = RECOVERY.x; p.y = RECOVERY.y; cam.x = p.x; cam.y = p.y;
+  toast('RECOVERY CENTER · <span class="g">The squad carried you home.</span> Back up, CEO.', 3000);
+  updateHUD(); refreshPhone();
+});
+function updateCombat(dt){
+  for(var i=particles.length-1; i>=0; i--){ var q = particles[i]; q.t -= dt;
+    q.x += q.vx * dt * 24; q.y += q.vy * dt * 24; if(q.t <= 0) particles.splice(i, 1); }
+  for(var t=tracers.length-1; t>=0; t--){ tracers[t].t -= dt; if(tracers[t].t <= 0) tracers.splice(t, 1); }
+  for(var c=corpses.length-1; c>=0; c--){ corpses[c].t -= dt; if(corpses[c].t <= 0) corpses.splice(c, 1); }
+  if(G.dmgFlashT > 0){ G.dmgFlashT -= dt; if(G.dmgFlashT <= 0) $('dmgFlash').style.opacity = 0; }
+  G.shake = Math.max(0, G.shake - dt * 22);
+  if(G.downed || dlgOpen()) return;
+  tryFire(dt);
+  var p = P();
+  var nearFoe = false;
+  for(var n=0;n<enemies.length;n++) if(dist(p.x, p.y, enemies[n].x, enemies[n].y) < 320) nearFoe = true;
+  var rate = nearFoe ? 0.3 : 1.8;
+  if(dist(p.x, p.y, RECOVERY.x, RECOVERY.y) < 130) rate = 14;
+  if(G.health < G.maxHealth) G.health = Math.min(G.maxHealth, G.health + rate * dt);
+  for(var ei=0; ei<enemies.length; ei++){ var e = enemies[ei];
+    var d = dist(e.x, e.y, p.x, p.y);
+    if(d > 720) continue;
+    var want = e.type==='ecpd' ? 215 : 175;
+    e.strafe += dt;
+    var ma = angTo(e.x, e.y, p.x, p.y);
+    var mvx = 0, mvy = 0;
+    if(d > want + 30){ mvx = Math.cos(ma); mvy = Math.sin(ma); }
+    else if(d < want - 40){ mvx = -Math.cos(ma); mvy = -Math.sin(ma); }
+    else { var sw = Math.sin(e.strafe * 0.7) * 0.6; mvx = Math.cos(ma + Math.PI/2) * sw; mvy = Math.sin(ma + Math.PI/2) * sw; }
+    var spd = e.type==='ecpd' ? 1.5 : 1.7;
+    var cc = collideCircle(e.x + mvx * spd * dt * 55, e.y + mvy * spd * dt * 55, 12);
+    e.x = cc[0]; e.y = cc[1];
+    e.ang = angLerp(e.ang, ma, 0.2);
+    e.shootCD -= dt;
+    if(e.shootCD <= 0 && d < 430){
+      e.shootCD = rnd(0.85, 1.6) * (e.type==='ecpd' ? 1 : 1.15);
+      var ba = ma + rnd(-0.09, 0.09);
+      ebullets.push({ x:e.x + Math.cos(ba)*16, y:e.y + Math.sin(ba)*16, vx:Math.cos(ba)*7.2, vy:Math.sin(ba)*7.2, life:1.4 });
+      muzzlePuff(e.x + Math.cos(ba)*16, e.y + Math.sin(ba)*16);
+      if(AC) tone(180, AC.currentTime, 0.06, 'sawtooth', 0.018);
+    }
+  }
+  for(var bi=ebullets.length-1; bi>=0; bi--){ var b = ebullets[bi];
+    b.x += b.vx * dt * 55; b.y += b.vy * dt * 55; b.life -= dt;
+    var hitR = G.mode==='car' ? 30 : 15;
+    if(dist(b.x, b.y, p.x, p.y) < hitR){ dmgPlayer(rnd(5, 11)); b.life = 0; }
+    if(pointInBuilding(b.x, b.y, 0)) b.life = 0;
+    if(b.life <= 0) ebullets.splice(bi, 1);
+  }
+  G.footCopCD = Math.max(0, G.footCopCD - dt);
+  /* Chapter 1 combat: during CROOKED HEAT (mission 3) crooked ECPD foot
+     units close in on the player — the promised fight happens in Chapter 1.
+     The same pressure returns post-chapter at high heat, as before. */
+  var ch1Fight = (G.mission===3 && !G.chapterDone && G.heat > 0);
+  var lateFight = (G.chapterDone && G.heat >= 4 && G.mode==='foot');
+  if((ch1Fight || lateFight) && enemies.length < 2 && G.footCopCD <= 0){
+    G.footCopCD = ch1Fight ? 11 : 14;
+    var fa = rnd(0, 6.28);
+    spawnEnemy(p.x + Math.cos(fa)*330, p.y + Math.sin(fa)*330, 'ecpd');
+    if(ch1Fight){ var fa2 = fa + rnd(1.6, 2.6);
+      spawnEnemy(p.x + Math.cos(fa2)*360, p.y + Math.sin(fa2)*360, 'ecpd'); }
+    toast('<span class="r">ECPD ON FOOT — they are coming in close.</span>', 1800);
+  }
+}
+function drawEnemy(e){
+  ctx.fillStyle = 'rgba(0,0,0,.4)';
+  ctx.beginPath(); ctx.ellipse(e.x, e.y + 9, 11, 4.5, 0, 0, 6.29); ctx.fill();
+  ctx.fillStyle = e.type==='ecpd' ? '#27407a' : '#6e1423';
+  ctx.beginPath(); ctx.arc(e.x, e.y, 12, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = e.type==='ecpd' ? '#e8e8e8' : '#ff4b4b'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(e.x, e.y, 10.5, 0, 6.29); ctx.stroke();
+  var hx = e.x + Math.cos(e.ang)*4, hy = e.y + Math.sin(e.ang)*4;
+  ctx.fillStyle = '#8a5a34'; ctx.beginPath(); ctx.arc(hx, hy, 6.8, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(e.x + Math.cos(e.ang)*8, e.y + Math.sin(e.ang)*8);
+  ctx.lineTo(e.x + Math.cos(e.ang)*20, e.y + Math.sin(e.ang)*20); ctx.stroke();
+  ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(e.x - 13, e.y - 22, 26, 4);
+  ctx.fillStyle = e.type==='ecpd' ? '#7ab8ff' : '#ff4b4b';
+  ctx.fillRect(e.x - 13, e.y - 22, 26 * clamp(e.hp / e.maxhp, 0, 1), 4);
+  ctx.font = '800 9px system-ui'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+  ctx.fillText(e.type==='ecpd' ? 'ECPD' : 'THREAT', e.x, e.y - 26);
+}
+function drawCorpse(c){
+  ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.ang + Math.PI/2);
+  ctx.globalAlpha = clamp(c.t / 2, 0, 0.9);
+  ctx.fillStyle = c.type==='ecpd' ? '#27407a' : '#6e1423';
+  roundRect(-8, -16, 16, 32, 7); ctx.fill();
+  ctx.fillStyle = '#8a5a34'; ctx.beginPath(); ctx.arc(0, -20, 6, 0, 6.29); ctx.fill();
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+function drawRecovery(){
+  var bob = Math.sin(Date.now()/300) * 4;
+  ctx.fillStyle = 'rgba(0,0,0,.55)';
+  ctx.beginPath(); ctx.arc(RECOVERY.x, RECOVERY.y - 30 + bob, 16, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#ff4b4b';
+  ctx.fillRect(RECOVERY.x - 3, RECOVERY.y - 38 + bob, 6, 16);
+  ctx.fillRect(RECOVERY.x - 8, RECOVERY.y - 33 + bob, 16, 6);
+  ctx.font = '800 11px system-ui'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+  ctx.fillText('RECOVERY CENTER', RECOVERY.x, RECOVERY.y - 56 + bob);
+}
+cv.addEventListener('mousemove', function(e){ mouseAim.on = true; mouseAim.x = e.clientX; mouseAim.y = e.clientY; });
+cv.addEventListener('mousedown', function(){ ensureAudio(); mouseAim.down = true; });
+window.addEventListener('mouseup', function(){ mouseAim.down = false; });
+function bindFire(id){
+  var el = $(id); if(!el) return;
+  el.addEventListener('touchstart', function(e){ e.preventDefault(); ensureAudio(); touchFire = true; }, { passive:false });
+  el.addEventListener('touchend', function(e){ e.preventDefault(); touchFire = false; }, { passive:false });
+  el.addEventListener('touchcancel', function(){ touchFire = false; });
+  el.addEventListener('mousedown', function(){ touchFire = true; });
+  el.addEventListener('mouseup', function(){ touchFire = false; });
+  el.addEventListener('mouseleave', function(){ touchFire = false; });
+}
+bindFire('btnFire'); bindFire('btnFireCar');
+$('btnWpn').addEventListener('click', cycleWeapon);
+
+/* ---------------- input ---------------- */
+var keys = {};
+var joy = { active:false, dx:0, dy:0, id:null };
+var touchGas=false, touchBrake=false;
+window.addEventListener('keydown', function(e){
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Tab'].indexOf(e.key)>=0) e.preventDefault();
+  keys[e.key.toLowerCase()] = true;
+  if(!G.started) return;
+  if(dlgOpen()){
+    /* An open conversation owns the keyboard. Enter / Space / E / F walk it
+       forward — handled FIRST, before any game action — and every other key
+       is swallowed until it closes, so nothing (the Squad Phone above all,
+       which renders over the dialogue box) can fire underneath a
+       conversation and leave it looking stuck on screen. */
+    if(e.key==='Enter' || e.key===' ' || e.key.toLowerCase()==='e' || e.key.toLowerCase()==='f'){ e.preventDefault(); advanceDialogue(); }
+    return;
+  }
+  if(e.key==='Tab' || e.key.toLowerCase()==='c'){ switchChar(); }
+  if(e.key.toLowerCase()==='e'){ toggleCar(); }
+  if(e.key.toLowerCase()==='f'){ interact(); }
+  if(e.key.toLowerCase()==='p'){ togglePhone(); }
+  if(e.key.toLowerCase()==='r'){ setRadio(radioOn?0:1); toast(radioOn? 'RADIO · <span class="g">LOW SQUAD FM</span>' : 'RADIO OFF'); }
+  if(e.key.toLowerCase()==='q'){ cycleWeapon(); }
+  if(e.key==='Enter' || e.key===' '){ advanceDialogue(); }
+});
+window.addEventListener('keyup', function(e){ keys[e.key.toLowerCase()] = false; });
+function inputVec(){
+  var x=0, y=0;
+  if(keys['a']||keys['arrowleft']) x-=1;
+  if(keys['d']||keys['arrowright']) x+=1;
+  if(keys['w']||keys['arrowup']) y-=1;
+  if(keys['s']||keys['arrowdown']) y+=1;
+  if(joy.active){ x+=joy.dx; y+=joy.dy; }
+  var m = Math.sqrt(x*x+y*y); if(m>1){ x/=m; y/=m; }
+  return {x:x, y:y};
+}
+/* touch joystick */
+(function(){
+  var stick = $('stick'), knob = $('stickKnob');
+  function setKnob(dx,dy){ knob.style.transform = 'translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px))'; }
+  function handle(t){
+    var r = stick.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+    var dx = t.clientX - cx, dy = t.clientY - cy, d = Math.sqrt(dx*dx+dy*dy), max = r.width/2 - 6;
+    if(d>max){ dx = dx/d*max; dy = dy/d*max; }
+    joy.dx = dx/max; joy.dy = dy/max; setKnob(dx,dy);
+  }
+  stick.addEventListener('touchstart', function(e){ e.preventDefault(); var t=e.changedTouches[0]; joy.id=t.identifier; joy.active=true; handle(t); }, {passive:false});
+  stick.addEventListener('touchmove', function(e){ e.preventDefault(); for(var i=0;i<e.changedTouches.length;i++){ if(e.changedTouches[i].identifier===joy.id) handle(e.changedTouches[i]); } }, {passive:false});
+  function end(e){ for(var i=0;i<e.changedTouches.length;i++){ if(e.changedTouches[i].identifier===joy.id){ joy.active=false; joy.dx=0; joy.dy=0; setKnob(0,0); } } }
+  stick.addEventListener('touchend', end); stick.addEventListener('touchcancel', end);
+  function bindHold(id, on, off){
+    var el = $(id);
+    el.addEventListener('touchstart', function(e){ e.preventDefault(); on(); }, {passive:false});
+    el.addEventListener('touchend', function(e){ e.preventDefault(); off(); }, {passive:false});
+    el.addEventListener('mousedown', on); el.addEventListener('mouseup', off); el.addEventListener('mouseleave', off);
+  }
+  bindHold('btnGas', function(){ touchGas=true; }, function(){ touchGas=false; });
+  bindHold('btnBrake', function(){ touchBrake=true; }, function(){ touchBrake=false; });
+  $('btnAct').addEventListener('click', function(){ if(dlgOpen()){ advanceDialogue(); return; } interact(); });
+  $('btnCar').addEventListener('click', function(){ toggleCar(); });
+  $('btnExitCar').addEventListener('click', function(){ toggleCar(); });
+  if(('ontouchstart' in window) || navigator.maxTouchPoints > 0) $('touch').classList.add('on');
+})();
+
+/* ---------------- dialogue ---------------- */
+var dlgQueue = [], dlgCb = null;
+function say(lines, cb){
+  /* A conversation that is already on screen is never restarted from
+     line one: if a trigger re-fires with the same opening line, the open
+     dialogue is left exactly where the player has walked it to. */
+  if(dlgOpen() && dlgQueue.length && lines.length && dlgQueue[0].who===lines[0].who && dlgQueue[0].text===lines[0].text) return;
+  hideCaption();
+  /* Drop focus from any button (e.g. NEW GAME on the start screen): a
+     focused button swallows Enter/Space as a click on ITSELF, which is
+     how Enter could re-fire the start screen instead of advancing the
+     conversation. With focus cleared, every advance key reaches the
+     dialogue handler below, every time. */
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  dlgQueue = lines.slice(); dlgCb = cb||null; showDlg();
+}
+function showDlg(){
+  if(!dlgQueue.length){ $('dialogue').classList.remove('on'); if(dlgCb){ var c=dlgCb; dlgCb=null; c(); } return; }
+  var l = dlgQueue[0];
+  $('dlgWho').textContent = l.who;
+  $('dlgWho').className = l.who==='AI SQUAD' ? 'ai' : '';
+  $('dlgText').textContent = l.text;
+  $('dialogue').classList.add('on');
+}
+function advanceDialogue(){ if($('dialogue').classList.contains('on')){ dlgQueue.shift(); showDlg(); } }
+function dlgOpen(){ return $('dialogue').classList.contains('on'); }
+
+/* ---------------- caption (non-modal overlay) ----------------
+   Lines play as a caption that NEVER captures input and NEVER blocks
+   movement: it is pointer-events:none, it is not a dialogue (dlgOpen
+   stays false, so update() keeps simulating), and it advances and
+   fades entirely on its own timer. Used for the LINK UP greeting so
+   stepping into AI SQUAD's zone can never trap the player. */
+var capQueue = [], capTimer = null;
+function sayCaption(lines){
+  capQueue = lines.slice();
+  showCaption();
+}
+function showCaption(){
+  if(capTimer){ clearTimeout(capTimer); capTimer = null; }
+  if(!capQueue.length){ $('caption').classList.remove('on'); return; }
+  var l = capQueue[0];
+  $('capWho').textContent = l.who;
+  $('capWho').className = l.who==='AI SQUAD' ? 'ai' : '';
+  $('capText').textContent = l.text;
+  $('caption').classList.add('on');
+  var dwell = Math.max(2800, Math.min(6500, l.text.length * 42));
+  capTimer = setTimeout(function(){ capQueue.shift(); showCaption(); }, dwell);
+}
+function hideCaption(){
+  capQueue = [];
+  if(capTimer){ clearTimeout(capTimer); capTimer = null; }
+  $('caption').classList.remove('on');
+}
+/* Dismissal insurance for the proximity greeting (and every conversation):
+   in the live client a plain click on the dialogue box is not guaranteed
+   to arrive — a tap that starts on the joystick or drifts off the box
+   never synthesizes a click there, and the conversation reads as a
+   soft-lock even though the keyboard path is healthy. So a conversation
+   now advances on FIRST CONTACT anywhere on the world: pointerdown (and
+   touchstart where pointer events are missing), de-duped so one tap can
+   never skip two lines. Real buttons keep their own handlers — ACT still
+   advances via its click — and taps inside the phone or a menu screen
+   never advance a conversation. */
+var dlgTapStamp = 0;
+function dlgTapAdvance(){
+  var n = Date.now(); if(n - dlgTapStamp < 400) return; dlgTapStamp = n;
+  advanceDialogue();
+}
+function dlgTapTargetOk(t){
+  if(!t || !t.closest) return true;
+  return !(t.closest('button') || t.closest('#phoneWrap') || t.closest('.screen'));
+}
+document.addEventListener('pointerdown', function(e){ if(dlgOpen() && dlgTapTargetOk(e.target)) dlgTapAdvance(); }, true);
+document.addEventListener('touchstart', function(e){ if(dlgOpen() && dlgTapTargetOk(e.target)) dlgTapAdvance(); }, { capture:true, passive:true });
+/* And a tap that lands squarely on the dialogue box itself advances too,
+   through the same de-duped path, so box tap / world tap / key all agree. */
+$('dialogue').addEventListener('click', function(){ dlgTapAdvance(); });
+
+/* ---------------- toast ---------------- */
+var toastTimer = null;
+function toast(html, ms){
+  var t = $('toast'); t.innerHTML = html; t.style.opacity = 1;
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.style.opacity = 0; }, ms||2600);
+}
+
+/* ---------------- missions: CHAPTER 1 — DAY ONE ---------------- */
+/* Each mission: title, reward text, objective() -> {x,y,label} or null, hint */
+var MISSIONS = [
+  { title:'LINK UP', reward:'The right hand arrives',
+    text:'Meet AI SQUAD on the corner. Every empire starts with two.',
+    target:function(){ return { x:chars[1].home.x, y:chars[1].home.y, label:'Meet AI SQUAD' }; } },
+  { title:'FIRST SESSION', reward:'+$300 · +40 RESPECT',
+    text:'Take the squad car to the LOW SQUAD STUDIO and cut the first session.',
+    target:function(){ return { x:3850, y:1500, label:'LOW SQUAD STUDIO — record the session' }; } },
+  { title:'NOBODY GETS LEFT BEHIND', reward:'+$450 · +60 RESPECT',
+    text:'A squad member is stranded on the Northside with no ride. Pick him up and bring him home to the Squad House lot.',
+    target:function(){
+      if(!G.passenger) return { x:435, y:900, label:'Pick up MARCUS — he is stranded' };
+      return { x:4750, y:4750, label:'Bring MARCUS home — Squad House lot' };
+    } },
+  { title:'CROOKED HEAT', reward:'+$500 · +80 RESPECT',
+    text:'The crooked unit is on you. Break their line of sight and let the heat die all the way down.',
+    target:function(){ return null; } },
+  { title:'FIRST BRICK', reward:'THE STUDIO IS YOURS',
+    text:'Buy the LOW SQUAD STUDIO for $1,000. First business of the empire.',
+    target:function(){ return { x:3850, y:1500, label:'Buy the STUDIO — $1,000 (F at the door)' }; } }
+];
+var strandedPed = null;
+function missionTarget(){ if(G.job) return jobTarget(); if(G.mission < MISSIONS.length) return MISSIONS[G.mission].target(); return null; }
+function completeMission(rewardMoney, rewardRespect){
+  if(rewardMoney){ G.money += rewardMoney; }
+  if(rewardRespect){ G.respect += rewardRespect; }
+  var m = MISSIONS[G.mission];
+  toast('MISSION COMPLETE · <span class="g">' + m.title + '</span>' + (rewardMoney? ' · <span class="gold">+$'+rewardMoney+'</span>':'') + (rewardRespect? ' · <span class="g">+'+rewardRespect+' RESPECT</span>':''), 3400);
+  G.mission++;
+  updateHUD(); refreshPhone(); saveGame();
+}
+function startMissionFlavor(){
+  if(G.mission===2 && !strandedPed){
+    strandedPed = { x:435, y:900, ang:0, c:'#c9a227', skin:'#5d3a1e', help:false, t:0, stranded:true };
+    peds.push(strandedPed);
+  }
+}
+
+/* ---------------- character switch (the trio-switch, LOW SQUAD style) ---------------- */
+function switchChar(){
+  if(!G.started || dlgOpen() || G.switchCD > 0) return;
+  G.switchCD = 0.6;
+  var flash = $('switchFlash'), fade = $('fadeBlack');
+  flash.style.opacity = .85;
+  setTimeout(function(){ flash.style.opacity = 0; }, 130);
+  fade.style.opacity = 1;
+  setTimeout(function(){
+    var cur = P(), nxt = otherChar();
+    if(G.mode==='car'){ /* the other one was riding shotgun — he takes the wheel */
+      var v = playerVehicle();
+      cur.x = v.x + Math.cos(v.ang + Math.PI/2)*30; cur.y = v.y + Math.sin(v.ang + Math.PI/2)*30;
+    }
+    G.activeChar = 1 - G.activeChar;
+    cam.x = P().x; cam.y = P().y;
+    drawCharFace();
+    toast('NOW PLAYING · <span class="g">' + P().name + '</span> — ' + P().role, 1800);
+    fade.style.opacity = 0;
+  }, 480);
+}
+function playerVehicle(){
+  for(var i=0;i<vehicles.length;i++) if(vehicles[i].driver) return vehicles[i];
+  return null;
+}
+
+/* ---------------- enter / exit car ---------------- */
+function toggleCar(){
+  if(!G.started || dlgOpen()) return;
+  var p = P();
+  if(G.mode==='car'){
+    var v = playerVehicle(); if(!v) { G.mode='foot'; return; }
+    v.driver = false;
+    p.x = v.x + Math.cos(v.ang + Math.PI/2)*34; p.y = v.y + Math.sin(v.ang + Math.PI/2)*34;
+    var c = collideCircle(p.x, p.y, 14); p.x = c[0]; p.y = c[1];
+    G.mode = 'foot';
+  } else {
+    var best = null, bd = 64;
+    for(var i=0;i<vehicles.length;i++){ var v2 = vehicles[i];
+      if(v2.kind==='traffic' || v2.kind==='cop' || v2.dead) continue;
+      var d = dist(p.x, p.y, v2.x, v2.y); if(d < bd){ bd = d; best = v2; } }
+    if(best){ best.driver = true; best.speed = 0; G.mode = 'car'; }
+    else toast('No ride in reach — find a car.', 1600);
+  }
+  syncControlUI();
+}
+function syncControlUI(){
+  $('pedals').classList.toggle('on', G.mode==='car');
+  $('footBtns').style.display = G.mode==='car' ? 'none' : 'flex';
+  $('stick').style.display = G.mode==='car' ? 'none' : 'block';
+}
+
+/* ---------------- interact (F / ACT) ---------------- */
+function interact(){
+  if(!G.started || dlgOpen()) return;
+  var p = P();
+  /* help a person in need */
+  if(helpPed && dist(p.x,p.y,helpPed.x,helpPed.y) < 52 && G.mode==='foot'){
+    helpPed.help = false; var hp = helpPed; helpPed = null; G.helpTimer = rnd(35, 60);
+    G.money += 50; G.respect += 25;
+    if(G.heat > 0) G.heat = Math.max(0, G.heat - 1);
+    toast('YOU SHOWED UP · <span class="gold">+$50</span> · <span class="g">+25 RESPECT</span> · HEAT DOWN', 3000);
+    say([{ who:'NEIGHBOR', text:'CEO LOW-KEY himself pulled up for me. Nobody gets left behind — that is real.' }]);
+    return;
+  }
+  /* photo spots */
+  for(var ps=0; ps<PHOTO_SPOTS.length; ps++){ var spot = PHOTO_SPOTS[ps];
+    if(!G.photosTaken[spot.id] && dist(p.x, p.y, spot.x, spot.y) < 70){ takePhoto(spot); return; }
+  }
+  /* buy a business at its door */
+  for(var i=0;i<BIZ.length;i++){ var b = BIZ[i];
+    if(!b.owned && dist(p.x,p.y,b.x,b.y) < 90){
+      if(b.id==='studio' && G.mission<4){ toast('The studio buy is the LAST step of Chapter 1 — run the missions first.', 2200); return; }
+      if(G.mission===4 && b.id!=='studio'){ toast('First brick first — the STUDIO.', 1800); return; }
+      if(!G.chapterDone && b.id!=='studio'){ toast('Finish Chapter 1 first — the studio is brick one.', 2000); return; }
+      if(G.money >= b.price){
+        G.money -= b.price; b.owned = true; G.respect += 60;
+        if(b.id==='studio' && G.mission===4){ finishChapter(); }
+        else { toast('<span class="g">'+b.name+'</span> — YOURS. Income rolling in.', 3200); }
+        updateHUD(); refreshPhone(); saveGame();
+      } else {
+        toast('Need <span class="gold">$'+b.price+'</span> — you have $'+G.money+'. Run missions, run pickups.', 2400);
+      }
+      return;
+    }
+  }
+  /* stranded pickup is automatic on approach; generic hint otherwise */
+  if(G.mode==='foot') toast('F — buy at a business door · E — car · TAB — switch', 1500);
+}
+
+/* ---------------- phone ---------------- */
+function togglePhone(){
+  var w = $('phoneWrap');
+  /* The phone renders OVER the dialogue box — never open it on top of a
+     conversation, or the dialogue is buried and reads as a soft-lock. */
+  if(dlgOpen() && !w.classList.contains('on')) return;
+  w.classList.toggle('on');
+  if(w.classList.contains('on')) refreshPhone();
+}
+function refreshPhone(){
+  var html = '';
+  for(var i=0;i<MISSIONS.length;i++){ var m = MISSIONS[i];
+    var cls = i < G.mission ? 'done' : (i === G.mission ? 'active' : '');
+    var mark = i < G.mission ? '✓ ' : (i === G.mission ? '▸ ' : (i+1)+'. ');
+    html += '<div class="mission-item '+cls+'"><span class="mt">'+mark+m.title+'</span> · <span class="mr">'+m.reward+'</span><br>'+m.text+'</div>';
+  }
+  if(G.chapterDone) html += '<div class="mission-item done">✓ CHAPTER 1 COMPLETE — free roam. Grow the empire.</div>';
+  $('phoneMissions').innerHTML = html;
+  var bh = '';
+  for(var j=0;j<BIZ.length;j++){ var b = BIZ[j];
+    bh += '<div class="biz-item"><div><b>'+b.name+'</b><br><span style="color:#9fb098;font-size:12px">'+b.desc+' · +$'+b.income+'/min</span></div>' +
+      (b.owned ? '<span class="owned">OWNED</span>' :
+        '<button data-biz="'+b.id+'" '+(G.money>=b.price?'':'disabled')+'>$'+b.price+'</button>') + '</div>';
+  }
+  $('phoneBiz').innerHTML = bh;
+  renderPhoneExtras();
+  var btns = $('phoneBiz').querySelectorAll('button[data-biz]');
+  for(var k=0;k<btns.length;k++) btns[k].addEventListener('click', function(){
+    var b = bizById(this.getAttribute('data-biz'));
+    if(b && !b.owned && G.money >= b.price){
+      if(b.id==='studio' && G.mission<4){ toast('The studio buy is the LAST step of Chapter 1 — run the missions first.', 2200); return; }
+      if(!G.chapterDone && b.id!=='studio'){ toast('Finish Chapter 1 first.', 1800); return; }
+      G.money -= b.price; b.owned = true; G.respect += 60;
+      if(b.id==='studio' && G.mission===4) finishChapter();
+      updateHUD(); refreshPhone(); saveGame();
+    }
+  });
+}
+$('phoneClose').addEventListener('click', togglePhone);
+$('btnPhone').addEventListener('click', function(){ ensureAudio(); togglePhone(); });
+$('btnRadio').addEventListener('click', function(){ setRadio(radioOn?0:1); toast(radioOn?'RADIO · <span class="g">LOW SQUAD FM</span>':'RADIO OFF'); });
+$('btnSwitch').addEventListener('click', switchChar);
+var radioBtns = document.querySelectorAll('#radioRow button');
+for(var rb=0; rb<radioBtns.length; rb++) radioBtns[rb].addEventListener('click', function(){ setRadio(parseInt(this.getAttribute('data-st'),10)); });
+
+/* ---------------- HUD ---------------- */
+function updateHUD(){
+  $('hudMoney').textContent = fmt(G.money);
+  $('healthBar').style.width = clamp(G.health / G.maxHealth * 100, 0, 100) + '%';
+  $('healthBar').style.background = G.health < 30 ? '#ff4b4b' : '';
+  var w = WEAPONS[G.weapon];
+  $('weaponHud').innerHTML = w.name + ' · <span>' + (G.reloading > 0 ? 'RELOADING…' : G.mag[G.weapon] + ' / ∞') + '</span> · Q SWAP';
+  $('hudRespect').textContent = G.respect;
+  $('hudRank').textContent = rankName();
+  var pips = Math.ceil(G.heat), h = '<span class="heat-label">HEAT</span>';
+  for(var i=0;i<5;i++) h += '<span class="pip'+(i<pips?' lit':'')+'"></span>';
+  $('heat').innerHTML = h;
+  var hrs = Math.floor(G.tod*24), mins = Math.floor((G.tod*24 - hrs)*60);
+  $('clock').textContent = 'DAY ' + G.day + ' · ' + (hrs<10?'0':'')+hrs + ':' + (mins<10?'0':'')+mins;
+}
+function drawCharFace(){
+  var c = $('charFace').getContext('2d');
+  drawPortrait(c, P(), 92);
+  $('charName').textContent = P().name;
+  $('charRole').textContent = P().role;
+}
+function drawPortrait(c, ch, S){
+  c.clearRect(0,0,S,S);
+  var g = c.createLinearGradient(0,0,0,S);
+  g.addColorStop(0,'#1d2b12'); g.addColorStop(1,'#0a0d08');
+  c.fillStyle = g; c.fillRect(0,0,S,S);
+  c.strokeStyle = 'rgba(154,255,43,.5)'; c.lineWidth = 2; c.strokeRect(1,1,S-2,S-2);
+  var cx = S/2, cy = S*0.46, r = S*0.21;
+  /* shoulders / hoodie */
+  c.fillStyle = ch.cloth; c.beginPath();
+  c.moveTo(cx - S*0.34, S); c.quadraticCurveTo(cx, S*0.58, cx + S*0.34, S); c.closePath(); c.fill();
+  c.strokeStyle = ch.cloth2; c.lineWidth = 3; c.beginPath();
+  c.moveTo(cx - S*0.30, S); c.quadraticCurveTo(cx, S*0.66, cx + S*0.30, S); c.stroke();
+  /* gold chains + cross */
+  c.strokeStyle = '#ffd94d'; c.lineWidth = 2.4; c.beginPath(); c.arc(cx, S*0.66, S*0.11, 0.15*Math.PI, 0.85*Math.PI); c.stroke();
+  c.beginPath(); c.arc(cx, S*0.64, S*0.16, 0.2*Math.PI, 0.8*Math.PI); c.stroke();
+  if(ch.cross){ c.fillStyle = '#eaf6ff'; c.fillRect(cx-1.6, S*0.76, 3.2, S*0.11); c.fillRect(cx-S*0.045, S*0.795, S*0.09, 3); }
+  /* head */
+  c.fillStyle = ch.skin; c.beginPath(); c.arc(cx, cy, r, 0, 6.29); c.fill();
+  /* strong jaw shading */
+  c.fillStyle = ch.skinD; c.beginPath(); c.arc(cx, cy + r*0.42, r*0.78, 0.15*Math.PI, 0.85*Math.PI); c.fill();
+  c.fillStyle = ch.skin; c.beginPath(); c.arc(cx, cy + r*0.18, r*0.8, 0, 6.29); c.fill();
+  /* beanie + durag tail */
+  c.fillStyle = ch.hat; c.beginPath(); c.arc(cx, cy - r*0.18, r*1.02, Math.PI, 0); c.fill();
+  c.fillRect(cx - r*1.02, cy - r*0.24, r*2.04, r*0.22);
+  c.fillRect(cx + r*0.86, cy - r*0.1, r*0.22, r*0.66);
+  /* eyes + mustache/goatee */
+  c.fillStyle = '#140d06';
+  c.beginPath(); c.arc(cx - r*0.36, cy + r*0.02, r*0.075, 0, 6.29); c.fill();
+  c.beginPath(); c.arc(cx + r*0.36, cy + r*0.02, r*0.075, 0, 6.29); c.fill();
+  if(ch.beard){
+    c.fillRect(cx - r*0.34, cy + r*0.42, r*0.68, r*0.13);
+    c.beginPath(); c.arc(cx, cy + r*0.78, r*0.3, 0, Math.PI); c.fill();
+  }
+}
+
+/* ---------------- contracts, replays, activities, events, garage ----------------
+   IT NEVER STOPS: after Chapter 1 the CONTRACTS app deals unlimited
+   rotating work; every story mission replays at full pay, graded. */
+function randPoint(){
+  for(var i=0;i<12;i++){
+    var x = clamp(pick(ROAD_CENTERS) + rnd(-320, 320), 90, WORLD-90);
+    var y = clamp(pick(ROAD_CENTERS) + rnd(-320, 320), 90, WORLD-90);
+    if(!pointInBuilding(x, y, 26)) return { x:x, y:y };
+  }
+  return { x:900, y:900 };
+}
+var CONTRACT_DEFS = [
+  { type:'pickup',     name:'NOBODY LEFT BEHIND — PICKUP', base:1200, par:150 },
+  { type:'delivery',   name:'PEER-SUPPORT DELIVERY',       base:1500, par:150 },
+  { type:'filming',    name:'STREET FILES — FILMING RUN',  base:1800, par:120 },
+  { type:'chase',      name:'SHAKE THE CROOKED HEAT',      base:2200, par:200 },
+  { type:'defense',    name:'DEFEND THE BLOCK',            base:2500, par:200 },
+  { type:'collection', name:'COLLECTION RUN',              base:1600, par:170 }
+];
+function genOffers(){
+  G.offers = [];
+  var defs = CONTRACT_DEFS.slice();
+  for(var i=0;i<3 && defs.length;i++){
+    var d = defs.splice(irnd(0, defs.length-1), 1)[0];
+    G.offers.push({ type:d.type, name:d.name, base:d.base, par:d.par,
+      pay: Math.round(d.base * rankMult()), diff: 1 + rankIx() });
+  }
+}
+function startContract(ix){
+  var o = G.offers[ix]; if(!o || G.job) return;
+  var a = randPoint(), b = randPoint();
+  var j = { kind:'contract', type:o.type, name:o.name, pay:o.pay, par:o.par, t:0, stage:0, hold:0,
+    ax:a.x, ay:a.y, bx:b.x, by:b.y,
+    who: pick(['MARCUS','DENISE','BIG ROME','AUNTIE RAE','YOUNG PROOF']),
+    kills:0, need: 3 + o.diff, drops:[] };
+  if(o.type==='collection') j.drops = [randPoint(), randPoint(), randPoint()];
+  if(o.type==='defense'){
+    for(var i=0;i<j.need;i++){ var an = rnd(0, 6.28), rr = rnd(130, 250);
+      spawnEnemy(a.x + Math.cos(an)*rr, a.y + Math.sin(an)*rr, i % 2 ? 'threat' : 'ecpd'); }
+  }
+  if(o.type==='filming'){ spawnEnemy(a.x + 70, a.y + 40, 'ecpd'); spawnEnemy(a.x - 80, a.y + 60, 'threat'); }
+  if(o.type==='chase') G.heat = Math.max(G.heat, 3);
+  G.job = j; G.offers.splice(ix, 1);
+  $('phoneWrap').classList.remove('on');
+  toast('CONTRACT · <span class="g">' + o.name + '</span> · <span class="gold">' + fmt(o.pay) + '</span>', 3200);
+  refreshPhone();
+}
+var REPLAYS = [
+  { name:'LINK UP', pay:200, par:90 },
+  { name:'FIRST SESSION', pay:300, par:120 },
+  { name:'NOBODY GETS LEFT BEHIND', pay:450, par:180 },
+  { name:'CROOKED HEAT', pay:500, par:200 },
+  { name:'FIRST BRICK', pay:750, par:120 }
+];
+function startReplay(ix){
+  if(G.job || !G.chapterDone) return;
+  var r = REPLAYS[ix];
+  var j = { kind:'replay', ix:ix, name:'REPLAY — ' + r.name, pay:r.pay, par:r.par, t:0, stage:0, hold:0,
+    ax:435, ay:900, bx:4750, by:4750 };
+  if(ix===3) G.heat = Math.max(G.heat, 3);
+  G.job = j;
+  $('phoneWrap').classList.remove('on');
+  toast('REPLAY · <span class="g">' + r.name + '</span> — full pay, grade counts.', 2800);
+}
+function startRace(){
+  if(G.job) return;
+  var pts = []; for(var i=0;i<6;i++) pts.push(randPoint());
+  G.job = { kind:'race', name:'STREET RACE — CITY CIRCUIT', pay: 900 * rankMult(), par:150, t:0, stage:0, pts:pts };
+  $('phoneWrap').classList.remove('on');
+  toast('RACE · <span class="g">Six checkpoints.</span> Beat the clock, CEO.', 2800);
+}
+function startTrial(){
+  if(G.job) return;
+  var b = randPoint();
+  G.job = { kind:'trial', name:'TIME TRIAL — CROSS CITY', pay: 700 * rankMult(), par:75, t:0, stage:0, bx:b.x, by:b.y };
+  $('phoneWrap').classList.remove('on');
+  toast('TIME TRIAL · <span class="g">One marker, 75 seconds.</span> Go.', 2600);
+}
+/* ---------------- CHAPTER 2: THE RISE ----------------
+   A full second story arc, unlocked when Chapter 1 closes. The studio is
+   bought — now the city tests whether LOW SQUAD is a moment or a movement.
+   Six written missions with dialogue, run through the same job engine. */
+var STORY2 = [
+  { type:'filming', name:'THE COMEBACK SHOW', pay:3000, par:150, ax:3850, ay:1500,
+    intro:[
+      { who:'AI SQUAD', text:'First show at OUR studio tonight, CEO. Cameras are rolling for Street Files — but word is a crooked ECPD crew plans to raid the shoot and kill the story.' },
+      { who:'LOW-KEY', text:'Then we film it anyway. Hold the studio block, keep the cameras up, and let the city see exactly who they are.' }
+    ],
+    outro:[
+      { who:'AI SQUAD', text:'Footage is GOLD. The whole city just watched them try it — and watched you hold the block without folding.' },
+      { who:'LOW-KEY', text:'That is the difference between us and them. We put it on camera. They hide from it.' }
+    ] },
+  { type:'delivery', name:'FEED THE BLOCK', pay:3500, par:210, ax:2450, ay:2900, bx:4750, by:4750,
+    intro:[
+      { who:'DENISE', text:'CEO, the shop got a double shipment — food, coats, supplies. The families at the Squad House lot are waiting on it tonight.' },
+      { who:'LOW-KEY', text:'Load it at TOP DOG SUPPLY. I run it to the lot myself. Nobody at Squad House goes cold on my watch.' }
+    ],
+    outro:[
+      { who:'MARCUS', text:'Every trailer got a box, CEO. Every single one. Kids are eating hot tonight because the squad moves like family.' },
+      { who:'AI SQUAD', text:'That is the empire working, LOW-KEY. Money in, people fed. In that order, every time.' }
+    ] },
+  { type:'collection', name:'PAPER TRAIL', pay:4000, par:240,
+    intro:[
+      { who:'AI SQUAD', text:'Street Files just got hot. Three couriers across the city are holding pages from the crooked unit\u2019s own ledger — names, dates, badge numbers.' },
+      { who:'AI SQUAD', text:'Collect all three drops before they burn them. What is in those pages protects this whole movement.' },
+      { who:'LOW-KEY', text:'Public record, on the record. Let\u2019s go get the truth.' }
+    ],
+    outro:[
+      { who:'AI SQUAD', text:'All three pages secured and scanned. Crooked cops, crooked paper — now it belongs to the people.' },
+      { who:'LOW-KEY', text:'Street Files never misses. Print it everywhere.' }
+    ] },
+  { type:'defense', name:'PROTECT THE HOUSE', pay:5000, par:240, ax:4750, ay:4750, need:5,
+    intro:[
+      { who:'MARCUS', text:'CEO — they are rolling on the lot! Street threats and two crooked badges with them, coming for the trailers!' },
+      { who:'LOW-KEY', text:'Families sleep in those trailers. Stand the line at Squad House — nobody touches this ground. NOBODY.' }
+    ],
+    outro:[
+      { who:'DENISE', text:'The lot is safe. The families never even woke up. That is what protection is supposed to look like.' },
+      { who:'AI SQUAD', text:'They came for the weakest ground we own and found the strongest wall in the city. Remember this night.' }
+    ] },
+  { type:'pickup', name:'THE LONG WAY HOME', pay:4500, par:210, ax:435, ay:900, bx:1750, by:2450, who:'DENISE',
+    intro:[
+      { who:'AI SQUAD', text:'Denise finished her intake at the Northside corner — she starts peer-support training at the Recovery Center, but her ride bailed and the crooked unit is circling her block.' },
+      { who:'LOW-KEY', text:'She helps everybody else stand up. Today the squad carries her. Pick her up, bring her to Recovery.' }
+    ],
+    outro:[
+      { who:'DENISE', text:'You came all the way across the city for me. First thing I learn in training, I am teaching it right back to this block.' },
+      { who:'AI SQUAD', text:'Elevation Pill Recovery just got its next peer supporter. The mission is people, CEO. It was always people.' }
+    ] },
+  { type:'chase', name:'CITY ON LOCK', pay:8000, par:260,
+    intro:[
+      { who:'AI SQUAD', text:'Final play, CEO. The crooked unit put the whole city on lock looking for you — four pips, every cruiser they have. They want the movement scared.' },
+      { who:'LOW-KEY', text:'Then the whole city watches me shake every last one of them. Break their sight. Let the heat die to zero.' }
+    ],
+    outro:[
+      { who:'AI SQUAD', text:'Clean. Four pips to zero, in front of everybody. The city is not scared anymore, CEO — the city is LOW SQUAD.' },
+      { who:'LOW-KEY', text:'Chapter closed. The rise is real, the people are fed, the house is protected, and the studio is ours. This is only the beginning.' }
+    ] }
+];
+function startStory2(){
+  if(G.job || !G.chapterDone || G.story2Done) return;
+  var m = STORY2[G.story2]; if(!m) return;
+  var j = { kind:'story2', type:m.type, name:'CH.2 — ' + m.name, pay: Math.round(m.pay * rankMult()),
+    par:m.par, t:0, stage:0, hold:0, kills:0, need: m.need || 0,
+    ax:m.ax || 0, ay:m.ay || 0, bx:m.bx || 0, by:m.by || 0, who: m.who || 'MARCUS', drops:[] };
+  if(m.type==='collection') j.drops = [randPoint(), randPoint(), randPoint()];
+  if(m.type==='defense'){
+    j.need = m.need || 5;
+    for(var i=0;i<j.need;i++){ var an = rnd(0, 6.28), rr = rnd(140, 260);
+      spawnEnemy(j.ax + Math.cos(an)*rr, j.ay + Math.sin(an)*rr, i % 2 ? 'threat' : 'ecpd'); }
+  }
+  if(m.type==='filming'){ spawnEnemy(j.ax + 80, j.ay + 50, 'ecpd'); spawnEnemy(j.ax - 90, j.ay + 70, 'threat'); }
+  if(m.type==='chase') G.heat = Math.max(G.heat, 4);
+  G.job = j;
+  $('phoneWrap').classList.remove('on');
+  toast('CHAPTER 2 · <span class="g">' + m.name + '</span> · <span class="gold">' + fmt(j.pay) + '</span>', 3200);
+  var lines = m.intro.map(function(l){ return { who:l.who, text:l.text }; });
+  say(lines);
+  refreshPhone();
+}
+function finishStory2(){
+  var j = G.job; if(!j || j.kind!=='story2') return;
+  var m = STORY2[G.story2];
+  var gr = gradeFor(j);
+  var pay = Math.round(j.pay * gr.m);
+  G.money += pay; G.respect += 50;
+  G.job = null;
+  G.story2++;
+  if(G.story2 >= STORY2.length) G.story2Done = true;
+  updateHUD(); refreshPhone(); saveGame();
+  toast('CHAPTER 2 · <span class="g">' + (m ? m.name : 'MISSION') + '</span> COMPLETE · GRADE <span class="gold">' + gr.g + '</span> · <span class="gold">+' + fmt(pay) + '</span>', 4200);
+  if(m && m.outro){
+    var lines = m.outro.map(function(l){ return { who:l.who, text:l.text }; });
+    if(G.story2Done) lines.push({ who:'AI SQUAD', text:'CHAPTER 2 COMPLETE — THE RISE IS DONE. The contracts board never sleeps, the empire keeps paying, and Elevation City is yours. Run it forever, CEO.' });
+    say(lines);
+  }
+}
+var PHOTO_SPOTS = [
+  { id:'tower',  name:'LOW SQUAD TOWER',  x:3850, y:1300 },
+  { id:'bank',   name:'TOP DOG BANK',     x:2450, y:2800 },
+  { id:'lot',    name:'SQUAD HOUSE LOT',  x:4750, y:4600 },
+  { id:'studio', name:'STUDIO DOOR',      x:3850, y:1620 },
+  { id:'north',  name:'NORTHSIDE CORNER', x:435,  y:980 }
+];
+function takePhoto(spot){
+  G.photosTaken[spot.id] = true; G.photos++;
+  G.money += 250; G.respect += 15;
+  var f = $('photoFlash');
+  f.style.transition = 'none'; f.style.opacity = 0.95;
+  setTimeout(function(){ f.style.transition = 'opacity .5s'; f.style.opacity = 0; }, 60);
+  toast('PHOTO SPOT · <span class="g">' + spot.name + '</span> · <span class="gold">+$250</span> · +15 RESPECT', 2600);
+  updateHUD(); refreshPhone(); saveGame();
+}
+function jobTarget(){
+  var j = G.job; if(!j) return null;
+  if(j.kind==='story2'){
+    if(j.type==='pickup') return j.stage===0 ? { x:j.ax, y:j.ay, label:'Pick up ' + j.who } : { x:j.bx, y:j.by, label:'Get ' + j.who + ' to the Recovery Center' };
+    if(j.type==='delivery') return j.stage===0 ? { x:j.ax, y:j.ay, label:'Load up at TOP DOG SUPPLY' } : { x:j.bx, y:j.by, label:'Deliver to the Squad House lot' };
+    if(j.type==='filming') return { x:j.ax, y:j.ay, label:'Hold the studio block — keep filming' };
+    if(j.type==='chase') return null;
+    if(j.type==='defense') return { x:j.ax, y:j.ay, label:'Defend Squad House — hostiles left: ' + Math.max(0, j.need - j.kills) };
+    if(j.type==='collection'){ var sd = j.drops[j.stage]; return sd ? { x:sd.x, y:sd.y, label:'Collect the ledger page (' + (j.stage+1) + '/' + j.drops.length + ')' } : null; }
+  }
+  if(j.kind==='contract'){
+    if(j.type==='pickup') return j.stage===0 ? { x:j.ax, y:j.ay, label:'Pick up ' + j.who } : { x:j.bx, y:j.by, label:'Get ' + j.who + ' home safe' };
+    if(j.type==='delivery') return j.stage===0 ? { x:j.ax, y:j.ay, label:'Load up — supplies run' } : { x:j.bx, y:j.by, label:'Deliver the supplies' };
+    if(j.type==='filming') return { x:j.ax, y:j.ay, label:'Film the shakedown — hold the zone' };
+    if(j.type==='chase') return null;
+    if(j.type==='defense') return { x:j.ax, y:j.ay, label:'Defend the block — hostiles left: ' + Math.max(0, j.need - j.kills) };
+    if(j.type==='collection'){ var d0 = j.drops[j.stage]; return d0 ? { x:d0.x, y:d0.y, label:'Collect the drop (' + (j.stage+1) + '/' + j.drops.length + ')' } : null; }
+  }
+  if(j.kind==='replay'){
+    if(j.ix===0) return { x:chars[1].home.x, y:chars[1].home.y, label:'Meet AI SQUAD' };
+    if(j.ix===1) return { x:3850, y:1500, label:'Studio — hold the booth 4s' };
+    if(j.ix===2) return j.stage===0 ? { x:j.ax, y:j.ay, label:'Pick up MARCUS' } : { x:j.bx, y:j.by, label:'Bring MARCUS home' };
+    if(j.ix===3) return null;
+    if(j.ix===4) return { x:3850, y:1500, label:'Studio door — close the brick' };
+  }
+  if(j.kind==='race'){ var rp = j.pts[j.stage]; return rp ? { x:rp.x, y:rp.y, label:'Checkpoint ' + (j.stage+1) + '/' + j.pts.length } : null; }
+  if(j.kind==='trial') return { x:j.bx, y:j.by, label:'Beat the clock — hit the marker' };
+  return null;
+}
+function gradeFor(j){
+  if(j.t <= j.par * 0.7) return { g:'ELEVATED', m:1.5 };
+  if(j.t <= j.par) return { g:'SILVER', m:1.2 };
+  return { g:'BRONZE', m:1.0 };
+}
+function finishJob(){
+  var j = G.job; if(!j) return;
+  var gr = gradeFor(j);
+  var pay = Math.round(j.pay * gr.m);
+  G.money += pay; G.respect += j.kind==='replay' ? 30 : 20;
+  toast('JOB DONE · <span class="g">' + j.name + '</span> · GRADE <span class="gold">' + gr.g + '</span> · <span class="gold">+' + fmt(pay) + '</span>', 4200);
+  G.job = null;
+  if(G.chapterDone && !G.offers.length) genOffers();
+  updateHUD(); refreshPhone(); saveGame();
+}
+function updateJob(dt){
+  var j = G.job; if(!j) return;
+  j.t += dt;
+  var p = P(), px = p.x, py = p.y;
+  var v = playerVehicle(); if(G.mode==='car' && v){ px = v.x; py = v.y; }
+  if(j.kind==='story2'){
+    if(j.type==='pickup'){
+      if(j.stage===0 && dist(px, py, j.ax, j.ay) < 60){ j.stage = 1; toast(j.who + ' IS IN · get her to Recovery.', 2200); }
+      else if(j.stage===1 && dist(px, py, j.bx, j.by) < 90) finishStory2();
+    } else if(j.type==='delivery'){
+      if(j.stage===0 && dist(px, py, j.ax, j.ay) < 80){ j.stage = 1; toast('LOADED · run it to the lot.', 2000); }
+      else if(j.stage===1 && dist(px, py, j.bx, j.by) < 95) finishStory2();
+    } else if(j.type==='filming'){
+      if(dist(px, py, j.ax, j.ay) < 100){ j.hold += dt; if(j.hold >= 6) finishStory2(); }
+    } else if(j.type==='chase'){
+      if(G.heat <= 0) finishStory2();
+    } else if(j.type==='defense'){
+      if(j.kills >= j.need) finishStory2();
+    } else if(j.type==='collection'){
+      var cd = j.drops[j.stage];
+      if(cd && dist(px, py, cd.x, cd.y) < 60){
+        j.stage++; G.money += 150;
+        toast('LEDGER PAGE SECURED · <span class="gold">+$150</span>', 1300);
+        if(j.stage >= j.drops.length) finishStory2();
+      }
+    }
+    return;
+  }
+  if(j.kind==='contract'){
+    if(j.type==='pickup'){
+      if(j.stage===0 && dist(px, py, j.ax, j.ay) < 60){ j.stage = 1; toast(j.who + ' IS IN · take them home.', 2200); }
+      else if(j.stage===1 && dist(px, py, j.bx, j.by) < 85) finishJob();
+    } else if(j.type==='delivery'){
+      if(j.stage===0 && dist(px, py, j.ax, j.ay) < 75){ j.stage = 1; toast('LOADED · deliver it clean.', 2000); }
+      else if(j.stage===1 && dist(px, py, j.bx, j.by) < 85) finishJob();
+    } else if(j.type==='filming'){
+      if(dist(px, py, j.ax, j.ay) < 95){ j.hold += dt; if(j.hold >= 6) finishJob(); }
+    } else if(j.type==='chase'){
+      if(G.heat <= 0) finishJob();
+    } else if(j.type==='defense'){
+      if(j.kills >= j.need) finishJob();
+    } else if(j.type==='collection'){
+      var d0 = j.drops[j.stage];
+      if(d0 && dist(px, py, d0.x, d0.y) < 60){
+        j.stage++; G.money += 100;
+        toast('DROP SECURED · <span class="gold">+$100</span>', 1300);
+        if(j.stage >= j.drops.length) finishJob();
+      }
+    }
+  } else if(j.kind==='replay'){
+    if(j.ix===0){ if(dist(px, py, chars[1].home.x, chars[1].home.y) < 62 && G.mode==='foot') finishJob(); }
+    else if(j.ix===1){ if(dist(px, py, 3850, 1500) < 95 && G.mode==='foot'){ j.hold += dt; if(j.hold >= 4) finishJob(); } }
+    else if(j.ix===2){
+      if(j.stage===0 && dist(px, py, j.ax, j.ay) < 58){ j.stage = 1; toast('MARCUS IS IN · take him home.', 2000); }
+      else if(j.stage===1 && dist(px, py, j.bx, j.by) < 110) finishJob();
+    }
+    else if(j.ix===3){ if(G.heat <= 0) finishJob(); }
+    else if(j.ix===4){ if(dist(px, py, 3850, 1500) < 90) finishJob(); }
+  } else if(j.kind==='race'){
+    var rp = j.pts[j.stage];
+    if(rp && dist(px, py, rp.x, rp.y) < 85){
+      j.stage++;
+      if(j.stage >= j.pts.length) finishJob();
+      else toast('CHECKPOINT ' + j.stage + '/' + j.pts.length, 1100);
+    }
+  } else if(j.kind==='trial'){
+    if(dist(px, py, j.bx, j.by) < 85) finishJob();
+  }
+}
+/* random world events — forever */
+function spawnEvent(){
+  var p = P(), a = rnd(0, 6.28), d = rnd(500, 800);
+  var ex = clamp(p.x + Math.cos(a)*d, 120, WORLD-120), ey = clamp(p.y + Math.sin(a)*d, 120, WORLD-120);
+  var type = pick(['cash','threat','cash','threat']);
+  G.event = { type:type, x:ex, y:ey, kills:0, need:2 };
+  if(type==='threat'){ spawnEnemy(ex + 40, ey, 'threat'); spawnEnemy(ex - 40, ey + 30, 'ecpd'); }
+  toast('WORD ON THE STREET · <span class="gold">something is going down — gold marker.</span>', 2600);
+}
+function updateEvents(dt){
+  if(!G.chapterDone) return;
+  if(!G.event){
+    G.eventTimer -= dt;
+    if(G.eventTimer <= 0){ G.eventTimer = rnd(45, 80); spawnEvent(); }
+    return;
+  }
+  var p = P(), ev = G.event;
+  if(ev.type==='cash' && dist(p.x, p.y, ev.x, ev.y) < 55){
+    var amt = 300 * rankMult(); G.money += amt; G.respect += 10;
+    toast('STREET DROP · <span class="gold">+' + fmt(amt) + '</span>', 2400);
+    G.event = null; updateHUD();
+  } else if(ev.type==='threat' && ev.kills >= ev.need){
+    var amt2 = 600 * rankMult(); G.money += amt2; G.respect += 25;
+    if(G.heat > 0) G.heat = Math.max(0, G.heat - 1);
+    toast('BLOCK CLEARED · <span class="gold">+' + fmt(amt2) + '</span> · +25 RESPECT · HEAT DOWN', 2800);
+    G.event = null; updateHUD();
+  }
+}
+function dailyPayout(){
+  var inc = 0; for(var i=0;i<BIZ.length;i++) if(BIZ[i].owned) inc += BIZ[i].income;
+  if(inc > 0){ var pay = inc * 20; G.money += pay;
+    toast('DAY ' + G.day + ' · DAILY TAKE · <span class="gold">+' + fmt(pay) + '</span> from the empire', 3600); }
+}
+/* garage — grounded rides only: regular cars, regular bikes, trucks, vans.
+   No flying anything, nothing sci-fi. Prices stay LOW on purpose. */
+var GARAGE = [
+  { id:'squad',    name:'SQUAD SEDAN',   price:0,    speed:1.0,  bike:false, armor:false, color:'#101216', desc:'The day-one ride. Black, lime trim.' },
+  { id:'muscle',   name:'MUSCLE CAR',    price:2500, speed:1.18, bike:false, armor:false, color:'#7a2020', desc:'Loud, fast, old-school power.' },
+  { id:'suv',      name:'SUV',           price:3000, speed:0.98, bike:false, armor:false, color:'#274156', desc:'Room for the whole squad.' },
+  { id:'pickup',   name:'PICKUP TRUCK',  price:2800, speed:0.95, bike:false, armor:false, color:'#3d5a34', desc:'Hauls trailers, tools and people.' },
+  { id:'sportbike',name:'SPORT BIKE',    price:1800, speed:1.42, bike:true,  armor:false, color:'#5a2a6e', desc:'Fastest thing on two wheels. Exposed.' },
+  { id:'cruiser',  name:'CRUISER BIKE',  price:1500, speed:1.15, bike:true,  armor:false, color:'#8c8f94', desc:'Low, loud, easy rider.' },
+  { id:'armored',  name:'ARMORED TRUCK', price:7500, speed:0.9,  bike:false, armor:true,  color:'#3a3f45', desc:'Plated. Enemy fire barely scratches it.' }
+];
+function callVehicle(id){
+  var def = null;
+  for(var i=0;i<GARAGE.length;i++) if(GARAGE[i].id===id) def = GARAGE[i];
+  if(!def || !G.garage[id]) return;
+  for(var k=0;k<vehicles.length;k++) if(vehicles[k].kind==='owned' && !vehicles[k].driver) vehicles[k].dead = true;
+  vehicles = vehicles.filter(function(v){ return !v.dead; });
+  var p = P();
+  var v = addVehicle(nearestRoadCenter(p.x), clamp(p.y, 80, WORLD-80), Math.PI/2, def.color, 'owned');
+  v.vdef = def; v.speed = 0;
+  $('phoneWrap').classList.remove('on');
+  toast('<span class="g">' + def.name + '</span> — dropped on the nearest street. Go get it.', 2600);
+}
+function renderPhoneExtras(){
+  /* CHAPTER 2 — THE RISE: sequential story missions, written dialogue */
+  var s2 = '';
+  if(!G.chapterDone){
+    s2 = '<div class="mission-item">Finish Chapter 1 and the story continues — six new missions across the whole city: the comeback show, the ledger, the night they came for Squad House.</div>';
+  } else if(G.story2Done){
+    s2 = '<div class="mission-item done">✓ CHAPTER 2 COMPLETE — THE RISE. The city is LOW SQUAD. Contracts, replays and the empire run forever.</div>';
+  } else {
+    for(var si=0; si<STORY2.length; si++){ var sm = STORY2[si];
+      if(si < G.story2) s2 += '<div class="mission-item done">✓ ' + sm.name + '</div>';
+      else if(si === G.story2){
+        var active = G.job && G.job.kind==='story2';
+        s2 += '<div class="mission-item active"><span class="mt">▸ ' + (si+1) + '. ' + sm.name + '</span> · <span class="mr">' + fmt(Math.round(sm.pay * rankMult())) + '</span><br>' +
+          (active ? 'Mission running — follow the lime marker.' : 'The next chapter of the story. Real mission, real stakes.') +
+          (active ? '' : '<br><button class="mini-btn" id="btnStory2"' + (G.job ? ' disabled' : '') + '>START MISSION</button>') + '</div>';
+      } else s2 += '<div class="mission-item">' + (si+1) + '. ' + sm.name + ' — locked until the story gets there.</div>';
+    }
+  }
+  $('phoneStory2').innerHTML = s2;
+  var sb = $('btnStory2'); if(sb) sb.addEventListener('click', startStory2);
+  var ch = '';
+  if(!G.chapterDone){
+    ch = '<div class="mission-item">Chapter 1 first. Then this app opens and <b>never stops</b> — unlimited rotating contracts, forever.</div>';
+  } else {
+    if(G.job) ch += '<div class="mission-item active"><span class="mt">▸ ACTIVE — ' + G.job.name + '</span><br>Finish it to open the next offers.</div>';
+    if(!G.offers.length && !(G.job && G.job.kind==='contract')) genOffers();
+    for(var i=0;i<G.offers.length;i++){ var o = G.offers[i];
+      ch += '<div class="mission-item"><span class="mt">' + o.name + '</span> · <span class="mr">' + fmt(o.pay) + '</span><br>Rank pay ×' + rankMult() + ' · difficulty scales with Squad Rank. Top ranks clear $500K–$1M a run.<br><button class="mini-btn" data-contract="' + i + '"' + (G.job ? ' disabled' : '') + '>ACCEPT CONTRACT</button></div>';
+    }
+    if(!G.offers.length && !G.job) ch += '<div class="mission-item">Rolling new offers…</div>';
+  }
+  $('phoneContracts').innerHTML = ch;
+  var cb = $('phoneContracts').querySelectorAll('button[data-contract]');
+  for(var ci=0; ci<cb.length; ci++) cb[ci].addEventListener('click', function(){ startContract(parseInt(this.getAttribute('data-contract'), 10)); });
+
+  var rh = '';
+  for(var ri=0; ri<REPLAYS.length; ri++){ var r = REPLAYS[ri];
+    rh += '<div class="mission-item"><span class="mt">' + (ri+1) + '. ' + r.name + '</span> · <span class="mr">' + fmt(r.pay) + ' full pay</span><br>Replay anytime. Beat the clock for an ELEVATED grade (×1.5 pay).<br><button class="mini-btn" data-replay="' + ri + '"' + ((!G.chapterDone || G.job) ? ' disabled' : '') + '>REPLAY</button></div>';
+  }
+  if(!G.chapterDone) rh += '<div class="mission-item">Replays unlock when Chapter 1 closes.</div>';
+  $('phoneReplay').innerHTML = rh;
+  var rb2 = $('phoneReplay').querySelectorAll('button[data-replay]');
+  for(var rj=0; rj<rb2.length; rj++) rb2[rj].addEventListener('click', function(){ startReplay(parseInt(this.getAttribute('data-replay'), 10)); });
+
+  var ah = '<div class="mission-item"><span class="mt">STREET RACE — CITY CIRCUIT</span> · <span class="mr">' + fmt(900 * rankMult()) + '</span><br>Six checkpoints, one clock. Any ride you own.<br><button class="mini-btn" id="actRace"' + (G.job ? ' disabled' : '') + '>START RACE</button></div>';
+  ah += '<div class="mission-item"><span class="mt">TIME TRIAL — CROSS CITY</span> · <span class="mr">' + fmt(700 * rankMult()) + '</span><br>One marker, par 75 seconds.<br><button class="mini-btn" id="actTrial"' + (G.job ? ' disabled' : '') + '>START TRIAL</button></div>';
+  ah += '<div class="mission-item"><span class="mt">PHOTO SPOTS</span> · <span class="mr">' + G.photos + ' / ' + PHOTO_SPOTS.length + ' snapped</span><br>Gold beacons mark the shots. Stand in one and press F / ACT.</div>';
+  $('phoneActs').innerHTML = ah;
+  var ar = $('actRace'); if(ar) ar.addEventListener('click', startRace);
+  var at = $('actTrial'); if(at) at.addEventListener('click', startTrial);
+
+  var gh = '';
+  for(var gi=0; gi<GARAGE.length; gi++){ var g2 = GARAGE[gi];
+    var owned = !!G.garage[g2.id];
+    gh += '<div class="biz-item"><div><b>' + g2.name + '</b><br><span style="color:#9fb098;font-size:12px">' + g2.desc + '</span></div>' +
+      (owned ? '<button data-call="' + g2.id + '">CALL IT</button>'
+             : '<button data-buyveh="' + g2.id + '"' + (G.money >= g2.price ? '' : ' disabled') + '>' + fmt(g2.price) + '</button>') + '</div>';
+  }
+  $('phoneGarage').innerHTML = gh;
+  var bb = $('phoneGarage').querySelectorAll('button[data-buyveh]');
+  for(var bi3=0; bi3<bb.length; bi3++) bb[bi3].addEventListener('click', function(){
+    var id = this.getAttribute('data-buyveh'), def = null;
+    for(var z=0; z<GARAGE.length; z++) if(GARAGE[z].id===id) def = GARAGE[z];
+    if(def && G.money >= def.price){
+      G.money -= def.price; G.garage[id] = true; G.respect += 25;
+      toast('<span class="g">' + def.name + '</span> — YOURS. Grounded and mean.', 2600);
+      updateHUD(); refreshPhone(); saveGame();
+    }
+  });
+  var cc2 = $('phoneGarage').querySelectorAll('button[data-call]');
+  for(var cj=0; cj<cc2.length; cj++) cc2[cj].addEventListener('click', function(){ callVehicle(this.getAttribute('data-call')); });
+}
+
+/* ---------------- mission progression ---------------- */
+function checkMissions(dt){
+  var p = P();
+  var px = p.x, py = p.y;
+  var v = playerVehicle();
+  if(G.mode==='car' && v){ px = v.x; py = v.y; }
+  startMissionFlavor();
+  if(G.mission===0){
+    if(!G.fired.linkup && dist(px,py,chars[1].home.x,chars[1].home.y) < 62 && G.mode==='foot'){
+      /* LINK UP completes the instant the player steps into the zone —
+         banner, RESPECT +30, objective advances to FIRST SESSION — and
+         the greeting plays as a non-modal caption that never captures
+         input and never blocks movement. There is no conversation to
+         dismiss, so there is nothing here that can trap the player. */
+      G.fired.linkup = true;
+      completeMission(0, 30);
+      sayCaption([
+        { who:'AI SQUAD', text:'CEO. You made it out. I kept the books, the beats and the blueprint warm for you.' },
+        { who:'LOW-KEY', text:'AI SQUAD. My right hand. We are not starting a group — we are building an empire. LOW SQUAD.' },
+        { who:'AI SQUAD', text:'Studio is across the city, Studio District. Squad car is yours. Drive the lime markers, I will ride the phone.' },
+        { who:'LOW-KEY', text:'Day one. Let\u2019s go get everything they said we couldn\u2019t.' }
+      ]);
+    }
+  }
+  else if(G.mission===1){
+    if(dist(px,py,3850,1500) < 95){
+      if(G.mode==='car'){ toast('Park it and step in — get out of the car at the studio door.', 1800); G.recordT = 0; }
+      else {
+        G.recordT += dt;
+        if(G.recordT > 0.4 && G.recordT < 0.6) toast('RECORDING… the first LOW SQUAD session. Hold the booth.', 1400);
+        if(G.recordT >= 4 && !G.fired.session){
+          G.fired.session = true;
+          G.recordT = 0;
+          say([
+            { who:'AI SQUAD', text:'That\u2019s a WRAP. First session in the books — the city just heard the future.' },
+            { who:'AI SQUAD', text:'Hold on — Marcus is stranded on the Northside, no ride, phone dying. Squad rule number one…' },
+            { who:'LOW-KEY', text:'Nobody gets left behind. On my way.' }
+          ], function(){ completeMission(300, 40); });
+        }
+      }
+    } else G.recordT = 0;
+  }
+  else if(G.mission===2){
+    if(!G.passenger && strandedPed && dist(px,py,strandedPed.x,strandedPed.y) < 58){
+      G.passenger = true;
+      strandedPed.dead = true; peds = peds.filter(function(q){ return !q.dead; });
+      toast('MARCUS IS IN · Take him home — <span class="g">SQUAD HOUSE LOT</span>', 3000);
+      say([{ who:'MARCUS', text:'CEO pulled up for ME? …That\u2019s why everybody rides with the squad. Take me home, family.' }]);
+    }
+    else if(G.passenger && dist(px,py,4750,4750) < 110){
+      G.passenger = false;
+      say([
+        { who:'MARCUS', text:'Home. One day this lot is full of trailers and everybody eats. Squad House.' },
+        { who:'AI SQUAD', text:'CEO — heads up. Crooked unit just ran your plates. They do NOT like the rise. HEAT INCOMING.' }
+      ], function(){
+        completeMission(450, 60);
+        G.heat = 3; G.heatSeen = 0;
+        toast('<span class="r">CROOKED HEAT — 3 PIPS.</span> Lose them.', 3000);
+        saveGame();
+      });
+    }
+  }
+  else if(G.mission===3){
+    if(G.heat <= 0 && !G.fired.heat){
+      G.fired.heat = true;
+      say([
+        { who:'AI SQUAD', text:'Clean. You shook the crooked unit and the whole city watched you do it helping people.' },
+        { who:'LOW-KEY', text:'Now the first brick. The studio goes in MY name today.' }
+      ], function(){ completeMission(500, 80); });
+    }
+  }
+  else if(G.mission===4){
+    /* Safety net: if the studio is somehow already owned when FIRST BRICK
+       is reached, the brick counts — finish the chapter, never soft-lock. */
+    var stb = bizById('studio');
+    if(stb && stb.owned) finishChapter();
+  }
+}
+function finishChapter(){
+  G.chapterDone = true;
+  if(G.mission===4) G.mission = 5;
+  genOffers();
+  updateHUD(); refreshPhone(); saveGame();
+  $('chapterStats').textContent = 'MONEY $' + G.money + ' · RESPECT ' + G.respect + ' · RANK: ' + rankName();
+  $('chapterScreen').classList.add('on');
+}
+$('btnFreeRoam').addEventListener('click', function(){ $('chapterScreen').classList.remove('on'); toast('FREE ROAM · <span class="g">Build the empire.</span> Phone has the businesses.', 3200); });
+
+/* ---------------- busted ---------------- */
+function busted(){
+  G.money = Math.max(0, G.money - 200);
+  G.heat = 0; G.bustMeter = 0; clearCops();
+  if(G.mode==='car'){ var v = playerVehicle(); if(v) v.driver = false; G.mode='foot'; syncControlUI(); }
+  var p = P(); p.x = 940; p.y = 4700;
+  if(squadCar){ squadCar.x = 1050; squadCar.y = 4790; squadCar.speed = 0; squadCar.ang = 0; }
+  cam.x = p.x; cam.y = p.y;
+  updateHUD();
+  $('bustedScreen').classList.add('on');
+}
+$('btnBail').addEventListener('click', function(){
+  $('bustedScreen').classList.remove('on');
+  if(G.mission===3 && !G.chapterDone){ G.heat = 2; G.heatSeen = 0; toast('<span class="r">They are watching again —</span> lose the heat for real this time, CEO.', 2800); }
+});
+
+/* ---------------- update ---------------- */
+var cam = { x:940, y:4700 };
+var lastDistrictCheck = 0;
+function update(dt){
+  if(!G.started || G.downed || $('bustedScreen').classList.contains('on') || $('chapterScreen').classList.contains('on') || $('downedScreen').classList.contains('on')) return;
+  if($('phoneWrap').classList.contains('on')) return;
+  var p = P();
+  G.switchCD = Math.max(0, G.switchCD - dt);
+  /* day / night: a full day every 5 minutes */
+  G.tod += dt / 300; if(G.tod >= 1){ G.tod -= 1; G.day++; dailyPayout(); }
+  /* inactive character idles near home */
+  var o = otherChar();
+  o.face += dt; o.x = o.home.x + Math.sin(o.face*0.6)*16; o.y = o.home.y + Math.cos(o.face*0.43)*10;
+
+  if(!dlgOpen()){
+    if(G.mode==='foot'){
+      var iv = inputVec();
+      var run = (keys['shift'] ? 1.55 : 1);
+      var sp = 2.7 * run;
+      if(iv.x || iv.y){
+        p.ang = angLerp(p.ang, Math.atan2(iv.y, iv.x), 0.35);
+        p.x += iv.x * sp * dt * 60;
+        p.y += iv.y * sp * dt * 60;
+        p.face += dt * 9;
+      }
+      var c = collideCircle(p.x, p.y, 13); p.x = c[0]; p.y = c[1];
+    } else {
+      var v = playerVehicle();
+      if(v){
+        var fwd = (keys['w']||keys['arrowup']||touchGas) ? 1 : 0;
+        var back = (keys['s']||keys['arrowdown']||touchBrake) ? 1 : 0;
+        var steer = 0;
+        if(keys['a']||keys['arrowleft']|| (joy.active && joy.dx < -0.3)) steer -= 1;
+        if(keys['d']||keys['arrowright']|| (joy.active && joy.dx > 0.3)) steer += 1;
+        var maxF = (keys['shift'] ? 7.4 : 5.6) * (v.vdef ? v.vdef.speed : 1);
+        if(fwd) v.speed += (maxF - v.speed) * 0.9 * dt;
+        else if(back) v.speed += (-2.6 - v.speed) * 1.6 * dt;
+        else v.speed *= Math.pow(0.35, dt);
+        if(Math.abs(v.speed) > 0.05 && steer) v.ang += steer * 1.9 * (v.speed > 0 ? 1 : -1) * clamp(Math.abs(v.speed)/2.2, 0.3, 1) * dt;
+        var nx = v.x + Math.cos(v.ang) * v.speed * dt * 60 * 0.55;
+        var ny = v.y + Math.sin(v.ang) * v.speed * dt * 60 * 0.55;
+        var cc = collideCircle(nx, ny, 20);
+        if(Math.abs(cc[0]-nx) > 0.5 || Math.abs(cc[1]-ny) > 0.5){ hitSomething(v, 1); }
+        v.x = cc[0]; v.y = cc[1];
+        p.x = v.x; p.y = v.y; p.ang = v.ang;
+        /* speeding past a watching cop raises heat */
+        if(Math.abs(v.speed) > 4.4 && copNear(v.x, v.y, 330)) addHeat(0.55 * dt);
+      }
+    }
+  }
+  /* traffic */
+  updateTraffic(dt);
+  /* pedestrians */
+  updatePeds(dt);
+  /* cops + heat */
+  updateHeat(dt);
+  /* combat, contracts, world events */
+  updateCombat(dt);
+  updateJob(dt);
+  updateEvents(dt);
+  /* missions */
+  checkMissions(dt);
+  /* help events */
+  G.helpTimer -= dt;
+  if(G.helpTimer <= 0 && !helpPed){ spawnHelp(); G.helpTimer = rnd(30, 55); }
+  /* business income, once a minute */
+  G.incomeTimer += dt;
+  if(G.incomeTimer >= 60){
+    G.incomeTimer = 0;
+    var inc = 0; for(var i=0;i<BIZ.length;i++) if(BIZ[i].owned) inc += BIZ[i].income;
+    if(inc > 0){ G.money += inc; toast('EMPIRE INCOME · <span class="gold">+$'+inc+'</span>', 2200); updateHUD(); }
+  }
+  /* camera */
+  var txx = p.x, tyy = p.y;
+  cam.x = lerp(cam.x, txx, 1 - Math.pow(0.0015, dt));
+  cam.y = lerp(cam.y, tyy, 1 - Math.pow(0.0015, dt));
+  /* district banner */
+  lastDistrictCheck += dt;
+  if(lastDistrictCheck > 0.5){
+    lastDistrictCheck = 0;
+    var d = districtAt(p.x, p.y);
+    if(d !== G.district){ G.district = d; var el = $('district'); el.textContent = d; el.style.opacity = 1;
+      setTimeout(function(){ el.style.opacity = 0; }, 2400); }
+  }
+  /* objective line */
+  updateObjective();
+  updateHUD();
+}
+function copNear(x,y,r){
+  for(var i=0;i<cops.length;i++) if(dist(x,y,cops[i].x,cops[i].y) < r) return true;
+  return false;
+}
+function addHeat(n){
+  var before = Math.ceil(G.heat);
+  G.heat = clamp(G.heat + n, 0, 5);
+  if(Math.ceil(G.heat) > before) toast('<span class="r">CROOKED HEAT RISING — ' + Math.ceil(G.heat) + ' PIPS</span>', 1600);
+}
+function hitSomething(v, hard){
+  /* bumping a ride or a wall */
+  if(Math.abs(v.speed) > 2.2){
+    v.speed *= -0.25;
+    if(copNear(v.x, v.y, 380)) addHeat(0.8);
+  } else v.speed *= 0.4;
+}
+function updateTraffic(dt){
+  for(var i=0;i<vehicles.length;i++){ var v = vehicles[i];
+    if(v.kind !== 'traffic' || v.dead) continue;
+    var step = v.speed * dt * 60 * 0.5;
+    if(v.axis==='x'){
+      v.x += v.dir * step;
+      var laneY = nearestRoadCenter(v.y);
+      v.y = lerp(v.y, laneY + (v.dir>0 ? 30 : -30), 0.06);
+      v.ang = angLerp(v.ang, v.dir>0 ? 0 : Math.PI, 0.1);
+      /* turn at intersections */
+      var ix = nearestRoadCenter(v.x);
+      if(Math.abs(v.x - ix) < 8 && Math.random() < 0.35 * dt * 10 && v.turnCD <= 0){
+        v.axis = 'y'; v.dir = Math.random()<.5 ? 1 : -1; v.turnCD = 3;
+      }
+      if(v.x < 60 || v.x > WORLD-60){ v.dir *= -1; }
+    } else {
+      v.y += v.dir * step;
+      var laneX = nearestRoadCenter(v.x);
+      v.x = lerp(v.x, laneX + (v.dir>0 ? -30 : 30), 0.06);
+      v.ang = angLerp(v.ang, v.dir>0 ? Math.PI/2 : -Math.PI/2, 0.1);
+      var iy = nearestRoadCenter(v.y);
+      if(Math.abs(v.y - iy) < 8 && Math.random() < 0.35 * dt * 10 && v.turnCD <= 0){
+        v.axis = 'x'; v.dir = Math.random()<.5 ? 1 : -1; v.turnCD = 3;
+      }
+      if(v.y < 60 || v.y > WORLD-60){ v.dir *= -1; }
+    }
+    v.turnCD -= dt;
+    /* soft collision with the player's car */
+    var pv = playerVehicle();
+    if(G.mode==='car' && pv){
+      var d = dist(v.x, v.y, pv.x, pv.y);
+      if(d < 44){ hitSomething(pv, 0); v.speed *= 0.5; pv.speed *= 0.55; }
+    }
+    var cb = pointInBuilding(v.x, v.y, 4);
+    if(cb){ v.dir *= -1; v.x += v.dir * 4; }
+  }
+}
+function updatePeds(dt){
+  for(var i=0;i<peds.length;i++){ var q = peds[i];
+    q.t += dt;
+    if(q.stranded){ continue; }
+    if(q.help){ continue; } /* waiting for help, waving */
+    /* civilians dive clear of a moving player car — never run down, ever */
+    var pv2 = playerVehicle();
+    if(pv2 && G.mode==='car' && Math.abs(pv2.speed) > 0.6 && dist(q.x, q.y, pv2.x, pv2.y) < 72){
+      q.ang = angTo(pv2.x, pv2.y, q.x, q.y);
+      q.x = clamp(q.x + Math.cos(q.ang) * dt * 95, 40, WORLD-40);
+      q.y = clamp(q.y + Math.sin(q.ang) * dt * 95, 40, WORLD-40);
+      continue;
+    }
+    if(Math.random() < 0.004) q.ang += rnd(-1.2, 1.2);
+    var nx = q.x + Math.cos(q.ang) * q.speed * dt * 34;
+    var ny = q.y + Math.sin(q.ang) * q.speed * dt * 34;
+    if(pointInBuilding(nx, ny, 6) || (isRoadCoord(nx) && isRoadCoord(ny))){ q.ang += Math.PI/2; continue; }
+    q.x = clamp(nx, 40, WORLD-40); q.y = clamp(ny, 40, WORLD-40);
+  }
+}
+function updateHeat(dt){
+  var p = P();
+  var want = Math.ceil(G.heat);
+  /* spawn / despawn cops to match heat */
+  while(cops.length < want) spawnCop();
+  if(want === 0 && cops.length){ clearCops(); }
+  var seen = false;
+  for(var i=cops.length-1; i>=0; i--){ var c = cops[i];
+    var d = dist(c.x, c.y, p.x, p.y);
+    if(d < 560) seen = true;
+    var sp = G.mode==='car' ? 5.15 : 3.4;
+    c.ang = angLerp(c.ang, angTo(c.x, c.y, p.x, p.y), 0.06);
+    var nx = c.x + Math.cos(c.ang) * sp * dt * 33;
+    var ny = c.y + Math.sin(c.ang) * sp * dt * 33;
+    var cc = collideCircle(nx, ny, 20); c.x = cc[0]; c.y = cc[1];
+    if(d < 46){ G.bustMeter += dt; } 
+  }
+  if(G.bustMeter > 0 && !copNear(p.x, p.y, 60)) G.bustMeter = Math.max(0, G.bustMeter - dt*1.4);
+  if(G.bustMeter >= 2.6){ busted(); return; }
+  if(seen) G.heatSeen = 0; else G.heatSeen += dt;
+  if(G.heat > 0 && G.heatSeen > 5){
+    G.heat = Math.max(0, G.heat - dt * 0.14);
+    if(G.heat <= 0){ G.heat = 0; clearCops(); if(G.mission!==3) toast('HEAT GONE · <span class="g">The crooked ones lost you.</span>', 2200); }
+  }
+}
+function updateObjective(){
+  var el = $('objective');
+  var t = missionTarget();
+  var p = P();
+  if(G.job){
+    el.style.display = 'block';
+    if(((G.job.kind==='contract' || G.job.kind==='story2') && G.job.type==='chase') || (G.job.kind==='replay' && G.job.ix===3)){
+      el.innerHTML = G.job.name + ' — break their sight and let the heat die to zero.';
+      return;
+    }
+    if(t){
+      var dj = Math.round(dist(p.x, p.y, t.x, t.y));
+      el.innerHTML = G.job.name + ' — ' + t.label + ' · <span class="obj-dist">' + dj + 'm</span>' +
+        ((G.job.type==='filming') ? ' · FILMED ' + Math.floor(G.job.hold || 0) + '/6s' : '') +
+        ' · <span class="obj-dist">' + fmt(G.job.pay) + '</span>';
+      return;
+    }
+    el.innerHTML = G.job.name;
+    return;
+  }
+  if(G.chapterDone || !t){
+    if(G.mission===3 && G.heat > 0){ el.innerHTML = 'SHAKE THE CROOKED HEAT — break their sight, help people, let the pips die.'; return; }
+    el.innerHTML = G.chapterDone ? 'FREE ROAM — grow the empire. Businesses pay every minute. Help the people, dodge the crooked ones.' : '';
+    el.style.display = el.innerHTML ? 'block' : 'none';
+    return;
+  }
+  var d = Math.round(dist(p.x, p.y, t.x, t.y));
+  el.style.display = 'block';
+  el.innerHTML = MISSIONS[G.mission].title + ' — ' + t.label + ' · <span class="obj-dist">' + d + 'm</span>';
+}
+
+/* ---------------- rendering ---------------- */
+function nightAmt(){
+  var day = Math.sin((G.tod - 0.25) * Math.PI * 2) * 0.5 + 0.5;
+  return clamp(1 - day * 1.5, 0, 0.62);
+}
+function draw(){
+  ctx.fillStyle = '#101216';
+  ctx.fillRect(0, 0, VW, VH);
+  var ox = VW/2 - cam.x, oy = VH/2 - cam.y;
+  ctx.save();
+  var shx = G.shake ? rnd(-G.shake, G.shake) : 0, shy = G.shake ? rnd(-G.shake, G.shake) : 0;
+  ctx.translate(ox + shx, oy + shy);
+  var vx0 = cam.x - VW/2 - 220, vy0 = cam.y - VH/2 - 220, vx1 = cam.x + VW/2 + 220, vy1 = cam.y + VH/2 + 260;
+  /* ground: city blocks */
+  ctx.fillStyle = '#191c17';
+  ctx.fillRect(vx0, vy0, vx1-vx0, vy1-vy0);
+  /* block pavement — sidewalk slabs with a checker of worn concrete tones,
+     so blocks read as real city ground instead of one flat fill */
+  for(var pbx=0; pbx<ROAD_CENTERS.length-1; pbx++) for(var pby=0; pby<ROAD_CENTERS.length-1; pby++){
+    var bx0 = ROAD_CENTERS[pbx] + ROAD_W/2, bx1 = ROAD_CENTERS[pbx+1] - ROAD_W/2;
+    var by0 = ROAD_CENTERS[pby] + ROAD_W/2, by1 = ROAD_CENTERS[pby+1] - ROAD_W/2;
+    if(bx1 < vx0 || bx0 > vx1 || by1 < vy0 || by0 > vy1) continue;
+    ctx.fillStyle = ((pbx + pby) % 2 === 0) ? '#23261f' : '#20231d';
+    ctx.fillRect(bx0, by0, bx1-bx0, by1-by0);
+    ctx.fillStyle = 'rgba(255,255,255,.045)';
+    ctx.fillRect(bx0, by0, bx1-bx0, 5); ctx.fillRect(bx0, by0, 5, by1-by0);
+  }
+  /* roads — black streets */
+  ctx.fillStyle = '#060708';
+  for(var i=0;i<ROAD_CENTERS.length;i++){
+    ctx.fillRect(ROAD_CENTERS[i]-ROAD_W/2, vy0, ROAD_W, vy1-vy0);
+    ctx.fillRect(vx0, ROAD_CENTERS[i]-ROAD_W/2, vx1-vx0, ROAD_W);
+  }
+  /* sidewalk edges */
+  ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 3;
+  for(var s=0;s<ROAD_CENTERS.length;s++){
+    ctx.beginPath(); ctx.moveTo(ROAD_CENTERS[s]-ROAD_W/2, vy0); ctx.lineTo(ROAD_CENTERS[s]-ROAD_W/2, vy1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ROAD_CENTERS[s]+ROAD_W/2, vy0); ctx.lineTo(ROAD_CENTERS[s]+ROAD_W/2, vy1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(vx0, ROAD_CENTERS[s]-ROAD_W/2); ctx.lineTo(vx1, ROAD_CENTERS[s]-ROAD_W/2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(vx0, ROAD_CENTERS[s]+ROAD_W/2); ctx.lineTo(vx1, ROAD_CENTERS[s]+ROAD_W/2); ctx.stroke();
+  }
+  /* lane dashes */
+  ctx.strokeStyle = 'rgba(230,255,210,.28)'; ctx.lineWidth = 3; ctx.setLineDash([26, 30]);
+  for(var dI=0; dI<ROAD_CENTERS.length; dI++){
+    ctx.beginPath(); ctx.moveTo(ROAD_CENTERS[dI], vy0); ctx.lineTo(ROAD_CENTERS[dI], vy1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(vx0, ROAD_CENTERS[dI]); ctx.lineTo(vx1, ROAD_CENTERS[dI]); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  /* crosswalks at every intersection in view */
+  ctx.fillStyle = 'rgba(235,240,230,.34)';
+  for(var cwx=0; cwx<ROAD_CENTERS.length; cwx++) for(var cwy=0; cwy<ROAD_CENTERS.length; cwy++){
+    var cx0 = ROAD_CENTERS[cwx], cy0 = ROAD_CENTERS[cwy];
+    if(cx0 + ROAD_W < vx0 || cx0 - ROAD_W > vx1 || cy0 + ROAD_W < vy0 || cy0 - ROAD_W > vy1) continue;
+    for(var zs=-2; zs<=2; zs++){
+      ctx.fillRect(cx0 - ROAD_W/2 - 14, cy0 + zs*24 - 6, 10, 13);
+      ctx.fillRect(cx0 + ROAD_W/2 + 4,  cy0 + zs*24 - 6, 10, 13);
+      ctx.fillRect(cx0 + zs*24 - 6, cy0 - ROAD_W/2 - 14, 13, 10);
+      ctx.fillRect(cx0 + zs*24 - 6, cy0 + ROAD_W/2 + 4,  13, 10);
+    }
+  }
+  /* district ground labels */
+  ctx.fillStyle = 'rgba(255,255,255,.07)';
+  ctx.font = '900 44px "Avenir Next", system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('DOWNTOWN', 2800, 2850);
+  ctx.fillText('THE BLOCKS', 1400, 4300);
+  ctx.fillText('STUDIO DISTRICT', 4200, 1950);
+  ctx.fillText('SQUAD HOUSE', 4750, 4380);
+  drawProps(vx0, vy0, vx1, vy1);
+  /* buildings, back to front (pre-sorted at build time) */
+  var sorted = buildingsSorted;
+  for(var bi=0; bi<sorted.length; bi++){ var b = sorted[bi];
+    if(b.x+b.w < vx0 || b.x > vx1 || b.y+b.h < vy0 - 200 || b.y > vy1) continue;
+    drawBuilding(b);
+  }
+  for(var bz=0; bz<BIZ.length; bz++) drawBizMarker(BIZ[bz]);
+  var t = missionTarget();
+  if(t && G.started) drawBeacon(t.x, t.y);
+  for(var ps2=0; ps2<PHOTO_SPOTS.length; ps2++){ if(!G.photosTaken[PHOTO_SPOTS[ps2].id]) drawBeacon(PHOTO_SPOTS[ps2].x, PHOTO_SPOTS[ps2].y, '#ffd94d'); }
+  if(G.event) drawBeacon(G.event.x, G.event.y, '#ffd94d', G.event.type==='cash' ? '$' : '!');
+  drawRecovery();
+  if(helpPed) drawBeacon(helpPed.x, helpPed.y, '#ffd94d', '!');
+  if(strandedPed && G.mission===2 && !G.passenger) drawBeacon(strandedPed.x, strandedPed.y, '#ffd94d', '!');
+  for(var pi=0; pi<peds.length; pi++) drawPed(peds[pi]);
+  for(var ci2=0; ci2<corpses.length; ci2++) drawCorpse(corpses[ci2]);
+  for(var ei2=0; ei2<enemies.length; ei2++) drawEnemy(enemies[ei2]);
+  for(var bi2=0; bi2<ebullets.length; bi2++){ ctx.fillStyle = '#ffb3b3'; ctx.beginPath(); ctx.arc(ebullets[bi2].x, ebullets[bi2].y, 3, 0, 6.29); ctx.fill(); }
+  for(var ti2=0; ti2<tracers.length; ti2++){ var tr = tracers[ti2];
+    ctx.strokeStyle = 'rgba(255,240,170,.85)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(tr.x1, tr.y1); ctx.lineTo(tr.x2, tr.y2); ctx.stroke(); }
+  for(var qi=0; qi<particles.length; qi++){ var pq = particles[qi];
+    ctx.globalAlpha = clamp(pq.t / pq.max, 0, 1); ctx.fillStyle = pq.c;
+    ctx.beginPath(); ctx.arc(pq.x, pq.y, pq.r, 0, 6.29); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  for(var vi=0; vi<vehicles.length; vi++){ if(!vehicles[vi].dead) drawCar(vehicles[vi]); }
+  drawChar(otherChar(), false);
+  var p = P();
+  if(G.mode==='foot') drawChar(p, true);
+  if(G.mission===1 && G.recordT > 0){
+    ctx.strokeStyle = '#9AFF2B'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 34, -Math.PI/2, -Math.PI/2 + (G.recordT/4)*Math.PI*2); ctx.stroke();
+  }
+  ctx.restore();
+  /* night shade */
+  var na = nightAmt();
+  if(na > 0.02){
+    ctx.fillStyle = 'rgba(5,8,26,' + na.toFixed(3) + ')';
+    ctx.fillRect(0, 0, VW, VH);
+    ctx.save(); ctx.translate(ox, oy);
+    ctx.globalCompositeOperation = 'lighter';
+    for(var li=0; li<props.length; li++){ var pr = props[li];
+      if(pr.kind!=='lamp') continue;
+      if(pr.x < vx0 || pr.x > vx1 || pr.y < vy0 || pr.y > vy1) continue;
+      var gr = ctx.createRadialGradient(pr.x, pr.y, 2, pr.x, pr.y, 54);
+      gr.addColorStop(0, 'rgba(255,214,120,.20)'); gr.addColorStop(1, 'rgba(255,214,120,0)');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(pr.x, pr.y, 54, 0, 6.29); ctx.fill();
+    }
+    ctx.restore();
+  }
+  /* bust meter */
+  if(G.bustMeter > 0.15){
+    var w = Math.min(300, VW*0.6);
+    ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(VW/2 - w/2, VH*0.16, w, 16);
+    ctx.fillStyle = '#ff4b4b'; ctx.fillRect(VW/2 - w/2, VH*0.16, w * clamp(G.bustMeter/2.6, 0, 1), 16);
+    ctx.fillStyle = '#fff'; ctx.font = '900 12px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('THE CROOKED ONES ARE GRABBING YOU — MOVE!', VW/2, VH*0.16 - 6);
+  }
+  if(t && G.started) drawEdgeArrow(t.x, t.y);
+  drawMinimap();
+}
+function drawBuilding(b){
+  var lift = b.ht * 0.55;
+  var night = nightAmt();
+  /* long soft shadow thrown to the south-east — grounds every tower */
+  ctx.fillStyle = 'rgba(0,0,0,.42)';
+  ctx.fillRect(b.x + 16, b.y + 18, b.w + 10, b.h);
+  /* east wall face — the shaded side of the extrusion */
+  ctx.fillStyle = b.c;
+  ctx.beginPath();
+  ctx.moveTo(b.x + b.w, b.y - lift);
+  ctx.lineTo(b.x + b.w + 15, b.y - lift - 11);
+  ctx.lineTo(b.x + b.w + 15, b.y + b.h - 11);
+  ctx.lineTo(b.x + b.w, b.y + b.h);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.38)';
+  ctx.fill();
+  /* east-face windows, dimmer than the lit south face */
+  var erows = Math.max(1, Math.floor(lift / 30));
+  for(var ey2=0; ey2<erows; ey2++){
+    var es = b.winSeed[(ey2 * 7 + 3) % b.winSeed.length];
+    ctx.fillStyle = es > (0.62 - night*0.3) ? 'rgba(255,205,110,.5)' : 'rgba(150,180,195,.10)';
+    ctx.fillRect(b.x + b.w + 4, b.y - lift + 10 + ey2*(lift-18)/erows, 6, 10);
+  }
+  /* south wall face */
+  ctx.fillStyle = b.c;
+  ctx.fillRect(b.x, b.y + b.h - lift, b.w, lift);
+  ctx.fillStyle = 'rgba(255,255,255,.06)';
+  ctx.fillRect(b.x, b.y + b.h - lift, b.w, 5);
+  ctx.fillStyle = 'rgba(0,0,0,.22)';
+  ctx.fillRect(b.x, b.y + b.h - 7, b.w, 7);
+  /* windows on the wall face — grid precomputed at build time */
+  var cols = b.winCols, rows = b.winRows;
+  for(var wx=0; wx<cols; wx++) for(var wy=0; wy<rows; wy++){
+    var lit = b.winSeed[(wx + wy*cols) % b.winSeed.length] > (0.55 - night*0.35);
+    ctx.fillStyle = lit ? 'rgba(255,205,110,.85)' : 'rgba(160,190,200,.16)';
+    ctx.fillRect(b.x + 10 + wx*(b.w-20)/cols, b.y + b.h - lift + 8 + wy*(lift-14)/Math.max(rows,1), 9, 12);
+  }
+  /* roof (top face, lifted) with parapet lip and rooftop plant */
+  ctx.fillStyle = b.top;
+  ctx.fillRect(b.x, b.y - lift, b.w, b.h);
+  ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 5;
+  ctx.strokeRect(b.x + 2, b.y - lift + 2, b.w - 4, b.h - 4);
+  ctx.strokeStyle = 'rgba(154,255,43,.14)'; ctx.lineWidth = 2;
+  ctx.strokeRect(b.x, b.y - lift, b.w, b.h);
+  ctx.fillStyle = 'rgba(0,0,0,.28)';
+  ctx.fillRect(b.x + b.w*0.62, b.y - lift + b.h*0.16, b.w*0.2, b.h*0.18);
+  ctx.fillRect(b.x + b.w*0.14, b.y - lift + b.h*0.55, b.w*0.13, b.h*0.13);
+  if(b.ht > 80){
+    ctx.beginPath(); ctx.arc(b.x + b.w*0.32, b.y - lift + b.h*0.3, b.w*0.07, 0, 6.29);
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2; ctx.stroke();
+  }
+  if(b.sign){
+    var sy = b.y + b.h - lift*0.45;
+    ctx.fillStyle = 'rgba(0,0,0,.55)';
+    ctx.fillRect(b.x + 6, sy - 26, b.w - 12, 44);
+    ctx.font = '900 ' + Math.min(30, b.w/6.4) + 'px "Avenir Next", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = b.sign==='LOW SQUAD' ? '#9AFF2B' : (b.sign==='TOP DOG' ? '#ffd94d' : (b.sign==='OPEN 24H' ? '#ff5da2' : (b.sign==='NIGHT OWL' ? '#7ab8ff' : '#c9f27a')));
+    ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = nightAmt() > 0.12 ? 22 : 6;
+    ctx.fillText(b.sign, b.x + b.w/2, sy + 4);
+    ctx.shadowBlur = 0;
+    if(b.sign==='LOW SQUAD'){
+      ctx.font = '800 12px system-ui'; ctx.fillStyle = '#fff';
+      ctx.fillText('S T U D I O   W A L L', b.x + b.w/2, sy + 26);
+    }
+  }
+}
+function drawProps(vx0, vy0, vx1, vy1){
+  for(var i=0;i<props.length;i++){ var pr = props[i];
+    if(pr.x < vx0 || pr.x > vx1 || pr.y < vy0 || pr.y > vy1) continue;
+    if(pr.kind==='tree'){
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(pr.x+4, pr.y+6, 15*pr.s, 7*pr.s, 0, 0, 6.29); ctx.fill();
+      ctx.fillStyle = '#1e4423'; ctx.beginPath(); ctx.arc(pr.x, pr.y, 16*pr.s, 0, 6.29); ctx.fill();
+      ctx.fillStyle = '#2c5c31'; ctx.beginPath(); ctx.arc(pr.x-4, pr.y-4, 10*pr.s, 0, 6.29); ctx.fill();
+    } else if(pr.kind==='lamp'){
+      ctx.fillStyle = '#3a3f3a'; ctx.fillRect(pr.x-2, pr.y-2, 4, 4);
+      ctx.fillStyle = nightAmt() > 0.15 ? '#ffd678' : '#8b8f7a';
+      ctx.beginPath(); ctx.arc(pr.x, pr.y, 4, 0, 6.29); ctx.fill();
+    } else if(pr.kind==='trailer'){
+      ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(pr.x-52, pr.y-22, 112, 52);
+      ctx.fillStyle = '#cfd4cc'; roundRect(pr.x-56, pr.y-26, 112, 48, 8); ctx.fill();
+      ctx.fillStyle = '#9AFF2B'; ctx.fillRect(pr.x-56, pr.y+8, 112, 6);
+      ctx.fillStyle = '#222'; ctx.fillRect(pr.x-30, pr.y-16, 20, 14); ctx.fillRect(pr.x+14, pr.y-16, 20, 14);
+      ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(pr.x-34, pr.y+24, 7, 0, 6.29); ctx.arc(pr.x+34, pr.y+24, 7, 0, 6.29); ctx.fill();
+    }
+  }
+}
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+function drawBeacon(x, y, color, glyph){
+  color = color || '#9AFF2B';
+  var bob = Math.sin(Date.now()/280) * 8;
+  var grad = ctx.createLinearGradient(x, y-300, x, y);
+  if(color === '#9AFF2B'){ grad.addColorStop(0, 'rgba(154,255,43,0)'); grad.addColorStop(1, 'rgba(154,255,43,.30)'); }
+  else { grad.addColorStop(0, 'rgba(255,217,77,0)'); grad.addColorStop(1, 'rgba(255,217,77,.30)'); }
+  ctx.fillStyle = grad; ctx.fillRect(x-13, y-300, 26, 300);
+  ctx.strokeStyle = color; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(x, y, 30 + Math.sin(Date.now()/280)*4, 13, 0, 0, 6.29); ctx.stroke();
+  ctx.save(); ctx.translate(x, y - 56 + bob); ctx.rotate(Math.PI/4);
+  ctx.fillStyle = color; ctx.fillRect(-11, -11, 22, 22); ctx.restore();
+  if(glyph){ ctx.fillStyle = '#111'; ctx.font = '900 17px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(glyph, x, y - 49 + bob); }
+}
+function drawBizMarker(b){
+  if(b.owned) return;
+  var bob = Math.sin(Date.now()/300 + b.x) * 5;
+  ctx.fillStyle = 'rgba(0,0,0,.6)';
+  ctx.beginPath(); ctx.arc(b.x, b.y - 34 + bob, 17, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = '#ffd94d'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#ffd94d'; ctx.font = '900 19px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('$', b.x, b.y - 27 + bob);
+  ctx.font = '800 11px system-ui'; ctx.fillStyle = '#fff';
+  ctx.fillText(b.name, b.x, b.y - 62 + bob);
+}
+function drawPed(q){
+  ctx.fillStyle = 'rgba(0,0,0,.35)';
+  ctx.beginPath(); ctx.ellipse(q.x, q.y+8, 9, 4, 0, 0, 6.29); ctx.fill();
+  ctx.fillStyle = q.c; ctx.beginPath(); ctx.arc(q.x, q.y, 10, 0, 6.29); ctx.fill();
+  ctx.fillStyle = q.skin; ctx.beginPath();
+  ctx.arc(q.x + Math.cos(q.ang)*3, q.y + Math.sin(q.ang)*3, 5.5, 0, 6.29); ctx.fill();
+  if(q.help || q.stranded){
+    var bob = Math.abs(Math.sin(Date.now()/200)) * 6;
+    ctx.fillStyle = '#ffd94d'; ctx.font = '900 20px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('!', q.x, q.y - 18 - bob);
+    if(q.stranded){ ctx.font = '800 11px system-ui'; ctx.fillStyle = '#fff'; ctx.fillText('MARCUS', q.x, q.y + 26); }
+  }
+}
+function drawChar(ch, isPlayer){
+  var bob = Math.sin(ch.face || 0) * 1.4;
+  ctx.fillStyle = 'rgba(0,0,0,.4)';
+  ctx.beginPath(); ctx.ellipse(ch.x, ch.y + 10, 13, 5, 0, 0, 6.29); ctx.fill();
+  ctx.fillStyle = ch.cloth; ctx.beginPath(); ctx.arc(ch.x, ch.y + bob*0.3, 13, 0, 6.29); ctx.fill();
+  ctx.strokeStyle = ch.cloth2; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(ch.x, ch.y + bob*0.3, 11.5, 0, 6.29); ctx.stroke();
+  var hx = ch.x + Math.cos(ch.ang)*4, hy = ch.y + Math.sin(ch.ang)*4 + bob*0.3;
+  ctx.fillStyle = ch.skin; ctx.beginPath(); ctx.arc(hx, hy, 7.6, 0, 6.29); ctx.fill();
+  ctx.fillStyle = ch.hat; ctx.beginPath(); ctx.arc(hx, hy, 7.8, Math.PI*0.95, Math.PI*2.05); ctx.fill();
+  ctx.fillRect(hx - 8, hy - 8.4, 16, 3.4);
+  ctx.strokeStyle = '#ffd94d'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.arc(ch.x, ch.y + bob*0.3, 8.5, ch.ang - 0.7, ch.ang + 0.7); ctx.stroke();
+  ctx.font = '900 12px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = isPlayer ? '#9AFF2B' : '#ffd94d';
+  ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 3;
+  ctx.strokeText(ch.name, ch.x, ch.y - 24); ctx.fillText(ch.name, ch.x, ch.y - 24);
+  if(isPlayer){
+    var bobA = Math.sin(Date.now()/250)*3;
+    ctx.fillStyle = '#9AFF2B';
+    ctx.beginPath(); ctx.moveTo(ch.x - 6, ch.y - 44 + bobA);
+    ctx.lineTo(ch.x + 6, ch.y - 44 + bobA);
+    ctx.lineTo(ch.x, ch.y - 36 + bobA); ctx.closePath(); ctx.fill();
+  }
+}
+function drawCar(v){
+  ctx.save(); ctx.translate(v.x, v.y); ctx.rotate(v.ang);
+  if(v.vdef && v.vdef.bike){
+    ctx.fillStyle = 'rgba(0,0,0,.4)'; roundRect(-20, -5, 42, 13, 6); ctx.fill();
+    ctx.fillStyle = v.color; roundRect(-22, -5, 44, 10, 5); ctx.fill();
+    ctx.fillStyle = '#0a0a0a';
+    ctx.fillRect(15, -8, 8, 4); ctx.fillRect(15, 4, 8, 4); ctx.fillRect(-21, -8, 8, 4); ctx.fillRect(-21, 4, 8, 4);
+    if(v.driver){
+      ctx.fillStyle = P().cloth; ctx.beginPath(); ctx.arc(-2, 0, 7.5, 0, 6.29); ctx.fill();
+      ctx.fillStyle = P().skin; ctx.beginPath(); ctx.arc(3, 0, 5, 0, 6.29); ctx.fill();
+    }
+    ctx.restore(); return;
+  }
+  ctx.fillStyle = 'rgba(0,0,0,.45)'; roundRect(-30, -12, 64, 30, 9); ctx.fill();
+  if(v.kind==='squad'){
+    ctx.fillStyle = 'rgba(154,255,43,.20)'; roundRect(-34, -19, 68, 38, 12); ctx.fill();
+  }
+  ctx.fillStyle = v.color; roundRect(-32, -16, 64, 32, 9); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.10)'; roundRect(12, -13, 16, 26, 5); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.22)'; roundRect(-30, -13, 12, 26, 5); ctx.fill();
+  ctx.fillStyle = '#a8c8d8'; roundRect(-2, -12, 12, 24, 4); ctx.fill();
+  ctx.fillStyle = '#7d9cae'; roundRect(-14, -11, 8, 22, 4); ctx.fill();
+  ctx.fillStyle = '#0a0a0a';
+  ctx.fillRect(16, -19, 12, 5); ctx.fillRect(16, 14, 12, 5);
+  ctx.fillRect(-26, -19, 12, 5); ctx.fillRect(-26, 14, 12, 5);
+  if(v.kind==='squad'){
+    ctx.strokeStyle = '#9AFF2B'; ctx.lineWidth = 2.4; roundRect(-32, -16, 64, 32, 9); ctx.stroke();
+    ctx.fillStyle = '#9AFF2B'; ctx.font = '900 9px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('LOW SQUAD', 0, 3);
+  }
+  if(v.kind==='cop'){
+    ctx.fillStyle = '#14161c'; roundRect(-8, -16, 22, 32, 6); ctx.fill();
+    ctx.fillStyle = '#e8e8e8'; ctx.font = '900 9px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('ECPD', 3, 3);
+    var flash = Math.floor(Date.now()/220) % 2 === 0;
+    ctx.fillStyle = flash ? '#ff3b30' : '#2e6bff';
+    roundRect(-6, -7, 12, 6, 3); ctx.fill();
+    ctx.fillStyle = flash ? '#2e6bff' : '#ff3b30';
+    roundRect(-6, 1, 12, 6, 3); ctx.fill();
+  }
+  if(v.vdef && v.vdef.armor){
+    ctx.strokeStyle = '#9aa3ab'; ctx.lineWidth = 3; roundRect(-32, -16, 64, 32, 9); ctx.stroke();
+    ctx.fillStyle = '#cfd6dc'; ctx.font = '900 8px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('ARMORED', 0, -7);
+  }
+  if(v.driver && G.passenger){
+    ctx.fillStyle = '#5d3a1e'; ctx.beginPath(); ctx.arc(2, 6, 5, 0, 6.29); ctx.fill();
+  }
+  if(nightAmt() > 0.15){
+    ctx.fillStyle = 'rgba(255,240,190,.9)';
+    ctx.beginPath(); ctx.arc(32, -10, 2.6, 0, 6.29); ctx.arc(32, 10, 2.6, 0, 6.29); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawEdgeArrow(tx, ty){
+  var p = P();
+  var sx = tx - cam.x + VW/2, sy = ty - cam.y + VH/2;
+  if(sx > -40 && sx < VW+40 && sy > -40 && sy < VH+40) return;
+  var a = Math.atan2(ty - p.y, tx - p.x);
+  var ex = clamp(sx, 44, VW-44), ey = clamp(sy, 90, VH-120);
+  ctx.save(); ctx.translate(ex, ey); ctx.rotate(a);
+  ctx.fillStyle = '#9AFF2B';
+  ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-10, -10); ctx.lineTo(-4, 0); ctx.lineTo(-10, 10); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function drawMinimap(){
+  var S = 220, k = S / WORLD;
+  mmx.fillStyle = '#0b0e0b'; mmx.fillRect(0, 0, S, S);
+  mmx.strokeStyle = 'rgba(255,255,255,.16)'; mmx.lineWidth = 5;
+  for(var i=0;i<ROAD_CENTERS.length;i++){
+    mmx.beginPath(); mmx.moveTo(ROAD_CENTERS[i]*k, 0); mmx.lineTo(ROAD_CENTERS[i]*k, S); mmx.stroke();
+    mmx.beginPath(); mmx.moveTo(0, ROAD_CENTERS[i]*k); mmx.lineTo(S, ROAD_CENTERS[i]*k); mmx.stroke();
+  }
+  mmx.fillStyle = '#ffd94d';
+  for(var b=0;b<BIZ.length;b++){ if(!BIZ[b].owned){ mmx.fillRect(BIZ[b].x*k-3, BIZ[b].y*k-3, 6, 6); } }
+  var t = missionTarget();
+  if(t){
+    mmx.fillStyle = '#9AFF2B';
+    var pr = 4 + Math.sin(Date.now()/250)*1.6;
+    mmx.beginPath(); mmx.arc(t.x*k, t.y*k, pr, 0, 6.29); mmx.fill();
+  }
+  if(helpPed){ mmx.fillStyle = '#ffd94d'; mmx.beginPath(); mmx.arc(helpPed.x*k, helpPed.y*k, 3.6, 0, 6.29); mmx.fill(); }
+  mmx.fillStyle = '#ff4b4b';
+  for(var c=0;c<cops.length;c++){ mmx.beginPath(); mmx.arc(cops[c].x*k, cops[c].y*k, 3.4, 0, 6.29); mmx.fill(); }
+  mmx.fillStyle = '#ff8c1a';
+  for(var ec=0;ec<enemies.length;ec++){ mmx.beginPath(); mmx.arc(enemies[ec].x*k, enemies[ec].y*k, 3.2, 0, 6.29); mmx.fill(); }
+  var o = otherChar();
+  mmx.fillStyle = '#ffd94d'; mmx.beginPath(); mmx.arc(o.x*k, o.y*k, 3.6, 0, 6.29); mmx.fill();
+  var p = P();
+  mmx.save(); mmx.translate(p.x*k, p.y*k); mmx.rotate(p.ang);
+  mmx.fillStyle = '#fff';
+  mmx.beginPath(); mmx.moveTo(7, 0); mmx.lineTo(-5, -4.6); mmx.lineTo(-5, 4.6); mmx.closePath(); mmx.fill();
+  mmx.restore();
+}
+
+/* ---------------- main loop ----------------
+   Fixed-step simulation: the world always advances in exact 1/60s steps
+   (max 3 per frame, backlog dropped), so gameplay speed and physics feel
+   identical on 60Hz phones, 120Hz screens and slow devices — no judder,
+   no slow-motion dips. Rendering stays on requestAnimationFrame. */
+var lastT = 0, simAcc = 0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  if(!lastT) lastT = ts;
+  var frame = Math.min(0.1, (ts - lastT) / 1000);
+  lastT = ts;
+  if(G.started){
+    simAcc += frame;
+    var step = 1/60, n = 0;
+    while(simAcc >= step && n < 3){ update(step); simAcc -= step; n++; }
+    if(n === 3) simAcc = 0;
+  }
+  draw();
+}
+requestAnimationFrame(loop);
+
+/* ---------------- save / continue ----------------
+   Progress is serialized to localStorage on every mission completion,
+   purchase and contract finish (plus on page hide), and restored on
+   load — a reload never wipes the empire again. */
+var SAVE_KEY = 'elevationCitySaveV1';
+var pendingSave = null;
+function saveGame(){
+  if(!G.started) return;
+  try{
+    var data = {
+      v:1, money:G.money, respect:G.respect, mission:G.mission, chapterDone:G.chapterDone,
+      day:G.day, tod:G.tod, health:G.health, activeChar:G.activeChar, passenger:G.passenger,
+      biz:[], garage:G.garage, photosTaken:G.photosTaken, photos:G.photos,
+      story2:G.story2, story2Done:G.story2Done,
+      chars:[{ x:chars[0].x, y:chars[0].y }, { x:chars[1].x, y:chars[1].y }],
+      savedAt:Date.now()
+    };
+    for(var i=0;i<BIZ.length;i++) data.biz.push(!!BIZ[i].owned);
+    localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+  }catch(e){}
+}
+function loadSaveData(){
+  try{
+    var s = localStorage.getItem(SAVE_KEY);
+    if(!s) return null;
+    var d = JSON.parse(s);
+    return (d && typeof d === 'object') ? d : null;
+  }catch(e){ return null; }
+}
+function applySave(d){
+  if(!d) return;
+  if(typeof d.money === 'number') G.money = d.money;
+  if(typeof d.respect === 'number') G.respect = d.respect;
+  if(typeof d.mission === 'number') G.mission = clamp(Math.floor(d.mission), 0, MISSIONS.length);
+  G.chapterDone = !!d.chapterDone;
+  if(G.chapterDone && G.mission < MISSIONS.length) G.mission = MISSIONS.length;
+  if(typeof d.day === 'number' && d.day >= 1) G.day = Math.floor(d.day);
+  if(typeof d.tod === 'number') G.tod = clamp(d.tod, 0, 0.999);
+  if(typeof d.health === 'number') G.health = clamp(d.health, 25, G.maxHealth);
+  G.activeChar = d.activeChar === 1 ? 1 : 0;
+  G.passenger = !!d.passenger;
+  if(d.biz) for(var i=0;i<BIZ.length;i++) BIZ[i].owned = !!d.biz[i];
+  if(d.garage && typeof d.garage === 'object'){ G.garage = d.garage; G.garage.squad = true; }
+  if(typeof d.story2 === 'number') G.story2 = clamp(Math.floor(d.story2), 0, STORY2.length);
+  G.story2Done = !!d.story2Done || G.story2 >= STORY2.length;
+  if(d.photosTaken && typeof d.photosTaken === 'object') G.photosTaken = d.photosTaken;
+  if(typeof d.photos === 'number') G.photos = d.photos;
+  if(d.chars) for(var c=0;c<2;c++){
+    if(d.chars[c] && typeof d.chars[c].x === 'number' && typeof d.chars[c].y === 'number'){
+      chars[c].x = clamp(d.chars[c].x, 30, WORLD-30); chars[c].y = clamp(d.chars[c].y, 30, WORLD-30);
+    }
+  }
+  /* Restored mid-CROOKED HEAT with the heat already gone: restart the
+     chase at 3 pips so the mission can never auto-complete on load. */
+  if(G.mission === 3 && !G.chapterDone && G.heat <= 0) G.heat = 3;
+  cam.x = P().x; cam.y = P().y;
+}
+function resetGameState(){
+  hideCaption();
+  dlgQueue = []; dlgCb = null; $('dialogue').classList.remove('on');
+  G.money = 250; G.respect = 0; G.heat = 0; G.heatSeen = 0; G.bustMeter = 0;
+  G.day = 1; G.tod = 8/24; G.mission = 0; G.chapterDone = false;
+  G.mode = 'foot'; G.activeChar = 0; G.recordT = 0; G.passenger = false; G.fired = {};
+  G.health = G.maxHealth; G.weapon = 0; G.mag = [12, 30, 6]; G.reloading = 0; G.fireCD = 0;
+  G.downed = false; G.job = null; G.offers = []; G.event = null; G.eventTimer = 50;
+  G.photosTaken = {}; G.photos = 0; G.garage = { squad:true };
+  G.story2 = 0; G.story2Done = false;
+  G.incomeTimer = 0; G.helpTimer = 25; G.startedAt = Date.now();
+  for(var i=0;i<BIZ.length;i++) BIZ[i].owned = false;
+  chars[0].x = 940; chars[0].y = 4700; chars[1].x = 1240; chars[1].y = 4420;
+  enemies = []; ebullets = []; corpses = [];
+  clearCops();
+  for(var v=0; v<vehicles.length; v++) if(vehicles[v].kind === 'owned') vehicles[v].dead = true;
+  vehicles = vehicles.filter(function(q){ return !q.dead; });
+  if(strandedPed){ strandedPed.dead = true; peds = peds.filter(function(q){ return !q.dead; }); strandedPed = null; }
+  if(helpPed){ helpPed.help = false; helpPed = null; }
+  if(squadCar){ squadCar.x = 1050; squadCar.y = 4790; squadCar.speed = 0; squadCar.ang = 0; squadCar.driver = false; }
+  cam.x = 940; cam.y = 4700;
+  syncControlUI();
+}
+window.addEventListener('pagehide', function(){ saveGame(); });
+
+/* ---------------- start ---------------- */
+function beginGame(continued){
+  ensureAudio();
+  /* The start buttons must not keep keyboard focus into the game: a
+     focused button turns Enter/Space into a click on itself. */
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  G.started = true;
+  $('startScreen').classList.remove('on');
+  $('hud').classList.add('on');
+  drawCharFace();
+  refreshPhone();
+  setRadio(1);
+  updateHUD();
+  if(continued){
+    cam.x = P().x; cam.y = P().y;
+    if(G.chapterDone && !G.offers.length) genOffers();
+    refreshPhone();
+    toast('<span class="g">WELCOME BACK, CEO</span> — save restored. Day ' + G.day + ' · ' + fmt(G.money) + ' · the empire kept its name.', 3600);
+  } else {
+    toast('<span class="g">ELEVATION CITY</span> — Day One. Go link with AI SQUAD.', 3400);
+    setTimeout(function(){
+      say([
+        { who:'LOW-KEY', text:'Fresh out. Same city, new mission. Everything I build from here is for the squad and the people coming after me.' },
+        { who:'AI SQUAD', text:'(phone) CEO — I\u2019m two blocks up, posted on the corner. Come link with me and we start DAY ONE.' }
+      ]);
+    }, 700);
+  }
+}
+$('btnStart').addEventListener('click', function(){
+  if(pendingSave){
+    /* NEW GAME: wipe the save and reset every system to day one. */
+    try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+    pendingSave = null;
+    resetGameState();
+  }
+  beginGame(false);
+});
+$('btnContinue').addEventListener('click', function(){ beginGame(true); });
+pendingSave = loadSaveData();
+if(pendingSave){
+  applySave(pendingSave);
+  var cBtn = $('btnContinue');
+  cBtn.textContent = 'CONTINUE — DAY ' + G.day + ' · ' + fmt(G.money);
+  cBtn.style.display = 'block';
+  $('btnStart').textContent = 'NEW GAME — START OVER';
+}
+drawCharFace();
+updateHUD();
+</script>
+<footer>🌳 EVERYTHING IN ONE PLACE — <a href="https://linktr.ee/lowsquad">linktr.ee/lowsquad</a></footer>
+</body>
+</html>

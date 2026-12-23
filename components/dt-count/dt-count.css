@@ -1,0 +1,5 @@
+/* dt-count component — reference extract. Live rules are the .dt-count* section in shared style.css (Dec 19, 2026 — dt-count, Idea #1477). */
+.dt-count{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.dt-count-title{font-weight:800;color:#fff;margin:0 0 10px}
+.dt-count-note{color:#eee;line-height:1.6;margin:0}
+.dt-count-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

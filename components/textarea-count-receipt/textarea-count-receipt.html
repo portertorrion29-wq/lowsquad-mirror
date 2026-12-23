@@ -1,0 +1,14 @@
+<!-- COMPONENT: textarea-count-receipt — a receipt strip counted only from the textarea-count instances actually present on the page.
+     Banked Dec 20, 2026 in the idea surge as Idea #2057 before building; built Dec 20, 2026 (builder-capability-expansion-2h run, following select-count-receipt #2048).
+     What: scans THE PAGE IT RUNS ON for .textarea-count instances, lists each by box id, total for THIS page only. NEVER a house-wide total, never a claim anybody typed in a textarea.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="textarea-count-receipt" id="{{PREFIX}}box">
+  <p class="textarea-count-receipt-title">{{TITLE}}</p>
+  <p class="textarea-count-receipt-note">{{NOTE}}</p>
+  <ul class="textarea-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="textarea-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE TEXTAREA-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".textarea-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="TEXTAREA-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="TEXTAREA-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY TYPED IN A TEXTAREA.";})();
+</script>

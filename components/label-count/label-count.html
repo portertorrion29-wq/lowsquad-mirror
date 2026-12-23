@@ -1,0 +1,17 @@
+<!-- COMPONENT: label-count — a plain count of the label elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following textarea-count). Idea #1078 banked in the idea surge before building (named as queued-next in the textarea-count README).
+     What: the script counts every label element actually on the page it runs on and prints
+     the classes counted from the page itself: total label elements (label), label elements carrying a title attribute, and label elements carrying text. It is a count of the PAGE's
+     label elements only — never a claim that anybody used one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE LABEL ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="label-count" id="{{PREFIX}}box">
+  <p class="label-count-title">{{TITLE}}</p>
+  <p class="label-count-note">{{NOTE}}</p>
+  <p class="label-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE LABEL ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("label");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length>0)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" LABEL ELEMENTS IN ALL \u2014 "+withTitle+" LABEL ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" LABEL ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE LABEL ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S LABEL ELEMENTS ONLY \u2014 NO USE BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

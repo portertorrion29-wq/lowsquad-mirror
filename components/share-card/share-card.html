@@ -1,0 +1,87 @@
+<!-- COMPONENT: share-card — the share-ready pattern (Open Graph head block + share row).
+     Banked Dec 17, 2026 (builder-capability-expansion-2h run #6).
+     What: the paid builders make every page "share-ready" automatically —
+     when a link is pasted into a chat or a platform, it arrives with a
+     title, a description and an image instead of a bare URL. This part
+     banks that capability in our own code, in two pieces used together:
+       (A) THE HEAD BLOCK — one tokenized block of meta lines pasted into
+           the page's <head>: description, canonical, Open Graph and
+           Twitter card lines, all filled from the page's OWN true copy.
+       (B) THE SHARE ROW — a visible row of official share-intent links
+           (X, Facebook, WhatsApp, Telegram, email) plus a copy-link
+           button. Plain links only: no platform SDK, no tracking script,
+           no third-party widget — the share happens on the platform's
+           own intent page, in the visitor's own account.
+     Tokens (replace every one before shipping):
+       {{PAGE_TITLE}}  the page's own <title> text, verbatim
+       {{PAGE_DESC}}   one or two plain sentences from the page's own copy —
+                       the page's tag/intro line; numbers only if they are
+                       the page's verified figures, worded as on the page
+       {{PAGE_URL}}    the page's absolute public URL on the host that
+                       serves this build (see README — staging base today)
+       {{IMAGE_URL}}   absolute URL of a REAL image file in the build
+                       (QA verifies the file exists — never invent one)
+       {{IMAGE_ALT}}   plain alt text for that image
+       {{PREFIX}}      unique id prefix for the share row, e.g. share-
+       {{SHARE_URL}}   the URL the row shares (usually {{PAGE_URL}});
+                       in href query strings it must be percent-encoded
+       {{SHARE_TEXT}}  the share line (page title + one line), percent-
+                       encoded wherever it rides inside an href
+     Rules:
+       - TRUE COPY ONLY: a share description is public copy — true numbers
+         only, no phone numbers, never print LIVE unverified (a share line
+         says "live nightly 9 PM CT", never "LIVE NOW", unless a live is
+         verified at build time — and a head block outlives the build, so
+         standing copy never claims a live).
+       - The copy button prints COPIED only after the clipboard write
+         actually resolves; on failure it prints the URL to copy by hand.
+         Never claim a share or a copy that did not happen.
+       - One instance per page for the head block; the share row may ride
+         any card. When the build's serving host changes, re-base every
+         instance's {{PAGE_URL}}/{{IMAGE_URL}} in the same round.
+     Styles: .share-card* rules live in shared style.css (dated section
+     Dec 17, 2026 — share-card); share-card.css here is the extract. -->
+
+<!-- (A) HEAD BLOCK — paste inside <head>, after the <title> line -->
+<meta name="description" content="{{PAGE_DESC}}">
+<link rel="canonical" href="{{PAGE_URL}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LOW SQUAD">
+<meta property="og:title" content="{{PAGE_TITLE}}">
+<meta property="og:description" content="{{PAGE_DESC}}">
+<meta property="og:url" content="{{PAGE_URL}}">
+<meta property="og:image" content="{{IMAGE_URL}}">
+<meta property="og:image:alt" content="{{IMAGE_ALT}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{PAGE_TITLE}}">
+<meta name="twitter:description" content="{{PAGE_DESC}}">
+<meta name="twitter:image" content="{{IMAGE_URL}}">
+
+<!-- (B) SHARE ROW — paste inside the card that carries the share -->
+<div class="share-card" id="{{PREFIX}}share-card">
+  <span class="share-card-label">📣 SHARE THIS PAGE</span>
+  <span class="share-card-row">
+    <a class="share-card-btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text={{SHARE_TEXT}}&amp;url={{SHARE_URL}}">𝕏 POST</a>
+    <a class="share-card-btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u={{SHARE_URL}}">📘 FACEBOOK</a>
+    <a class="share-card-btn" target="_blank" rel="noopener" href="https://wa.me/?text={{SHARE_TEXT}}%20{{SHARE_URL}}">💬 WHATSAPP</a>
+    <a class="share-card-btn" target="_blank" rel="noopener" href="https://t.me/share/url?url={{SHARE_URL}}&amp;text={{SHARE_TEXT}}">✈️ TELEGRAM</a>
+    <a class="share-card-btn" href="mailto:?subject={{SHARE_TEXT}}&amp;body={{SHARE_URL}}">✉️ EMAIL</a>
+    <button class="share-card-btn" type="button" id="{{PREFIX}}copy-btn" data-share-url="{{SHARE_URL}}">🔗 COPY LINK</button>
+  </span>
+  <p class="share-card-status" id="{{PREFIX}}copy-status" role="status">SHARE FROM YOUR OWN ACCOUNT — THE HOUSE NEVER POSTS FOR YOU.</p>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById("{{PREFIX}}copy-btn");
+  var st = document.getElementById("{{PREFIX}}copy-status");
+  if (!btn || !st) return;
+  var url = btn.getAttribute("data-share-url") || "";
+  btn.addEventListener("click", function () {
+    function done() { st.textContent = "LINK COPIED — PASTE IT ANYWHERE. THE FEED TRAVELS WITH YOU."; }
+    function fail() { st.textContent = "COPY DID NOT GO THROUGH ON THIS DEVICE — COPY THIS LINK BY HAND: " + url; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fail);
+    } else { fail(); }
+  });
+})();
+</script>

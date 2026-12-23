@@ -1,0 +1,38 @@
+<!-- COMPONENT: feed-new-since — what is new in the river since your last visit, on your device only.
+     Banked as Idea #2542 Dec 21, 2026; built Dec 21, 2026 (builder-capability-expansion-2h run).
+     What: reads the house feed registry (feed-data.json, same origin, cache-bypassed) and compares it
+       with a baseline kept ONLY in the visitor's own browser storage (key lowsquad-feed-seen-v1:
+       newest verified date + the entry ids verified on that date, from the visitor's last MARK SEEN).
+       Entries verified after that date — plus entries verified on that date whose ids were not in
+       the baseline — are listed as NEW SINCE YOUR LAST VISIT, counted from the registry itself.
+       First visit on a device sets the baseline and says so plainly; nothing is claimed new.
+       MARK SEEN writes the current newest date + ids and counts only after a matching read-back.
+     Honest limits, printed in the part itself: device-only memory — a new device or cleared
+       storage starts a fresh baseline; registry facts only, never a remote-player-alive claim;
+       never prints LIVE unverified; sends nothing anywhere; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY. -->
+<div class="feed-new-since" id="{{PREFIX}}box">
+  <p class="feed-new-since-title">{{TITLE}}</p>
+  <p class="feed-new-since-note">{{NOTE}}</p>
+  <ul class="feed-new-since-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-new-since-actions"><button type="button" class="feed-new-since-btn" id="{{PREFIX}}seen">MARK THE RIVER AS SEEN ON THIS DEVICE</button></p>
+  <p class="feed-new-since-status" id="{{PREFIX}}status" role="status">FEED NEW-SINCE HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var KEY="lowsquad-feed-seen-v1";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");var btn=document.getElementById(P+"seen");if(!list||!st)return;
+var cur=null;
+function line(t){var li=document.createElement("li");li.textContent=t;list.appendChild(li);}
+function snap(d){var es=(d&&d.entries)?d.entries:[];var nd="";for(var i=0;i<es.length;i++){var v=es[i].verified||"";if(v>nd)nd=v;}var ids=[];for(var i=0;i<es.length;i++){if((es[i].verified||"")===nd)ids.push(es[i].id||"UNNAMED");}return {date:nd,ids:ids,entries:es};}
+function readBase(){try{var raw=window.localStorage.getItem(KEY);if(!raw)return null;var b=JSON.parse(raw);if(!b||!b.date||!b.ids)return null;return b;}catch(e){return null;}}
+function writeBase(s){try{window.localStorage.setItem(KEY,JSON.stringify({date:s.date,ids:s.ids}));var back=readBase();return !!(back&&back.date===s.date&&back.ids.length===s.ids.length);}catch(e){return false;}}
+fetch(D+(D.indexOf("?")<0?"?":"&")+"seen="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+cur=snap(d);var base=readBase();
+if(!base){var ok=writeBase(cur);line("FIRST VISIT ON THIS DEVICE: BASELINE SET — "+cur.entries.length+" VERIFIED ENTRIES IN THE REGISTRY, NEWEST VERIFIED "+(cur.date||"NOT STATED")+". NOTHING IS CLAIMED NEW ON A FIRST VISIT.");st.textContent="FEED NEW-SINCE: "+(ok?"BASELINE SAVED ON THIS DEVICE ONLY. COME BACK AFTER THE NEXT PULL AND THIS CARD LISTS WHAT IS NEW.":"THIS BROWSER WOULD NOT SAVE A BASELINE — NOTHING CLAIMED, NOTHING SENT ANYWHERE.");return;}
+var fresh=[];for(var i=0;i<cur.entries.length;i++){var e=cur.entries[i];var v=e.verified||"";if(v>base.date||(v===base.date&&base.ids.indexOf(e.id||"UNNAMED")<0))fresh.push(e);}
+if(!fresh.length){line("NOTHING NEW SINCE YOUR LAST MARK ON THIS DEVICE — THE RIVER STANDS AS YOU LEFT IT ("+cur.entries.length+" VERIFIED ENTRIES, NEWEST VERIFIED "+(cur.date||"NOT STATED")+").");st.textContent="FEED NEW-SINCE: 0 NEW VERIFIED ENTRIES SINCE YOUR BASELINE ("+base.date+") ON THIS DEVICE. REGISTRY FACTS ONLY — NEVER LIVE UNVERIFIED.";}
+else{line(fresh.length+" NEW VERIFIED ENTR"+(fresh.length===1?"Y":"IES")+" SINCE YOUR BASELINE ("+base.date+") ON THIS DEVICE:");for(var j=0;j<fresh.length&&j<6;j++){line("NEW — "+(fresh[j].title||fresh[j].id||"UNNAMED")+" ("+(fresh[j].platform||"HOUSE")+", VERIFIED "+(fresh[j].verified||"NOT STATED")+").");}if(fresh.length>6)line("…AND "+(fresh.length-6)+" MORE NEW VERIFIED ENTRIES IN THE RIVER BELOW.");st.textContent="FEED NEW-SINCE: COUNTED FROM feed-data.json ITSELF AGAINST YOUR ON-DEVICE BASELINE. TAP MARK SEEN TO MOVE THE BASELINE TO TODAY'S RIVER.";}
+}).catch(function(){st.textContent="FEED NEW-SINCE: THE REGISTRY DID NOT ANSWER — NO NEWNESS CLAIMED, THE RIVER STANDS AS LOADED.";});
+if(btn)btn.addEventListener("click",function(){if(!cur){st.textContent="FEED NEW-SINCE: THE REGISTRY HAS NOT LOADED YET — MARK NOT SET.";return;}st.textContent=writeBase(cur)?"FEED NEW-SINCE: MARKED SEEN ON THIS DEVICE — BASELINE NOW "+cur.date+" ("+cur.ids.length+" ENTR"+(cur.ids.length===1?"Y":"IES")+" ON THAT DATE), CONFIRMED BY READ-BACK. THE HOUSE NEVER RECEIVES THIS MARK.":"FEED NEW-SINCE: THIS BROWSER WOULD NOT SAVE THE MARK — NOTHING CLAIMED.";});
+})();
+</script>

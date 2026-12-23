@@ -1,0 +1,14 @@
+<!-- COMPONENT: footer-count-receipt — a receipt strip counted only from the footer-count instances actually present on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1633; built Dec 19, 2026 (builder-update-20min round, following header-count-receipt #1622).
+     What: scans THE PAGE IT RUNS ON for .footer-count instances, lists each by box id, total for THIS page only. NEVER a house-wide total, never a claim anybody read a footer element.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="footer-count-receipt" id="{{PREFIX}}box">
+  <p class="footer-count-receipt-title">{{TITLE}}</p>
+  <p class="footer-count-receipt-note">{{NOTE}}</p>
+  <ul class="footer-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="footer-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE FOOTER-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".footer-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="FOOTER-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="FOOTER-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY READ ONE.";})();
+</script>

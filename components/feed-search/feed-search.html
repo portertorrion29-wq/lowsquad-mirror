@@ -1,0 +1,34 @@
+<!-- COMPONENT: feed-search — search the whole river by typed words, counted from the data itself.
+     Banked Dec 21, 2026 (builder-capability-expansion-2h run) — a real feed capability, NOT another count/receipt recursion link.
+     What: reads the house feed registry (feed-data.json, same origin) once, then matches the visitor's typed
+       words AS THEY TYPE against each entry's own title, platform, creator and hashtag set (every word must
+       match somewhere in the entry). Matches list in place (first 25, with the true match total printed);
+       CLEAR button and Esc empty the box and restore the full-registry status line. An empty match prints
+       an honest empty line — nothing is invented to fill it.
+     Honest limits, printed in the part itself: registry facts only; listing an entry never claims its
+       remote player is alive; never prints LIVE unverified; saves nothing, sends nothing off-origin.
+       Distinct from search-filter on purpose: search-filter narrows DOM cards already on a page;
+       feed-search searches the registry data itself, so it finds cards not rendered on this page.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-search" id="{{PREFIX}}box">
+  <p class="feed-search-title">{{TITLE}}</p>
+  <p class="feed-search-note">{{NOTE}}</p>
+  <p class="feed-search-row"><input class="feed-search-input" id="{{PREFIX}}input" type="search" placeholder="TYPE WORDS — TITLE, PLATFORM, CREATOR OR #TAG" aria-label="Search the feed registry"> <button class="feed-search-clear" id="{{PREFIX}}clear" type="button">CLEAR</button></p>
+  <ul class="feed-search-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-search-status" id="{{PREFIX}}status" role="status">FEED SEARCH HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var inp=document.getElementById(P+"input");var clr=document.getElementById(P+"clear");var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!inp||!list||!st)return;
+var entries=[];
+function hay(e){return ((e.title||"")+" "+(e.platform||"")+" "+(e.creator||"")+" "+(e.id||"")+" "+((e.hashtags||[]).join(" "))).toLowerCase();}
+function run(){var q=inp.value.trim().toLowerCase();list.innerHTML="";if(!q){st.textContent="FEED SEARCH: "+entries.length+" REGISTRY ENTRIES READY — TYPE TO SEARCH THE WHOLE RIVER. REGISTRY FACTS ONLY — NEVER LIVE UNVERIFIED.";return;}var words=q.split(/\s+/);var hits=[];for(var i=0;i<entries.length;i++){var h=hay(entries[i]);var ok=true;for(var w=0;w<words.length;w++){if(h.indexOf(words[w])<0){ok=false;break;}}if(ok)hits.push(entries[i]);}
+if(!hits.length){var li=document.createElement("li");li.textContent="NO REGISTRY ENTRY MATCHES THOSE WORDS — THE RIVER CARRIES NOTHING BY THAT NAME YET.";list.appendChild(li);}
+for(var j=0;j<hits.length&&j<25;j++){var e=hits[j];var li2=document.createElement("li");var tags=(e.hashtags||[]).join(" ");li2.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED")+(tags?" \u2014 "+tags:"");list.appendChild(li2);}
+st.textContent="FEED SEARCH: "+hits.length+" OF "+entries.length+" REGISTRY ENTRIES MATCH"+(hits.length>25?" — FIRST 25 LISTED.":".")+" COUNTED FROM feed-data.json ITSELF — REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";}
+inp.addEventListener("input",run);
+inp.addEventListener("keydown",function(ev){if(ev.key==="Escape"){inp.value="";run();}});
+if(clr)clr.addEventListener("click",function(){inp.value="";run();inp.focus();});
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){entries=(d&&d.entries)?d.entries:[];run();}).catch(function(){st.textContent="FEED SEARCH: THE REGISTRY DID NOT ANSWER — NO SEARCH CLAIMED, THE RIVER STANDS AS LOADED.";});
+})();
+</script>

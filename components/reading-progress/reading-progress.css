@@ -1,0 +1,7 @@
+/* reading-progress — reference extract. Live rules are in shared style.css (dated section Dec 18, 2026 — reading-progress). */
+.reading-progress{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.reading-progress-title{font-weight:800;color:#fff;margin:0 0 10px}
+.reading-progress-note{color:#eee;line-height:1.6;margin:0}
+.reading-progress-track{background:#222;border:1px solid #9AFF2B;border-radius:999px;height:14px;margin-top:12px;overflow:hidden}
+.reading-progress-fill{background:#9AFF2B;height:100%;width:0%}
+.reading-progress-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

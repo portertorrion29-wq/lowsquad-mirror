@@ -1,0 +1,33 @@
+<!-- COMPONENT: feed-motion-toggle — calm / full motion for the river.
+     Built Dec 21, 2026 (builder-growth-daily rep — a real live-feed capability,
+       deliberately NOT another count/receipt recursion link).
+     What: two buttons over ONE named shell on the page it runs on. CALM adds
+       the fmotion-calm class to the shell (the shared style.css section pauses
+       CSS animations and transitions inside the shell) and pauses every
+       <video> element inside the shell in place; FULL removes the class and
+       leaves videos exactly as the visitor left them — the part never
+       auto-plays anything. Motion is a class plus a pause, never a removal:
+       no card is hidden, deleted or reordered, and the scroll never breaks.
+       The status line counts motion switches from the buttons themselves and
+       the cards and videos from the shell itself. Saves nothing, sends
+       nothing, never prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}}
+     Rules: ONE SHELL PER INSTANCE; CALM NEVER REMOVES A CARD; FULL NEVER AUTOPLAYS. -->
+<div class="feed-motion-toggle" id="{{PREFIX}}box">
+  <p class="feed-motion-toggle-title">{{TITLE}}</p>
+  <p class="feed-motion-toggle-note">{{NOTE}}</p>
+  <div class="feed-motion-toggle-row"><button type="button" class="feed-motion-toggle-btn" id="{{PREFIX}}calm" aria-pressed="false">⏸ CALM — PAUSE THE MOTION</button><button type="button" class="feed-motion-toggle-btn" id="{{PREFIX}}full" aria-pressed="true">▶ FULL MOTION — THE RIVER AS BUILT</button></div>
+  <p class="feed-motion-toggle-status" id="{{PREFIX}}status" role="status">FEED MOTION HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var bc=document.getElementById(P+"calm");var bf=document.getElementById(P+"full");var st=document.getElementById(P+"status");if(!shell||!bc||!bf||!st)return;
+function cards(){return shell.querySelectorAll(S).length;}
+function videos(){return shell.querySelectorAll("video").length;}
+var calm=false,switches=0;
+function paint(){shell.classList.toggle("fmotion-calm",calm);bc.setAttribute("aria-pressed",calm?"true":"false");bf.setAttribute("aria-pressed",calm?"false":"true");
+if(calm){shell.querySelectorAll("video").forEach(function(v){try{v.pause();}catch(e){}});}
+st.textContent="FEED MOTION: "+(calm?"CALM":"FULL")+" — "+cards()+" CARDS AND "+videos()+" VIDEO"+(videos()===1?"":"S")+" IN THIS SHELL, "+(calm?"ANIMATIONS PAUSED AND VIDEOS HELD IN PLACE":"AT THE RIVER'S OWN MOTION")+" (NOTHING REMOVED OR REORDERED; FULL NEVER AUTOPLAYS) — "+switches+" MOTION SWITCH"+(switches===1?"":"ES")+" THIS VISIT, COUNTED FROM THE BUTTONS THEMSELVES. NO VIEW IS CLAIMED; NOTHING IS SAVED OR SENT.";}
+function set(v){if(v===calm)return;calm=v;switches++;paint();}
+bc.addEventListener("click",function(){set(true);});bf.addEventListener("click",function(){set(false);});
+paint();})();
+</script>

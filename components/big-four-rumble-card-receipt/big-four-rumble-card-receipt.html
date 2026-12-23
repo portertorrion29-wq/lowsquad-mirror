@@ -1,0 +1,21 @@
+<!-- COMPONENT: big-four-rumble-card-receipt — a receipt for the BIG FOUR live grouping.
+     Banked Dec 22, 2026 as Idea #3451 (Work Wave Hourly); built Dec 22, 2026 (builder-update-20min round, 15:01 MST).
+     What: re-reads feed-data.json once and re-counts the registry entries carrying a Big Four platform (rumble / youtube / twitch / kick — 51 of 233 at bank time: Rumble 1, YouTube 45, Twitch 3, Kick 2), and prints the grouping fact verified at build pass: the house front page (#heavy-three) carries all four cards grouped together, Rumble first — Rumble @Dequanpee (house stage embed), YouTube @LOWSQUAD602, Twitch @lowhancho, Kick @torrion29.
+     Honest limits printed in the part: card presence and registry counts only — a card being on the page is never a live claim; never prints LIVE unverified; saves/sends nothing.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="big-four-rumble-card-receipt" id="{{PREFIX}}box">
+  <img class="big-four-rumble-card-receipt-poster" src="assets/big-four-rumble-card-receipt-poster-2026-12-22.png" alt="BIG FOUR RUMBLE CARD RECEIPT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="big-four-rumble-card-receipt-title">{{TITLE}}</p>
+  <p class="big-four-rumble-card-receipt-note">{{NOTE}}</p>
+  <p class="big-four-rumble-card-receipt-line" id="{{PREFIX}}line">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+  <p class="big-four-rumble-card-receipt-status" id="{{PREFIX}}status" role="status">BIG FOUR RUMBLE CARD RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var ln=document.getElementById(P+"line");var st=document.getElementById(P+"status");if(!ln||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];
+var want=["rumble","youtube","twitch","kick"];var counts={rumble:0,youtube:0,twitch:0,kick:0};
+entries.forEach(function(e){var k=(e.platform||"").toLowerCase();if(counts.hasOwnProperty(k))counts[k]++;});
+var tot=want.reduce(function(a,k){return a+counts[k];},0);
+ln.textContent="RECEIPT \u2014 BIG FOUR GROUPED ON THE FRONT PAGE, RUMBLE FIRST \u00b7 REGISTRY: RUMBLE "+counts.rumble+" \u00b7 YOUTUBE "+counts.youtube+" \u00b7 TWITCH "+counts.twitch+" \u00b7 KICK "+counts.kick+" \u00b7 BIG FOUR "+tot+" OF "+entries.length+" ENTRIES";
+st.textContent="BIG FOUR RUMBLE CARD RECEIPT: THE FOUR CARDS \u2014 RUMBLE @Dequanpee (THE MAIN HUB, HOUSE STAGE EMBED), YOUTUBE @LOWSQUAD602, TWITCH @lowhancho, KICK @torrion29 \u2014 STAND GROUPED TOGETHER ON THE HOUSE FRONT PAGE WITH RUMBLE FIRST, VERIFIED AT BUILD PASS; REGISTRY COUNTS RE-COUNTED TRUE FROM THE REGISTRY THIS PAGE LOADS. CARD PRESENCE ONLY \u2014 NEVER A LIVE CLAIM, NEVER LIVE UNVERIFIED. SAVES NOTHING, SENDS NOTHING.";}).catch(function(){st.textContent="BIG FOUR RUMBLE CARD RECEIPT: THE REGISTRY DID NOT ANSWER \u2014 NO RECEIPT CLAIMED.";ln.textContent="RECEIPT HAS NOT RUN \u2014 THE REGISTRY DID NOT ANSWER.";});})();
+</script>

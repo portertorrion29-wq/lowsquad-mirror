@@ -1,0 +1,9 @@
+/* feed-verified-filter — reference extract. Live rules are in shared style.css (dated section Dec 22, 2026 — feed-verified-filter). */
+.feed-verified-filter{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-verified-filter-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-verified-filter-note{color:#eee;line-height:1.6;margin:0}
+.feed-verified-filter-poster{width:100%;height:auto;border-radius:8px;margin:0 0 10px}
+.feed-verified-filter-chips{margin:12px 0 0}
+.feed-verified-filter-chip{background:#161816;color:#9AFF2B;border:1px solid #9AFF2B;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;margin:0 6px 6px 0}
+.feed-verified-filter-list{color:#eee;line-height:1.6;margin:10px 0 0;padding-left:20px}
+.feed-verified-filter-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

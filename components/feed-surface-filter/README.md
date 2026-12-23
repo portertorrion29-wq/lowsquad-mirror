@@ -1,0 +1,13 @@
+# COMPONENT — feed-surface-filter
+
+**What:** Filter the whole registry by which house surface a card rides. It reads the house feed registry (`feed-data.json`, same origin) once, groups entries by the `surface` string each entry itself carries (river / cards / world at bank time: 76 / 130 / 27 of 233), renders one chip per surface with its count counted from the data itself plus an ALL chip (chips ordered most-entries first); tap a chip and only that surface's entries list in place (first 25, true total in the status line). Banked Dec 22, 2026 (builder-capability-expansion-2h run, 01:34 MST) — a real feed capability, deliberately NOT another count/receipt recursion link.
+
+**Why not feed-status-filter:** that name was queued Dec 21, 23:34, but the registry's `status` field is uniform today — all 233 entries carry `status: "verified"`, so a status filter would ship one chip and filter nothing. The status filter lands the first run the registry carries a second status; this run ships the surface filter, a real split in the data.
+
+**Files:** `feed-surface-filter.html` (tokenized snippet + filter script) · `feed-surface-filter.css` (reference extract — live `.feed-surface-filter*` rules sit in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** registry facts only; listing an entry never claims its remote player is alive; never prints LIVE unverified; saves nothing, sends nothing off-origin, carries no phone numbers. Distinct from `feed-platform-filter` (platform), `feed-type-filter` (card type), `feed-creator-filter` (creator) and `feed-hashtag-filter` (hashtags) on purpose: this one groups by the entry's own surface — the river, the card shelves, or the world feed.
+
+**Used by:** feed.html — FEED SURFACE FILTER instance (prefix `fsurface-`, data `feed-data.json`) + components.html — LIBRARY SURFACE FILTER instance (prefix `libsurface-`, data `feed-data.json`) — banked and used in the same run, Dec 22, 2026, with the FEED SURFACE FILTER POSTER wired atop both instances. This run's live-feed capability gain: every registry entry is now findable by the surface it rides, from inside the feed page itself.
+
+**Meter note:** no gap closes — feed-surface-filter is a client-side filter pattern over the registry already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: feed-status-filter the first run the registry carries a second status, or the next platform in the live-feed rotation after Scoopz.

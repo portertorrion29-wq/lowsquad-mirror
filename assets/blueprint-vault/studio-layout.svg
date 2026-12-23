@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Original LOW SQUAD blueprint sheet: the LOW SQUAD studio floor plan">
+<defs>
+<pattern id="g1" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1d4e89" stroke-width="1"/></pattern>
+<pattern id="g2" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0H0V200" fill="none" stroke="#2a5da3" stroke-width="1.4"/></pattern>
+<style>
+.w{stroke:#eaf6ff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.t{stroke:#8fd8ff;fill:none;stroke-width:1.6}
+.th{stroke:#8fd8ff;fill:none;stroke-width:1.1}
+.d{stroke:#8fd8ff;fill:none;stroke-width:1.2;stroke-dasharray:10 6 2 6}
+.f{fill:#eaf6ff;font-family:'Courier New',monospace;font-size:20px;letter-spacing:2px}
+.fs{fill:#8fd8ff;font-family:'Courier New',monospace;font-size:14px;letter-spacing:1.5px}
+.fl{fill:#eaf6ff;font-family:'Courier New',monospace;font-size:17px;letter-spacing:1.5px}
+.ft{fill:#eaf6ff;font-family:'Courier New',monospace;font-size:26px;font-weight:bold;letter-spacing:3px}
+.dim{stroke:#ffd75e;stroke-width:1.2;fill:none}
+.fd{fill:#ffd75e;font-family:'Courier New',monospace;font-size:14px}
+</style>
+</defs>
+<rect width="1200" height="800" fill="#0d2b52"/>
+<rect width="1200" height="800" fill="url(#g1)"/>
+<rect width="1200" height="800" fill="url(#g2)"/>
+<rect x="14" y="14" width="1172" height="772" class="w"/>
+<text x="44" y="66" class="ft">LOW SQUAD STUDIO — FLOOR PLAN</text>
+<text x="44" y="94" class="fs">ORIGINAL HOUSE DESIGN · LOW SQUAD BLUEPRINT VAULT · SHEET 03 / 04</text>
+
+<!-- OUTER WALLS: x 90..870, y 150..640 -->
+<rect x="90" y="150" width="780" height="490" class="w"/>
+<rect x="102" y="162" width="756" height="466" class="th"/>
+
+<!-- LIVE STAGE (left, big) -->
+<rect x="102" y="162" width="380" height="466" class="t"/>
+<text x="150" y="230" class="f">LIVE STAGE</text>
+<text x="150" y="258" class="fs">RUMBLE STUDIO CANVAS — THE GO-LIVE ROOM</text>
+<rect x="140" y="330" width="300" height="120" class="th"/>
+<text x="168" y="382" class="fs">STAGE PLATFORM</text>
+<text x="168" y="404" class="fs">INTRO CARD ON THE WALL SCREEN</text>
+<circle cx="200" cy="520" r="26" class="t"/><text x="182" y="526" class="fs">CAM A</text>
+<circle cx="384" cy="520" r="26" class="t"/><text x="366" y="526" class="fs">CAM B</text>
+<path class="d" d="M200 520 L290 395 M384 520 L290 395"/>
+
+<!-- CONTROL ROOM (top right) -->
+<rect x="482" y="162" width="376" height="200" class="t"/>
+<text x="520" y="230" class="f">CONTROL ROOM</text>
+<text x="520" y="258" class="fs">OBS CAMERA DESK · SWITCHER · CHAT HOST DESK</text>
+<rect x="520" y="290" width="300" height="34" class="th"/>
+<text x="540" y="313" class="fs">DESK — MONITORS ×3</text>
+
+<!-- VOICE BOOTH (mid right) -->
+<rect x="482" y="362" width="180" height="140" class="t"/>
+<text x="506" y="420" class="fl">VOICE BOOTH</text>
+<text x="506" y="444" class="fs">ONE-TAKE ROOM</text>
+<circle cx="572" cy="478" r="10" class="t"/>
+<line x1="572" y1="488" x2="572" y2="498" class="t"/>
+
+<!-- RADIO DESK (mid right 2) -->
+<rect x="662" y="362" width="196" height="140" class="t"/>
+<text x="690" y="420" class="fl">RADIO DESK</text>
+<text x="690" y="444" class="fs">LOW SQUAD RADIO</text>
+<text x="690" y="464" class="fs">184-PIECE ROTATION</text>
+
+<!-- GREEN ROOM (bottom right) -->
+<rect x="482" y="502" width="180" height="126" class="t"/>
+<text x="506" y="560" class="fl">GREEN ROOM</text>
+<text x="506" y="584" class="fs">GUESTS + FAMILY</text>
+
+<!-- DROPS VAULT (bottom right 2) -->
+<rect x="662" y="502" width="196" height="126" class="t"/>
+<text x="690" y="560" class="fl">DROPS VAULT</text>
+<text x="690" y="584" class="fs">ARCHIVE + DRIVES</text>
+
+<!-- DOORS (swing arcs) -->
+<path class="t" d="M482 300 L482 380 A80 80 0 0 1 402 380" />
+<path class="t" d="M662 470 L662 530 A60 60 0 0 0 722 530"/>
+<path class="t" d="M300 628 L300 556 A72 72 0 0 1 372 556"/>
+<text x="252" y="600" class="fs">MAIN DOOR</text>
+
+<!-- DIMENSIONS -->
+<line x1="90" y1="690" x2="870" y2="690" class="dim"/>
+<line x1="90" y1="678" x2="90" y2="702" class="dim"/><line x1="870" y1="678" x2="870" y2="702" class="dim"/>
+<text x="400" y="714" class="fd">STUDIO WIDTH 12 000 MM (CONCEPT)</text>
+<line x1="920" y1="150" x2="920" y2="640" class="dim"/>
+<line x1="908" y1="150" x2="932" y2="150" class="dim"/><line x1="908" y1="640" x2="932" y2="640" class="dim"/>
+<text x="946" y="400" class="fd" transform="rotate(-90 956 400)">DEPTH 7 500 MM</text>
+
+<!-- NORTH ARROW -->
+<circle cx="1090" cy="220" r="34" class="t"/>
+<path class="w" d="M1090 196 L1098 228 L1090 220 L1082 228 Z"/>
+<text x="1082" y="276" class="f">N</text>
+
+<!-- NOTES + TITLE BLOCK -->
+<text x="960" y="330" class="f">NOTES</text>
+<text x="960" y="358" class="fs">1. ONE PRESS IN THE</text>
+<text x="960" y="378" class="fs">STAGE ROOM LIGHTS</text>
+<text x="960" y="398" class="fs">EVERY DOOR AT ONCE.</text>
+<text x="960" y="428" class="fs">2. CONCEPT PLAN —</text>
+<text x="960" y="448" class="fs">DRAWN IN-HOUSE,</text>
+<text x="960" y="468" class="fs">OWNED BY LOW SQUAD.</text>
+<rect x="40" y="716" width="470" height="56" class="t"/>
+<line x1="40" y1="744" x2="510" y2="744" class="t"/>
+<text x="54" y="740" class="fs">LOW SQUAD BLUEPRINT VAULT</text>
+<text x="54" y="766" class="fs">WE BUILT DIFFERENT · SHEET 03 · REV A</text>
+</svg>

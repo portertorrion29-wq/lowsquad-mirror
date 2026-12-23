@@ -1,0 +1,12 @@
+/* toast-note — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — toast-note). Keep both in sync. */
+.toast{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.toast-label{font-weight:700;display:block;margin-bottom:8px}
+.toast-btns{display:flex;gap:8px;flex-wrap:wrap}
+.toast-btn{background:#111;color:#fff;border:1px solid #9AFF2B;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.toast-btn:hover{background:#9AFF2B;color:#000}
+.toast-note{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border:1px solid #9AFF2B;border-radius:8px;background:#111;padding:10px 12px;margin-top:10px;color:#fff;line-height:1.5}
+.toast-note[hidden]{display:none}
+.toast-close{background:#111;color:#9AFF2B;border:1px solid #9AFF2B;border-radius:999px;padding:2px 10px;font:inherit;font-weight:700;cursor:pointer;flex:0 0 auto}
+.toast-close:hover{background:#9AFF2B;color:#000}
+.toast-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

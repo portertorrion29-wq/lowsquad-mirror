@@ -1,0 +1,18 @@
+<!-- COMPONENT: figure-count — a plain count of the figures actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following table-count). Idea #865 banked in the idea surge before building.
+     What: the script counts every figure element actually on the page it runs on and prints
+     the classes counted from the page itself: total figures (figure), figures carrying a
+     figcaption, total figcaptions (figcaption), and figures carrying an image. It is a count of the PAGE's
+     figures only — never a claim that anybody viewed, opened, or visited one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE FIGURES ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="figure-count" id="{{PREFIX}}box">
+  <p class="figure-count-title">{{TITLE}}</p>
+  <p class="figure-count-note">{{NOTE}}</p>
+  <p class="figure-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE FIGURES ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var figs=document.querySelectorAll("figure");var caps=document.querySelectorAll("figcaption");var withCap=0;var withImg=0;for(var i=0;i<figs.length;i++){if(figs[i].querySelector("figcaption"))withCap++;if(figs[i].querySelector("img"))withImg++;}st.textContent="THIS PAGE CARRIES "+figs.length+" FIGURES IN ALL \u2014 "+withCap+" FIGURES CARRYING A FIGCAPTION, "+caps.length+" FIGCAPTIONS IN ALL AND "+withImg+" FIGURES CARRYING AN IMAGE \u2014 COUNTED FROM THE FIGURES ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S FIGURES ONLY \u2014 NO VIEWING, OPENING OR VISITING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

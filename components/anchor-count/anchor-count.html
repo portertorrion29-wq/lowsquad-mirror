@@ -1,0 +1,17 @@
+<!-- COMPONENT: anchor-count — a plain count of the anchor (a) elements actually on the page.
+     Banked Dec 19, 2026 (builder-update-20min round, following span-count-receipt). Idea #1415 banked in the idea surge before building.
+     What: the script counts every anchor element actually on the page it runs on and prints
+     the classes counted from the page itself: total anchor elements (a), anchor elements carrying an href attribute, anchor elements carrying a class, and anchor elements carrying text. It is a count of the PAGE's
+     anchor elements only — never a claim that anybody opened, clicked, or followed one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE ANCHOR ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="anchor-count" id="{{PREFIX}}box">
+  <p class="anchor-count-title">{{TITLE}}</p>
+  <p class="anchor-count-note">{{NOTE}}</p>
+  <p class="anchor-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE ANCHOR ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("a");var withHref=0;var withClass=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("href"))withHref++;if(ds[i].hasAttribute("class"))withClass++;if(ds[i].textContent&&ds[i].textContent.trim().length)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" ANCHOR ELEMENTS IN ALL \u2014 "+withHref+" ANCHOR ELEMENTS CARRYING AN HREF ATTRIBUTE, "+withClass+" ANCHOR ELEMENTS CARRYING A CLASS AND "+withText+" ANCHOR ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE ANCHOR ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S ANCHOR ELEMENTS ONLY \u2014 NO OPENING, CLICKING, OR FOLLOWING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

@@ -1,0 +1,9 @@
+/* feed-platform-doors — reference extract. Live rules are in shared style.css (dated section Dec 21, 2026 — feed-platform-doors). */
+.feed-platform-doors{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-platform-doors-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-platform-doors-note{color:#eee;line-height:1.6;margin:0}
+.feed-platform-doors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0 0}
+.feed-platform-doors-card{border:1px solid #9AFF2B;border-radius:10px;padding:10px;background:#111311}
+.feed-platform-doors-name{font-weight:800;color:#fff;margin:0 0 8px;font-size:.92em}
+.feed-platform-doors-link{color:#9AFF2B;font-weight:700;text-decoration:none;word-break:break-word}
+.feed-platform-doors-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

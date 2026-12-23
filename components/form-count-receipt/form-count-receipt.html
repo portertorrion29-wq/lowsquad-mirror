@@ -1,0 +1,14 @@
+<!-- COMPONENT: form-count-receipt — a receipt strip counted only from the form-count instances actually present on the page.
+     Banked Dec 20, 2026 in the idea surge as Idea #2027 before building; built Dec 20, 2026 (builder-update-20min round, following fieldset-count-receipt #2020).
+     What: scans THE PAGE IT RUNS ON for .form-count instances, lists each by box id, total for THIS page only. NEVER a house-wide total, never a claim anybody used a form, filled, submitted, or sent anything, and it never reads any field value.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="form-count-receipt" id="{{PREFIX}}box">
+  <p class="form-count-receipt-title">{{TITLE}}</p>
+  <p class="form-count-receipt-note">{{NOTE}}</p>
+  <ul class="form-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="form-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE FORM-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".form-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="FORM-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="FORM-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY USED A FORM.";})();
+</script>

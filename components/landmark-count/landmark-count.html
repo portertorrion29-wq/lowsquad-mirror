@@ -1,0 +1,18 @@
+<!-- COMPONENT: landmark-count — a plain count of the landmark elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min run, following details-count). Idea #888 banked in the idea surge before building.
+     What: the script counts every landmark element actually on the page it runs on and prints
+     the classes counted from the page itself: total landmark elements (header, nav, main, footer, aside),
+     and each landmark type counted apart. It is a count of the PAGE's
+     landmark elements only — never a claim that anybody used one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE LANDMARK ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="landmark-count" id="{{PREFIX}}box">
+  <p class="landmark-count-title">{{TITLE}}</p>
+  <p class="landmark-count-note">{{NOTE}}</p>
+  <p class="landmark-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE LANDMARK ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var tags=["header","nav","main","footer","aside"];var total=0;var parts=[];for(var t=0;t<tags.length;t++){var n=document.querySelectorAll(tags[t]).length;total+=n;parts.push(n+" "+tags[t].toUpperCase());}st.textContent="THIS PAGE CARRIES "+total+" LANDMARK ELEMENTS IN ALL \u2014 "+parts.join(", ")+" \u2014 COUNTED FROM THE LANDMARK ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S LANDMARK ELEMENTS ONLY \u2014 NO USE BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

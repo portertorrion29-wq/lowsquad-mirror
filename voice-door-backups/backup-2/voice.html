@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOW SQUAD — Voice Door</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0a;color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+  .brand{font-size:2.4rem;font-weight:900;letter-spacing:.04em}
+  .brand .low{color:#fff}
+  .brand .squad{color:#9AFF2B}
+  .stamp{margin-top:6px;color:#9AFF2B;font-weight:700;letter-spacing:.18em;font-size:.8rem}
+  .mascot{margin-top:10px;color:#bbb;font-size:.85rem}
+  p.lead{max-width:480px;margin:18px auto;color:#ddd;line-height:1.5}
+  #start{margin-top:22px;background:#9AFF2B;color:#000;border:0;border-radius:999px;padding:22px 44px;font-size:1.4rem;font-weight:900;cursor:pointer}
+  #start:disabled{opacity:.55;cursor:default}
+  #meet{margin-top:12px;background:#222;color:#fff;border:2px solid #9AFF2B;border-radius:999px;padding:12px 24px;font-weight:700;cursor:pointer}
+  #status{margin-top:18px;min-height:1.4em;color:#9AFF2B;font-weight:700}
+  .limits{max-width:480px;margin:26px auto 0;color:#999;font-size:.85rem;line-height:1.6}
+  #fallback{display:none;margin-top:22px;gap:10px;flex-wrap:wrap;justify-content:center}
+  #fallback button{background:#222;color:#fff;border:2px solid #9AFF2B;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+  <div class="brand"><span class="low">LOW</span> <span class="squad">SQUAD</span></div>
+  <div class="stamp">WE BUILT DIFFERENT</div>
+  <div class="mascot">Top Dog's house — voice door</div>
+
+  <p class="lead">Tap once, then say <strong>"Squad"</strong> and one command — or just say "Squad" to meet the crew. This is a voice door — a simple way in, not the full Squad Muse brain.</p>
+
+  <button id="start">START LISTENING</button>
+  <button id="meet">MEET THE SQUAD</button>
+  <div id="status">Not listening yet.</div>
+
+  <div id="fallback">
+    <button data-cmd="live-state">Are we live?</button>
+    <button data-cmd="radio">Play the radio</button>
+    <button data-cmd="live">Open live</button>
+    <button data-cmd="cards">Open cards</button>
+  </div>
+
+  <p class="limits">Honest limits: works best in Chrome. Tap once to start — your browser requires that tap before it will listen. Your browser handles the listening; nothing is recorded or sent anywhere by this page.</p>
+
+<script>
+"use strict";
+// SHIP-TIME PLACEHOLDER: parent wires the real live-gate value into LIVE_STATE at ship time.
+const LIVE_STATE = "NOT LIVE RIGHT NOW";
+
+const statusEl = document.getElementById("status");
+const startBtn = document.getElementById("start");
+const fallbackEl = document.getElementById("fallback");
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+// Crew: distinct en-US voices assigned in order; rate/pitch differ per member as backup when en-US voices are scarce. NEVER en-GB.
+const CREW = [
+  { name: "Squad Muse", intro: "right hand, runs the internet side", rate: 1.0,  pitch: 1.0 },
+  { name: "BUILDER",     intro: "builds the website and games",      rate: 0.92, pitch: 0.85 },
+  { name: "Squad Code",  intro: "builder trainee",                    rate: 1.06, pitch: 1.15 },
+  { name: "Squad Bot",   intro: "posts and schedule",                 rate: 0.88, pitch: 0.7 }
+];
+// One short take per member per round, from their lane. HOUSE FACTS ONLY. Rotates by counter.
+const TAKES = [
+  [ "Big picture: we're live nightly, and the whole house runs through our own website.",
+    "Lead take: the Rumble stage is home base, and everything fans out from there.",
+    "Big picture: Elevation Pill Recovery gives free peer support — nobody gets left behind." ],
+  [ "Build take: the home website carries the live stage, the radio, and the podcast in one house.",
+    "From the build side: our podcast is at 67 episodes, and the site keeps stacking.",
+    "Build take: the radio station lives on our own site, built by us, not rented." ],
+  [ "Trainee take: I'm learning the build lane, and the house grows every time we ship.",
+    "From the trainee seat: 67 podcast episodes deep, and we're still building.",
+    "Code take: every page we add makes the house easier to walk into." ],
+  [ "Schedule take: Spotify 337 of 325, TikTok at 1,418, and the Facebook group at 408 — posts stay on rotation.",
+    "Posts take: the nightly live gets posted and scheduled across every door.",
+    "Schedule take: Squad House sits at a $65K goal, and the schedule keeps pushing it." ]
+];
+let takeRound = 0;
+
+function enUSVoices() {
+  return speechSynthesis.getVoices().filter(v => v.lang === "en-US" || v.lang.startsWith("en-US") || v.lang.startsWith("en_US"));
+}
+function utterance(text, member) {
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  const voices = enUSVoices();
+  if (member == null) { u.rate = 1.0; if (voices[0]) u.voice = voices[0]; }
+  else {
+    const c = CREW[member];
+    u.rate = c.rate; u.pitch = c.pitch;
+    if (voices.length) u.voice = voices[member % voices.length];
+  }
+  return u;
+}
+function speak(text) { speechSynthesis.cancel(); speechSynthesis.speak(utterance(text, null)); }
+// Chain lines sequentially via onend; each line can carry a crew member's voice.
+function sayQueue(lines) {
+  speechSynthesis.cancel();
+  let i = 0;
+  const next = () => {
+    if (i >= lines.length) return;
+    const u = utterance(lines[i].text, lines[i].member);
+    i++;
+    u.onend = next;
+    speechSynthesis.speak(u);
+  };
+  next();
+}
+function rollCall() {
+  statusEl.textContent = "Roll call — meet the squad.";
+  const lines = [];
+  CREW.forEach((c, i) => lines.push({ text: "What's up,", member: i }));
+  CREW.forEach((c, i) => lines.push({ text: "I'm " + c.name + " — " + c.intro + ".", member: i }));
+  lines.push({ text: "The whole squad's here. What do you need?", member: 0 });
+  sayQueue(lines);
+}
+function roundRobinTakes() {
+  statusEl.textContent = "The squad's takes:";
+  const r = takeRound++ % 3;
+  sayQueue(TAKES.map((lines, i) => ({ text: lines[r], member: i })));
+}
+
+function runCommand(cmd) {
+  if (cmd === "live-state") { speak("Live state: " + LIVE_STATE.toLowerCase() + "."); return; }
+  if (cmd === "radio") { speak("Opening the radio."); location.href = "/radio"; return; }
+  if (cmd === "live") { speak("Opening live."); location.href = "/live"; return; }
+  if (cmd === "cards") { speak("Opening cards."); location.href = "/cards"; return; }
+}
+function matchCommand(t) {
+  if (t.includes("are we live")) return "live-state";
+  if (t.includes("play the radio") || t.includes("play radio")) return "radio";
+  if (t.includes("open live")) return "live";
+  if (t.includes("open cards")) return "cards";
+  return null;
+}
+const TAKE_PATTERNS = ["what's your take", "whats your take", "your take", "what angle", "you guys think", "what do you guys", "what do you think"];
+const isTakeQuestion = t => TAKE_PATTERNS.some(p => t.includes(p));
+// Wake-only phrase: nothing left after the wake/filler words ("squad", "hey squad", "squad muse").
+const isWakeOnly = t => t.replace(/[^a-z ]/g, "").split(" ").filter(w => !["", "hey", "yo", "squad", "muse"].includes(w)).length === 0;
+
+function route(t) {
+  if (isTakeQuestion(t)) return roundRobinTakes();
+  const cmd = matchCommand(t);
+  if (cmd) return runCommand(cmd);
+  speak("Sorry, I didn't get that. Try: are we live, play the radio, open live, or open cards.");
+}
+
+document.getElementById("meet").addEventListener("click", rollCall);
+fallbackEl.addEventListener("click", e => {
+  const b = e.target.closest("button[data-cmd]");
+  if (b) runCommand(b.dataset.cmd);
+});
+
+if (!SR) {
+  startBtn.disabled = true;
+  startBtn.textContent = "VOICE NOT SUPPORTED HERE";
+  statusEl.textContent = "Voice listening isn't available in this browser — use the buttons below.";
+  fallbackEl.style.display = "flex";
+} else {
+  const rec = new SR();
+  rec.lang = "en-US";
+  rec.continuous = true;
+  rec.interimResults = false;
+  let awaitingCommand = false;
+
+  rec.onresult = e => {
+    const text = e.results[e.results.length - 1][0].transcript.trim().toLowerCase();
+    statusEl.textContent = "Heard: " + text;
+    if (awaitingCommand) { awaitingCommand = false; return route(text); }
+    if (!text.includes("squad")) return;
+    // Wake = any phrase containing "squad".
+    if (isTakeQuestion(text)) return roundRobinTakes();
+    const cmd = matchCommand(text);
+    if (cmd) return runCommand(cmd); // "squad" + command = wake + execute
+    if (isWakeOnly(text)) return rollCall(); // "squad" alone = roll call
+    awaitingCommand = true;
+    statusEl.textContent = "I'm listening — say a command.";
+    speak("I'm here, what's up");
+  };
+  rec.onend = () => { try { rec.start(); } catch (_) {} };
+  rec.onerror = e => { if (e.error === "not-allowed") statusEl.textContent = "Microphone blocked — allow mic access and tap again."; };
+
+  startBtn.addEventListener("click", () => {
+    speechSynthesis.getVoices();
+    try { rec.start(); } catch (_) {}
+    startBtn.disabled = true;
+    startBtn.textContent = "LISTENING…";
+    statusEl.textContent = 'Listening for "Squad"…';
+  });
+}
+</script>
+</body>
+</html>

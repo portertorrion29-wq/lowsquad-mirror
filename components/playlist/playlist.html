@@ -1,0 +1,76 @@
+<!-- COMPONENT: playlist — one player, a walkable list of the house's own clips.
+     Banked Dec 18, 2026 (builder-capability-expansion-2h run #23, following save-button).
+     What: ONE native player fed by a list of the house's OWN media files.
+     Tapping a track loads it into the player and plays it; PREV / NEXT
+     walk the list; when a clip plays through to its natural end the
+     player advances to the next track on its own — the play-through law:
+     footage plays uninterrupted, and a natural end glides forward, never
+     a mid-footage cut. At the last track the player stops — no loop.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}   unique id prefix per instance, e.g. pl-
+       {{TITLE}}    the playlist's title line
+       {{TRACKS}}   the track buttons, each one a <button> carrying
+                    class "playlist-track", data-src="the house file",
+                    and the track's true title as its text
+     Rules:
+       - OWN FILES ONLY: every data-src is a house file that lives in
+         the build (feed/ clips) — verified present by QA. No platform
+         embeds, no ripped media, no guessed paths.
+       - COUNTED, NEVER TYPED: the status line counts TRACK X OF Y
+         from the track buttons themselves — never typed in ahead.
+       - PLAY-THROUGH: a track's natural 'ended' event advances the
+         list; nothing pauses, freezes, or cuts a clip mid-play.
+       - NO LOOP, NO STORAGE, NO SEND: the list ends at the last
+         track; the part saves nothing, sends nothing, and never
+         prints LIVE unverified — these are recordings, named as such.
+     Styles: .playlist* rules live in shared style.css (dated section
+     Dec 18, 2026 — playlist); playlist.css here is the extract. -->
+<div class="playlist" id="{{PREFIX}}box">
+  <p class="playlist-title">{{TITLE}}</p>
+  <video class="playlist-screen" id="{{PREFIX}}screen" controls preload="none" playsinline></video>
+  <div class="playlist-controls">
+    <button type="button" class="playlist-nav" id="{{PREFIX}}prev">◀ PREV</button>
+    <button type="button" class="playlist-nav" id="{{PREFIX}}next">NEXT ▶</button>
+  </div>
+  <div class="playlist-tracks">
+    {{TRACKS}}
+  </div>
+  <p class="playlist-status" id="{{PREFIX}}status" role="status">TRACKS COUNTED FROM THE LIST ITSELF.</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var box = document.getElementById(P + "box");
+  var screen = document.getElementById(P + "screen");
+  var prev = document.getElementById(P + "prev");
+  var next = document.getElementById(P + "next");
+  var status = document.getElementById(P + "status");
+  if (!box || !screen || !prev || !next || !status) return;
+  var tracks = Array.prototype.slice.call(box.querySelectorAll(".playlist-track"));
+  var cur = -1;
+  function render() {
+    tracks.forEach(function (t, i) {
+      if (i === cur) { t.classList.add("is-current"); t.setAttribute("aria-current", "true"); }
+      else { t.classList.remove("is-current"); t.removeAttribute("aria-current"); }
+    });
+    status.textContent = cur < 0
+      ? tracks.length + " HOUSE CLIPS ON THIS LIST, COUNTED FROM THE LIST ITSELF. TAP ONE AND IT PLAYS THROUGH IN THE PLAYER ABOVE — RECORDINGS FROM THE HOUSE LIBRARY, NEVER PRINTED AS LIVE."
+      : "TRACK " + (cur + 1) + " OF " + tracks.length + " — " + tracks[cur].textContent.trim() + " — COUNTED FROM THE LIST ITSELF. IT PLAYS THROUGH; AT ITS NATURAL END THE NEXT TRACK STARTS.";
+  }
+  function load(i, play) {
+    if (i < 0 || i >= tracks.length) return;
+    cur = i;
+    screen.src = tracks[i].getAttribute("data-src");
+    render();
+    if (play) { var p = screen.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  tracks.forEach(function (t, i) { t.addEventListener("click", function () { load(i, true); }); });
+  prev.addEventListener("click", function () { load(cur <= 0 ? 0 : cur - 1, true); });
+  next.addEventListener("click", function () { load(cur < 0 ? 0 : Math.min(cur + 1, tracks.length - 1), true); });
+  screen.addEventListener("ended", function () {
+    if (cur >= 0 && cur < tracks.length - 1) { load(cur + 1, true); }
+    else { status.textContent = "THE LIST PLAYED THROUGH — " + tracks.length + " HOUSE CLIPS, COUNTED FROM THE LIST ITSELF. NO LOOP: THE PLAYER STOPS AT THE END, LIKE A RECORD SHOULD."; }
+  });
+  render();
+})();
+</script>

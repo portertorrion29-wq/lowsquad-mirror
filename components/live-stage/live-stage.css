@@ -1,0 +1,10 @@
+/* COMPONENT: live-stage — reference extract.
+   The live rules already live in shared style.css (lines 17-23 at banking time);
+   this file is the part's spec copy only — never link it from a page, never fork it. */
+video.stage-video { width:100%; max-width:860px; aspect-ratio:16/9; background:#000; border-radius:8px; display:block; }
+.stage-status { display:inline-block; font-weight:bold; font-size:14px; letter-spacing:1px; padding:6px 14px; border-radius:999px; border:2px solid #9AFF2B; color:#9AFF2B; background:#000; margin:0 0 12px; }
+.stage-status.live { border-color:#ff2b2b; color:#ff2b2b; }
+.intro-slate { width:100%; max-width:860px; aspect-ratio:16/9; background:#000; border:2px solid #9AFF2B; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; }
+.intro-slate[hidden] { display:none; }
+.intro-slate .logo { font-size:42px; font-weight:bold; } .intro-slate .logo span { color:#9AFF2B; }
+.intro-slate .slate-topdog { color:#9AFF2B; font-weight:bold; letter-spacing:1px; }

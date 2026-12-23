@@ -1,0 +1,17 @@
+<!-- COMPONENT: slot-count — a plain count of the slot elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round) as Idea #1165 in the idea surge before building; built Dec 19, 2026 (builder-update-20min round, following template-count).
+     What: the script counts every slot element actually on the page it runs on and prints
+     the classes counted from the page itself: total slot elements (slot), slot elements carrying a title attribute, and slot elements carrying a name attribute. It is a count of the PAGE's
+     slot elements only — never a claim that anybody used one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE SLOT ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="slot-count" id="{{PREFIX}}box">
+  <p class="slot-count-title">{{TITLE}}</p>
+  <p class="slot-count-note">{{NOTE}}</p>
+  <p class="slot-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE SLOT ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("slot");var withTitle=0;var withName=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("name"))withName++;}st.textContent="THIS PAGE CARRIES "+ds.length+" SLOT ELEMENTS IN ALL \u2014 "+withTitle+" SLOT ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withName+" SLOT ELEMENTS CARRYING A NAME ATTRIBUTE \u2014 COUNTED FROM THE SLOT ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S SLOT ELEMENTS ONLY \u2014 NO USE OF A SLOT BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

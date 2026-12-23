@@ -1,0 +1,15 @@
+<!-- COMPONENT: feed-platform-doors-receipt-receipt-receipt-receipt — a pass-4 receipt counted only from the feed-platform-doors-receipt-receipt-receipt instances actually on the page.
+     Banked as Idea #2689 Dec 21, 2026; built Dec 21, 2026 (home-base-build-advance-daily run, queued-next from feed-platform-doors-receipt-receipt-receipt Idea #2683).
+     What: scans THE PAGE IT RUNS ON for .feed-platform-doors-receipt-receipt-receipt instances, lists each by box id, total for THIS page only.
+     Honest limits: NEVER a house-wide total, never claims anybody opened a door or viewed a platform; saves/sends nothing.
+     Tokens: {{PREFIX}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="feed-platform-doors-receipt-receipt-receipt-receipt" id="{{PREFIX}}box">
+  <p class="feed-platform-doors-receipt-receipt-receipt-receipt-title">🧾 FEED PLATFORM DOORS RECEIPT — PASS 4</p>
+  <p class="feed-platform-doors-receipt-receipt-receipt-receipt-note">This pass-4 receipt counts only the feed-platform-doors-receipt-receipt-receipt instances actually on this page, listed by box id. Total for this page only — never a house-wide total, never a claim anybody opened a door or viewed a platform. Saves nothing, sends nothing. Hashtags: #TunnelEverything #TunnelVision #TheFeed #LOWSQUAD #OnePack</p>
+  <ul class="feed-platform-doors-receipt-receipt-receipt-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-platform-doors-receipt-receipt-receipt-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".feed-platform-doors-receipt-receipt-receipt");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="FEED PLATFORM DOORS RECEIPT PASS 3 INSTANCE "+(ds[i].id||"(no id)")+" — COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="FEED PLATFORM DOORS RECEIPT PASS 3 INSTANCES ON THIS PAGE: "+ds.length+" — COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY OPENED A DOOR OR VIEWED A PLATFORM.";})();
+</script>

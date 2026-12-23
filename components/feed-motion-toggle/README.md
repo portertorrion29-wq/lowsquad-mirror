@@ -1,0 +1,11 @@
+# COMPONENT — feed-motion-toggle
+
+**What:** Calm / full motion for THE FEED — CALM pauses the river's motion in place: the `fmotion-calm` class on the shell pauses CSS animations and transitions inside it (shared style.css section), and the script pauses every `<video>` element inside the shell where it sits. FULL removes the class and leaves videos exactly as the visitor left them — the part never auto-plays anything, so a video the visitor (or the calm pause) stopped stays stopped until the visitor plays it. Motion is a class plus a pause, never a removal: no card is hidden, deleted or reordered, and the scroll never breaks. The status line counts motion switches from the buttons themselves and cards + videos from the shell itself. Banked Dec 21, 2026 (builder-growth-daily rep) — a real live-feed accessibility capability, deliberately NOT another count/receipt recursion link; it also gives visitors who set no OS preference a one-tap calm river, complementing the `prefers-reduced-motion` handling already inside feed-up-next's scroll.
+
+**Files:** `feed-motion-toggle.html` (tokenized snippet + motion script) · `feed-motion-toggle.css` (reference extract — live rules in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** one shell per instance; calm never removes or reorders a card; full never autoplays; no view is claimed; saves nothing, sends nothing; never prints LIVE unverified; no phone numbers.
+
+**Used by:** feed.html — FEED MOTION instance (prefix `fmotion-`, shell `feedShell`, selector `section.feed-card2`) + components.html — LIBRARY MOTION instance (prefix `libfmotion-`, shell `libfmotion-shell`, selector `.feed-motion-demo-card` over a 4-card demo shelf) — banked and used in the same rep, Dec 21, 2026. This rep's live-feed capability gain: the river gets a calm lane — a visitor who wants the house without the motion can hold every animation and clip in place and keep scrolling, a lane focus-mode / density / progress-rail did not cover.
+
+**Meter note:** no gap closes — feed-motion-toggle is a client-side pattern over cards already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: the next platform in the live-feed rotation after Scoopz.

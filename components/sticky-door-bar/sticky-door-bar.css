@@ -1,0 +1,7 @@
+/* sticky-door-bar — reference extract. Live rules are in shared style.css (dated section Dec 18, 2026 — sticky-door-bar). */
+.sticky-door-bar{position:sticky;top:8px;z-index:30;border:2px solid #9AFF2B;border-radius:12px;padding:10px 12px;background:#0d0f0e;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sticky-door-bar-title{font-weight:800;color:#fff}
+.sticky-door-bar-doors{display:flex;flex-wrap:wrap;gap:8px}
+.sticky-door-bar-door{background:#111;color:#9AFF2B;border:1px solid #9AFF2B;border-radius:999px;padding:6px 14px;font-weight:700;text-decoration:none}
+.sticky-door-bar-door:hover{background:#9AFF2B;color:#000}
+.sticky-door-bar-status{color:#ccc;font-size:.9em;line-height:1.5;margin:0;flex-basis:100%}

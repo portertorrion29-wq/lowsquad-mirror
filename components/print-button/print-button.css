@@ -1,0 +1,9 @@
+/* print-button — reference extract. Live rules are in shared style.css (dated section Dec 18, 2026 — print-button). */
+.print-button{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.print-button-title{font-weight:800;color:#fff;margin:0 0 10px}
+.print-button-pack{border:1px solid #9AFF2B;border-radius:8px;padding:10px;background:#111;color:#eee;line-height:1.6}
+.print-button-pack b{color:#9AFF2B}
+.print-button-btn{background:#9AFF2B;color:#000;border:0;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer;margin-top:10px}
+.print-button-btn:hover{background:#fff}
+.print-button-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+@media print{body.printing-pb- .print-button-pack{border:0}}

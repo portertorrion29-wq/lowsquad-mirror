@@ -1,0 +1,17 @@
+<!-- COMPONENT: style-count — a plain count of the style elements actually on the page.
+     Banked Dec 19, 2026 (builder-update-20min round) as Idea #1266 in the idea surge before building; built Dec 19, 2026 (builder-update-20min round, following script-count).
+     What: the script counts every style element actually on the page it runs on and prints
+     the classes counted from the page itself: total style elements (style), style elements carrying a title attribute, and style elements carrying text. It is a count of the PAGE's
+     style elements only — never a claim that anybody saw one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE STYLE ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="style-count" id="{{PREFIX}}box">
+  <p class="style-count-title">{{TITLE}}</p>
+  <p class="style-count-note">{{NOTE}}</p>
+  <p class="style-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE STYLE ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("style");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length>0)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" STYLE ELEMENTS IN ALL \u2014 "+withTitle+" STYLE ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" STYLE ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE STYLE ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S STYLE ELEMENTS ONLY \u2014 NO SEEING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

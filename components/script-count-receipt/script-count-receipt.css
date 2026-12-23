@@ -1,0 +1,6 @@
+/* script-count-receipt — reference extract. Live rules are in shared style.css (dated section Dec 20, 2026 — script-count-receipt). */
+.script-count-receipt{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.script-count-receipt-title{font-weight:800;color:#fff;margin:0 0 10px}
+.script-count-receipt-note{color:#eee;line-height:1.6;margin:0}
+.script-count-receipt-list{color:#eee;line-height:1.6}
+.script-count-receipt-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

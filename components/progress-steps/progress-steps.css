@@ -1,0 +1,19 @@
+/* progress-steps — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — progress-steps). Keep both in sync. */
+.steps{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.steps-label{font-weight:700;display:block;margin-bottom:8px}
+.steps-bar{height:10px;border:1px solid #333;border-radius:6px;background:#111;overflow:hidden;margin-bottom:10px}
+.steps-fill{height:100%;background:#9AFF2B;width:20%;transition:width .3s ease}
+.steps-list{list-style:none;margin:0;padding:0}
+.steps-step{display:flex;gap:10px;border:1px solid #333;border-radius:8px;background:#111;padding:12px;color:#ccc;line-height:1.5;margin-bottom:8px;opacity:.75}
+.steps-step.is-current{border-color:#9AFF2B;opacity:1}
+.steps-step.is-done{opacity:.9}
+.steps-num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid #9AFF2B;color:#9AFF2B;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps-step.is-done .steps-num{background:#9AFF2B;color:#000}
+.steps-step h3{color:#fff;margin:0 0 4px}
+.steps-tag{font-size:.8em;font-weight:700;color:#9AFF2B;letter-spacing:.04em}
+.steps-door{color:#9AFF2B;font-weight:700}
+.steps-nav{display:flex;gap:8px;margin-top:8px}
+.steps-btn{background:#111;color:#fff;border:1px solid #9AFF2B;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.steps-btn:hover{color:#9AFF2B}
+.steps-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

@@ -1,0 +1,119 @@
+<!-- COMPONENT: lightbox — the in-page large viewer.
+     Banked Dec 17, 2026 (builder-capability-expansion-2h run #10).
+     What: tap a card/poster in a gallery and it opens LARGE in an
+     in-page overlay — the visitor stays inside the house. Esc, the
+     close button, or a backdrop tap closes it; PREV/NEXT walk the
+     gallery; focus returns to the card that opened it. The overlay
+     shows the image the page supplies plus its true title/caption
+     and ONE honest door (the source post or the house room).
+     Tokens (replace every one before shipping):
+       {{PREFIX}}    unique id prefix per instance, e.g. lb-
+       {{TITLE}}     gallery heading
+       {{ITEMS}}     gallery items (markup pattern below)
+     Item pattern:
+       <button class="lightbox-item" type="button"
+         data-lightbox-src="LARGE_IMAGE_URL"
+         data-lightbox-title="TRUE TITLE"
+         data-lightbox-caption="TRUE CAPTION"
+         data-lightbox-door="DOOR_URL"
+         data-lightbox-doorlabel="DOOR LABEL">
+         <img src="POSTER_URL" alt="" loading="lazy">
+         <span class="lightbox-item-title">TRUE TITLE</span>
+       </button>
+     Rules:
+       - STAY INSIDE: the viewer is an overlay on THIS page — opening
+         it never navigates away. The door button is the only way out,
+         and it is the visitor's own tap.
+       - TRUE COPY ONLY: titles/captions are the page's own verified
+         copy; images are real files or the source platform's own
+         poster for a verified post. Never invent an image, a count,
+         or a post. No phone numbers. Never print LIVE unverified —
+         a live-room item says its honest state, never LIVE.
+       - ACCESSIBLE: real <button> triggers, role="dialog"
+         aria-modal, Esc closes, focus returns to the trigger.
+       - TRANSIENT: the viewer saves nothing — no localStorage, no
+         state leaves the tab. Closing returns the page as it was.
+       - A broken image hides the <img> and the caption + door still
+         show — never a broken window in the overlay.
+     Styles: .lightbox* rules live in shared style.css (dated section
+     Dec 17, 2026 — lightbox); lightbox.css here is the extract. -->
+<div class="lightbox" id="{{PREFIX}}box">
+  <span class="lightbox-label">{{TITLE}}</span>
+  <div class="lightbox-gallery" id="{{PREFIX}}gallery">
+    <!-- {{ITEMS}} -->
+  </div>
+  <p class="lightbox-status" id="{{PREFIX}}status" role="status">TAP A CARD — IT OPENS LARGE RIGHT HERE, INSIDE THE HOUSE. ESC CLOSES IT.</p>
+  <div class="lightbox-overlay" id="{{PREFIX}}overlay" hidden>
+    <div class="lightbox-backdrop" id="{{PREFIX}}backdrop"></div>
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="{{PREFIX}}lbtitle">
+      <div class="lightbox-bar">
+        <span class="lightbox-count" id="{{PREFIX}}count" role="status"></span>
+        <span class="lightbox-tools">
+          <button class="lightbox-btn" type="button" id="{{PREFIX}}prev">← PREV</button>
+          <button class="lightbox-btn" type="button" id="{{PREFIX}}next">NEXT →</button>
+          <button class="lightbox-btn" type="button" id="{{PREFIX}}close">✕ CLOSE</button>
+        </span>
+      </div>
+      <img class="lightbox-img" id="{{PREFIX}}img" src="" alt="">
+      <h3 class="lightbox-title" id="{{PREFIX}}lbtitle"></h3>
+      <p class="lightbox-caption" id="{{PREFIX}}caption"></p>
+      <p><a class="lightbox-door" id="{{PREFIX}}door" href="#">OPEN →</a></p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var box = document.getElementById(P + "box");
+  if (!box) return;
+  var overlay = document.getElementById(P + "overlay"), img = document.getElementById(P + "img");
+  var title = document.getElementById(P + "lbtitle"), cap = document.getElementById(P + "caption");
+  var door = document.getElementById(P + "door"), count = document.getElementById(P + "count");
+  var status = document.getElementById(P + "status");
+  var items = Array.prototype.slice.call(box.querySelectorAll("[data-lightbox-src]"));
+  var idx = -1, lastFocus = null;
+  function show(i) {
+    if (!items.length) return;
+    idx = ((i % items.length) + items.length) % items.length;
+    var el = items[idx];
+    img.hidden = false;
+    img.onerror = function () { img.hidden = true; };
+    img.src = el.getAttribute("data-lightbox-src");
+    img.alt = el.getAttribute("data-lightbox-title") || "";
+    title.textContent = el.getAttribute("data-lightbox-title") || "";
+    cap.textContent = el.getAttribute("data-lightbox-caption") || "";
+    var d = el.getAttribute("data-lightbox-door");
+    if (d) { door.hidden = false; door.href = d; door.textContent = (el.getAttribute("data-lightbox-doorlabel") || "OPEN") + " →"; }
+    else { door.hidden = true; }
+    count.textContent = "CARD " + (idx + 1) + " OF " + items.length;
+    if (status) status.textContent = "VIEWING CARD " + (idx + 1) + " OF " + items.length + " LARGE, INSIDE THE HOUSE. ESC CLOSES IT.";
+  }
+  function open(i, trigger) {
+    lastFocus = trigger || document.activeElement;
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    show(i);
+    document.getElementById(P + "close").focus();
+  }
+  function close() {
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+    img.src = "";
+    if (status) status.textContent = "VIEWER CLOSED — YOU ARE BACK ON THE PAGE, RIGHT WHERE YOU WERE.";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  items.forEach(function (el, i) {
+    el.addEventListener("click", function () { open(i, el); });
+  });
+  document.getElementById(P + "close").addEventListener("click", close);
+  document.getElementById(P + "backdrop").addEventListener("click", close);
+  document.getElementById(P + "prev").addEventListener("click", function () { show(idx - 1); });
+  document.getElementById(P + "next").addEventListener("click", function () { show(idx + 1); });
+  box.addEventListener("keydown", function (e) {
+    if (overlay.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    if (e.key === "ArrowLeft") show(idx - 1);
+    if (e.key === "ArrowRight") show(idx + 1);
+  });
+})();
+</script>

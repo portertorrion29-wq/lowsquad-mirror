@@ -1,0 +1,36 @@
+<!-- COMPONENT: feed-trail-path — the stamped trail as one path.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2938).
+     What: PATH scans ONE named shell for cards carrying a .ftstamp-badge
+       (stamped by FEED TRAIL STAMP on the same page) and writes those stops
+       as one numbered plain-text path into a read-only box — stop by stop in
+       shell order, each stop carrying its badge number, the card's own
+       heading, and its platform as labeled on the card (data-platform, else
+       a platform label element, else PLATFORM NOT LABELED ON THE CARD).
+       COPY copies with the visitor's own clipboard and prints COPIED only
+       after the write resolves; fallback selects the text and says so.
+       CLEAR empties the box. The shell itself is never reordered. A path
+       list of stamps already made only: no card removed, hidden, reordered
+       in the shell, or claimed viewed. Lives in the page only — saves
+       nothing, sends nothing, never prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} -->
+<div class="feed-trail-path" id="{{PREFIX}}box">
+  <img class="feed-trail-path-poster" src="assets/feed-trail-path-poster-2026-12-21.png" alt="FEED TRAIL PATH poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-path-title">{{TITLE}}</p>
+  <p class="feed-trail-path-note">{{NOTE}}</p>
+  <div class="feed-trail-path-row"><button type="button" class="feed-trail-path-btn" id="{{PREFIX}}go">LAY OUT MY PATH</button><button type="button" class="feed-trail-path-btn" id="{{PREFIX}}copy">COPY PATH</button><button type="button" class="feed-trail-path-btn" id="{{PREFIX}}clear">CLEAR</button></div>
+  <textarea class="feed-trail-path-out" id="{{PREFIX}}out" readonly placeholder="Your stamped trail, laid out as one numbered path, will appear here as plain text."></textarea>
+  <p class="feed-trail-path-status" id="{{PREFIX}}status" role="status">FEED TRAIL PATH HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var go=document.getElementById(P+"go");var cp=document.getElementById(P+"copy");var cl=document.getElementById(P+"clear");var out=document.getElementById(P+"out");var st=document.getElementById(P+"status");if(!shell||!go||!cp||!cl||!out||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function plat(el){var p=el.getAttribute("data-platform");if(p)return p;var l=el.querySelector(".feed-card2-platform,.platform");var t=l?(l.textContent||"").trim():"";return t?t.slice(0,40):"PLATFORM NOT LABELED ON THE CARD";}
+function stamped(){var r=[];cards().forEach(function(el){var bd=el.querySelector(".ftstamp-badge");if(bd)r.push({badge:(bd.textContent||"").trim(),t:heading(el),p:plat(el)});});return r;}
+function paint(msg){var n=stamped().length;var base="FEED TRAIL PATH READY — "+n+" STAMPED STOP"+(n===1?"":"S")+" COUNTED FROM THE SHELL ITSELF. A PATH LIST OF STAMPS ONLY — THE SHELL ITSELF IS NEVER REORDERED, NOTHING REMOVED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+function build(){var r=stamped();if(!r.length){out.value="";paint("NO STAMPS YET — USE FEED TRAIL MARK, THEN FEED TRAIL STAMP, THEN LAY OUT YOUR PATH.");return;}var lines=["LOW SQUAD — MY FEED TRAIL PATH ("+r.length+" stop"+(r.length===1?"":"s")+")"];r.forEach(function(x,j){lines.push("STOP "+(j+1)+" — "+(x.badge||("TRAIL #"+(j+1)))+" — "+x.t+" ["+x.p+"]");});lines.push("");lines.push("From THE FEED at low-squad-website.com — Watch, react, go live. Together.");out.value=lines.join("\n");paint("PATH LAID OUT IN THE BOX. COPY IT OR CLEAR IT.");}
+go.addEventListener("click",build);
+cp.addEventListener("click",function(){if(!out.value){paint("LAY OUT YOUR PATH FIRST, THEN COPY IT.");return;}function done(){paint("COPIED — YOUR PATH IS ON YOUR CLIPBOARD.");}function fallback(){out.focus();out.select();paint("CLIPBOARD UNAVAILABLE HERE — THE PATH IS SELECTED, COPY IT MANUALLY.");}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(done,fallback);}else{fallback();}});
+cl.addEventListener("click",function(){out.value="";paint("PATH CLEARED — YOUR STAMPS ON THE CARDS STAY AS THEY ARE.");});
+paint();})();
+</script>

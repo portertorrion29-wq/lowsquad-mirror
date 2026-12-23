@@ -1,0 +1,26 @@
+<!-- COMPONENT: feed-shuffle-jump — random-card jump for the river.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2816).
+     What: one button over ONE named shell. SHUFFLE picks a random card from
+       the cards actually in the shell (never the card already landed on when
+       the shell holds more than one), scrolls it into view respecting
+       prefers-reduced-motion, and counts jumps + the landed position from
+       the shell itself. A jump is a scroll only: no card is hidden, deleted,
+       reordered or claimed viewed. Saves nothing, sends nothing, never
+       prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}}
+     Rules: ONE SHELL PER INSTANCE; SHUFFLE NEVER REMOVES A CARD. -->
+<div class="feed-shuffle-jump" id="{{PREFIX}}box">
+  <img class="feed-shuffle-poster" src="assets/feed-shuffle-poster-2026-12-21.png" alt="FEED SHUFFLE poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-shuffle-jump-title">{{TITLE}}</p>
+  <p class="feed-shuffle-jump-note">{{NOTE}}</p>
+  <div class="feed-shuffle-jump-row"><button type="button" class="feed-shuffle-jump-btn" id="{{PREFIX}}go">🎲 SHUFFLE — SURPRISE ME</button></div>
+  <p class="feed-shuffle-jump-status" id="{{PREFIX}}status" role="status">FEED SHUFFLE HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var b=document.getElementById(P+"go");var st=document.getElementById(P+"status");if(!shell||!b||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+var jumps=0,last=-1;
+function paint(){var n=cards().length;st.textContent=last<0?("FEED SHUFFLE READY — "+n+" CARDS IN THIS SHELL, COUNTED FROM THE SHELL ITSELF. NO VIEW IS CLAIMED; NOTHING IS SAVED OR SENT."):("FEED SHUFFLE: LANDED ON CARD "+(last+1)+" OF "+n+" — "+jumps+" SHUFFLE JUMP"+(jumps===1?"":"S")+" THIS VISIT, COUNTED FROM THE BUTTON ITSELF. A JUMP IS A SCROLL ONLY — NOTHING REMOVED, REORDERED OR CLAIMED VIEWED. NOTHING IS SAVED OR SENT.");}
+b.addEventListener("click",function(){var cs=cards();if(!cs.length)return;var i=Math.floor(Math.random()*cs.length);if(cs.length>1){while(i===last){i=Math.floor(Math.random()*cs.length);}}last=i;jumps++;var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;cs[i].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});paint();});
+paint();})();
+</script>

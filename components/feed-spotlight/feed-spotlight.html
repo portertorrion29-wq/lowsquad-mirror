@@ -1,0 +1,27 @@
+<!-- COMPONENT: feed-spotlight — light one random card up in the river.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2823).
+     What: one button over ONE named shell. SPOTLIGHT picks a random card from
+       the cards actually in the shell (never the card already lit when the
+       shell holds more than one), lights it with the lime ring in place,
+       scrolls it into view respecting prefers-reduced-motion, and counts
+       spotlights from the button itself. CLEAR lifts the ring. A highlight
+       only: no card is hidden, deleted, reordered or claimed viewed. Saves
+       nothing, sends nothing, never prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}}
+     Rules: ONE SHELL PER INSTANCE; SPOTLIGHT NEVER REMOVES A CARD. -->
+<div class="feed-spotlight" id="{{PREFIX}}box">
+  <img class="feed-spotlight-poster" src="assets/feed-spotlight-poster-2026-12-21.png" alt="FEED SPOTLIGHT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-spotlight-title">{{TITLE}}</p>
+  <p class="feed-spotlight-note">{{NOTE}}</p>
+  <div class="feed-spotlight-row"><button type="button" class="feed-spotlight-btn" id="{{PREFIX}}go">🔦 SPOTLIGHT — LIGHT ONE UP</button><button type="button" class="feed-spotlight-btn" id="{{PREFIX}}clear">CLEAR</button></div>
+  <p class="feed-spotlight-status" id="{{PREFIX}}status" role="status">FEED SPOTLIGHT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var b=document.getElementById(P+"go");var c=document.getElementById(P+"clear");var st=document.getElementById(P+"status");if(!shell||!b||!c||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+var hits=0,last=-1;
+function paint(){var n=cards().length;st.textContent=last<0?("FEED SPOTLIGHT READY — "+n+" CARDS IN THIS SHELL, COUNTED FROM THE SHELL ITSELF. NO VIEW IS CLAIMED; NOTHING IS SAVED OR SENT."):("FEED SPOTLIGHT: CARD "+(last+1)+" OF "+n+" IS LIT — "+hits+" SPOTLIGHT"+(hits===1?"":"S")+" THIS VISIT, COUNTED FROM THE BUTTON ITSELF. A HIGHLIGHT ONLY — NOTHING REMOVED, REORDERED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED OR SENT.");}
+b.addEventListener("click",function(){var cs=cards();if(!cs.length)return;var i=Math.floor(Math.random()*cs.length);if(cs.length>1){while(i===last){i=Math.floor(Math.random()*cs.length);}}cs.forEach(function(el){el.classList.remove("fspot-lit");});last=i;hits++;cs[i].classList.add("fspot-lit");var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;cs[i].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});paint();});
+c.addEventListener("click",function(){cards().forEach(function(el){el.classList.remove("fspot-lit");});last=-1;paint();});
+paint();})();
+</script>

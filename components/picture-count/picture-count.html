@@ -1,0 +1,17 @@
+<!-- COMPONENT: picture-count — a plain count of the picture elements actually on the page.
+     Banked Dec 19, 2026 (Work Wave hourly) as Idea #1210 in the idea surge before building; built Dec 19, 2026 (builder-update-20min round, following aside-count).
+     What: the script counts every picture element actually on the page it runs on and prints
+     the classes counted from the page itself: total picture elements (picture), picture elements carrying a title attribute, and picture elements carrying a source child. It is a count of the PAGE's
+     picture elements only — never a claim that anybody viewed one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE PICTURE ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="picture-count" id="{{PREFIX}}box">
+  <p class="picture-count-title">{{TITLE}}</p>
+  <p class="picture-count-note">{{NOTE}}</p>
+  <p class="picture-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE PICTURE ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("picture");var withTitle=0;var withSource=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].querySelector("source"))withSource++;}st.textContent="THIS PAGE CARRIES "+ds.length+" PICTURE ELEMENTS IN ALL \u2014 "+withTitle+" PICTURE ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withSource+" PICTURE ELEMENTS CARRYING A SOURCE CHILD \u2014 COUNTED FROM THE PICTURE ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S PICTURE ELEMENTS ONLY \u2014 NO VIEWING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

@@ -1,0 +1,15 @@
+/* search-filter — reference extract. Live rules are in shared style.css
+   (dated section Dec 18, 2026 — search-filter). Keep both in sync. */
+.search-filter{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.search-filter-label{font-weight:700;display:block;margin-bottom:8px;color:#fff}
+.search-filter-row{display:flex;gap:8px;flex-wrap:wrap}
+.search-filter-input{flex:1 1 220px;background:#111;color:#fff;border:1px solid #9AFF2B;border-radius:999px;padding:8px 16px;font:inherit}
+.search-filter-input::placeholder{color:#888}
+.search-filter-clear{background:#111;color:#9AFF2B;border:1px solid #9AFF2B;border-radius:999px;padding:8px 16px;font:inherit;font-weight:800;cursor:pointer}
+.search-filter-clear:hover{background:#9AFF2B;color:#000}
+.search-filter-items{display:grid;gap:10px;margin-top:12px}
+.search-filter-item{border:1px solid #9AFF2B;border-radius:10px;padding:10px;background:#111}
+.search-filter-item[hidden]{display:none}
+.search-filter-empty{color:#ccc;line-height:1.5;margin:12px 0 0}
+.search-filter-empty[hidden]{display:none}
+.search-filter-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

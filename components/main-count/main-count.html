@@ -1,0 +1,17 @@
+<!-- COMPONENT: main-count — a plain count of the main elements actually on the page.
+     Banked Dec 19, 2026 (builder-update-20min round) as Idea #1200 in the idea surge before building; built Dec 19, 2026 (builder-capability-expansion-2h run, following figcaption-count).
+     What: the script counts every main element actually on the page it runs on and prints
+     the classes counted from the page itself: total main elements (main), main elements carrying a title attribute, and main elements carrying text. It is a count of the PAGE's
+     main elements only — never a claim that anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE MAIN ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="main-count" id="{{PREFIX}}box">
+  <p class="main-count-title">{{TITLE}}</p>
+  <p class="main-count-note">{{NOTE}}</p>
+  <p class="main-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE MAIN ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("main");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length>0)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" MAIN ELEMENTS IN ALL — "+withTitle+" MAIN ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" MAIN ELEMENTS CARRYING TEXT — COUNTED FROM THE MAIN ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S MAIN ELEMENTS ONLY — NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

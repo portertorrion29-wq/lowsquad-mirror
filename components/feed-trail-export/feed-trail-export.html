@@ -1,0 +1,34 @@
+<!-- COMPONENT: feed-trail-export — export the marked trail as plain text.
+     Built Dec 21, 2026 (builder-capability-expansion-2h run, Idea #2866).
+     What: BUILD EXPORT scans ONE named shell for cards carrying the
+       ftmark-marked class (set by FEED TRAIL MARK on the same page), collects
+       each marked card's own heading + position in shell order, and writes a
+       plain-text trail list into a read-only box. COPY TRAIL copies that text
+       with the visitor's own clipboard and prints COPIED only after the
+       clipboard write resolves; if the clipboard is unavailable it selects
+       the text and says so. CLEAR EXPORT empties the box.
+       An export of marks already made only: no card is hidden, deleted,
+       reordered or claimed viewed. The export lives in the page only —
+       saves nothing to storage, sends nothing off the page, never prints
+       LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}}
+     Rules: ONE SHELL PER INSTANCE; EXPORT READS MARKS, NEVER MAKES THEM. -->
+<div class="feed-trail-export" id="{{PREFIX}}box">
+  <img class="feed-trail-export-poster" src="assets/feed-trail-export-poster-2026-12-21.png" alt="FEED TRAIL EXPORT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-export-title">{{TITLE}}</p>
+  <p class="feed-trail-export-note">{{NOTE}}</p>
+  <div class="feed-trail-export-row"><button type="button" class="feed-trail-export-btn" id="{{PREFIX}}build">BUILD EXPORT FROM MY MARKS</button><button type="button" class="feed-trail-export-btn" id="{{PREFIX}}copy">COPY TRAIL</button><button type="button" class="feed-trail-export-btn" id="{{PREFIX}}clear">CLEAR EXPORT</button></div>
+  <textarea class="feed-trail-export-out" id="{{PREFIX}}out" readonly placeholder="Your marked trail will appear here as plain text."></textarea>
+  <p class="feed-trail-export-status" id="{{PREFIX}}status" role="status">FEED TRAIL EXPORT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var b=document.getElementById(P+"build");var cp=document.getElementById(P+"copy");var cl=document.getElementById(P+"clear");var out=document.getElementById(P+"out");var st=document.getElementById(P+"status");if(!shell||!b||!cp||!cl||!out||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function marked(){var cs=cards();var r=[];cs.forEach(function(el,i){if(el.classList.contains("ftmark-marked"))r.push({i:i,n:cs.length,t:heading(el)});});return r;}
+function paint(msg){var m=marked();var base="FEED TRAIL EXPORT READY — "+m.length+" MARKED CARD"+(m.length===1?"":"S")+" FOUND IN THIS SHELL, COUNTED FROM THE SHELL ITSELF. AN EXPORT OF MARKS ONLY — NOTHING REMOVED, REORDERED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+b.addEventListener("click",function(){var m=marked();if(!m.length){out.value="";paint("NO MARKS YET — USE FEED TRAIL MARK ABOVE TO MARK CARDS FIRST, THEN BUILD THE EXPORT.");return;}var lines=["LOW SQUAD — MY FEED TRAIL ("+m.length+" marked card"+(m.length===1?"":"s")+")"];m.forEach(function(x,j){lines.push((j+1)+". Card "+(x.i+1)+" of "+x.n+" — "+x.t);});lines.push("From THE FEED at low-squad-website.com — Watch, react, go live. Together.");out.value=lines.join("\n");paint("EXPORT BUILT IN THE BOX — COPY IT TO TAKE YOUR TRAIL WITH YOU.");});
+cp.addEventListener("click",function(){if(!out.value){paint("BUILD THE EXPORT FIRST, THEN COPY IT.");return;}function done(){paint("COPIED — YOUR TRAIL IS ON YOUR CLIPBOARD.");}function fallback(){out.focus();out.select();paint("CLIPBOARD UNAVAILABLE HERE — THE EXPORT IS SELECTED, COPY IT MANUALLY.");}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(done,fallback);}else{fallback();}});
+cl.addEventListener("click",function(){out.value="";paint("EXPORT CLEARED — YOUR MARKS ON THE CARDS STAY AS THEY ARE.");});
+paint();})();
+</script>

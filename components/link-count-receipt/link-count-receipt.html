@@ -1,0 +1,14 @@
+<!-- COMPONENT: link-count-receipt — a receipt strip counted only from the link-count instances actually present on the page.
+     Banked Dec 20, 2026 in the idea surge as Idea #2095 before building; built Dec 20, 2026 (builder-update-20min round, following image-count-receipt).
+     What: scans THE PAGE IT RUNS ON for .link-count instances, lists each by box id, total for THIS page only. NEVER a house-wide total, never a claim anybody followed a link.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="link-count-receipt" id="{{PREFIX}}box">
+  <p class="link-count-receipt-title">{{TITLE}}</p>
+  <p class="link-count-receipt-note">{{NOTE}}</p>
+  <ul class="link-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="link-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE LINK-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".link-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="LINK-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="LINK-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY FOLLOWED A LINK.";})();
+</script>

@@ -1,0 +1,35 @@
+<!-- COMPONENT: feed-trail-sort — sort the marked trail A-Z or Z-A.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2893).
+     What: SORT A-Z / SORT Z-A scan ONE named shell for cards carrying the
+       ftmark-marked class (set by FEED TRAIL MARK on the same page), collect
+       each marked card's own heading + shell position, sort ONLY the text
+       list by heading (A-Z or Z-A, case-insensitive) and write it as plain
+       text into a read-only box. COPY copies with the visitor's own
+       clipboard and prints COPIED only after the write resolves; fallback
+       selects the text and says so. CLEAR empties the box. The shell itself
+       is never reordered. A sorted view of marks already made only: no card
+       hidden, deleted, reordered in the shell, or claimed viewed. Lives in
+       the page only — saves nothing, sends nothing, never prints LIVE
+       unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} -->
+<div class="feed-trail-sort" id="{{PREFIX}}box">
+  <img class="feed-trail-sort-poster" src="assets/feed-trail-sort-poster-2026-12-21.png" alt="FEED TRAIL SORT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-sort-title">{{TITLE}}</p>
+  <p class="feed-trail-sort-note">{{NOTE}}</p>
+  <div class="feed-trail-sort-row"><button type="button" class="feed-trail-sort-btn" id="{{PREFIX}}az">SORT A-Z</button><button type="button" class="feed-trail-sort-btn" id="{{PREFIX}}za">SORT Z-A</button><button type="button" class="feed-trail-sort-btn" id="{{PREFIX}}copy">COPY SORTED</button><button type="button" class="feed-trail-sort-btn" id="{{PREFIX}}clear">CLEAR</button></div>
+  <textarea class="feed-trail-sort-out" id="{{PREFIX}}out" readonly placeholder="Your sorted marked trail will appear here as plain text."></textarea>
+  <p class="feed-trail-sort-status" id="{{PREFIX}}status" role="status">FEED TRAIL SORT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var az=document.getElementById(P+"az");var za=document.getElementById(P+"za");var cp=document.getElementById(P+"copy");var cl=document.getElementById(P+"clear");var out=document.getElementById(P+"out");var st=document.getElementById(P+"status");if(!shell||!az||!za||!cp||!cl||!out||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function marked(){var cs=cards();var r=[];cs.forEach(function(el,i){if(el.classList.contains("ftmark-marked"))r.push({i:i,n:cs.length,t:heading(el)});});return r;}
+function paint(msg){var m=marked();var base="FEED TRAIL SORT READY — "+m.length+" MARKED CARD"+(m.length===1?"":"S")+" FOUND IN THIS SHELL, COUNTED FROM THE SHELL ITSELF. A SORTED VIEW OF MARKS ONLY — THE SHELL ITSELF IS NEVER REORDERED, NOTHING REMOVED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+function build(dir){var m=marked();if(!m.length){out.value="";paint("NO MARKS YET — USE FEED TRAIL MARK ABOVE TO MARK CARDS FIRST, THEN SORT.");return;}var s=m.slice().sort(function(a,b){var x=a.t.toLowerCase(),y=b.t.toLowerCase();return dir==="az"?(x<y?-1:x>y?1:a.i-b.i):(x>y?-1:x<y?1:a.i-b.i);});var lines=["LOW SQUAD — MY FEED TRAIL, SORTED "+(dir==="az"?"A-Z":"Z-A")+" ("+s.length+" marked cards)"];s.forEach(function(x,j){lines.push((j+1)+". Card "+(x.i+1)+" of "+x.n+" — "+x.t);});lines.push("From THE FEED at low-squad-website.com — Watch, react, go live. Together.");out.value=lines.join("\n");paint("SORTED TRAIL BUILT IN THE BOX — "+(dir==="az"?"A-Z":"Z-A")+". COPY IT OR CLEAR IT.");}
+az.addEventListener("click",function(){build("az");});
+za.addEventListener("click",function(){build("za");});
+cp.addEventListener("click",function(){if(!out.value){paint("SORT YOUR TRAIL FIRST, THEN COPY IT.");return;}function done(){paint("COPIED — YOUR SORTED TRAIL IS ON YOUR CLIPBOARD.");}function fallback(){out.focus();out.select();paint("CLIPBOARD UNAVAILABLE HERE — THE SORTED TRAIL IS SELECTED, COPY IT MANUALLY.");}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(done,fallback);}else{fallback();}});
+cl.addEventListener("click",function(){out.value="";paint("SORTED TRAIL CLEARED — YOUR MARKS ON THE CARDS STAY AS THEY ARE.");});
+paint();})();
+</script>

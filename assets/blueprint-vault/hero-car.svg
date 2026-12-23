@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Original LOW SQUAD blueprint sheet: Elevation City hero car, side front and top views">
+<defs>
+<pattern id="g1" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1d4e89" stroke-width="1"/></pattern>
+<pattern id="g2" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0H0V200" fill="none" stroke="#2a5da3" stroke-width="1.4"/></pattern>
+<style>
+.w{stroke:#eaf6ff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.t{stroke:#8fd8ff;fill:none;stroke-width:1.6}
+.d{stroke:#8fd8ff;fill:none;stroke-width:1.2;stroke-dasharray:10 6 2 6}
+.f{fill:#eaf6ff;font-family:'Courier New',monospace;font-size:21px;letter-spacing:2px}
+.fs{fill:#8fd8ff;font-family:'Courier New',monospace;font-size:15px;letter-spacing:1.5px}
+.ft{fill:#eaf6ff;font-family:'Courier New',monospace;font-size:26px;font-weight:bold;letter-spacing:3px}
+.dim{stroke:#ffd75e;stroke-width:1.2;fill:none}
+.fd{fill:#ffd75e;font-family:'Courier New',monospace;font-size:14px}
+</style>
+</defs>
+<rect width="1200" height="800" fill="#0d2b52"/>
+<rect width="1200" height="800" fill="url(#g1)"/>
+<rect width="1200" height="800" fill="url(#g2)"/>
+<rect x="14" y="14" width="1172" height="772" class="w"/>
+<text x="44" y="66" class="ft">ELEVATION CITY — HERO CAR “LOW KEY”</text>
+<text x="44" y="94" class="fs">ORIGINAL HOUSE DESIGN · LOW SQUAD BLUEPRINT VAULT · SHEET 01 / 04</text>
+
+<!-- SIDE VIEW -->
+<text x="70" y="150" class="f">SIDE VIEW</text>
+<line x1="60" y1="430" x2="700" y2="430" class="d"/>
+<path class="w" d="M90 400 L120 400 L150 330 L175 322 L200 262 L235 250 L430 250 L470 258 L520 320 L560 330 L640 336 L668 348 L672 392 L640 400 L585 400 A48 48 0 0 0 489 400 L268 400 A48 48 0 0 0 172 400 L96 400 Z"/>
+<path class="t" d="M205 262 L238 256 L262 322 M428 256 L452 262 L470 322 M200 322 L520 322"/>
+<path class="t" d="M262 322 L262 262 L428 262 L428 322"/>
+<path class="t" d="M150 330 L560 330" stroke-dasharray="4 5"/>
+<circle cx="220" cy="400" r="46" class="w"/><circle cx="220" cy="400" r="24" class="t"/><circle cx="220" cy="400" r="5" class="t"/>
+<circle cx="537" cy="400" r="46" class="w"/><circle cx="537" cy="400" r="24" class="t"/><circle cx="537" cy="400" r="5" class="t"/>
+<path class="t" d="M96 372 L150 372 M600 372 L668 372 M300 392 L455 392"/>
+<line x1="90" y1="470" x2="672" y2="470" class="dim"/>
+<line x1="90" y1="458" x2="90" y2="482" class="dim"/><line x1="672" y1="458" x2="672" y2="482" class="dim"/>
+<text x="330" y="492" class="fd">LENGTH 4 880 MM</text>
+<line x1="220" y1="512" x2="537" y2="512" class="dim"/>
+<line x1="220" y1="500" x2="220" y2="524" class="dim"/><line x1="537" y1="500" x2="537" y2="524" class="dim"/>
+<text x="318" y="534" class="fd">WHEELBASE 2 940 MM</text>
+
+<!-- FRONT VIEW -->
+<text x="790" y="150" class="f">FRONT VIEW</text>
+<line x1="770" y1="430" x2="1140" y2="430" class="d"/>
+<path class="w" d="M820 400 L826 336 L852 306 L884 288 L1026 288 L1058 306 L1084 336 L1090 400 L1052 400 A34 34 0 0 0 984 400 L926 400 A34 34 0 0 0 858 400 Z"/>
+<path class="t" d="M884 292 L894 330 L1016 330 L1026 292"/>
+<path class="t" d="M838 348 L898 348 L898 372 L838 372 Z M1012 348 L1072 348 L1072 372 L1012 372 Z"/>
+<path class="t" d="M920 386 L990 386 M955 306 L955 400" stroke-dasharray="4 5"/>
+<circle cx="891" cy="360" r="9" class="t"/><circle cx="1019" cy="360" r="9" class="t"/>
+<line x1="820" y1="470" x2="1090" y2="470" class="dim"/>
+<line x1="820" y1="458" x2="820" y2="482" class="dim"/><line x1="1090" y1="458" x2="1090" y2="482" class="dim"/>
+<text x="884" y="492" class="fd">WIDTH 1 960 MM</text>
+
+<!-- TOP VIEW -->
+<text x="70" y="600" class="f">TOP VIEW</text>
+<path class="w" d="M110 700 L118 640 Q122 616 160 610 L560 610 Q598 616 602 640 L610 700 Q602 726 560 730 L160 730 Q118 726 110 700 Z"/>
+<path class="t" d="M170 640 L176 668 L544 668 L550 640 M176 640 L190 616 M544 640 L530 616"/>
+<path class="t" d="M250 616 L250 724 M470 616 L470 724" stroke-dasharray="4 5"/>
+<path class="t" d="M118 670 L602 670" stroke-dasharray="10 6 2 6"/>
+
+<!-- NOTES + TITLE BLOCK -->
+<text x="700" y="600" class="f">NOTES</text>
+<text x="700" y="628" class="fs">1. LONG HOOD, FASTBACK ROOF — BUILT FOR THE NEON MILE.</text>
+<text x="700" y="652" class="fs">2. HOUSE COLORS: BLACK BODY, LIME #9AFF2B PINSTRIPE.</text>
+<text x="700" y="676" class="fs">3. ORIGINAL DRAWING — DRAWN IN-HOUSE, OWNED BY LOW SQUAD.</text>
+<rect x="700" y="700" width="470" height="70" class="t"/>
+<line x1="700" y1="735" x2="1170" y2="735" class="t"/>
+<text x="714" y="726" class="fs">LOW SQUAD BLUEPRINT VAULT</text>
+<text x="714" y="760" class="fs">SCALE — GAME UNITS · WE BUILT DIFFERENT</text>
+<text x="1010" y="726" class="fs">SHEET 01</text>
+<text x="1010" y="760" class="fs">REV A</text>
+</svg>

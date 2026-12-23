@@ -1,0 +1,21 @@
+<!-- COMPONENT: feed-button-board — the registry counted by the buttons each entry carries.
+     Banked Dec 22, 2026 (builder-growth-daily rep, 13:56 MST) — Idea #3435, a real live-feed capability, NOT another count/receipt recursion link; queued feed-status-filter checked again first and deferred honestly: registry status still uniform 233/233 "verified".
+     What: reads feed-data.json once, groups every entry by how many buttons it itself carries (buttons array — 304 buttons at bank time): TWO BUTTONS 143 entries / 286 buttons, ONE BUTTON 18 entries / 18 buttons, NO BUTTONS 72 entries / 0 buttons; 161 entries carry at least one button. Per group: entry count, button total, top button labels counted from the group's own buttons, first 8 entries listed.
+     Honest limits printed in the part: registry facts only; a button count is never upgraded into a click, tap, reach, audience, view or live claim; never prints LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-tunnel-board (where links go), feed-door-status-board (doorStatus text), feed-platform-doors.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-button-board" id="{{PREFIX}}box">
+  <img class="feed-button-board-poster" src="assets/feed-button-board-poster-2026-12-22.png" alt="FEED BUTTON BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-button-board-title">{{TITLE}}</p>
+  <p class="feed-button-board-note">{{NOTE}}</p>
+  <div class="feed-button-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-button-board-status" id="{{PREFIX}}status" role="status">FEED BUTTON BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];
+var G={};entries.forEach(function(e){var n=(e.buttons||[]).length;var k=String(n);if(!G[k])G[k]={items:[],buttons:0,labels:{}};G[k].items.push(e);G[k].buttons+=n;(e.buttons||[]).forEach(function(b){if(b&&b.label)G[k].labels[b.label]=(G[k].labels[b.label]||0)+1;});});
+var LABEL={"2":"TWO BUTTONS","1":"ONE BUTTON","0":"NO BUTTONS"};var order=["2","1","0"];box.innerHTML="";var totB=0,totWith=0;
+order.forEach(function(k){var g=G[k];if(!g)return;totB+=g.buttons;if(k!=="0")totWith+=g.items.length;var sec=document.createElement("div");sec.className="feed-button-board-group";var hd=document.createElement("p");hd.className="feed-button-board-kind";hd.textContent=(LABEL[k]||(k+" BUTTONS"))+" \u2014 "+g.items.length+" ENTRIES \u00b7 "+g.buttons+" BUTTONS";sec.appendChild(hd);var top=Object.keys(g.labels).sort(function(a,b){return g.labels[b]-g.labels[a];}).slice(0,5);if(top.length){var mp=document.createElement("p");mp.className="feed-button-board-mix";mp.textContent="TOP BUTTONS: "+top.map(function(x){return x+" "+g.labels[x];}).join(" \u00b7 ");sec.appendChild(mp);}var ul=document.createElement("ul");ul.className="feed-button-board-list";g.items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.title||e.id||"UNTITLED")+" \u2014 "+(e.platform||"UNNAMED PLATFORM");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED BUTTON BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+totB+" BUTTONS COUNTED FROM EACH ENTRY'S OWN BUTTONS ARRAY \u00b7 "+totWith+" ENTRIES CARRY AT LEAST ONE BUTTON. REGISTRY FACTS ONLY \u2014 NEVER A CLICK, TAP, REACH, AUDIENCE, VIEW OR LIVE CLAIM, NEVER LIVE UNVERIFIED.";}).catch(function(){st.textContent="FEED BUTTON BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

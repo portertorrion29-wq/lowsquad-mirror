@@ -1,0 +1,120 @@
+<!-- COMPONENT: edit-mode — the on-device visual section editor board.
+     Banked Dec 17, 2026 (builder-capability-expansion-2h run #7).
+     What: the reusable pattern that attacks replacement-meter gap #2 —
+     the paid builder's drag-and-drop visual editing. Our honest version:
+     a board of a page's own sections that a visitor (or the crew in a
+     staging preview) can REORDER (up / down buttons — keyboard-safe,
+     no drag library), SHOW / HIDE, and TEXT-SWAP (title + body become
+     editable in edit mode), with the layout saved ONLY on the visitor's
+     own device (localStorage). RESET restores the shipped layout.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}       unique id prefix per instance, e.g. edit-
+       {{STORAGE_KEY}}  localStorage key, e.g. lowsquad-edit-feed-v1
+       {{BOARD_TITLE}}  board heading
+     Rules:
+       - HONEST SCOPE: edits change THIS visitor's view on THIS device
+         only. The board never claims to publish, save to a server, or
+         change the page for anyone else. Publishing stays the standing
+         build -> checkpoint -> verify flow.
+       - Sections carry data-edit-section + data-edit-id; title/body carry
+         data-edit-title / data-edit-body. The script is generic — any
+         page's sections can ride the board by adding those attributes.
+       - No drag-and-drop library, no external code: up/down buttons do
+         the reorder so the board works with keyboard + touch too.
+       - Saved state is order + hidden ids + edited text only. Never
+         store credentials, phone numbers, or private data in the board.
+       - Hidden sections stay in the DOM (hidden attribute) so RESET and
+         SHOW can bring them back — nothing is ever deleted.
+     Styles: .edit-mode* rules live in shared style.css (dated section
+     Dec 17, 2026 — edit-mode); edit-mode.css here is the extract. -->
+<div class="edit-mode" id="{{PREFIX}}board">
+  <div class="edit-mode-bar">
+    <span class="edit-mode-label">{{BOARD_TITLE}}</span>
+    <span class="edit-mode-tools">
+      <button class="edit-mode-btn" type="button" id="{{PREFIX}}toggle">✏️ EDIT MODE: OFF</button>
+      <button class="edit-mode-btn" type="button" id="{{PREFIX}}reset">↩️ RESET LAYOUT</button>
+    </span>
+  </div>
+  <p class="edit-mode-status" id="{{PREFIX}}status" role="status">SHIPPED LAYOUT — turn EDIT MODE on to reorder, hide, or reword sections. Edits save on this device only and never publish.</p>
+  <div class="edit-mode-stack" id="{{PREFIX}}stack">
+    <section class="edit-mode-section" data-edit-section data-edit-id="one">
+      <div class="edit-mode-controls" hidden>
+        <button class="edit-mode-btn" type="button" data-edit-move="up">↑ UP</button>
+        <button class="edit-mode-btn" type="button" data-edit-move="down">↓ DOWN</button>
+        <button class="edit-mode-btn" type="button" data-edit-hide="1">🙈 HIDE</button>
+      </div>
+      <h3 data-edit-title>SECTION ONE TITLE</h3>
+      <p data-edit-body>Section one body copy — the page supplies its own true copy.</p>
+    </section>
+    <!-- repeat .edit-mode-section blocks with unique data-edit-id values -->
+  </div>
+  <p class="edit-mode-hiddenline" id="{{PREFIX}}hiddenline" hidden>HIDDEN ON THIS DEVICE: <span id="{{PREFIX}}hiddenlist"></span> <button class="edit-mode-btn" type="button" id="{{PREFIX}}showall">SHOW ALL</button></p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}", KEY = "{{STORAGE_KEY}}";
+  var board = document.getElementById(P + "board");
+  if (!board) return;
+  var stack = document.getElementById(P + "stack"), st = document.getElementById(P + "status");
+  var toggle = document.getElementById(P + "toggle"), editing = false;
+  function sections() { return Array.prototype.slice.call(stack.querySelectorAll("[data-edit-section]")); }
+  function save() {
+    var data = { order: [], hidden: [], text: {} };
+    sections().forEach(function (s) {
+      var id = s.getAttribute("data-edit-id"); data.order.push(id);
+      if (s.hidden) data.hidden.push(id);
+      var t = s.querySelector("[data-edit-title]"), b = s.querySelector("[data-edit-body]");
+      if (t || b) data.text[id] = { t: t ? t.innerHTML : "", b: b ? b.innerHTML : "" };
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    if (st) st.textContent = "LAYOUT SAVED ON THIS DEVICE ONLY — NOT PUBLISHED, NOT SENT. RESET restores the shipped layout.";
+    renderHidden();
+  }
+  function renderHidden() {
+    var hid = sections().filter(function (s) { return s.hidden; });
+    var line = document.getElementById(P + "hiddenline"), list = document.getElementById(P + "hiddenlist");
+    if (!line || !list) return;
+    line.hidden = hid.length === 0;
+    list.textContent = hid.map(function (s) { var t = s.querySelector("[data-edit-title]"); return t ? t.textContent : s.getAttribute("data-edit-id"); }).join(" · ");
+  }
+  function restore() {
+    var d = null; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (!d) return;
+    var byId = {}; sections().forEach(function (s) { byId[s.getAttribute("data-edit-id")] = s; });
+    (d.order || []).forEach(function (id) { if (byId[id]) stack.appendChild(byId[id]); });
+    sections().forEach(function (s) {
+      var id = s.getAttribute("data-edit-id");
+      s.hidden = (d.hidden || []).indexOf(id) > -1;
+      var tx = (d.text || {})[id];
+      if (tx) { var t = s.querySelector("[data-edit-title]"), b = s.querySelector("[data-edit-body]"); if (t) t.innerHTML = tx.t; if (b) b.innerHTML = tx.b; }
+    });
+    if (st) st.textContent = "YOUR SAVED LAYOUT IS BACK — ON THIS DEVICE ONLY, NOT PUBLISHED.";
+    renderHidden();
+  }
+  function setEditing(on) {
+    editing = on;
+    toggle.textContent = on ? "✏️ EDIT MODE: ON — TAP TEXT TO REWORD" : "✏️ EDIT MODE: OFF";
+    sections().forEach(function (s) {
+      var c = s.querySelector(".edit-mode-controls"); if (c) c.hidden = !on;
+      s.classList.toggle("editing", on);
+      s.querySelectorAll("[data-edit-title],[data-edit-body]").forEach(function (el) { el.contentEditable = on ? "true" : "false"; });
+    });
+    if (st) st.textContent = on ? "EDIT MODE ON — move, hide, or tap a title/body to reword it. Every change saves on this device only." : "EDIT MODE OFF — layout saved on this device only, never published.";
+  }
+  toggle.addEventListener("click", function () { setEditing(!editing); });
+  document.getElementById(P + "reset").addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); });
+  var showAll = document.getElementById(P + "showall");
+  if (showAll) showAll.addEventListener("click", function () { sections().forEach(function (s) { s.hidden = false; }); save(); });
+  stack.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("button") : null; if (!btn) return;
+    var s = btn.closest("[data-edit-section]"); if (!s) return;
+    if (btn.hasAttribute("data-edit-hide")) { s.hidden = true; save(); return; }
+    var mv = btn.getAttribute("data-edit-move"); if (!mv) return;
+    if (mv === "up" && s.previousElementSibling) stack.insertBefore(s, s.previousElementSibling);
+    if (mv === "down" && s.nextElementSibling) stack.insertBefore(s.nextElementSibling, s);
+    save();
+  });
+  stack.addEventListener("input", function (e) { if (editing && e.target.closest && e.target.closest("[data-edit-section]")) save(); });
+  restore();
+})();
+</script>

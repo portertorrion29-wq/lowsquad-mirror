@@ -1,0 +1,11 @@
+# COMPONENT — feed-new-since
+
+**What:** What is new in THE FEED since your last visit — on your device only. Reads the house feed registry (`feed-data.json`, same origin, cache-bypassed) and compares it with a baseline kept ONLY in the visitor's own browser storage (key `lowsquad-feed-seen-v1`: newest verified date + the entry ids verified on that date, from the visitor's last MARK SEEN). Entries verified after that date — plus same-date entries whose ids were not in the baseline — are listed as NEW, counted from the registry itself (max 6 listed, the rest counted in a line). First visit on a device sets the baseline and claims nothing new. MARK SEEN counts only after a matching read-back. Banked as Idea #2542 Dec 21, 2026; built Dec 21, 2026 (builder-capability-expansion-2h run) — a real live-feed capability, deliberately NOT another count/receipt recursion link (the feed-hashtag-filter receipt pass-5 chain, Idea #2538, is retired as queued-next in its place).
+
+**Files:** `feed-new-since.html` (tokenized snippet + compare script) · `feed-new-since.css` (reference extract — live rules in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** device-only memory — a new device or cleared storage starts a fresh baseline; registry facts only, never a remote-player-alive claim; never prints LIVE unverified; sends nothing anywhere; no phone numbers.
+
+**Used by:** feed.html — FEED NEW-SINCE instance (prefix `fns-`, data `feed-data.json`) + components.html — LIBRARY NEW-SINCE instance (prefix `libns-`, data `feed-data.json`) — banked and used in the same run, Dec 21, 2026. This run's live-feed capability gain: a returning visitor sees exactly which verified cards landed since they last looked, without the house tracking them — the memory lives on their own device.
+
+**Meter note:** no gap closes — feed-new-since is a client-side pattern over the registry already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: feed-resume — return a visitor to the river card they left on (on-device card id only, never a house-side record).

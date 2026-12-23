@@ -1,0 +1,17 @@
+<!-- COMPONENT: b-count — a plain count of the b elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following em-count). Idea #1001 banked in the idea surge before building.
+     What: the script counts every b element actually on the page it runs on and prints
+     the classes counted from the page itself: total b elements (b), b elements carrying a title attribute, and b elements carrying text. It is a count of the PAGE's
+     b elements only — never a claim that anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE B ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="b-count" id="{{PREFIX}}box">
+  <p class="b-count-title">{{TITLE}}</p>
+  <p class="b-count-note">{{NOTE}}</p>
+  <p class="b-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE B ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("b");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" B ELEMENTS IN ALL \u2014 "+withTitle+" B ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" B ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE B ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S B ELEMENTS ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

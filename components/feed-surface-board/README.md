@@ -1,0 +1,13 @@
+# COMPONENT — feed-surface-board
+
+**What:** The surface scoreboard for the house feed registry. It reads the house feed registry (`feed-data.json`, same origin) once, groups entries by the `surface` each entry itself declares (river / cards / world), and per surface counts entries, distinct platforms, and PLAY IN PLACE (`embedSrc`/`src`/`tkId`) vs DOOR ONLY from the entries' own fields, listing the first entries per surface in its groups container. At bank time: river 76 entries / 21 platforms / 57 play in place; cards 130 / 25 / 0; world 27 / 16 / 14 — house totals 71 play in place / 162 door only of 233. Banked Dec 22, 2026 as Idea #3324 (idea surge, 09:41 MST builder-update-20min round) — a real feed capability. Two runs converged on this same board the same morning (home-base-build-advance-daily 09:40 MST landed the instances; this round banked the ideas in the surge, reconciled the component template to the live instances, and verified the whole build) — one board, no duplicate.
+
+**Why this round, not the status filter:** the queued feed-status-filter was checked again first — the registry's `status` field is still uniform, all 233 entries "verified", so a status filter would ship one chip and filter nothing; named honestly here, the status filter lands the first run the registry carries a second status.
+
+**Files:** `feed-surface-board.html` (tokenized snippet + board script, reconciled to the live instances) · `feed-surface-board.css` (reference extract — live `.feed-surface-board*` rules sit in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** counts are derived from registry fields, never a claim a remote player answered just now; never prints LIVE unverified; saves nothing, sends nothing off-origin, carries no phone numbers. Distinct from `feed-surface-filter` on purpose: that filter lists the entries on one tapped surface; this board ranks the surfaces themselves with their platform mix and play split.
+
+**Used by:** feed.html — FEED SURFACE BOARD instance (prefix `fsurfaceboard-`) + components.html — LIBRARY SURFACE BOARD instance (prefix `libsurfaceboard-`), with the FEED SURFACE BOARD POSTER (Idea #3325) wired atop both instances.
+
+**Meter note:** no gap closes — feed-surface-board is a client-side board pattern over the registry already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: feed-status-filter the first run the registry carries a second status, or the next platform in the live-feed rotation after Scoopz.

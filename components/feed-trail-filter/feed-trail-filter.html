@@ -1,0 +1,32 @@
+<!-- COMPONENT: feed-trail-filter — filter the marked trail by a word.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2886).
+     What: FILTER scans ONE named shell for cards carrying the ftmark-marked
+       class (set by FEED TRAIL MARK on the same page), keeps only marked cards
+       whose own heading contains the visitor's word (case-insensitive), and
+       writes that filtered trail as plain text into a read-only box. COPY
+       copies with the visitor's own clipboard and prints COPIED only after
+       the write resolves; fallback selects the text and says so. CLEAR QUERY
+       empties the input and the box. A filtered view of marks already made
+       only: no card hidden, deleted, reordered in the shell, or claimed
+       viewed. Lives in the page only — saves nothing, sends nothing, never
+       prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} -->
+<div class="feed-trail-filter" id="{{PREFIX}}box">
+  <img class="feed-trail-filter-poster" src="assets/feed-trail-filter-poster-2026-12-21.png" alt="FEED TRAIL FILTER poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-filter-title">{{TITLE}}</p>
+  <p class="feed-trail-filter-note">{{NOTE}}</p>
+  <div class="feed-trail-filter-row"><input type="text" class="feed-trail-filter-input" id="{{PREFIX}}query" placeholder="Type a word to filter your marked trail" aria-label="Filter word"><button type="button" class="feed-trail-filter-btn" id="{{PREFIX}}filter">FILTER TRAIL</button><button type="button" class="feed-trail-filter-btn" id="{{PREFIX}}copy">COPY FILTERED</button><button type="button" class="feed-trail-filter-btn" id="{{PREFIX}}clear">CLEAR QUERY</button></div>
+  <textarea class="feed-trail-filter-out" id="{{PREFIX}}out" readonly placeholder="Your filtered marked trail will appear here as plain text."></textarea>
+  <p class="feed-trail-filter-status" id="{{PREFIX}}status" role="status">FEED TRAIL FILTER HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var q=document.getElementById(P+"query");var f=document.getElementById(P+"filter");var cp=document.getElementById(P+"copy");var cl=document.getElementById(P+"clear");var out=document.getElementById(P+"out");var st=document.getElementById(P+"status");if(!shell||!q||!f||!cp||!cl||!out||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function marked(){var cs=cards();var r=[];cs.forEach(function(el,i){if(el.classList.contains("ftmark-marked"))r.push({i:i,n:cs.length,t:heading(el)});});return r;}
+function paint(msg){var m=marked();var base="FEED TRAIL FILTER READY — "+m.length+" MARKED CARD"+(m.length===1?"":"S")+" FOUND IN THIS SHELL, COUNTED FROM THE SHELL ITSELF. A FILTERED VIEW OF MARKS ONLY — NOTHING REMOVED, REORDERED IN THE SHELL, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+f.addEventListener("click",function(){var word=(q.value||"").trim();var m=marked();if(!word){out.value="";paint("TYPE A WORD FIRST, THEN FILTER YOUR MARKED TRAIL.");return;}if(!m.length){out.value="";paint("NO MARKS YET — USE FEED TRAIL MARK ABOVE TO MARK CARDS FIRST, THEN FILTER.");return;}var hit=m.filter(function(x){return x.t.toLowerCase().indexOf(word.toLowerCase())>=0;});if(!hit.length){out.value="";paint("NO MARKED CARD HEADING MATCHES \""+word.toUpperCase()+"\" IN THIS SHELL.");return;}var lines=["LOW SQUAD — MY FEED TRAIL, FILTERED BY \""+word+"\" ("+hit.length+" of "+m.length+" marked cards)"];hit.forEach(function(x,j){lines.push((j+1)+". Card "+(x.i+1)+" of "+x.n+" — "+x.t);});lines.push("From THE FEED at low-squad-website.com — Watch, react, go live. Together.");out.value=lines.join("\n");paint("FILTERED TRAIL BUILT IN THE BOX — "+hit.length+" MATCH"+(hit.length===1?"":"ES")+". COPY IT OR CLEAR THE QUERY.");});
+cp.addEventListener("click",function(){if(!out.value){paint("FILTER YOUR TRAIL FIRST, THEN COPY IT.");return;}function done(){paint("COPIED — YOUR FILTERED TRAIL IS ON YOUR CLIPBOARD.");}function fallback(){out.focus();out.select();paint("CLIPBOARD UNAVAILABLE HERE — THE FILTERED TRAIL IS SELECTED, COPY IT MANUALLY.");}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(done,fallback);}else{fallback();}});
+cl.addEventListener("click",function(){q.value="";out.value="";paint("QUERY CLEARED — YOUR MARKS ON THE CARDS STAY AS THEY ARE.");});
+paint();})();
+</script>

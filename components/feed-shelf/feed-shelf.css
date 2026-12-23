@@ -1,0 +1,14 @@
+/* feed-shelf — reference extract. Live rules live in shared style.css as one dated section (Dec 21, 2026). */
+.feed-shelf{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-shelf-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-shelf-note{color:#eee;line-height:1.6;margin:0}
+.feed-shelf-poster{width:100%;height:auto;border-radius:8px;margin:10px 0}
+.feed-shelf-row{display:flex;gap:10px;overflow-x:auto;padding:6px 2px}
+.feed-shelf-card{min-width:230px;max-width:230px;border:1px solid #9AFF2B;border-radius:10px;padding:10px;background:#141716}
+.feed-shelf-badge{color:#9AFF2B;font-weight:800;margin:0 0 6px}
+.feed-shelf-card-title{color:#fff;font-weight:700;margin:0 0 6px}
+.feed-shelf-card-tags{color:#bbb;font-size:.85em;margin:0 0 8px;word-break:break-word}
+.feed-shelf-link{display:inline-block;background:#9AFF2B;color:#000;font-weight:800;text-decoration:none;padding:7px 12px;border-radius:999px}
+.feed-shelf-nodoor{color:#bbb;font-size:.85em;margin:0}
+.feed-shelf-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+.feed-shelf-tags{color:#9AFF2B;font-weight:700;margin:10px 0 0}

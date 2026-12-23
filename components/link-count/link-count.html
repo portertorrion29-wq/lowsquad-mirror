@@ -1,0 +1,19 @@
+<!-- COMPONENT: link-count — a plain count of every link actually on the page.
+     Banked Dec 18, 2026 (builder-capability-expansion-2h run #30, following door-count).
+     What: the script counts every link (a[href]) actually on the page it runs on,
+     and prints the classes counted from the page itself — total links, distinct
+     house doors (relative .html hrefs), distinct outside doors (http/https hrefs),
+     and in-page anchors (hrefs starting with #). It is a count of the PAGE's links
+     only — never a claim that anybody followed a link, opened a door, or went anywhere.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE LINKS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="link-count" id="{{PREFIX}}box">
+  <p class="link-count-title">{{TITLE}}</p>
+  <p class="link-count-note">{{NOTE}}</p>
+  <p class="link-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE LINKS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var links=document.querySelectorAll("a[href]");var total=links.length;var house={};var hn=0;var out={};var on=0;var anchors=0;for(var i=0;i<links.length;i++){var h=(links[i].getAttribute("href")||"").trim();if(h.charAt(0)==="#"){anchors++;continue;}var bare=h.split("#")[0].split("?")[0];if(/^(https?:)?\/\//i.test(bare)){if(!out[bare]){out[bare]=1;on++;}continue;}if(/\.html$/i.test(bare)){if(!house[bare]){house[bare]=1;hn++;}continue;}}st.textContent="THIS PAGE CARRIES "+total+" LINKS IN ALL \u2014 "+hn+" DISTINCT HOUSE DOORS, "+on+" DISTINCT OUTSIDE DOORS, AND "+anchors+" IN-PAGE ANCHORS \u2014 COUNTED FROM THE LINKS ACTUALLY ON THIS PAGE. HOUSE AND OUTSIDE CLASSES ARE COUNTED DISTINCT, SO THEY DO NOT SUM TO THE TOTAL. IT IS A COUNT OF THIS PAGE'S LINKS ONLY \u2014 NO FOLLOWING, OPENING, OR VISIT BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOW SQUAD — Voice Door (Text-First)</title>
+<style>
+  :root{ --lime:#9AFF2B; --black:#000; --white:#fff; --char:#161616; --line:#2b2b2b; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--black); color:var(--white); font-family:Arial,Helvetica,sans-serif; }
+  .wrap{ max-width:860px; margin:0 auto; padding:20px 16px 48px; }
+  .logo{ font-size:2.4rem; font-weight:900; letter-spacing:.02em; margin:8px 0 2px; }
+  .logo .low{ color:var(--white); } .logo .squad{ color:var(--lime); }
+  .stamp{ display:inline-block; border:2px solid var(--lime); color:var(--lime); font-weight:900; padding:4px 10px; letter-spacing:.12em; font-size:.8rem; margin:6px 0 14px; }
+  h1{ font-size:1.35rem; margin:10px 0 6px; }
+  h2{ font-size:1.05rem; color:var(--lime); margin:26px 0 10px; letter-spacing:.04em; }
+  p{ line-height:1.5; color:#ddd; }
+  .board{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .board button, .bigbtn{
+    background:var(--char); color:var(--white); border:2px solid var(--lime);
+    font-size:1.15rem; font-weight:800; padding:20px 10px; border-radius:10px; cursor:pointer; width:100%;
+  }
+  .board button:hover, .board button:focus, .bigbtn:hover, .bigbtn:focus{ background:var(--lime); color:#000; }
+  .board button small{ display:block; font-weight:400; font-size:.8rem; color:#bbb; margin-top:4px; }
+  .board button:hover small, .board button:focus small{ color:#222; }
+  .livebtn{ border-color:#ff3b3b; }
+  .typed{ display:flex; gap:10px; flex-wrap:wrap; }
+  .typed input{
+    flex:1 1 260px; background:#0d0d0d; color:var(--white); border:2px solid var(--lime);
+    border-radius:10px; padding:16px; font-size:1.1rem;
+  }
+  .typed button{ background:var(--lime); color:#000; border:0; border-radius:10px; padding:16px 28px; font-size:1.1rem; font-weight:900; cursor:pointer; }
+  .examples{ font-size:.9rem; color:#aaa; }
+  .examples code{ color:var(--lime); }
+  #status{ background:#0d0d0d; border:1px solid var(--line); border-left:6px solid var(--lime); border-radius:8px; padding:14px 16px; min-height:52px; margin-top:14px; font-size:1.05rem; }
+  #heard{ color:#aaa; font-size:.95rem; margin-top:8px; min-height:1.2em; }
+  #crewLog{ margin-top:14px; background:#0d0d0d; border:1px solid var(--line); border-radius:8px; padding:6px 16px; }
+  #crewLog .crewline{ padding:9px 0; border-bottom:1px solid var(--line); line-height:1.45; }
+  #crewLog .crewline:last-child{ border-bottom:0; }
+  #crewLog .crewline strong{ color:var(--lime); }
+  .note{ background:#111; border:1px dashed #444; border-radius:8px; padding:12px 14px; font-size:.95rem; color:#ccc; }
+  .hidden{ display:none; }
+  footer{ margin-top:34px; color:#888; font-size:.85rem; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="logo"><span class="low">LOW</span> <span class="squad">SQUAD</span></div>
+  <div class="stamp">WE BUILT DIFFERENT</div>
+
+  <h1>Voice Door — Text-First</h1>
+  <p><strong>No microphone? No problem.</strong> This door works 100% by tap and by typing.
+     Voice is layered on top when your browser supports it — it is never required.</p>
+
+  <!-- (1) COMMAND BOARD — visible on load, works with zero voice support -->
+  <h2>TAP A DOOR</h2>
+  <div class="board" id="board">
+    <button type="button" class="livebtn" data-command="live">LIVE<small>Go to the live stage</small></button>
+    <button type="button" data-command="watch">WATCH<small>Watch videos</small></button>
+    <button type="button" data-command="radio">RADIO<small>Night Owl Radio</small></button>
+    <button type="button" data-command="cards">CARDS<small>Squad cards</small></button>
+    <button type="button" data-command="partner doors">PARTNER DOORS<small>Every partner door</small></button>
+    <button type="button" data-command="music">MUSIC<small>CEO LOW-KEY music</small></button>
+    <button type="button" data-command="podcast">PODCAST<small>Listen to the podcast</small></button>
+    <button type="button" data-command="downloads">DOWNLOADS<small>Get the downloads</small></button>
+    <button type="button" data-command="home">HOME<small>Back to the front door</small></button>
+    <button type="button" data-command="are we live">ARE WE LIVE?<small>Check the live state</small></button>
+    <button type="button" data-command="squad">MEET THE SQUAD<small>Crew roll call — tap, no mic needed</small></button>
+  </div>
+
+  <!-- (2) TYPED COMMAND BOX — same router as voice -->
+  <h2>TYPE A COMMAND</h2>
+  <div class="typed">
+    <input id="typedInput" type="text" autocomplete="off" placeholder='Type a command — try "radio" or "are we live"'>
+    <button id="goBtn" type="button">GO</button>
+  </div>
+  <p class="examples">Examples: <code>radio</code> · <code>are we live</code> · <code>cards</code> ·
+     <code>squad</code> (roll call) · <code>squad radio</code> (any phrase with "squad" wakes the door —
+     the squad part gets stripped and the rest is routed) · <code>what's your take squad</code> (open question — the crew answers)</p>
+
+  <div id="status" role="status" aria-live="polite">Tap a door above, or type a command and hit GO.</div>
+  <div id="heard" aria-live="polite"></div>
+  <div id="crewLog" class="hidden" aria-live="polite"></div>
+
+  <!-- Voice layer (optional, on top of text) -->
+  <h2>VOICE (OPTIONAL)</h2>
+  <div id="voiceBlock">
+    <button id="startBtn" class="bigbtn" type="button">🎤 START LISTENING</button>
+    <p>Browsers require a tap before listening can start — that's why there is a button.
+       Once it's on, <strong>any phrase containing the word "squad"</strong> wakes the door:
+       just say <strong>"squad"</strong> for the crew roll call, <strong>"squad radio"</strong> to open a door,
+       or ask an open question like <strong>"what's your take, squad"</strong> and the whole crew answers.</p>
+  </div>
+  <div id="noVoiceNote" class="note hidden">
+    Voice listening isn't available in this browser — no problem. The tap board and the typed
+    command box above do everything voice does. Nothing on this page needs a microphone.
+  </div>
+
+  <footer>
+    <p><strong>Honest limits:</strong> Voice works best in Chrome. Listening and speaking use your
+       browser's built-in Web Speech API — free, no account, no keys. Your browser handles the
+       listening; nothing on this page is recorded or sent anywhere by LOW SQUAD.
+       Replies are spoken in US English (en-US) only. If voice isn't available, tap and type — the door still works.</p>
+  </footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   PLACEHOLDER — LIVE STATE
+   Parent wires the real live gate here at ship time.
+   isLive: true/false. label: short human text shown/spoken.
+   ============================================================ */
+const LIVE_STATE = {
+  isLive: false,
+  label: "LOW SQUAD is not live right now. Night Owl Sessions run nightly — check the Live door."
+};
+
+/* Destinations (relative to the site root two levels up from this backup folder) */
+const DOORS = {
+  "live":         { url: "../../live.html",          label: "Live" },
+  "watch":        { url: "../../watch.html",         label: "Watch" },
+  "radio":        { url: "../../radio.html",         label: "Radio" },
+  "cards":        { url: "../../cards.html",         label: "Cards" },
+  "partner doors": { url: "../../partner-doors.html", label: "Partner Doors" },
+  "partners":     { url: "../../partner-doors.html", label: "Partner Doors" },
+  "music":        { url: "../../music.html",         label: "Music" },
+  "podcast":      { url: "../../podcast.html",       label: "Podcast" },
+  "downloads":    { url: "../../downloads.html",     label: "Downloads" },
+  "home":         { url: "../../index.html",         label: "Home" }
+};
+
+const statusEl = document.getElementById("status");
+const heardEl  = document.getElementById("heard");
+const crewLogEl = document.getElementById("crewLog");
+
+function showStatus(msg) { statusEl.textContent = msg; }
+
+/* ============================================================
+   THE CREW — roll call + round-robin takes.
+   HOUSE FACTS ONLY in the takes: nightly lives, Rumble stage,
+   home website, podcast 67 episodes, radio station,
+   Elevation Pill Recovery free peer support, Squad House $65K goal.
+   Each member gets a DIFFERENT en-US voice (see voiceForMember);
+   rate/pitch also differ per member as a fallback.
+   ============================================================ */
+const CREW = [
+  {
+    name: "Squad Muse", role: "right hand, runs the internet side", rate: 1.0, pitch: 1.0,
+    takes: [
+      "My take: we go live nightly, and the home website is the hub — everything starts there and fans out.",
+      "Lead take: the Rumble stage is the main live stage, and the whole squad keeps it lit every night.",
+      "My angle: nobody gets left behind — Elevation Pill Recovery gives free peer support, and that's the heart of this."
+    ]
+  },
+  {
+    name: "BUILDER", role: "builds the website and games", rate: 0.92, pitch: 0.75,
+    takes: [
+      "Build take: the home website carries every door — live, watch, radio, cards — all built in-house.",
+      "From the build side: the site keeps growing door by door, and the games are getting built right alongside it.",
+      "Build angle: if a door breaks, we fix it and ship it — the website is ours, so nothing waits on anybody."
+    ]
+  },
+  {
+    name: "Squad Code", role: "builder trainee", rate: 1.06, pitch: 1.25,
+    takes: [
+      "Trainee take: I'm learning the build lane hands-on — every new door on the site is reps for me.",
+      "From the trainee seat: the podcast is at 67 episodes and counting, and I'm learning how all of it gets built.",
+      "My angle as the trainee: watch the builds go up nightly — the radio station alone is a masterclass."
+    ]
+  },
+  {
+    name: "Squad Bot", role: "posts and schedule", rate: 1.12, pitch: 0.9,
+    takes: [
+      "Schedule take: Night Owl Sessions run nightly, and my job is the posts go out on time, every time.",
+      "Posts take: the radio station and the podcast stay on schedule — 67 episodes deep and still posting.",
+      "My angle: Squad House is the big post on the board — a $65K goal, and every scheduled post pushes it."
+    ]
+  }
+];
+let takeRound = 0;
+
+/* en-US voices ONLY — never British English. Filter is strict: lang must be en-US / en_US. */
+function getEnUSVoices() {
+  if (!("speechSynthesis" in window)) return [];
+  const all = window.speechSynthesis.getVoices() || [];
+  return all.filter(function (v) {
+    return String(v.lang || "").toLowerCase().replace("_", "-").indexOf("en-us") === 0;
+  });
+}
+/* Prime the voice list (some browsers load voices async). */
+if ("speechSynthesis" in window) {
+  try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function () { getEnUSVoices(); }; } catch (e) {}
+}
+
+/* Member i gets en-US voice i (wrapping only if voices run out) + their own rate/pitch. */
+function makeUtterance(text, memberIndex) {
+  const member = CREW[memberIndex % CREW.length];
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  const voices = getEnUSVoices();
+  if (voices.length) u.voice = voices[memberIndex % voices.length];
+  u.rate = member.rate;
+  u.pitch = member.pitch;
+  return u;
+}
+
+/* Single-voice replies (doors, live state) speak as Squad Muse, member 0. */
+function speak(text) {
+  try {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(makeUtterance(text, 0));
+  } catch (e) { /* speaking is a bonus layer; text display already happened */ }
+}
+
+/* TEXT-FIRST: every crew line is rendered into the panel as it is spoken,
+   so roll call + takes read fully with no audio at all. */
+function renderCrewLine(memberName, text) {
+  crewLogEl.classList.remove("hidden");
+  const div = document.createElement("div");
+  div.className = "crewline";
+  const strong = document.createElement("strong");
+  strong.textContent = memberName + ": ";
+  div.appendChild(strong);
+  div.appendChild(document.createTextNode(text));
+  crewLogEl.appendChild(div);
+}
+
+let sequenceToken = 0;
+/* Speak lines one-by-one, chaining on each utterance's onend.
+   No speechSynthesis? Render every line as text, immediately — feature still complete. */
+function playSequence(lines, statusMsg) {
+  sequenceToken++;
+  const token = sequenceToken;
+  crewLogEl.innerHTML = "";
+  showStatus(statusMsg);
+  if (!("speechSynthesis" in window)) {
+    lines.forEach(function (line) { renderCrewLine(line.name, line.text); });
+    return;
+  }
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  let i = 0;
+  function step() {
+    if (token !== sequenceToken || i >= lines.length) return;
+    const line = lines[i];
+    i++;
+    renderCrewLine(line.name, line.text); /* shown as it is spoken */
+    const u = makeUtterance(line.text, line.member);
+    u.onend = step;
+    u.onerror = step;
+    try { window.speechSynthesis.speak(u); } catch (e) { step(); }
+  }
+  step();
+}
+
+/* (1) ROLL CALL — every member says "What's up" and introduces themselves
+   in their own voice, then Squad Muse closes. */
+function runRollCall() {
+  const lines = CREW.map(function (member, idx) {
+    return { member: idx, name: member.name, text: "What's up — I'm " + member.name + ", " + member.role + "." };
+  });
+  lines.push({ member: 0, name: "Squad Muse", text: "The whole squad's here. What do you need?" });
+  playSequence(lines, "ROLL CALL — the whole squad:");
+}
+
+/* (2) ROUND-ROBIN OF TAKES — one short take per member, from their lane,
+   rotating through 3 lines per member on each ask. */
+function runTakes() {
+  const round = takeRound % 3;
+  takeRound++;
+  const lines = CREW.map(function (member, idx) {
+    return { member: idx, name: member.name, text: member.takes[round] };
+  });
+  playSequence(lines, "THE SQUAD'S TAKES:");
+}
+
+function normalize(text) {
+  return String(text || "").toLowerCase().replace(/[?!.,]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+/* Open questions to the squad — these trigger the round-robin of takes. */
+const OPEN_QUESTION_PATTERNS = [
+  "what's your take", "whats your take", "your take", "squad take",
+  "what angle", "angle you guys", "what do you guys think", "what do you think",
+  "you guys think", "what does the squad think", "thoughts squad"
+];
+function isOpenQuestion(text) {
+  return OPEN_QUESTION_PATTERNS.some(function (p) { return text.indexOf(p) !== -1; });
+}
+
+/* ============================================================
+   THE ONE SHARED ROUTER — routeCommand(text)
+   Used by ALL inputs: board taps, typed commands, voice.
+   WAKE RULE: any phrase CONTAINING the word "squad" wakes the door.
+   - "squad" alone (or "hey squad") -> crew ROLL CALL
+   - "squad radio" -> squad stripped, "radio" routed as a door
+   - open question ("what's your take squad") -> ROUND-ROBIN OF TAKES
+   ============================================================ */
+function routeCommand(rawText) {
+  const normalized = normalize(rawText);
+  heardEl.textContent = normalized ? ('Heard: "' + normalized + '"') : "";
+  let cleaned = normalized;
+
+  if (!cleaned) {
+    showStatus("Say or type a door: live, watch, radio, cards, partner doors, music, podcast, downloads, home — ask \"are we live\", or just say \"squad\".");
+    return;
+  }
+
+  /* Open questions first — they can carry "squad" anywhere in the phrase. */
+  if (isOpenQuestion(cleaned) || cleaned === "meet the squad") {
+    if (cleaned === "meet the squad") { runRollCall(); return; }
+    runTakes();
+    return;
+  }
+
+  /* Wake: ANY phrase containing the word "squad". Strip the wake tokens
+     (squad / muse / hey / yo) and route whatever is left. */
+  const words = cleaned.split(" ");
+  if (words.indexOf("squad") !== -1) {
+    const rest = words.filter(function (w) {
+      return w !== "squad" && w !== "muse" && w !== "hey" && w !== "yo";
+    }).join(" ").trim();
+    if (!rest) { runRollCall(); return; } /* "squad" alone = roll call */
+    cleaned = rest;
+  }
+
+  /* (3) "Are we live" — display AND speak the placeholder LIVE_STATE */
+  if (cleaned.indexOf("are we live") !== -1 || cleaned === "live status" || cleaned.indexOf("is low squad live") !== -1) {
+    showStatus(LIVE_STATE.label);
+    speak(LIVE_STATE.label);
+    return;
+  }
+
+  /* Door match: exact first, then contains */
+  let key = null;
+  if (Object.prototype.hasOwnProperty.call(DOORS, cleaned)) {
+    key = cleaned;
+  } else {
+    const keys = Object.keys(DOORS);
+    for (let i = 0; i < keys.length; i++) {
+      if (cleaned.indexOf(keys[i]) !== -1) { key = keys[i]; break; }
+    }
+  }
+
+  if (key) {
+    const door = DOORS[key];
+    showStatus("Opening " + door.label + "…");
+    speak("Opening " + door.label + ".");
+    window.location.href = door.url;
+    return;
+  }
+
+  const msg = 'I don\'t know that door yet. Try: live, watch, radio, cards, partner doors, music, podcast, downloads, home — "are we live" — or just "squad" for the roll call.';
+  showStatus(msg);
+  speak(msg);
+}
+
+/* ---- Input 1: tappable command board ---- */
+document.getElementById("board").addEventListener("click", function (ev) {
+  const btn = ev.target.closest("button[data-command]");
+  if (btn) routeCommand(btn.getAttribute("data-command"));
+});
+
+/* ---- Input 2: typed command box ---- */
+const typedInput = document.getElementById("typedInput");
+function submitTyped() { routeCommand(typedInput.value); }
+document.getElementById("goBtn").addEventListener("click", submitTyped);
+typedInput.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submitTyped(); });
+
+/* ---- Input 3: voice (layered on top; page is complete without it) ---- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const startBtn = document.getElementById("startBtn");
+
+if (!SR) {
+  /* (4) No recognition: hide the voice block, show the plain note. Board + typing carry everything. */
+  document.getElementById("voiceBlock").classList.add("hidden");
+  document.getElementById("noVoiceNote").classList.remove("hidden");
+} else {
+  let recognition = null;
+  let listening = false;
+
+  function startListening() {
+    if (listening) { try { recognition.stop(); } catch (e) {} return; }
+    recognition = new SR();
+    recognition.lang = "en-US"; /* en-US only — never British English */
+    recognition.continuous = true;
+    recognition.interimResults = false;
+
+    recognition.onresult = function (ev) {
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) {
+          routeCommand(ev.results[i][0].transcript); /* SAME router as tap + type */
+        }
+      }
+    };
+    recognition.onend = function () {
+      listening = false;
+      startBtn.textContent = "🎤 START LISTENING";
+    };
+    recognition.onerror = function (ev) {
+      listening = false;
+      startBtn.textContent = "🎤 START LISTENING";
+      if (ev.error === "not-allowed") {
+        showStatus("Microphone was blocked. No problem — tap a door or type a command above; everything works without voice.");
+      }
+    };
+    try {
+      recognition.start();
+      listening = true;
+      startBtn.textContent = "🛑 STOP LISTENING";
+      showStatus('Listening. Any phrase with "squad" wakes the door — "squad" for the roll call, "squad radio" for a door, or "what\'s your take, squad" for the crew\'s takes.');
+    } catch (e) {
+      showStatus("Voice could not start. Tap a door or type a command above — everything works without voice.");
+    }
+  }
+
+  /* One tap required: browsers only allow listening after a user gesture. */
+  startBtn.addEventListener("click", startListening);
+}
+</script>
+</body>
+</html>

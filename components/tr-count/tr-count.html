@@ -1,0 +1,17 @@
+<!-- COMPONENT: tr-count — a plain count of the tr elements actually on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1352 before building; built Dec 19, 2026 (builder-update-20min round, following tfoot-count #1342).
+     What: the script counts every tr element actually on the page it runs on and prints
+     the classes counted from the page itself: total tr elements (tr), tr elements carrying a title attribute, and tr elements carrying a class attribute. It is a count of the PAGE's
+     tr elements only — never a claim that anybody used one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE TR ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="tr-count" id="{{PREFIX}}box">
+  <p class="tr-count-title">{{TITLE}}</p>
+  <p class="tr-count-note">{{NOTE}}</p>
+  <p class="tr-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE TR ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("tr");var withTitle=0;var withClass=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("class"))withClass++;}st.textContent="THIS PAGE CARRIES "+ds.length+" TR ELEMENTS IN ALL \u2014 "+withTitle+" TR ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withClass+" TR ELEMENTS CARRYING A CLASS ATTRIBUTE \u2014 COUNTED FROM THE TR ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S TR ELEMENTS ONLY \u2014 NO USING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

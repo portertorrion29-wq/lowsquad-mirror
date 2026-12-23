@@ -1,0 +1,41 @@
+<!-- COMPONENT: feed-auto-pull — the feed pulls itself, always.
+     Banked as Idea #2493 Dec 21, 2026; built Dec 21, 2026 (builder-capability-expansion-2h run).
+     What: after the page loads, this part keeps re-reading the house feed registry
+       (feed-data.json, same origin, cache-bypassed) on the registry's own refreshMinutes
+       cadence (fallback {{MINUTES}} minutes). Each pull fingerprints the registry —
+       generated date + entry count + newest verified entry id, all counted from the data
+       itself. When a pull's fingerprint differs from the load-time baseline, the part
+       prints NEW PULL in the open, fires a window CustomEvent "lowsquad-feed-new" other
+       house parts can listen for, and offers a RELOAD THE RIVER button. It NEVER reloads
+       the page on its own — a playing video is never cut by a refresh (play-through law).
+       Polling pauses while the tab is hidden and pulls once when the tab returns.
+     Honest limits, printed in the part itself: registry-only facts; a changed registry
+       means new verified cards are banked, never that a remote player is alive; never
+       prints LIVE unverified; saves nothing, sends nothing off-origin.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} {{MINUTES}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-auto-pull" id="{{PREFIX}}box">
+  <p class="feed-auto-pull-title">{{TITLE}}</p>
+  <p class="feed-auto-pull-note">{{NOTE}}</p>
+  <ul class="feed-auto-pull-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-auto-pull-actions"><button type="button" class="feed-auto-pull-btn" id="{{PREFIX}}check">CHECK FOR A NEW PULL NOW</button> <button type="button" class="feed-auto-pull-btn" id="{{PREFIX}}reload" hidden>RELOAD THE RIVER — NEW CARDS ARE BANKED</button></p>
+  <p class="feed-auto-pull-status" id="{{PREFIX}}status" role="status">FEED AUTO-PULL HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var FALLBACK={{MINUTES}};var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");var btn=document.getElementById(P+"check");var rel=document.getElementById(P+"reload");if(!list||!st)return;
+var base=null;var timer=null;var mins=FALLBACK;
+function line(t){var li=document.createElement("li");li.textContent=t;list.appendChild(li);}
+function fp(d){var es=(d&&d.entries)?d.entries:[];var nid="NONE";var nd="";for(var i=0;i<es.length;i++){var v=es[i].verified||"";if(v>=nd){nd=v;nid=es[i].id||"UNNAMED";}}return ((d&&d.generated)?d.generated:"?")+"|"+es.length+"|"+nid;}
+function pull(first){var url=D+(D.indexOf("?")<0?"?":"&")+"pull="+Date.now();return fetch(url,{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+var f=fp(d);var m=parseInt(d&&d.refreshMinutes,10);if(m>=1&&m<=60)mins=m;
+if(first){base=f;line("BASELINE PULL: REGISTRY GENERATED "+((d&&d.generated)?d.generated:"NOT STATED")+" — "+((d&&d.entries)?d.entries.length:0)+" ENTRIES, NEWEST VERIFIED "+f.split("|")[2]+".");st.textContent="FEED AUTO-PULL: WATCHING feed-data.json — NEXT PULL IN ABOUT "+mins+" MINUTE"+(mins===1?"":"S")+" (THE REGISTRY'S OWN CADENCE). REGISTRY FACTS ONLY — NEVER LIVE UNVERIFIED.";schedule();}
+else if(f!==base){base=f;line("NEW PULL: THE REGISTRY CHANGED — "+f.replace(/\|/g," — ")+". NEW VERIFIED CARDS ARE BANKED.");if(rel)rel.hidden=false;st.textContent="FEED AUTO-PULL: NEW PULL FOUND. THE RIVER NEVER RELOADS UNDER A PLAYING VIDEO — TAP RELOAD WHEN YOU ARE READY.";try{window.dispatchEvent(new CustomEvent("lowsquad-feed-new",{detail:{fingerprint:f}}));}catch(e){}}
+else{st.textContent="FEED AUTO-PULL: PULL CHECKED — REGISTRY UNCHANGED, THE RIVER STANDS CURRENT. NEXT PULL IN ABOUT "+mins+" MINUTE"+(mins===1?"":"S")+".";}
+}).catch(function(){st.textContent="FEED AUTO-PULL: THE REGISTRY DID NOT ANSWER THIS PULL — NOTHING CLAIMED, THE RIVER STANDS AS LOADED. NEXT PULL STILL SCHEDULED.";if(first)schedule();});}
+function schedule(){if(timer)clearInterval(timer);timer=setInterval(function(){if(document.hidden)return;pull(false);},mins*60000);}
+if(btn)btn.addEventListener("click",function(){pull(false);});
+if(rel)rel.addEventListener("click",function(){window.location.reload();});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&base!==null)pull(false);});
+pull(true);
+})();
+</script>

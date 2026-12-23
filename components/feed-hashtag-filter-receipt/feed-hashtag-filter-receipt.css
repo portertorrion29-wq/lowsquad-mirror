@@ -1,0 +1,6 @@
+/* feed-hashtag-filter-receipt — reference extract. Live rules are in shared style.css (dated section Dec 21, 2026 — feed-hashtag-filter-receipt). */
+.feed-hashtag-filter-receipt{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-hashtag-filter-receipt-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-hashtag-filter-receipt-note{color:#eee;line-height:1.6;margin:0}
+.feed-hashtag-filter-receipt-list{color:#eee;line-height:1.6;margin:10px 0 0;padding-left:20px}
+.feed-hashtag-filter-receipt-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

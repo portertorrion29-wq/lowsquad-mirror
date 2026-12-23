@@ -1,0 +1,33 @@
+<!-- COMPONENT: feed-mirror-sync — both rivers, one registry date.
+     Banked as Idea #2453 Dec 21, 2026; built Dec 21, 2026 (builder-update-20min round).
+     What: fetches the house feed registry (feed-data.json) same-origin — the ONE registry
+       both THE FEED and THE MIRROR read — and prints the shared registry generated date
+       beside this page's own river name and its own freshness age, so neither river can
+       look fresher than the shared source. One registry, two rivers, one date.
+     Honest limits, printed in the part itself: registry-only facts, never claims a remote
+       player is alive, never prints LIVE unverified; saves/sends nothing.
+     Tokens: {{PREFIX}} {{RIVER}} {{OTHER}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-mirror-sync" id="{{PREFIX}}box">
+  <p class="feed-mirror-sync-title">🔗 FEED–MIRROR SYNC — BOTH RIVERS, ONE REGISTRY DATE</p>
+  <p class="feed-mirror-sync-note">This page is {{RIVER}}. {{OTHER}} reads the same feed-data.json registry. The stamp below prints the one shared generated date both rivers stand on — no page can look fresher than the shared source. Registry facts only, never a remote-player-alive claim, never LIVE unverified.</p>
+  <ul class="feed-mirror-sync-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-mirror-sync-status" id="{{PREFIX}}status" role="status">FEED–MIRROR SYNC HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var R="{{RIVER}}";var O="{{OTHER}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;
+function line(t){var li=document.createElement("li");li.textContent=t;list.appendChild(li);}
+fetch(D).then(function(r){return r.json();}).then(function(d){
+var es=(d&&d.entries)?d.entries:[];var vs=[];for(var i=0;i<es.length;i++){if(es[i].verified)vs.push(es[i].verified);}vs.sort();
+var newest=vs.length?vs[vs.length-1]:"NONE IN REGISTRY";
+line("SHARED REGISTRY GENERATED: "+((d&&d.generated)?d.generated:"NOT STATED IN REGISTRY")+" — THE ONE DATE BOTH RIVERS STAND ON.");
+line("THIS RIVER: "+R+" — READING feed-data.json ON THIS LOAD.");
+line("THE OTHER RIVER: "+O+" — READS THE SAME REGISTRY, THE SAME DATE.");
+line("ENTRIES IN SHARED REGISTRY: "+es.length+" — COUNTED FROM feed-data.json ITSELF.");
+line("NEWEST VERIFIED ENTRY (SHARED): "+newest);
+if(vs.length){var age=Math.floor((Date.now()-new Date(newest+"T00:00:00").getTime())/86400000);line("THIS PAGE'S FRESHNESS AGE: "+age+" DAY"+(age===1?"":"S")+" — THE NEWEST VERIFIED ENTRY'S AGE, COUNTED ON THIS DEVICE, THIS LOAD. THE OTHER RIVER'S STAMP COUNTS THE SAME AGE FROM THE SAME DATE.");}
+line("HASHTAGS: #TunnelEverything #TunnelVision #TheMirror #TheFeed #LOWSQUAD #OnePack");
+st.textContent="FEED–MIRROR SYNC: ONE REGISTRY, TWO RIVERS, ONE DATE — REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";
+}).catch(function(){line("REGISTRY UNREACHABLE FROM THIS PAGE — SYNC NOT CLAIMED.");st.textContent="FEED–MIRROR SYNC: COULD NOT READ feed-data.json — NO SYNC CLAIMED.";});
+})();
+</script>

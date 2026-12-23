@@ -1,0 +1,12 @@
+/* playlist — reference extract. Live rules are the .playlist* section in shared style.css (dated Dec 18, 2026 — playlist component, builder-capability-expansion run #23). */
+.playlist{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.playlist-title{font-weight:700;color:#fff;margin:0 0 10px}
+.playlist-screen{width:100%;background:#000;border:1px solid #9AFF2B;border-radius:10px;display:block}
+.playlist-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.playlist-nav{background:#111;color:#9AFF2B;border:1px solid #9AFF2B;border-radius:999px;padding:8px 16px;font:inherit;font-weight:800;cursor:pointer}
+.playlist-nav:hover{background:#9AFF2B;color:#000}
+.playlist-tracks{display:grid;gap:8px;margin-top:10px}
+.playlist-track{background:#111;color:#fff;border:1px solid #9AFF2B;border-radius:10px;padding:10px;font:inherit;text-align:left;cursor:pointer}
+.playlist-track:hover{border-color:#fff}
+.playlist-track.is-current{background:#9AFF2B;color:#000;font-weight:800}
+.playlist-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

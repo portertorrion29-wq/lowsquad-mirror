@@ -1,0 +1,18 @@
+<!-- COMPONENT: cite-count — a plain count of the cite elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following abbr-count). Idea #901 banked in the idea surge before building.
+     What: the script counts every cite element actually on the page it runs on and prints
+     the classes counted from the page itself: total cite elements (cite), cite elements carrying text,
+     and cite elements inside a blockquote element. It is a count of the PAGE's
+     cite elements only — never a claim that anybody read or verified a source.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE CITE ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="cite-count" id="{{PREFIX}}box">
+  <p class="cite-count-title">{{TITLE}}</p>
+  <p class="cite-count-note">{{NOTE}}</p>
+  <p class="cite-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE CITE ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var cs=document.querySelectorAll("cite");var withText=0;var inQuote=0;for(var i=0;i<cs.length;i++){if(cs[i].textContent&&cs[i].textContent.trim().length)withText++;if(cs[i].closest&&cs[i].closest("blockquote"))inQuote++;}st.textContent="THIS PAGE CARRIES "+cs.length+" CITE ELEMENTS IN ALL \u2014 "+withText+" CITE ELEMENTS CARRYING TEXT AND "+inQuote+" CITE ELEMENTS INSIDE A BLOCKQUOTE \u2014 COUNTED FROM THE CITE ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S CITE ELEMENTS ONLY \u2014 NO READING OR VERIFYING OF ANY SOURCE BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

@@ -1,0 +1,17 @@
+<!-- COMPONENT: area-count — a plain count of the area elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following datalist-count). Idea #1119 banked in the idea surge before building (named as queued-next in the datalist-count README).
+     What: the script counts every area element actually on the page it runs on and prints
+     the classes counted from the page itself: total area elements (area), area elements carrying a title attribute, and area elements carrying a class. An area element is a void image-map marker and carries no text, so no text class is counted. It is a count of the PAGE's
+     area elements only — never a claim that anybody clicked one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE AREA ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="area-count" id="{{PREFIX}}box">
+  <p class="area-count-title">{{TITLE}}</p>
+  <p class="area-count-note">{{NOTE}}</p>
+  <p class="area-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE AREA ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("area");var withTitle=0;var withClass=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("class"))withClass++;}st.textContent="THIS PAGE CARRIES "+ds.length+" AREA ELEMENTS IN ALL \u2014 "+withTitle+" AREA ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withClass+" AREA ELEMENTS CARRYING A CLASS \u2014 COUNTED FROM THE AREA ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S AREA ELEMENTS ONLY \u2014 NO CLICK BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

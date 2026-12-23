@@ -1,0 +1,9 @@
+/* feed-search — reference extract. Live rules are in shared style.css (dated section Dec 21, 2026 — feed-search). */
+.feed-search{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-search-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-search-note{color:#eee;line-height:1.6;margin:0}
+.feed-search-row{margin:12px 0 0}
+.feed-search-input{background:#161816;color:#fff;border:1px solid #9AFF2B;border-radius:8px;padding:8px 12px;font-weight:700;min-width:260px;max-width:100%}
+.feed-search-clear{background:#161816;color:#9AFF2B;border:1px solid #9AFF2B;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
+.feed-search-list{color:#eee;line-height:1.6;margin:10px 0 0;padding-left:20px}
+.feed-search-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

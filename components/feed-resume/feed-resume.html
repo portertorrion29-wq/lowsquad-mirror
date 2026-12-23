@@ -1,0 +1,42 @@
+<!-- COMPONENT: feed-resume — pick the river back up where you left it, on your device only.
+     Banked as Idea #2551 Dec 21, 2026; built Dec 21, 2026 (builder-update-20min round).
+     What: reads the house feed registry (feed-data.json, same origin, cache-bypassed) and lists
+       its entries in registry order with their counted positions. The visitor taps MARK MY PLACE
+       on any entry; the entry id + title are kept ONLY in the visitor's own browser storage
+       (key lowsquad-feed-resume-v1) and count only after a matching read-back. On a later visit
+       this card prints the saved place, its position counted fresh from the registry itself,
+       and how many verified entries sit after it in registry order. If the saved entry has left
+       the registry, the card says so plainly and claims no place. CLEAR MY PLACE removes it.
+     Honest limits, printed in the part itself: device-only memory — a new device or cleared
+       storage starts with no place; positions are registry order, counted from the data itself,
+       never a scroll or viewing claim; registry facts only, never a remote-player-alive claim;
+       never prints LIVE unverified; sends nothing anywhere; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY. -->
+<div class="feed-resume" id="{{PREFIX}}box">
+  <p class="feed-resume-title">{{TITLE}}</p>
+  <p class="feed-resume-note">{{NOTE}}</p>
+  <ul class="feed-resume-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-resume-actions"><button type="button" class="feed-resume-btn" id="{{PREFIX}}clear">CLEAR MY PLACE ON THIS DEVICE</button></p>
+  <p class="feed-resume-status" id="{{PREFIX}}status" role="status">FEED RESUME HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var KEY="lowsquad-feed-resume-v1";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");var clr=document.getElementById(P+"clear");if(!list||!st)return;
+function readPlace(){try{var raw=window.localStorage.getItem(KEY);if(!raw)return null;var b=JSON.parse(raw);if(!b||!b.id)return null;return b;}catch(e){return null;}}
+function writePlace(id,title){try{window.localStorage.setItem(KEY,JSON.stringify({id:id,title:title}));var back=readPlace();return !!(back&&back.id===id);}catch(e){return false;}}
+fetch(D+(D.indexOf("?")<0?"?":"&")+"resume="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+var es=(d&&d.entries)?d.entries:[];var place=readPlace();var pos=-1;
+for(var i=0;i<es.length;i++){if(place&&es[i].id===place.id)pos=i;}
+var head=document.createElement("li");
+if(!place){head.textContent="NO PLACE SAVED ON THIS DEVICE YET — MARK ONE BELOW AND THIS CARD PICKS THE RIVER BACK UP THERE NEXT VISIT.";}
+else if(pos<0){head.textContent="YOUR SAVED PLACE ("+(place.title||place.id)+") IS NOT IN THE REGISTRY ON THIS LOAD — NO PLACE CLAIMED. MARK A NEW ONE BELOW.";}
+else{head.textContent="YOUR PLACE: "+(es[pos].title||es[pos].id)+" — ENTRY "+(pos+1)+" OF "+es.length+" IN REGISTRY ORDER, "+(es.length-pos-1)+" VERIFIED ENTR"+((es.length-pos-1)===1?"Y":"IES")+" AFTER IT. POSITIONS COUNTED FROM feed-data.json ITSELF — NEVER A VIEWING CLAIM.";}
+list.appendChild(head);
+var show=Math.min(es.length,8);
+for(var j=0;j<show;j++){(function(e,idx){var li=document.createElement("li");li.textContent=(idx+1)+". "+(e.title||e.id||"UNNAMED")+" ("+(e.platform||"HOUSE")+", VERIFIED "+(e.verified||"NOT STATED")+") ";var b=document.createElement("button");b.type="button";b.className="feed-resume-btn";b.textContent=(place&&place.id===e.id)?"THIS IS MY PLACE":"MARK MY PLACE";b.addEventListener("click",function(){st.textContent=writePlace(e.id,e.title||e.id)?"FEED RESUME: PLACE SAVED ON THIS DEVICE ONLY — CONFIRMED BY READ-BACK. THE HOUSE NEVER RECEIVES IT. RELOAD AND THIS CARD PICKS UP THERE.":"FEED RESUME: THIS BROWSER WOULD NOT SAVE A PLACE — NOTHING CLAIMED.";});li.appendChild(b);list.appendChild(li);})(es[j],j);}
+if(es.length>show){var more=document.createElement("li");more.textContent="…AND "+(es.length-show)+" MORE VERIFIED ENTRIES IN THE RIVER BELOW — MARK A PLACE FROM THE FIRST "+show+" HERE, OR CLEAR AND REMARK ANY TIME.";list.appendChild(more);}
+st.textContent="FEED RESUME: "+es.length+" VERIFIED ENTRIES COUNTED FROM feed-data.json ITSELF. PLACE LIVES ON THIS DEVICE ONLY — NEVER LIVE UNVERIFIED.";
+}).catch(function(){st.textContent="FEED RESUME: THE REGISTRY DID NOT ANSWER — NO PLACE READ OR CLAIMED ON THIS LOAD.";});
+if(clr)clr.addEventListener("click",function(){try{window.localStorage.removeItem(KEY);st.textContent=readPlace()?"FEED RESUME: THIS BROWSER WOULD NOT CLEAR THE PLACE — IT STILL STANDS ON THIS DEVICE.":"FEED RESUME: PLACE CLEARED ON THIS DEVICE. NOTHING WAS EVER SENT TO THE HOUSE.";}catch(e){st.textContent="FEED RESUME: THIS BROWSER WOULD NOT CLEAR THE PLACE.";}});
+})();
+</script>

@@ -1,0 +1,35 @@
+<!-- COMPONENT: feed-shelf-filter — platform filter chips for the feed-shelf.
+     Banked as Idea #2707 Dec 21, 2026 (builder-update-20min round); queued-next named in the feed-shelf round (Idea #2705).
+     What: sits directly above a feed-shelf instance and reads the shelf cards THAT INSTANCE actually rendered
+       (the .feed-shelf-card elements inside the target shelf row, each carrying data-platform from the shelf
+       script itself). Builds one chip per platform counted from those cards, plus an ALL chip. Tapping a chip
+       shows only that platform's card (the others hide in place — hidden is never deleted); tapping ALL restores
+       every card. Counts print from the cards on this page only.
+     Honest limits, printed in the part itself: never a view or filter-use claim about anybody; saves nothing,
+       sends nothing; never prints LIVE unverified; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{SHELFROW}} (the id of the shelf row this filter drives)
+     Rules: READS ONLY THE SHELF CARDS ON ITS OWN PAGE; TRUE COUNTS ONLY. -->
+<div class="feed-shelf-filter" id="{{PREFIX}}box">
+  <p class="feed-shelf-filter-title">{{TITLE}}</p>
+  <p class="feed-shelf-filter-note">{{NOTE}}</p>
+  <img class="feed-shelf-filter-poster" src="assets/feed-shelf-filter-poster-2026-12-21.png" alt="FEED SHELF FILTER poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <div class="feed-shelf-filter-chips" id="{{PREFIX}}chips" role="group" aria-label="Filter the feed shelf by platform"></div>
+  <p class="feed-shelf-filter-status" id="{{PREFIX}}status" role="status">FEED SHELF FILTER IS WAITING FOR THE SHELF CARDS ON THIS PAGE.</p>
+  <p class="feed-shelf-filter-tags">#TunnelEverything #TunnelVision #PartnerDoors #FeedShelf #LOWSQUAD #OnePack</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var ROW="{{SHELFROW}}";var box=document.getElementById(P+"box");var chips=document.getElementById(P+"chips");var st=document.getElementById(P+"status");var row=document.getElementById(ROW);if(!box||!chips||!st||!row)return;
+var built=false;
+function cards(){return row.querySelectorAll(".feed-shelf-card");}
+function apply(sel,btns){var cs=cards();var shown=0;for(var i=0;i<cs.length;i++){var p=cs[i].getAttribute("data-platform")||"";var on=(!sel||p===sel);cs[i].style.display=on?"":"none";if(on)shown++;}for(var j=0;j<btns.length;j++){var b=btns[j];var act=(b.getAttribute("data-sel")||"")=== (sel||"");b.classList.toggle("feed-shelf-filter-chip-on",act);b.setAttribute("aria-pressed",act?"true":"false");}
+st.textContent="FEED SHELF FILTER: SHOWING "+shown+" OF "+cs.length+" SHELF CARDS ON THIS PAGE"+(sel?(" — PLATFORM: "+sel.toUpperCase()):" — ALL PLATFORMS")+". CHIPS AND COUNTS READ FROM THE SHELF CARDS THEMSELVES — NEVER A VIEW CLAIM, NOTHING SAVED OR SENT.";}
+function build(){var cs=cards();if(!cs.length||built)return;built=true;var order=[];var counts={};for(var i=0;i<cs.length;i++){var p=cs[i].getAttribute("data-platform")||"UNNAMED PLATFORM";if(!(p in counts)){counts[p]=0;order.push(p);}counts[p]++;}
+var btns=[];
+function chip(label,sel){var b=document.createElement("button");b.type="button";b.className="feed-shelf-filter-chip";b.setAttribute("data-sel",sel||"");b.textContent=label;b.addEventListener("click",function(){apply(sel||null,btns);});chips.appendChild(b);btns.push(b);return b;}
+chip("ALL ("+cs.length+")",null);
+order.forEach(function(p){chip(p.toUpperCase()+" ("+counts[p]+")",p);});
+apply(null,btns);}
+var tries=0;var iv=setInterval(function(){tries++;build();if(built||tries>40)clearInterval(iv);},300);
+if(window.MutationObserver){var mo=new MutationObserver(function(){if(!built)build();});mo.observe(row,{childList:true});setTimeout(function(){mo.disconnect();},15000);}
+})();
+</script>

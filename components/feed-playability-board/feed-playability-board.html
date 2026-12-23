@@ -1,0 +1,34 @@
+<!-- COMPONENT: feed-playability-board — the per-platform playability board for the whole registry.
+     Banked Dec 22, 2026 (builder-update-20min round, 09:01 MST) as Idea #3305 — a real feed capability.
+     The queued feed-verified-filter receipt pass-19 chain (Idea #3289) is RETIRED this round in its favor,
+       the same call as Dec 21, 13:41 (pass-11 retired for feed-density-toggle): receipts of receipts add
+       no visitor capability; this board does.
+     What: reads the house feed registry (feed-data.json, same origin) once, groups entries by the platform
+       string each entry itself carries, and for each platform counts — from the entries' own fields —
+       PLAY IN PLACE (embedSrc, src, or tkId present) vs DOOR ONLY (none of those fields). Renders one row
+       per platform, most entries first (first 25, true totals in the status line), plus the house totals.
+       At bank time: 58 platforms, 233 entries, 71 play in place, 162 door only.
+     Honest limits, printed in the part itself: a play-in-place count is derived from registry fields, never
+       a claim the remote player answered just now; never prints LIVE unverified; saves nothing, sends
+       nothing off-origin. Distinct from feed-play-mode-filter on purpose: that filter splits the WHOLE
+       registry by play mode; this board splits it PER PLATFORM, so the crew and the visitor can see which
+       platforms actually play inside the house and which are honest doors — the Mirror Doctrine scoreboard.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-playability-board" id="{{PREFIX}}box">
+  <p class="feed-playability-board-title">{{TITLE}}</p>
+  <p class="feed-playability-board-note">{{NOTE}}</p>
+  <ul class="feed-playability-board-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-playability-board-status" id="{{PREFIX}}status" role="status">FEED PLAYABILITY BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;
+function plays(e){return !!(e.embedSrc||e.src||e.tkId);}
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var order=[];
+for(var i=0;i<entries.length;i++){var p=entries[i].platform||"UNNAMED PLATFORM";if(!(p in by)){by[p]={t:0,play:0};order.push(p);}by[p].t++;if(plays(entries[i]))by[p].play++;}
+order.sort(function(a,b){return by[b].t-by[a].t||(a<b?-1:1);});
+list.innerHTML="";var tp=0;for(var j=0;j<entries.length;j++){if(plays(entries[j]))tp++;}
+for(var k=0;k<order.length&&k<25;k++){var q=order[k];var li=document.createElement("li");li.textContent=q.toUpperCase()+" \u2014 "+by[q].t+" ENTRIES \u2014 "+by[q].play+" PLAY IN PLACE \u2014 "+(by[q].t-by[q].play)+" DOOR ONLY";list.appendChild(li);}
+st.textContent="FEED PLAYABILITY BOARD: "+order.length+" PLATFORMS \u2014 "+entries.length+" REGISTRY ENTRIES \u2014 "+tp+" PLAY IN PLACE \u2014 "+(entries.length-tp)+" DOOR ONLY"+(order.length>25?" \u2014 FIRST 25 PLATFORMS LISTED.":".")+" COUNTS DERIVED FROM EACH ENTRY'S OWN FIELDS IN feed-data.json \u2014 REGISTRY FACTS ONLY, NEVER A CLAIM A REMOTE PLAYER ANSWERED JUST NOW, NEVER LIVE UNVERIFIED.";}).catch(function(){st.textContent="FEED PLAYABILITY BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});
+})();
+</script>

@@ -1,0 +1,14 @@
+<!-- COMPONENT: style-count-receipt — a receipt strip counted only from the style-count instances actually present on the page.
+     Banked Dec 20, 2026 in the idea surge as Idea #2123 before building; built Dec 20, 2026 (builder-growth-daily rep, following script-count-receipt).
+     What: scans THE PAGE IT RUNS ON for .style-count instances, lists each by box id, total for THIS page only. NEVER a house-wide total, never a claim anybody saw a style element.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="style-count-receipt" id="{{PREFIX}}box">
+  <p class="style-count-receipt-title">{{TITLE}}</p>
+  <p class="style-count-receipt-note">{{NOTE}}</p>
+  <ul class="style-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="style-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE STYLE-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".style-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="STYLE-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="STYLE-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY SAW A STYLE ELEMENT.";})();
+</script>

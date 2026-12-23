@@ -1,0 +1,16 @@
+<!-- COMPONENT: sticky-door-bar — a slim house bar that stays in view while the visitor scrolls.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #18, following reveal-on-scroll).
+     What: the bar carries class "sticky-door-bar" and position:sticky, so it
+     stays at the top of the viewport while its section scrolls past; every
+     door is a real house-page link, and the status counts DOORS X from the
+     bar's own links — never typed in ahead of the build.
+     Tokens: {{PREFIX}} {{TITLE}} {{DOORS}}
+     Rules: REAL DOORS ONLY; COUNTED NEVER TYPED; NO STORAGE NO SEND; never print LIVE unverified. -->
+<div class="sticky-door-bar" id="{{PREFIX}}box">
+  <span class="sticky-door-bar-title">{{TITLE}}</span>
+  <nav class="sticky-door-bar-doors">{{DOORS}}</nav>
+  <p class="sticky-door-bar-status" id="{{PREFIX}}status" role="status">DOORS COUNTED FROM THE BAR ITSELF.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;var doors=box.querySelectorAll(".sticky-door-bar-door");st.textContent="DOORS "+doors.length+" — COUNTED FROM THIS BAR'S OWN DOORS. EVERY DOOR STAYS ON THIS PAGE.";})();
+</script>

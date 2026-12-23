@@ -1,0 +1,85 @@
+<!-- COMPONENT: pagination — numbered page doors for long shelves.
+     Banked Dec 17, 2026 (builder-capability-expansion-2h run #14, following breadcrumbs).
+     What: a shelf of items is split into pages by the script itself —
+     it counts the items, deals them {{PAGE_SIZE}} to a page, and builds
+     one numbered door per page plus PREV / NEXT. Only the current
+     page's items show; the rest stay in the DOM, hidden — hidden is
+     never deleted. The current door carries aria-current="page".
+     Tokens (replace every one before shipping):
+       {{PREFIX}}      unique id prefix per instance, e.g. pg-
+       {{PAGE_SIZE}}   items per page, a plain number, e.g. 3
+       {{ITEMS}}       the shelf items, each one an element carrying
+                       class "pagination-item" (any inner markup)
+     Rules:
+       - COUNTED, NEVER TYPED: page count and item count are counted
+         from the items themselves by the script — never typed in
+         ahead of the build.
+       - HIDDEN IS NEVER DELETED: off-page items stay in the DOM with
+         the hidden attribute; nothing is removed, ever.
+       - REAL DOORS ONLY: items door to real house pages or verified
+         platform doors — QA checks them like any other link.
+       - KEYBOARD TRUE: numbered doors and PREV / NEXT are native
+         buttons; arrow keys move between the numbered doors.
+       - NO STORAGE, NO SEND: the part saves nothing, sends nothing,
+         and never prints LIVE unverified.
+     Styles: .pagination* rules live in shared style.css (dated section
+     Dec 17, 2026 — pagination); pagination.css here is the extract. -->
+<div class="pagination" id="{{PREFIX}}box" data-page-size="{{PAGE_SIZE}}">
+  <div class="pagination-items">
+    {{ITEMS}}
+  </div>
+  <nav class="pagination-bar" aria-label="Shelf pages">
+    <button type="button" class="pagination-btn pagination-prev" id="{{PREFIX}}prev">‹ PREV</button>
+    <span class="pagination-doors" id="{{PREFIX}}doors"></span>
+    <button type="button" class="pagination-btn pagination-next" id="{{PREFIX}}next">NEXT ›</button>
+  </nav>
+  <p class="pagination-status" id="{{PREFIX}}status" role="status">PAGES COUNTED FROM THE SHELF ITSELF.</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var box = document.getElementById(P + "box");
+  var status = document.getElementById(P + "status");
+  var doorsBox = document.getElementById(P + "doors");
+  var prev = document.getElementById(P + "prev");
+  var next = document.getElementById(P + "next");
+  if (!box || !status || !doorsBox || !prev || !next) return;
+  var size = parseInt(box.getAttribute("data-page-size"), 10) || 3;
+  var items = Array.prototype.slice.call(box.querySelectorAll(".pagination-item"));
+  var pages = Math.max(1, Math.ceil(items.length / size));
+  var current = 1;
+  var doors = [];
+  function render() {
+    items.forEach(function (it, i) {
+      var onPage = Math.floor(i / size) + 1 === current;
+      if (onPage) { it.removeAttribute("hidden"); } else { it.setAttribute("hidden", ""); }
+    });
+    doors.forEach(function (d, i) {
+      if (i + 1 === current) { d.setAttribute("aria-current", "page"); d.classList.add("pagination-current"); }
+      else { d.removeAttribute("aria-current"); d.classList.remove("pagination-current"); }
+    });
+    prev.disabled = current <= 1;
+    next.disabled = current >= pages;
+    status.textContent = "PAGE " + current + " OF " + pages + " — " + items.length + " ITEMS ON THIS SHELF, COUNTED FROM THE ITEMS THEMSELVES. OFF-PAGE ITEMS STAY IN THE HOUSE, HIDDEN — NEVER DELETED.";
+  }
+  for (var n = 1; n <= pages; n++) {
+    (function (pageNum) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pagination-btn pagination-num";
+      b.textContent = String(pageNum);
+      b.setAttribute("aria-label", "Page " + pageNum + " of " + pages);
+      b.addEventListener("click", function () { current = pageNum; render(); });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" && doors[pageNum]) { doors[pageNum].focus(); }
+        if (e.key === "ArrowLeft" && doors[pageNum - 2]) { doors[pageNum - 2].focus(); }
+      });
+      doorsBox.appendChild(b);
+      doors.push(b);
+    })(n);
+  }
+  prev.addEventListener("click", function () { if (current > 1) { current--; render(); } });
+  next.addEventListener("click", function () { if (current < pages) { current++; render(); } });
+  render();
+})();
+</script>

@@ -1,0 +1,42 @@
+<!-- COMPONENT: feed-rail-filter — filter the whole registry by the RAIL each entry's own badge names.
+     Banked Dec 22, 2026 (builder-capability-expansion-2h run, 05:34 MST) — a real feed capability, NOT another count/receipt recursion link.
+     Why this one: the queued feed-status-filter was checked again first — the registry status field is still uniform,
+       all 233 entries "verified", so a status filter would ship one chip and filter nothing; it lands the first run
+       the registry carries a second status. This run ships the rail filter instead.
+     What: reads the house feed registry (feed-data.json, same origin) once, derives each entry's rail from the badge
+       the entry itself carries — leading marks stripped, the segment before the badge's em dash is the rail
+       (CREATORS WALL 35 / HOUSE LIBRARY 10 / YOUTUBE 10 / TIKTOK 7 / TED 7 / SCOOPZ 2 / INSTAGRAM 2 / KICK 2 /
+       PLAYABLE IN THIS CARD 2 at bank time) — renders one chip per rail carrying 2+ entries with its count counted
+       from the data itself, plus an OTHER chip for the single-entry rails and an ALL chip (chips ordered
+       most-entries first); tap a chip and only that rail's entries list in place (first 25, true total in the status line).
+     Honest limits, printed in the part itself: a rail is derived from the entry's own badge, never a claim about the
+       platform itself or that a remote player answered just now; never prints LIVE unverified; saves nothing, sends nothing off-origin.
+       Distinct from feed-shelf (one card per platform) and feed-platform-filter (the platform string): the rail is the
+       badge's own shelf name — the wall or library a card was hung on — so a visitor can pull just the Creators Wall,
+       just the House Library, or just the one-off doors grouped as OTHER.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-rail-filter" id="{{PREFIX}}box">
+  <p class="feed-rail-filter-title">{{TITLE}}</p>
+  <p class="feed-rail-filter-note">{{NOTE}}</p>
+  <p class="feed-rail-filter-chips" id="{{PREFIX}}chips"></p>
+  <ul class="feed-rail-filter-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-rail-filter-status" id="{{PREFIX}}status" role="status">FEED RAIL FILTER HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var chips=document.getElementById(P+"chips");var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!chips||!list||!st)return;
+var entries=[];var railCounts={};
+function rail(e){var b=(e.badge||"").replace(/^\s+/,"");if(!b)return "NO BADGE";b=b.replace(/^[^A-Za-z0-9]+/,"");var parts=b.split(/\s+\u2014\s+|\s+\u2013\s+/);return (parts[0]||"").trim().toUpperCase()||"NO BADGE";}
+function isOther(e){return (railCounts[rail(e)]||0)<2;}
+function show(m){list.innerHTML="";var hits=[];for(var i=0;i<entries.length;i++){if(!m||(m==="__other__"?isOther(entries[i]):rail(entries[i])===m))hits.push(entries[i]);}
+if(!hits.length){var li=document.createElement("li");li.textContent="NO REGISTRY ENTRY HANGS ON THAT RAIL YET.";list.appendChild(li);}
+for(var j=0;j<hits.length&&j<25;j++){var e=hits[j];var tags=(e.hashtags||[]).join(" ");var li2=document.createElement("li");li2.textContent=rail(e)+" \u2014 "+(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED")+(tags?" \u2014 "+tags:"");list.appendChild(li2);}
+st.textContent="FEED RAIL FILTER: "+(m?(m==="__other__"?"RAIL OTHER (SINGLE-ENTRY RAILS)":("RAIL "+m)):"ALL RAILS")+" \u2014 "+hits.length+" OF "+entries.length+" REGISTRY ENTRIES LISTED"+(hits.length>25?" \u2014 FIRST 25 LISTED.":".")+" RAIL DERIVED FROM EACH ENTRY'S OWN BADGE IN feed-data.json \u2014 REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";}
+function build(){chips.innerHTML="";railCounts={};for(var i=0;i<entries.length;i++){var t=rail(entries[i]);railCounts[t]=(railCounts[t]||0)+1;}
+var order=[];var other=0;for(var k in railCounts){if(railCounts[k]>=2)order.push(k);else other+=railCounts[k];}
+order.sort(function(a,b){return railCounts[b]-railCounts[a]||(a<b?-1:1);});
+function chip(label,m){var b=document.createElement("button");b.type="button";b.className="feed-rail-filter-chip";b.textContent=label;b.addEventListener("click",function(){show(m);});chips.appendChild(b);chips.appendChild(document.createTextNode(" "));}
+chip("ALL ("+entries.length+")","");for(var n=0;n<order.length;n++){chip(order[n]+" ("+railCounts[order[n]]+")",order[n]);}if(other)chip("OTHER ("+other+")","__other__");show("");}
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){entries=(dd&&dd.entries)?dd.entries:[];build();}).catch(function(){st.textContent="FEED RAIL FILTER: THE REGISTRY DID NOT ANSWER \u2014 NO FILTER CLAIMED, THE RIVER STANDS AS LOADED.";});
+})();
+</script>

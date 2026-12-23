@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LOW SQUAD RADIO (Embed Card)</title><meta name="theme-color" content="#000000"><style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#000;font-family:Arial,Helvetica,sans-serif}
+.rd{max-width:860px;margin:0 auto;padding:14px;border:2px solid #9AFF2B;border-radius:12px;background:#050505}
+.rd-logo{font-size:22px;font-weight:bold;letter-spacing:1px;color:#fff}.rd-logo span{color:#9AFF2B}
+.rd h2{color:#fff;margin:6px 0 8px;font-size:20px}.rd h2 .lime{color:#9AFF2B}
+.rd p{color:#ddd;font-size:13px;line-height:1.5;margin:0 0 8px}
+.rd-status{color:#9AFF2B;font-weight:bold;font-size:11px;letter-spacing:1px;border:1px solid #9AFF2B;border-radius:999px;padding:4px 10px;display:inline-block;margin-bottom:10px}
+.rd audio{width:100%;margin:6px 0 10px}
+.rd-btn{background:#9AFF2B;color:#000;font-weight:bold;padding:8px 16px;border-radius:20px;text-decoration:none;font-size:13px;display:inline-block}
+.rd-chant{color:#9AFF2B;font-weight:bold;font-size:12px;letter-spacing:.5px;margin-top:10px}
+.rd-credit{color:#888;font-size:11px;letter-spacing:1px;margin-top:6px}
+</style><style id="ai-bg-layer">body::before{content:"";position:fixed;inset:0;background:url("assets-backgrounds/bg-live-city-stage.webp") center/cover no-repeat;opacity:.16;z-index:-1;pointer-events:none}</style><!-- MICROSOFT CLARITY — project LOW SQUAD (zx6bs6e7vm), installed Dec 22, 2026 -->
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zx6bs6e7vm");</script>
+</head><body>
+<div class="rd">
+<div class="rd-logo">LOW <span>SQUAD</span></div>
+<h2>📻 LOW SQUAD <span class="lime">RADIO</span> — THE HOME STATION</h2>
+<span class="rd-status" id="rd-status">THE STATION ROOM AT HOME — OPEN AROUND THE CLOCK</span>
+<audio id="rd-player" controls preload="none" hidden></audio>
+<p id="rd-note">Our own station, running on our own server: CEO LOW-KEY's catalog in rotation all day, the LOW SQUAD Podcast block at 9 PM CT, audiobooks at midday. Stated plain: the station is on air at home — the public listen door opens the moment the outside line is proven, and this card upgrades itself into a player on its own when it does. Until then, the door below takes you straight to the station room.</p>
+<p>🎵 ALL DAY — THE ROTATION · 🎙️ 9 PM CT — NIGHT OWL SESSIONS HOUR · 📚 MIDDAY — AUDIOBOOK BLOCK</p>
+<a class="rd-btn" href="https://www.low-squad-website.com/radio" target="_top" rel="noopener">📻 ENTER THE STATION ROOM</a>
+<p class="rd-chant">LOW SQUAD! Watch, react, go live — TOGETHER! WE BUILT DIFFERENT! One pack — nobody gets left behind!</p>
+<p class="rd-credit">LOW SQUAD RADIO by LOW SQUAD · WE BUILT DIFFERENT</p>
+</div>
+<script>
+// RADIO EMBED GATE — mirrors the house gate on radio.html, read fresh from
+// home. The card stays an honest door card until the house flips
+// LOW_SQUAD_RADIO.public with a verified stream URL; then this same card
+// becomes the player by itself — partners never re-paste anything.
+(function(){
+  var p=document.getElementById("rd-player"), s=document.getElementById("rd-status"), n=document.getElementById("rd-note");
+  fetch("https://www.low-squad-website.com/radio",{cache:"no-store"}).then(function(r){return r.text();}).then(function(html){
+    var m=html.match(/LOW_SQUAD_RADIO\s*=\s*\{\s*public:\s*(true|false)\s*,\s*streamUrl:\s*"([^"]*)"\s*\}/);
+    if(m && m[1]==="true" && m[2]){
+      p.src=m[2]; p.hidden=false;
+      s.textContent="🔴 ON AIR — LOW SQUAD RADIO, LIVE FROM THE HOUSE";
+      n.textContent="You are hearing the home station itself — our server, our catalog, our wire. The rotation runs all day; the podcast block rides at 9 PM CT.";
+    }
+  }).catch(function(){});
+})();
+</script>
+<div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
+</body></html>

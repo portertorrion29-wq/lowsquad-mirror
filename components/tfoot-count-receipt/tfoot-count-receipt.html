@@ -1,0 +1,14 @@
+<!-- COMPONENT: tfoot-count-receipt — a receipt strip counted only from the tfoot-count instances actually present on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1691; built Dec 19, 2026 (builder-capability-expansion-2h run, following tbody-count-receipt #1685).
+     What: scans THE PAGE IT RUNS ON for .tfoot-count instances, lists each by box id, total for THIS page only. NEVER a house-wide total, never a claim anybody read a table foot element.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="tfoot-count-receipt" id="{{PREFIX}}box">
+  <p class="tfoot-count-receipt-title">{{TITLE}}</p>
+  <p class="tfoot-count-receipt-note">{{NOTE}}</p>
+  <ul class="tfoot-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="tfoot-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE TFOOT-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".tfoot-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="TFOOT-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="TFOOT-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY READ ONE.";})();
+</script>

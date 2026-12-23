@@ -1,0 +1,10 @@
+/* reveal-on-scroll — reference extract. Live rules are in shared style.css
+   (dated section Dec 18, 2026 — reveal-on-scroll). Keep both in sync. */
+.reveal-on-scroll{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.reveal-on-scroll-title{font-weight:700;color:#fff;margin:0 0 10px}
+.reveal-on-scroll-items{display:grid;gap:10px}
+.reveal-on-scroll-item{border:1px solid #9AFF2B;border-radius:10px;padding:10px;background:#111}
+.reveal-on-scroll-item.is-armed{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.reveal-on-scroll-item.is-armed.is-in{opacity:1;transform:none}
+.reveal-on-scroll-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+@media (prefers-reduced-motion: reduce){.reveal-on-scroll-item.is-armed{opacity:1;transform:none;transition:none}}

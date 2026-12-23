@@ -1,0 +1,19 @@
+<!-- COMPONENT: feed-playability-board-receipt — a receipt for the FEED PLAYABILITY BOARD.
+     Banked Dec 22, 2026 as Idea #3476; built Dec 22, 2026 (builder-update-20min, 16:41 MST).
+     What: re-counts playability from feed-data.json itself (71 play in place / 162 door only of 233 entries across 58 platforms at bank time; play in place = each entry's own type player 59 + native 12, door only = door 161 + widget 1) and prints that as a receipt for the Feed Playability Board. Counts are re-counted true on the page that loads it.
+     Honest limits printed in the part: registry facts only; page total only, never house-wide; never a claim a remote player answered just now; never a play, view or live claim; never prints LIVE unverified; saves/sends nothing; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-playability-board-receipt" id="{{PREFIX}}box">
+  <img class="feed-playability-board-receipt-poster" src="assets/feed-playability-board-receipt-poster-2026-12-22.png" alt="FEED PLAYABILITY BOARD RECEIPT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-playability-board-receipt-title">{{TITLE}}</p>
+  <p class="feed-playability-board-receipt-note">{{NOTE}}</p>
+  <p class="feed-playability-board-receipt-line" id="{{PREFIX}}line">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+  <p class="feed-playability-board-receipt-status" id="{{PREFIX}}status" role="status">FEED PLAYABILITY BOARD RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var ln=document.getElementById(P+"line");var st=document.getElementById(P+"status");if(!ln||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var play=0,door=0,plats={};
+entries.forEach(function(e){plats[e.platform||"NO PLATFORM"]=1;if(e.type==="player"||e.type==="native")play++;else door++;});
+ln.textContent="RECEIPT \u2014 FEED PLAYABILITY BOARD \u00b7 "+play+" PLAY IN PLACE \u00b7 "+door+" DOOR ONLY \u00b7 "+entries.length+" ENTRIES \u00b7 "+Object.keys(plats).length+" PLATFORMS";
+st.textContent="FEED PLAYABILITY BOARD RECEIPT: THE PLAYABILITY COUNTS ARE RE-COUNTED TRUE FROM THE REGISTRY THIS PAGE LOADS \u2014 PLAY IN PLACE FROM EACH ENTRY'S OWN TYPE (PLAYER + NATIVE), DOOR ONLY FROM THE REST, PLATFORMS COUNTED FROM EACH ENTRY'S OWN PLATFORM. PAGE TOTAL ONLY, NEVER HOUSE-WIDE. REGISTRY FACTS ONLY; NEVER A CLAIM A REMOTE PLAYER ANSWERED JUST NOW, NEVER A PLAY, VIEW OR LIVE CLAIM. SAVES NOTHING, SENDS NOTHING.";}).catch(function(){st.textContent="FEED PLAYABILITY BOARD RECEIPT: THE REGISTRY DID NOT ANSWER \u2014 NO RECEIPT CLAIMED.";ln.textContent="RECEIPT HAS NOT RUN \u2014 THE REGISTRY DID NOT ANSWER.";});})();
+</script>

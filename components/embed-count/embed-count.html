@@ -1,0 +1,19 @@
+<!-- COMPONENT: embed-count — a plain count of the embedded frames actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #33, following video-count). Idea #808 banked in the idea surge before building.
+     What: the script counts every embedded frame (iframe / embed / object elements)
+     actually on the page it runs on, and prints the classes counted from the page
+     itself — total embeds, iframe embeds, embed elements, object elements, and
+     embeds carrying a source. It is a count of the PAGE's embeds only — never a
+     claim that anybody opened one, watched anything, or went anywhere.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE EMBEDS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="embed-count" id="{{PREFIX}}box">
+  <p class="embed-count-title">{{TITLE}}</p>
+  <p class="embed-count-note">{{NOTE}}</p>
+  <p class="embed-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE EMBEDS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var frames=document.querySelectorAll("iframe");var embs=document.querySelectorAll("embed");var objs=document.querySelectorAll("object");var total=frames.length+embs.length+objs.length;var withSrc=0;function hasSrc(el){if((el.getAttribute("src")||"").trim())return true;if((el.getAttribute("data")||"").trim())return true;return false;}for(var i=0;i<frames.length;i++){if(hasSrc(frames[i]))withSrc++;}for(var k=0;k<embs.length;k++){if(hasSrc(embs[k]))withSrc++;}for(var m=0;m<objs.length;m++){if(hasSrc(objs[m]))withSrc++;}st.textContent="THIS PAGE CARRIES "+total+" EMBEDS IN ALL \u2014 "+frames.length+" IFRAME EMBEDS, "+embs.length+" EMBED ELEMENTS AND "+objs.length+" OBJECT ELEMENTS, "+withSrc+" OF THEM CARRYING A SOURCE \u2014 COUNTED FROM THE EMBEDS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S EMBEDS ONLY \u2014 NO OPENING OR WATCHING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

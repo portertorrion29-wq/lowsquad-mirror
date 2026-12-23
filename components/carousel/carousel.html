@@ -1,0 +1,58 @@
+<!-- COMPONENT: carousel — the horizontal snap-scroll shelf.
+     Banked Dec 17, 2026 (builder round, following the accordion).
+     What: cards glide sideways in place. Prev / Next and arrow keys move
+     one card at a time; the status line counts the cards themselves.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}    unique id prefix per instance, e.g. car-
+       {{TITLE}}     carousel heading
+       {{CARDS}}     card markup (pattern below)
+     Card pattern:
+       <article class="carousel-card">
+         <h3>TRUE CARD TITLE</h3>
+         <p>TRUE COPY</p>
+         <p><a class="carousel-door" href="DOOR_URL">DOOR LABEL</a></p>
+       </article>
+     Rules:
+       - STAY INSIDE: cards glide on THIS page; a door inside a card is
+         the only way out, and it is the visitor's own tap.
+       - TRUE COPY ONLY: no invented counts, no phone numbers, never LIVE unverified.
+       - DOOR FALLBACK: every card carries a door — no dead-end cards.
+       - ACCESSIBLE: native Prev/Next buttons, arrow keys move the shelf.
+       - TRANSIENT: the carousel saves nothing — no localStorage.
+     Styles: .carousel* rules live in shared style.css (dated section
+     Dec 17, 2026 — carousel); carousel.css here is the extract. -->
+<div class="carousel" id="{{PREFIX}}box">
+  <span class="carousel-label">{{TITLE}}</span>
+  <div class="carousel-track" id="{{PREFIX}}track">
+  <!-- {{CARDS}} -->
+  </div>
+  <div class="carousel-nav">
+    <button class="carousel-btn" type="button" id="{{PREFIX}}prev">← PREV</button>
+    <button class="carousel-btn" type="button" id="{{PREFIX}}next">NEXT →</button>
+  </div>
+  <p class="carousel-status" id="{{PREFIX}}status" role="status">CARD 1 OF Y — GLIDE THE SHELF IN PLACE.</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var track = document.getElementById(P + "track");
+  var status = document.getElementById(P + "status");
+  if (!track) return;
+  var cards = Array.prototype.slice.call(track.querySelectorAll(".carousel-card"));
+  var idx = 0;
+  function report() { if (status) status.textContent = "CARD " + (idx + 1) + " OF " + cards.length + " — THE OTHER CARDS STAY RIGHT HERE ON THE SHELF, NOTHING DELETED."; }
+  function go(n) {
+    idx = Math.max(0, Math.min(cards.length - 1, n));
+    if (cards[idx]) cards[idx].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    report();
+  }
+  var prev = document.getElementById(P + "prev"), next = document.getElementById(P + "next");
+  if (prev) prev.addEventListener("click", function () { go(idx - 1); });
+  if (next) next.addEventListener("click", function () { go(idx + 1); });
+  track.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(idx + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
+  });
+  report();
+})();
+</script>

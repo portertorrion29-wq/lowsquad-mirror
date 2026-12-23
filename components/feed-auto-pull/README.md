@@ -1,0 +1,11 @@
+# COMPONENT — feed-auto-pull
+
+**What:** The always-pulling layer for THE FEED (Torrion's Dec 16, 2026 order: "the feed pulls consistently, always, never stops"). After load, the part re-reads the house feed registry (`feed-data.json`, same origin, cache-bypassed) on the registry's own `refreshMinutes` cadence (fallback token minutes, clamped 1–60). Each pull fingerprints the registry — generated date + entry count + newest verified entry id, counted from the data itself. A changed fingerprint prints NEW PULL in the open, fires a window `CustomEvent("lowsquad-feed-new")` other house parts can listen for, and offers a RELOAD THE RIVER button. Banked as Idea #2493 Dec 21, 2026; built Dec 21, 2026 (builder-capability-expansion-2h run) — a real feed capability, deliberately NOT another count/receipt recursion link.
+
+**Files:** `feed-auto-pull.html` (tokenized snippet + pull script) · `feed-auto-pull.css` (reference extract — live `.feed-auto-pull*` rules sit in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** it NEVER reloads the page on its own — a playing video is never cut by a refresh (play-through law); polling pauses while the tab is hidden and pulls once when the tab returns; a changed registry means new verified cards are banked, never that a remote player is alive; never prints LIVE unverified; reads only the house registry, saves nothing, sends nothing off-origin, carries no phone numbers.
+
+**Used by:** feed.html — FEED AUTO-PULL instance (prefix `fap-`, data `feed-data.json`) + components.html — LIBRARY AUTO-PULL instance (prefix `libap-`, data `feed-data.json`) — banked and used in the same run, Dec 21, 2026. This run's live-feed capability gain: an open house page now notices a new registry pull by itself instead of waiting for a manual reload.
+
+**Meter note:** no gap closes — feed-auto-pull is a client-side pull pattern over the registry already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: feed-platform-filter chips over the registry (filter the river by platform, counted from the data itself).

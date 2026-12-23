@@ -1,0 +1,8 @@
+/* countdown — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — countdown). Keep both in sync. */
+.countdown{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.countdown-label{font-weight:700;display:block;margin-bottom:8px}
+.countdown-clock{font-size:2em;font-weight:800;color:#9AFF2B;letter-spacing:.04em;line-height:1.1;margin:6px 0}
+.countdown-note{color:#ccc;line-height:1.5;margin:6px 0}
+.countdown-door{color:#9AFF2B;font-weight:700}
+.countdown-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

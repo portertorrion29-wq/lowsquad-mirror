@@ -1,0 +1,18 @@
+<!-- COMPONENT: samp-count — a plain count of the samp elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following kbd-count). Idea #933 banked in the idea surge before building.
+     What: the script counts every samp element actually on the page it runs on and prints
+     the classes counted from the page itself: total samp elements (samp), samp elements carrying a title attribute,
+     and samp elements carrying text. It is a count of the PAGE's
+     samp elements only — never a claim that anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE SAMP ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="samp-count" id="{{PREFIX}}box">
+  <p class="samp-count-title">{{TITLE}}</p>
+  <p class="samp-count-note">{{NOTE}}</p>
+  <p class="samp-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE SAMP ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("samp");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" SAMP ELEMENTS IN ALL \u2014 "+withTitle+" SAMP ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" SAMP ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE SAMP ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S SAMP ELEMENTS ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

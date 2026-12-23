@@ -1,0 +1,37 @@
+<!-- COMPONENT: feed-trail-route — walk the stamped trail as a guided route.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2957).
+     What: ROUTE scans ONE named shell for cards carrying a .ftstamp-badge
+       (stamped by FEED TRAIL STAMP on the same page) and walks the visitor
+       through those stops one at a time, in shell order: START ROUTE lights
+       the first stop, NEXT STOP / PREV STOP move the light stop by stop,
+       the walk wraps at both ends and says so, and END ROUTE lifts the
+       light. Each landed stop is lit in place with the lime ring
+       (ftroute-lit) and scrolled into view, instant when the visitor
+       prefers reduced motion. The status line counts STOP X OF Y from the
+       shell itself and names the landed card by its own heading and badge.
+       The shell itself is never reordered. A guided walk over stamps
+       already made only: no card removed, hidden, reordered in the shell,
+       or claimed viewed. Lives in the page only — saves nothing, sends
+       nothing, never prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} -->
+<div class="feed-trail-route" id="{{PREFIX}}box">
+  <img class="feed-trail-route-poster" src="assets/feed-trail-route-poster-2026-12-21.png" alt="FEED TRAIL ROUTE poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-route-title">{{TITLE}}</p>
+  <p class="feed-trail-route-note">{{NOTE}}</p>
+  <div class="feed-trail-route-row"><button type="button" class="feed-trail-route-btn" id="{{PREFIX}}start">START ROUTE</button><button type="button" class="feed-trail-route-btn" id="{{PREFIX}}next">NEXT STOP</button><button type="button" class="feed-trail-route-btn" id="{{PREFIX}}prev">PREV STOP</button><button type="button" class="feed-trail-route-btn" id="{{PREFIX}}end">END ROUTE</button></div>
+  <p class="feed-trail-route-status" id="{{PREFIX}}status" role="status">FEED TRAIL ROUTE HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var start=document.getElementById(P+"start");var next=document.getElementById(P+"next");var prev=document.getElementById(P+"prev");var end=document.getElementById(P+"end");var st=document.getElementById(P+"status");if(!shell||!start||!next||!prev||!end||!st)return;var idx=-1;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function stampedEls(){var r=[];cards().forEach(function(el){var bd=el.querySelector(".ftstamp-badge");if(bd)r.push({el:el,badge:(bd.textContent||"").trim(),t:heading(el)});});return r;}
+function lift(){cards().forEach(function(el){el.classList.remove("ftroute-lit");});}
+function paint(msg){var n=stampedEls().length;var base="FEED TRAIL ROUTE READY — "+n+" STAMPED STOP"+(n===1?"":"S")+" COUNTED FROM THE SHELL ITSELF. A GUIDED WALK OVER STAMPS ONLY — THE SHELL ITSELF IS NEVER REORDERED, NOTHING REMOVED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+function land(i,wrap){var r=stampedEls();if(!r.length){idx=-1;paint("NO STAMPS YET — USE FEED TRAIL MARK, THEN FEED TRAIL STAMP, THEN START YOUR ROUTE.");return;}idx=((i%r.length)+r.length)%r.length;lift();var x=r[idx];x.el.classList.add("ftroute-lit");var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;x.el.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"});paint("STOP "+(idx+1)+" OF "+r.length+" — "+(x.badge||("TRAIL #"+(idx+1)))+" — "+x.t+(wrap?". ROUTE WRAPPED — THE WALK STARTS OVER, NOTHING WAS SKIPPED OR REMOVED.":"."));}
+start.addEventListener("click",function(){land(0,false);});
+next.addEventListener("click",function(){var r=stampedEls();if(!r.length){land(0,false);return;}land(idx+1,idx+1>=r.length);});
+prev.addEventListener("click",function(){var r=stampedEls();if(!r.length){land(0,false);return;}land(idx-1,idx-1<0);});
+end.addEventListener("click",function(){idx=-1;lift();paint("ROUTE ENDED — THE LIGHT IS LIFTED, YOUR STAMPS ON THE CARDS STAY AS THEY ARE.");});
+paint();})();
+</script>

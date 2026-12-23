@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LOW SQUAD — 👁 HOUSE VIEWER</title><link rel="stylesheet" href="style.css"><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5049020913329187" crossorigin="anonymous"></script><!-- MONETAG-SW-REG (Dec 20 2026): Monetag push service worker, zoneId 12529937, unparked by Torrion's word --><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script><style id="ai-bg-layer">body::before{content:"";position:fixed;inset:0;background:url("assets-backgrounds/bg-night-city.webp") center/cover no-repeat;opacity:.16;z-index:-1;pointer-events:none}</style><!-- MICROSOFT CLARITY — project LOW SQUAD (zx6bs6e7vm), installed Dec 22, 2026 -->
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zx6bs6e7vm");</script>
+<link rel="stylesheet" href="app-install.css"><script src="app-install.js" defer></script></head><body>
+<div style="position:sticky;top:0;z-index:1000;background:#000;border-bottom:2px solid #9AFF2B;padding:8px 10px">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<span style="color:#fff;font-weight:bold;font-size:18px">LOW <span style="color:#9AFF2B">SQUAD</span> <span style="font-size:12px;opacity:.85">· HOUSE VIEWER</span></span>
+<a class="btn" href="world-search.html">← BACK TO RESULTS</a>
+<a class="btn" href="index.html">🏠 HOME BASE</a>
+<a class="btn" id="vw-open" href="#" target="_blank" rel="noopener">↗ OPEN ORIGINAL</a>
+</div>
+<p id="vw-url" style="color:#fff;opacity:.85;font-size:12px;word-break:break-all;margin:6px 0 0"></p>
+</div>
+<div id="vw-note" style="background:#111;border-bottom:1px solid #9AFF2B;color:#fff;padding:8px 12px;font-size:14px">You are reading the outside web <b>inside the house</b> — the LOW SQUAD bar stays on top and BACK TO RESULTS always works. If the window below stays blank, this site blocks in-house frames: tap <b>OPEN ORIGINAL</b> above and it opens the normal way. You were never dropped anywhere.</div>
+<div id="vw-frame-wrap" style="position:relative;height:calc(100vh - 150px);background:#fff">
+<iframe id="vw-frame" title="House viewer" style="position:absolute;inset:0;width:100%;height:100%;border:0" src="about:blank"></iframe>
+</div>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search),u=p.get("u")||"",t=p.get("t")||"";
+  var frame=document.getElementById("vw-frame"),urlEl=document.getElementById("vw-url"),open=document.getElementById("vw-open");
+  function bad(msg){
+    document.getElementById("vw-frame-wrap").innerHTML='<div style="background:#000;color:#fff;padding:26px"><h2 style="color:#9AFF2B">🚪 THIS DOOR DOES NOT OPEN INSIDE</h2><p>'+msg+'</p><p><a class="btn" href="world-search.html">← BACK TO RESULTS</a> <a class="btn" href="index.html">🏠 HOME BASE</a></p></div>';
+  }
+  if(!/^https?:\/\//i.test(u)){bad("No readable web address came with this door. Head back to the results and pick a card — every road still runs home.");return;}
+  urlEl.textContent=(t?t+" · ":"")+u;
+  open.href=u;
+  frame.src=u;
+})();
+</script>
+<div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
+<script src="live-banner.js" defer></script></body></html>

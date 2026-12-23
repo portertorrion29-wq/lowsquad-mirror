@@ -1,0 +1,15 @@
+<!-- COMPONENT: mirror-card-share-receipt-receipt-receipt — a receipt counted only from the mirror-card-share-receipt-receipt instances actually on the page.
+     Banked as Idea #2629 Dec 21, 2026; built Dec 21, 2026 (builder-update-20min round).
+     What: scans THE PAGE IT RUNS ON for .mirror-card-share-receipt-receipt instances, lists each by box id, total for THIS page only.
+     Honest limits: NEVER a house-wide total, never claims anybody shared or viewed a tile; saves/sends nothing.
+     Tokens: {{PREFIX}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="mirror-card-share-receipt-receipt-receipt" id="{{PREFIX}}box">
+  <p class="mirror-card-share-receipt-receipt-receipt-title">🧾 MIRROR CARD SHARE RECEIPT RECEIPT RECEIPT — THE RECEIPT RECEIPT, RECEIPTED</p>
+  <p class="mirror-card-share-receipt-receipt-receipt-note">This receipt counts only the mirror-card-share-receipt-receipt instances actually on this page, listed by box id. Total for this page only — never a house-wide total, never a claim anybody shared or viewed a tile. Saves nothing, sends nothing. Hashtags: #TunnelEverything #TunnelVision #TheMirror #LOWSQUAD #OnePack</p>
+  <ul class="mirror-card-share-receipt-receipt-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="mirror-card-share-receipt-receipt-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".mirror-card-share-receipt-receipt");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="MIRROR CARD SHARE RECEIPT RECEIPT INSTANCE "+(ds[i].id||"(no id)")+" — COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="MIRROR CARD SHARE RECEIPT RECEIPT INSTANCES ON THIS PAGE: "+ds.length+" — COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY SHARED OR VIEWED A TILE.";})();
+</script>

@@ -1,0 +1,24 @@
+<!-- COMPONENT: feed-platform-size-board — the registry's platforms grouped by size band.
+     Banked Dec 22, 2026 (builder-update-20min round, 13:21 MST) — Idea #3416, a real live-feed capability.
+     What: reads feed-data.json once, counts entries per platform from the entries themselves, bands each platform BIG DOORS (10+ entries: 4 platforms / 132 entries), MID DOORS (3-9: 10 platforms / 51 entries), SMALL DOORS (1-2: 44 platforms / 50 entries) — 58 platforms, 233 entries. Per band: platform count, entry count, play-in-place vs door-only split (embedSrc/src/tkId rule), the platforms in the band ranked with their own counts, first 8 entries listed.
+     Honest limits printed in the part: registry facts only; a platform's size on this registry is never upgraded into a reach, audience or live claim; never prints LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-platform-doors (per-platform door list), feed-creator-board (creators), feed-surface-board (surface), feed-verified-date-board (verified date).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-platform-size-board" id="{{PREFIX}}box">
+  <img class="feed-platform-size-board-poster" src="assets/feed-platform-size-board-poster-2026-12-22.png" alt="FEED PLATFORM-SIZE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-platform-size-board-title">{{TITLE}}</p>
+  <p class="feed-platform-size-board-note">{{NOTE}}</p>
+  <div class="feed-platform-size-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-platform-size-board-status" id="{{PREFIX}}status" role="status">FEED PLATFORM-SIZE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var pc={};
+entries.forEach(function(e){var pl=e.platform||"UNNAMED PLATFORM";pc[pl]=(pc[pl]||0)+1;});
+function band(c){return c>=10?"BIG DOORS \u2014 10+ ENTRIES ON THE PLATFORM":(c>=3?"MID DOORS \u2014 3 TO 9 ENTRIES ON THE PLATFORM":"SMALL DOORS \u2014 1 TO 2 ENTRIES ON THE PLATFORM");}
+var by={};entries.forEach(function(e){var pl=e.platform||"UNNAMED PLATFORM";var k=band(pc[pl]);if(!by[k]){by[k]={items:[],plats:{},play:0,door:0};}by[k].items.push(e);by[k].plats[pl]=pc[pl];if(e.embedSrc||e.src||e.tkId){by[k].play++;}else{by[k].door++;}});
+var order=["BIG DOORS \u2014 10+ ENTRIES ON THE PLATFORM","MID DOORS \u2014 3 TO 9 ENTRIES ON THE PLATFORM","SMALL DOORS \u2014 1 TO 2 ENTRIES ON THE PLATFORM"];box.innerHTML="";
+order.forEach(function(k){var g=by[k];if(!g)return;var sec=document.createElement("div");sec.className="feed-platform-size-board-group";var hd=document.createElement("p");hd.className="feed-platform-size-board-kind";hd.textContent=k+" \u2014 "+Object.keys(g.plats).length+" PLATFORMS \u2014 "+g.items.length+" ENTRIES \u2014 "+g.play+" PLAY IN PLACE / "+g.door+" DOOR ONLY";sec.appendChild(hd);var mix=Object.keys(g.plats).sort(function(a,b){return g.plats[b]-g.plats[a];}).map(function(x){return x+" "+g.plats[x];}).join(" \u00b7 ");var mp=document.createElement("p");mp.className="feed-platform-size-board-mix";mp.textContent="PLATFORMS IN THIS BAND: "+mix;sec.appendChild(mp);var ul=document.createElement("ul");ul.className="feed-platform-size-board-list";g.items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED")+" \u2014 "+(e.creator||"UNNAMED CREATOR");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+var tp=0,td=0;order.forEach(function(k){if(by[k]){tp+=by[k].play;td+=by[k].door;}});
+st.textContent="FEED PLATFORM-SIZE BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+Object.keys(pc).length+" PLATFORMS \u2014 "+order.map(function(k){return by[k]?(k.split(" \u2014 ")[0]+" "+Object.keys(by[k].plats).length+" PLATFORMS / "+by[k].items.length+" ENTRIES"):"";}).filter(Boolean).join(" \u00b7 ")+" \u2014 "+tp+" PLAY IN PLACE / "+td+" DOOR ONLY \u2014 EVERY BAND RANKED BIG TO SMALL, FIRST 8 ENTRIES LISTED PER BAND, TRUE TOTALS IN EACH BAND HEADING. COUNTED FROM EACH ENTRY'S OWN PLATFORM IN feed-data.json \u2014 REGISTRY FACTS ONLY, A PLATFORM'S SIZE HERE NEVER UPGRADES INTO A REACH, AUDIENCE OR LIVE CLAIM, NEVER LIVE UNVERIFIED.";}).catch(function(){st.textContent="FEED PLATFORM-SIZE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

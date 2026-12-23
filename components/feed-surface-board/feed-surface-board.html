@@ -1,0 +1,42 @@
+<!-- COMPONENT: feed-surface-board — the registry grouped by the surface each entry itself carries.
+     Banked Dec 22, 2026 (home-base-build-advance-daily, 09:40 MST) — a real feed capability, NOT another count/receipt recursion link.
+     Why this one: queued feed-status-filter checked again first — registry status still uniform, all 233 entries "verified",
+       so a status filter would ship one chip and filter nothing; it lands the first run the registry carries a second status.
+     What: reads feed-data.json (same origin) once, groups entries by each entry's own surface field
+       (at bank time: cards 130 / river 76 / world 27 of 233), surfaces ordered most entries first.
+       Each surface section prints its true entry count, its play-in-place vs door-only split counted from the entries' own
+       fields (embedSrc / src / tkId present = play in place, the same rule the feed-playability-board uses — house totals
+       71 play in place / 162 door only), its platform mix (top 5, counted from that surface's entries), and lists the
+       first 8 entries of that surface in shipped order; the status line prints true totals for all surfaces.
+     Honest limits, printed in the part itself: registry facts only — never claims a remote player answered just now,
+       never prints LIVE unverified; saves nothing, sends nothing off-origin.
+       Distinct from feed-surface-filter (chips that narrow the river to one surface), feed-playability-board
+       (one row per platform) and feed-timeline (sections per verified date): this one renders every surface
+       as its own section with its split and mix.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} feed-data.json
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-surface-board" id="{{PREFIX}}box">
+  <img class="feed-surface-board-poster" src="assets/feed-surface-board-poster-2026-12-22.png" alt="FEED SURFACE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-surface-board-title">{{TITLE}}</p>
+  <p class="feed-surface-board-note">{{NOTE}}</p>
+  <div class="feed-surface-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-surface-board-status" id="{{PREFIX}}status" role="status">FEED SURFACE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];
+var bySurf={};
+entries.forEach(function(e){var s=e.surface||"NO SURFACE";if(!bySurf[s]){bySurf[s]={items:[],plats:{},play:0,door:0};}bySurf[s].items.push(e);var pl=e.platform||"UNNAMED PLATFORM";bySurf[s].plats[pl]=(bySurf[s].plats[pl]||0)+1;if(e.embedSrc||e.src||e.tkId){bySurf[s].play++;}else{bySurf[s].door++;}});
+var surfs=Object.keys(bySurf).sort(function(a,b){return bySurf[b].items.length-bySurf[a].items.length;});box.innerHTML="";
+surfs.forEach(function(s){var g=bySurf[s];var sec=document.createElement("div");sec.className="feed-surface-board-group";
+var h=document.createElement("p");h.className="feed-surface-board-surface";h.textContent=s.toUpperCase()+" \u2014 "+g.items.length+" ENTRIES \u2014 "+g.play+" PLAY IN PLACE / "+g.door+" DOOR ONLY";sec.appendChild(h);
+var mix=Object.keys(g.plats).sort(function(a,b){return g.plats[b]-g.plats[a];}).slice(0,5).map(function(k){return k+" "+g.plats[k];}).join(" \u00b7 ");
+var mp=document.createElement("p");mp.className="feed-surface-board-mix";mp.textContent="PLATFORM MIX: "+mix;sec.appendChild(mp);
+var ul=document.createElement("ul");ul.className="feed-surface-board-list";
+g.items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED")+" \u2014 "+(e.creator||"UNNAMED CREATOR");ul.appendChild(li);});
+sec.appendChild(ul);box.appendChild(sec);});
+var tp=0,td=0;surfs.forEach(function(s){tp+=bySurf[s].play;td+=bySurf[s].door;});
+st.textContent="FEED SURFACE BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+surfs.length+" SURFACES ("+surfs.map(function(s){return s+" "+bySurf[s].items.length;}).join(" / ")+") \u2014 "+tp+" PLAY IN PLACE / "+td+" DOOR ONLY \u2014 FIRST 8 LISTED PER SURFACE, TRUE TOTALS IN EACH SURFACE HEADING. GROUPED FROM EACH ENTRY'S OWN SURFACE IN feed-data.json \u2014 REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";
+}).catch(function(){st.textContent="FEED SURFACE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});
+})();
+</script>

@@ -1,0 +1,11 @@
+/* feed-trail-stamp — reference extract. Live rules live in shared style.css as one dated section. */
+.feed-trail-stamp{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-trail-stamp-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-trail-stamp-note{color:#eee;line-height:1.6;margin:0}
+.feed-trail-stamp-poster{width:100%;height:auto;border-radius:8px;margin:0 0 10px}
+.feed-trail-stamp-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.feed-trail-stamp-btn{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:8px;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}
+.feed-trail-stamp-btn:hover{background:#9AFF2B;color:#000}
+.feed-trail-stamp-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+.ftstamp-stamped{position:relative}
+.ftstamp-badge{position:absolute;top:8px;right:8px;background:#9AFF2B;color:#000;font-weight:800;font-size:.78em;padding:3px 8px;border-radius:999px;z-index:5;pointer-events:none}

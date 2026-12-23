@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LOW SQUAD — THE LIVE STAGE (Embed)</title><meta name="theme-color" content="#000000"><style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#000;font-family:Arial,Helvetica,sans-serif}
+.lx{max-width:860px;margin:0 auto;padding:10px}
+.lx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #9AFF2B;padding-bottom:8px;margin-bottom:10px}
+.lx-logo{font-size:22px;font-weight:bold;letter-spacing:1px;color:#fff}.lx-logo span{color:#9AFF2B}
+.lx-status{color:#9AFF2B;font-weight:bold;font-size:11px;letter-spacing:1px;text-align:right;border:1px solid #9AFF2B;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lx-status.live{background:#9AFF2B;color:#000}
+.lx-stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:2px solid #9AFF2B;border-radius:12px;overflow:hidden}
+.lx-stage iframe,.lx-stage video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+.lx-note{color:#ddd;font-size:13px;line-height:1.45;margin:10px 0 0}
+.lx-chant{color:#9AFF2B;font-weight:bold;font-size:13px;letter-spacing:.5px;margin:10px 0 0;text-align:center}
+.lx-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+.lx-btn{background:#9AFF2B;color:#000;font-weight:bold;padding:8px 16px;border-radius:20px;text-decoration:none;font-size:13px}
+.lx-credit{color:#888;font-size:11px;letter-spacing:1px}
+/* STAGE VIEW SWITCH (Dec 20 2026 — Torrion's order): DESKTOP wide whole-screen 16:9 up to 92vh, MOBILE phone full-screen (landscape turns full-bleed wide), VERTICAL 9:16. Auto by screen size at load; buttons force the view, choice sticks in ?view=. Sizing only — the gate below is untouched. */
+.stage-switch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.stage-switch .ss-label{color:#9AFF2B;font-weight:bold;font-size:12px;letter-spacing:1px}
+.stage-switch button{background:#111;color:#fff;border:2px solid #9AFF2B;border-radius:20px;padding:6px 14px;font-weight:bold;font-size:13px;cursor:pointer;font-family:inherit}
+.stage-switch button.on{background:#9AFF2B;color:#000}
+.vjs7-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:96px;height:54px;border-radius:10px;background:rgba(0,0,0,.7);border:2px solid #9AFF2B;color:#9AFF2B;font-size:26px;line-height:1;cursor:pointer;z-index:5;padding:0}
+.vjs7-play:hover{background:rgba(0,0,0,.88)}
+#lx-root.view-desktop{max-width:none}
+#lx-root.view-desktop .lx-stage{width:min(100%,163.6vh);width:min(100%,163.6dvh);margin:0 auto;max-height:92vh;max-height:92dvh}
+#lx-root.view-mobile .lx-stage{height:100vh;height:100dvh;aspect-ratio:auto}
+#lx-root.view-vertical .lx-stage{width:min(51.75vh,100%);width:min(51.75dvh,100%);margin:0 auto;aspect-ratio:9/16;height:auto;max-height:92vh;max-height:92dvh}
+</style><style id="ai-bg-layer">body::before{content:"";position:fixed;inset:0;background:url("assets-backgrounds/bg-live-city-stage.webp") center/cover no-repeat;opacity:.16;z-index:-1;pointer-events:none}</style><style>.stage-status{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}.stage-status-title{font-weight:800;color:#fff;margin:0 0 10px}.stage-status-note{color:#eee;line-height:1.6;margin:0}.stage-status-list{color:#eee;line-height:1.6;margin:10px 0 0;padding-left:20px}.stage-status-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}</style><!-- MICROSOFT CLARITY — project LOW SQUAD (zx6bs6e7vm), installed Dec 22, 2026 -->
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zx6bs6e7vm");</script>
+</head><body>
+<div class="lx" id="lx-root">
+<div class="lx-head"><div class="lx-logo">LOW <span>SQUAD</span></div><div class="lx-status" id="lx-status">CHECKING THE STAGE…</div></div>
+<div class="stage-switch" role="group" aria-label="Stage view — desktop, mobile or vertical">
+<span class="ss-label">📐 STAGE VIEW:</span>
+<button type="button" data-view="desktop" aria-pressed="false">🖥 DESKTOP</button>
+<button type="button" data-view="mobile" aria-pressed="false">📱 MOBILE</button>
+<button type="button" data-view="vertical" aria-pressed="false">↕ VERTICAL 9:16</button>
+</div>
+<div class="lx-stage">
+<video id="lx-intro" poster="topdog-og.jpg" src="assets-intro-cards/card-wsa.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="LOW SQUAD intro — plays on the stage whenever LOW SQUAD is not live"></video>
+<iframe id="lx-player" title="LOW SQUAD live player" allowfullscreen hidden></iframe>
+<button class="vjs7-play" id="lx-bigplay" type="button" aria-label="Play the intro">▶</button>
+</div>
+<p class="lx-note" id="lx-note">That's the LOW SQUAD intro holding the stage — it loops here until a live is confirmed at home. When the squad goes live, this same window takes the live over on its own. Night Owl Sessions — live nightly, 9 PM CT.</p>
+<p style="margin-top:10px"><button class="slate-sound-btn" type="button" data-slate-sound="lx-intro" style="background:#000;color:#9AFF2B;border:2px solid #9AFF2B;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer">🔊 TAP FOR SOUND — WHOLE SQUAD ACTIVE</button></p><script>(function(){var b=document.querySelector("[data-slate-sound]");if(!b)return;b.addEventListener("click",function(){var v=document.getElementById(b.getAttribute("data-slate-sound"));if(!v)return;v.muted=!v.muted;if(!v.muted){try{v.play();}catch(e){}}b.textContent=v.muted?"🔊 TAP FOR SOUND — WHOLE SQUAD ACTIVE":"🔇 SOUND ON — TAP TO MUTE";});})();</script>
+<p class="lx-chant">LOW SQUAD! Watch, react, go live — TOGETHER! WE BUILT DIFFERENT! One pack — nobody gets left behind!</p>
+<img src="assets/stage-status-poster-2026-12-20.png" alt="LOW SQUAD — STAGE STATUS: the stage's own honest state line, WE BUILT DIFFERENT, Night Owl Sessions nightly 9 PM CT" style="width:100%;max-width:860px;height:auto;border-radius:12px;display:block;margin:18px auto 6px;border:2px solid #9AFF2B">
+<!-- COMPONENT: stage-status — instance ss- on embed-live.html (Idea #2434, Dec 21, 2026) -->
+<!-- COMPONENT: stage-status — the stage's own honest state line.
+     Banked as Idea #2434 Dec 20, 2026; built Dec 21, 2026 (builder-update-20min round, 23:48 MST scheduled run).
+     What: reads ONLY its own page's stage elements — the status pill (#lx-status), the intro
+       slate video (#lx-intro), and the live player (#lx-player) — and prints the state those
+       elements actually show: intro holding (player hidden / no src) or live player set.
+     Honest limits, printed in the part itself: page-only, never a house-wide claim,
+       never prints LIVE unverified — it reports the gate's own reading, and when the player
+       is not set it says NOT LIVE CLAIMED in plain words.
+     Tokens: ss- 🎙️ STAGE STATUS — THE STAGE'S OWN HONEST STATE LINE Banked as Idea #2434: this strip reads only THIS page's own stage — its status pill, its intro slate, and its live player — and prints the state those elements actually show. Page-only, never a house-wide claim, never LIVE unverified. Hashtags: #TunnelEverything #TunnelVision
+     Rules: READS ONLY ITS OWN PAGE; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers). -->
+<div class="stage-status" id="ss-box">
+  <p class="stage-status-title">🎙️ STAGE STATUS — THE STAGE'S OWN HONEST STATE LINE</p>
+  <p class="stage-status-note">Banked as Idea #2434: this strip reads only THIS page's own stage — its status pill, its intro slate, and its live player — and prints the state those elements actually show. Page-only, never a house-wide claim, never LIVE unverified. Hashtags: #TunnelEverything #TunnelVision</p>
+  <ul class="stage-status-list" id="ss-list"></ul>
+  <p class="stage-status-status" id="ss-status" role="status">STAGE STATUS HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="ss-";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;
+function render(){list.innerHTML="";function line(t){var li=document.createElement("li");li.textContent=t;list.appendChild(li);}
+var pill=document.getElementById("lx-status");var intro=document.getElementById("lx-intro");var player=document.getElementById("lx-player");
+line("STATUS PILL ON THIS PAGE: "+(pill?("PRESENT — READS \u201C"+pill.textContent.trim()+"\u201D"):"NOT FOUND — NO STATE CLAIMED"));
+line("INTRO SLATE VIDEO ON THIS PAGE: "+(intro?"PRESENT":"NOT FOUND"));
+line("LIVE PLAYER ON THIS PAGE: "+(player?"PRESENT":"NOT FOUND"));
+var liveSet=!!(player&&!player.hidden&&player.getAttribute("src"));
+if(liveSet){line("STAGE STATE READ FROM THIS PAGE: LIVE PLAYER SET — THE GATE ON THIS PAGE HAS SET A PLAYER.");st.textContent="STAGE STATUS: LIVE PLAYER SET ON THIS PAGE ONLY — READ FROM THIS PAGE'S OWN GATE, NEVER A HOUSE-WIDE CLAIM.";}
+else{line("STAGE STATE READ FROM THIS PAGE: INTRO SLATE HOLDING — NO LIVE PLAYER SET.");st.textContent="STAGE STATUS: INTRO HOLDING ON THIS PAGE — NOT LIVE CLAIMED, NEVER LIVE UNVERIFIED.";}}
+render();setInterval(render,5000);})();
+</script>
+
+<div class="lx-foot"><a class="lx-btn" href="https://www.low-squad-website.com/live" target="_top" rel="noopener">🎙️ WATCH AT THE HOUSE — THE LIVE STAGE</a><span class="lx-credit">THE LIVE STAGE by LOW SQUAD · WE BUILT DIFFERENT</span></div>
+</div>
+<script>
+// STAGE VIEW SWITCH (Dec 20 2026) — DESKTOP / MOBILE / VERTICAL 9:16 frame for this embed stage.
+// Auto-detect by screen size is only the starting default; a tap forces the view and the
+// choice sticks in the ?view= URL param. Sizing only — the gate below is untouched.
+// Also wires the Video.js-7-style big play button over the intro (skin only, native controls stay).
+(function () {
+  var root = document.getElementById("lx-root");
+  if (!root) return;
+  var btns = root.querySelectorAll(".stage-switch button");
+  var v = null;
+  try { v = new URLSearchParams(window.location.search).get("view"); } catch (e) {}
+  if (v !== "desktop" && v !== "mobile" && v !== "vertical") {
+    v = window.matchMedia("(max-width: 768px)").matches ? "mobile" : "desktop";
+  }
+  function set(nv) {
+    root.classList.remove("view-desktop", "view-mobile", "view-vertical");
+    root.classList.add("view-" + nv);
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-view") === nv;
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.set("view", nv);
+      window.history.replaceState(null, "", u.toString());
+    } catch (e) {}
+  }
+  for (var i = 0; i < btns.length; i++) {
+    (function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-view")); }); })(btns[i]);
+  }
+  set(v);
+  var vid = document.getElementById("lx-intro");
+  var bp = document.getElementById("lx-bigplay");
+  if (vid && bp) {
+    function sync() {
+      if (vid.hidden) { bp.style.display = "none"; return; }
+      bp.style.display = vid.paused ? "block" : "none";
+    }
+    bp.addEventListener("click", function () { try { vid.play(); } catch (e) {} });
+    vid.addEventListener("play", sync);
+    vid.addEventListener("playing", sync);
+    vid.addEventListener("pause", sync);
+    if (window.MutationObserver) { new MutationObserver(sync).observe(vid, { attributes: true, attributeFilter: ["hidden"] }); }
+    sync();
+  }
+})();
+</script>
+<script>
+// EMBED LIVE GATE — mirrors the house gate on live.html, read fresh from home
+// every check. This window NEVER prints LIVE on its own word: it shows the
+// intro until the house's own LOW_SQUAD_LIVE gate reads confirmed with a
+// verified embed URL, exactly like the stage at home.
+(function(){
+  var status=document.getElementById("lx-status"), note=document.getElementById("lx-note"),
+      intro=document.getElementById("lx-intro"), player=document.getElementById("lx-player"),
+      current="";
+  function showIntro(){
+    if(current!=="intro"){ current="intro"; player.hidden=true; player.removeAttribute("src"); intro.hidden=false; try{intro.play();}catch(e){} }
+    status.textContent="INTRO PLAYING — NOT LIVE RIGHT NOW"; status.classList.remove("live");
+    note.textContent="That's the LOW SQUAD intro holding the stage — it loops here until a live is confirmed at home. When the squad goes live, this same window takes the live over on its own. Night Owl Sessions — live nightly, 9 PM CT.";
+  }
+  function showLive(url){
+    if(current!==url){ current=url; player.src=url; intro.hidden=true; try{intro.pause();}catch(e){} player.hidden=false; }
+    status.textContent="🔴 LIVE NOW — CONFIRMED AT HOME"; status.classList.add("live");
+    note.textContent="LOW SQUAD is LIVE right now — this window is carrying the same stage that plays at home. Tap through to watch with the pack in the house.";
+  }
+  function check(){
+    fetch("https://www.low-squad-website.com/live",{cache:"no-store"}).then(function(r){return r.text();}).then(function(html){
+      var m=html.match(/LOW_SQUAD_LIVE\s*=\s*\{\s*confirmed:\s*(true|false)\s*,\s*embedUrl:\s*"([^"]*)"\s*\}/);
+      if(m && m[1]==="true" && m[2]){ showLive(m[2]); } else { showIntro(); }
+    }).catch(function(){ showIntro(); });
+  }
+  check(); setInterval(check, 60000);
+})();
+</script>
+<div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
+</body></html>

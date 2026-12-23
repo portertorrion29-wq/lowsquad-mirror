@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOW SQUAD — Voice Door</title>
+<style>
+  :root{
+    --lime:#9AFF2B;
+    --black:#000000;
+    --charcoal:#1a1a1a;
+    --charcoal-2:#242424;
+    --white:#ffffff;
+    --muted:#bdbdbd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:Arial,Helvetica,sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  header{
+    width:100%;
+    text-align:center;
+    padding:28px 16px 8px;
+    border-bottom:3px solid var(--lime);
+    background:var(--charcoal);
+  }
+  .logo{font-size:42px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+  .logo .low{color:var(--white)}
+  .logo .squad{color:var(--lime)}
+  .stamp{
+    display:inline-block;
+    margin-top:10px;
+    padding:5px 14px;
+    border:2px solid var(--lime);
+    color:var(--lime);
+    font-weight:800;
+    font-size:13px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    transform:rotate(-1.5deg);
+  }
+  .tagline{margin-top:10px;color:var(--muted);font-size:15px}
+  main{width:100%;max-width:760px;padding:28px 18px 40px;text-align:center}
+  h1{font-size:28px;margin-bottom:8px}
+  h1 .accent{color:var(--lime)}
+  .sub{color:var(--muted);line-height:1.6;margin-bottom:24px;font-size:15px}
+  #startBtn{
+    background:var(--lime);
+    color:var(--black);
+    border:none;
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:18px 36px;
+    border-radius:10px;
+    cursor:pointer;
+    width:100%;
+    max-width:420px;
+  }
+  #startBtn:hover{opacity:.92}
+  #startBtn:disabled{opacity:.55;cursor:default}
+  #status{
+    margin:20px auto 6px;
+    min-height:28px;
+    font-size:17px;
+    font-weight:700;
+    color:var(--lime);
+  }
+  #heard{
+    color:var(--muted);
+    font-size:14px;
+    min-height:22px;
+    margin-bottom:10px;
+    word-break:break-word;
+  }
+  .wake-help{
+    background:var(--charcoal);
+    border:1px solid var(--charcoal-2);
+    border-left:4px solid var(--lime);
+    text-align:left;
+    padding:16px 18px;
+    border-radius:8px;
+    margin:22px 0;
+    line-height:1.7;
+    font-size:14px;
+    color:var(--muted);
+  }
+  .wake-help strong{color:var(--white)}
+  .wake-help code{color:var(--lime);background:#000;padding:1px 6px;border-radius:4px}
+  .limits{
+    background:var(--charcoal);
+    border:1px solid var(--charcoal-2);
+    text-align:left;
+    padding:16px 18px;
+    border-radius:8px;
+    margin:22px 0;
+    line-height:1.7;
+    font-size:14px;
+    color:var(--muted);
+  }
+  .limits strong{color:var(--white)}
+  .limits h2{color:var(--white);font-size:16px;margin-bottom:8px}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:10px;
+    margin-top:14px;
+  }
+  .grid button, .grid a{
+    display:block;
+    background:var(--charcoal-2);
+    color:var(--white);
+    border:1px solid #333;
+    border-radius:8px;
+    padding:14px 10px;
+    font-size:15px;
+    font-weight:700;
+    text-decoration:none;
+    cursor:pointer;
+    text-align:center;
+  }
+  .grid button:hover, .grid a:hover{border-color:var(--lime);color:var(--lime)}
+  .grid .say{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:4px}
+  .section-title{font-size:18px;margin:28px 0 4px;text-align:left}
+  .section-title .accent{color:var(--lime)}
+  footer{
+    width:100%;
+    text-align:center;
+    padding:18px;
+    color:var(--muted);
+    font-size:12px;
+    border-top:1px solid var(--charcoal-2);
+    margin-top:auto;
+  }
+  #unsupported{display:none;background:#2a1500;border:1px solid var(--lime);color:var(--white);padding:14px;border-radius:8px;margin:16px 0;line-height:1.6;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="low">LOW</span> <span class="squad">SQUAD</span></div>
+  <div><span class="stamp">WE BUILT DIFFERENT</span></div>
+  <p class="tagline">Watch, react, go live. Together.</p>
+</header>
+
+<main>
+  <h1>The <span class="accent">Voice Door</span></h1>
+  <p class="sub">This is a voice door into the house — it opens doors by voice. It is not the full Squad Muse brain. Say a wake word, then say one command, and it takes you to that room.</p>
+
+  <button id="startBtn" type="button">🎤 Start Listening</button>
+  <div id="status">Not listening yet — tap Start Listening above.</div>
+  <div id="heard"></div>
+
+  <div id="unsupported">
+    <strong>Voice listening isn't available in this browser.</strong><br>
+    No problem — every door below is a tappable button. Tap any room to go there.
+  </div>
+
+  <div class="wake-help">
+    <strong>How it works:</strong><br>
+    1. Tap <strong>Start Listening</strong> once — browsers require that one tap before they will turn on the microphone. That's a browser rule, not ours.<br>
+    2. Wake word is any phrase with <strong>squad</strong> in it: <code>squad muse</code>, <code>hey squad muse</code>, <code>yo squad muse</code> — or just <code>squad</code>.<br>
+    3. Say <strong>squad by itself</strong> (<code>squad</code> / <code>hey squad</code>) and the whole crew does a roll call and introduces themselves.<br>
+    4. Say <strong>squad + a command</strong> in one breath — like <code>squad, music</code> or <code>squad, games</code> — or hear <em>"I'm here, what's up"</em> and then say <strong>one</strong> command.<br>
+    5. Ask the squad an open question — like <code>what's your take squad</code> or <code>what do you guys think</code> — and each crew member gives one short take from their lane.<br>
+    6. Not sure what to say? Ask: <code>what can I say</code>
+  </div>
+
+  <button id="meetBtn" type="button" style="background:#242424;color:#9AFF2B;border:2px solid #9AFF2B;font-size:17px;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:14px 28px;border-radius:10px;cursor:pointer;width:100%;max-width:420px;margin-bottom:8px">👋 Meet The Squad</button>
+  <p class="sub" style="font-size:13px">Tap Meet The Squad for the crew roll call — same as just saying "squad".</p>
+
+  <h2 class="section-title">Every door, <span class="accent">by voice or tap</span></h2>
+  <p class="sub" style="text-align:left;margin-bottom:0">These buttons always work — with or without voice.</p>
+  <div class="grid" id="commandGrid"></div>
+
+  <div class="limits">
+    <h2>Honest limits — plain words</h2>
+    <p>• Works best in <strong>Chrome</strong>. Some browsers don't support voice listening at all — if yours doesn't, the buttons above still work.</p>
+    <p>• You have to <strong>tap once to start</strong>. Browsers won't let any page listen until you tap.</p>
+    <p>• <strong>Your browser handles the listening.</strong> Nothing on this page is recorded by us, and nothing is sent to our servers — there is no backend and no account key behind this page. It's your browser's built-in speech tools only.</p>
+    <p>• This door understands the commands listed here, introduces the crew on "squad", and gives short pre-written house takes when you ask the squad a question. It is not the full Squad Muse brain and won't hold open-ended conversation — it opens doors.</p>
+  </div>
+</main>
+
+<footer>LOW SQUAD — Voice Door &nbsp;•&nbsp; WE BUILT DIFFERENT</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------
+  // LIVE STATE PLACEHOLDER
+  // Parent: wire the real live-gate value in here at ship time.
+  // Set LIVE_STATE to true when the house is actually live,
+  // false when it is not. Do NOT hardcode a live claim elsewhere.
+  // ---------------------------------------------------------------
+  var LIVE_STATE = false;
+
+  // ---------------------------------------------------------------
+  // COMMAND TABLE — widest set: every house door
+  // 'music' path: using /music for the site's music player page.
+  // ---------------------------------------------------------------
+  var COMMANDS = [
+    { id: 'live',           label: 'Live',           path: '/live',           phrases: ['live', 'go live', 'shows', 'show', 'live show', 'live stream', 'stream'] },
+    { id: 'watch',          label: 'Watch',          path: '/watch',          phrases: ['watch', 'watch page', 'videos', 'video'] },
+    { id: 'radio',          label: 'Radio',          path: '/radio',          phrases: ['radio', 'the radio'] },
+    { id: 'cards',          label: 'Cards',          path: '/cards',          phrases: ['cards', 'card', 'trading cards'] },
+    { id: 'partner-doors',  label: 'Partner Doors',  path: '/partner-doors',  phrases: ['partner doors', 'partners', 'partner', 'doors'] },
+    { id: 'music',          label: 'Music',          path: '/music',          phrases: ['music', 'songs', 'song', 'music player', 'player', 'tracks'] },
+    { id: 'podcast',        label: 'Podcast',        path: '/podcast',        phrases: ['podcast', 'podcasts', 'show podcast'] },
+    { id: 'downloads',      label: 'Downloads',      path: '/downloads',      phrases: ['downloads', 'download', 'downloadables'] },
+    { id: 'accountability', label: 'Accountability', path: '/accountability', phrases: ['accountability', 'accountability page'] },
+    { id: 'games',          label: 'Games',          path: '/games',          phrases: ['games', 'game', 'gaming', 'play games'] },
+    { id: 'academy',        label: 'Academy',        path: '/academy',        phrases: ['academy', 'the academy', 'school', 'classes'] },
+    { id: 'diaj',           label: 'DIAJ House',     path: '/diaj',           phrases: ['diaj', 'diaj house', 'dee aj', 'dee a j', 'd i a j'] },
+    { id: 'home',           label: 'Home',           path: '/',               phrases: ['home', 'home page', 'homepage', 'main page', 'front page', 'back home'] }
+  ];
+
+  // WAKE (refined Dec 20): ANY recognized phrase containing the word
+  // "squad" wakes the door. "Squad" alone = crew roll call.
+  // "Squad" + a command = wake + execute that command.
+  var WAKE_WORDS = ['squad muse', 'hey squad muse', 'yo squad muse', 'squad'];
+
+  // ---------------------------------------------------------------
+  // CREW — roll call + round-robin takes.
+  // Voice assignment: each member gets a DISTINCT en-US voice from
+  // speechSynthesis.getVoices() (member index into the en-US list).
+  // If en-US voices are scarce, members share a voice but keep their
+  // own rate/pitch below so they still sound different. NEVER en-GB:
+  // the en-US filter excludes every en-GB voice.
+  // ---------------------------------------------------------------
+  var CREW = [
+    { name: 'Squad Muse', intro: "I'm Squad Muse — right hand, runs the internet side.", rate: 1.0,  pitch: 1.0 },
+    { name: 'BUILDER',    intro: "I'm BUILDER — builds the website and games.",          rate: 0.95, pitch: 0.8 },
+    { name: 'Squad Code', intro: "I'm Squad Code — builder trainee.",                    rate: 1.05, pitch: 1.2 },
+    { name: 'Squad Bot',  intro: "I'm Squad Bot — posts and schedule.",                  rate: 1.0,  pitch: 0.9 }
+  ];
+
+  // Round-robin takes: 3 rotating lines per member, one sentence each,
+  // from that member's lane. HOUSE FACTS ONLY — nightly lives, Rumble
+  // stage, home website, podcast 67 episodes, radio station, Elevation
+  // Pill Recovery free peer support, Squad House $65K goal. Numbers
+  // only from the true strip: Spotify 337/325, TikTok 1,418, FB group 408.
+  var TAKES = [
+    // Squad Muse — lead / big picture
+    [
+      'Big picture, we go live nightly and the home website is the hub everything runs through.',
+      'Lead take, Elevation Pill Recovery is free peer support and nobody gets left behind.',
+      'Big picture, the Squad House goal is $65K and we push it every single day.'
+    ],
+    // BUILDER — build
+    [
+      'Build take, the Rumble stage is the main live hub and the house site carries it.',
+      'Build take, the podcast is at 67 episodes, all reachable from the home website.',
+      'Build take, the radio station runs inside the house alongside the live stage.'
+    ],
+    // Squad Code — building / trainee
+    [
+      "Trainee take, I'm learning the builds and every new door gets wired back home.",
+      'Trainee take, TikTok is at 1,418 and we keep building toward more every night.',
+      'Trainee take, the Facebook group is at 408 members and the pack keeps growing.'
+    ],
+    // Squad Bot — posts / schedule
+    [
+      'Posts take, Spotify sits at 337 and 325 on the board and the schedule keeps it moving.',
+      'Schedule take, nightly lives get posted and cross-posted so nobody misses a session.',
+      'Posts take, the radio station and the podcast get scheduled pushes so the house stays loud.'
+    ]
+  ];
+  var takesCounter = 0;
+
+  // Open questions to the squad -> round-robin of takes.
+  var OPEN_QUESTION_PHRASES = [
+    "what's your take squad", 'whats your take squad', 'what is your take squad',
+    'whats your take', "what's your take", 'what is your take', 'your take squad',
+    'what angle you guys on', 'what angle are you guys on', 'what angle you on squad',
+    'what do you guys think', 'what do you all think', 'what does the squad think',
+    'what does everyone think', 'what do you think squad', 'ask the squad',
+    'squad take', 'squad what do you think'
+  ];
+
+  // Special (non-navigation) intents, checked before door matching.
+  var LIVE_QUESTION_PHRASES = ['are we live', 'is it live', 'are you live', 'is squad live', 'is low squad live', 'we live'];
+  var HELP_PHRASES = ['what can i say', 'what can you do', 'help', 'commands', 'list commands', 'what are the commands'];
+
+  var statusEl = document.getElementById('status');
+  var heardEl = document.getElementById('heard');
+  var startBtn = document.getElementById('startBtn');
+  var unsupportedEl = document.getElementById('unsupported');
+  var gridEl = document.getElementById('commandGrid');
+
+  function setStatus(text) { statusEl.textContent = text; }
+  function setHeard(text) { heardEl.textContent = text ? ('Heard: "' + text + '"') : ''; }
+
+  // ---- Build tappable fallback / convenience buttons for every command ----
+  COMMANDS.forEach(function (cmd) {
+    var a = document.createElement('a');
+    a.href = cmd.path;
+    a.textContent = cmd.label;
+    var say = document.createElement('span');
+    say.className = 'say';
+    say.textContent = 'Say: "' + cmd.phrases[0] + '"';
+    a.appendChild(say);
+    gridEl.appendChild(a);
+  });
+  // Extra tappable helpers
+  var liveBtn = document.createElement('button');
+  liveBtn.type = 'button';
+  liveBtn.textContent = 'Are We Live?';
+  var liveSay = document.createElement('span');
+  liveSay.className = 'say';
+  liveSay.textContent = 'Say: "are we live"';
+  liveBtn.appendChild(liveSay);
+  liveBtn.addEventListener('click', function () { answerLiveState(); });
+  gridEl.appendChild(liveBtn);
+
+  var helpBtn = document.createElement('button');
+  helpBtn.type = 'button';
+  helpBtn.textContent = 'What Can I Say?';
+  var helpSay = document.createElement('span');
+  helpSay.className = 'say';
+  helpSay.textContent = 'Say: "what can I say"';
+  helpBtn.appendChild(helpSay);
+  helpBtn.addEventListener('click', function () { speakHelp(); });
+  gridEl.appendChild(helpBtn);
+
+  var meetGridBtn = document.createElement('button');
+  meetGridBtn.type = 'button';
+  meetGridBtn.textContent = 'Meet The Squad';
+  var meetSay = document.createElement('span');
+  meetSay.className = 'say';
+  meetSay.textContent = 'Say: "squad"';
+  meetGridBtn.appendChild(meetSay);
+  meetGridBtn.addEventListener('click', function () { runRollCall(); });
+  gridEl.appendChild(meetGridBtn);
+
+  var askBtn = document.createElement('button');
+  askBtn.type = 'button';
+  askBtn.textContent = 'Ask The Squad';
+  var askSay = document.createElement('span');
+  askSay.className = 'say';
+  askSay.textContent = 'Say: "what\'s your take squad"';
+  askBtn.appendChild(askSay);
+  askBtn.addEventListener('click', function () { runTakes(); });
+  gridEl.appendChild(askBtn);
+
+  var meetBtn = document.getElementById('meetBtn');
+  if (meetBtn) { meetBtn.addEventListener('click', function () { runRollCall(); }); }
+
+  // ---- Speech synthesis: en-US only, rate ~1.0, NEVER en-GB ----
+  function getEnUSVoices() {
+    if (!('speechSynthesis' in window)) { return []; }
+    var all = window.speechSynthesis.getVoices() || [];
+    var us = [];
+    for (var i = 0; i < all.length; i++) {
+      var lang = (all[i].lang || '').toLowerCase().replace('_', '-');
+      if (lang === 'en-us' || lang.indexOf('en-us-') === 0) { us.push(all[i]); }
+    }
+    return us; // en-GB voices never pass this filter
+  }
+
+  function makeUtter(text, memberIndex) {
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    var member = (typeof memberIndex === 'number') ? CREW[memberIndex] : null;
+    utter.rate = member ? member.rate : 1.0;
+    utter.pitch = member ? member.pitch : 1.0;
+    var usVoices = getEnUSVoices();
+    if (usVoices.length) {
+      // Distinct en-US voice per crew member; wraps if fewer voices than members,
+      // in which case that member's own rate/pitch still sets them apart.
+      var idx = (typeof memberIndex === 'number') ? (memberIndex % usVoices.length) : 0;
+      utter.voice = usVoices[idx];
+    }
+    return utter;
+  }
+
+  function speak(text) {
+    if (!('speechSynthesis' in window)) { return; }
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(makeUtter(text, 0));
+    } catch (e) { /* speech is a bonus; navigation still works */ }
+  }
+
+  // Speak a queue of {member, text} items strictly one after another
+  // by chaining each utterance's onend to the next item.
+  function speakSequence(items, onDone) {
+    if (!('speechSynthesis' in window) || !items.length) { if (onDone) { onDone(); } return; }
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    var idx = 0;
+    function next() {
+      if (idx >= items.length) { if (onDone) { onDone(); } return; }
+      var item = items[idx];
+      idx++;
+      var utter = makeUtter(item.text, item.member);
+      utter.onend = next;
+      utter.onerror = next;
+      try { window.speechSynthesis.speak(utter); } catch (e) { next(); }
+    }
+    next();
+  }
+
+  // CREW ROLL CALL — every member says "What's up", then introduces
+  // themselves one by one in their own voice; Squad Muse closes.
+  function runRollCall() {
+    setStatus('Meet the squad — roll call…');
+    var items = [];
+    CREW.forEach(function (member, i) { items.push({ member: i, text: "What's up," }); });
+    CREW.forEach(function (member, i) { items.push({ member: i, text: member.intro }); });
+    items.push({ member: 0, text: "The whole squad's here. What do you need?" });
+    speakSequence(items, function () { setStatus('Roll call done — say a command, or ask the squad a question.'); });
+  }
+
+  // ROUND-ROBIN OF TAKES — each member gives ONE short take from
+  // their lane, in their own voice. Lines rotate on every ask.
+  function runTakes() {
+    setStatus('The squad is giving their takes…');
+    var round = takesCounter % 3;
+    takesCounter++;
+    var items = CREW.map(function (member, i) {
+      return { member: i, text: TAKES[i][round] };
+    });
+    speakSequence(items, function () { setStatus('Takes done — say a command any time.'); });
+  }
+
+  function isOpenQuestion(text) {
+    for (var i = 0; i < OPEN_QUESTION_PHRASES.length; i++) {
+      if (containsPhrase(text, OPEN_QUESTION_PHRASES[i])) { return true; }
+    }
+    // Heuristic: a "what ... think / take / angle" question aimed at the crew.
+    if (text.indexOf('what') !== -1 &&
+        (text.indexOf('think') !== -1 || text.indexOf('take') !== -1 || text.indexOf('angle') !== -1) &&
+        (containsPhrase(text, 'squad') || containsPhrase(text, 'guys') || containsPhrase(text, 'you'))) {
+      return true;
+    }
+    return false;
+  }
+
+  // Strip wake/filler words so "squad music" / "hey squad games" leave the command.
+  function stripWakeWords(text) {
+    var t = ' ' + text + ' ';
+    var fillers = ['hey squad muse', 'yo squad muse', 'squad muse', 'hey squad', 'yo squad', 'low squad', 'squad', 'muse', 'hey', 'yo', 'please'];
+    for (var i = 0; i < fillers.length; i++) {
+      while (t.indexOf(' ' + fillers[i] + ' ') !== -1) {
+        t = t.replace(' ' + fillers[i] + ' ', ' ');
+      }
+    }
+    return t.replace(/\s+/g, ' ').trim();
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = function () { /* voices warm-up */ };
+  }
+
+  function answerLiveState() {
+    if (LIVE_STATE) {
+      speak("Yes, we're live right now. Say live to jump in.");
+      setStatus("We're LIVE right now — say \"live\" to jump in.");
+    } else {
+      speak("Not live right now. You can still hit Watch, Radio, or Music.");
+      setStatus('Not live right now.');
+    }
+  }
+
+  function speakHelp() {
+    speak("You can say: live, watch, radio, cards, partner doors, music, podcast, downloads, accountability, games, academy, dee aj, or home. You can also ask, are we live. Say squad by itself to meet the crew, or ask the squad a question, like what's your take squad.");
+    setStatus('Commands: live, watch, radio, cards, partner doors, music, podcast, downloads, accountability, games, academy, DIAJ, home. Say "squad" for the crew roll call, or ask the squad a question.');
+  }
+
+  function normalize(text) {
+    return (text || '')
+      .toLowerCase()
+      .replace(/[.,!?;:'"]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function containsPhrase(text, phrase) {
+    return (' ' + text + ' ').indexOf(' ' + phrase + ' ') !== -1;
+  }
+
+  function matchDoor(text) {
+    var best = null;
+    var bestLen = 0;
+    for (var i = 0; i < COMMANDS.length; i++) {
+      var cmd = COMMANDS[i];
+      for (var j = 0; j < cmd.phrases.length; j++) {
+        var p = cmd.phrases[j];
+        if (containsPhrase(text, p) && p.length > bestLen) {
+          best = cmd;
+          bestLen = p.length;
+        }
+      }
+    }
+    return best;
+  }
+
+  function handleCommand(rawText) {
+    var text = normalize(rawText);
+    setHeard(rawText);
+
+    // Open question to the squad -> round-robin of takes.
+    if (isOpenQuestion(text)) { runTakes(); return; }
+
+    for (var i = 0; i < LIVE_QUESTION_PHRASES.length; i++) {
+      if (containsPhrase(text, LIVE_QUESTION_PHRASES[i])) { answerLiveState(); return; }
+    }
+    for (var k = 0; k < HELP_PHRASES.length; k++) {
+      if (containsPhrase(text, HELP_PHRASES[k])) { speakHelp(); return; }
+    }
+
+    // "Squad" with nothing else after wake/filler words -> roll call.
+    var stripped = stripWakeWords(text);
+    if (stripped === '' || stripped === 'what s up' || stripped === 'whats up') { runRollCall(); return; }
+
+    var cmd = matchDoor(stripped) || matchDoor(text);
+    if (cmd) {
+      speak('Opening ' + cmd.label + '.');
+      setStatus('Opening ' + cmd.label + '…');
+      window.setTimeout(function () { window.location.href = cmd.path; }, 450);
+      return;
+    }
+
+    speak("I didn't catch a command I know. Say what can I say, and I'll list them.");
+    setStatus('Didn\'t catch that — try "what can I say".');
+  }
+
+  // ---- Speech recognition ----
+  var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognitionCtor) {
+    unsupportedEl.style.display = 'block';
+    startBtn.disabled = true;
+    startBtn.textContent = 'Voice Not Supported Here — Use The Buttons';
+    setStatus('Voice listening is not available in this browser. Buttons below work.');
+    return;
+  }
+
+  var recognition = null;
+  var listening = false;
+  var armed = false; // true after wake word, waiting for ONE command
+  var shouldRun = false;
+
+  function createRecognition() {
+    var rec = new SpeechRecognitionCtor();
+    rec.lang = 'en-US';
+    rec.continuous = true;
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+
+    rec.onresult = function (event) {
+      for (var i = event.resultIndex; i < event.results.length; i++) {
+        var result = event.results[i];
+        if (!result.isFinal) { continue; }
+        // Check all alternatives for a wake word or command match.
+        var transcript = result[0] ? result[0].transcript : '';
+        var text = normalize(transcript);
+        setHeard(transcript);
+
+        if (!armed) {
+          // WAKE (refined): ANY phrase containing the word "squad" wakes.
+          var woke = containsPhrase(text, 'squad');
+          // Also scan alternatives for the word "squad".
+          if (!woke) {
+            for (var a = 1; a < result.length; a++) {
+              var altText = normalize(result[a].transcript);
+              if (containsPhrase(altText, 'squad')) { woke = true; transcript = result[a].transcript; text = altText; break; }
+            }
+          }
+          if (woke) {
+            // Open question to the squad -> round-robin of takes.
+            if (isOpenQuestion(text)) { handleCommand(transcript); return; }
+            var remainder = stripWakeWords(text);
+            if (remainder === '' || remainder === 'what s up' || remainder === 'whats up') {
+              // "Squad" alone (no command after it) -> crew roll call.
+              handleCommand(transcript);
+            } else if (matchDoor(remainder) !== null ||
+                       containsPhrase(text, 'are we live') ||
+                       containsPhrase(text, 'what can i say')) {
+              // "Squad" + a command in one breath -> wake + execute it.
+              handleCommand(transcript);
+            } else {
+              // Woke, but what followed isn't a known command: ack and
+              // listen for ONE command (original wake behaviour).
+              armed = true;
+              speak("I'm here, what's up");
+              setStatus('I\'m here — say one command.');
+            }
+          }
+        } else {
+          armed = false;
+          setStatus('Listening for wake word…');
+          handleCommand(transcript);
+        }
+      }
+    };
+
+    rec.onerror = function (event) {
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        shouldRun = false;
+        listening = false;
+        setStatus('Microphone permission was blocked. Allow the mic, then tap Start Listening again.');
+        startBtn.disabled = false;
+        startBtn.textContent = '🎤 Start Listening';
+      }
+      // 'no-speech' / 'aborted' / network hiccups: onend restart handles it.
+    };
+
+    rec.onend = function () {
+      listening = false;
+      if (shouldRun) {
+        try { rec.start(); listening = true; } catch (e) { /* already restarting */ }
+      }
+    };
+
+    return rec;
+  }
+
+  startBtn.addEventListener('click', function () {
+    if (!recognition) { recognition = createRecognition(); }
+    if (listening) { return; }
+    shouldRun = true;
+    try {
+      recognition.start();
+      listening = true;
+      startBtn.disabled = true;
+      startBtn.textContent = 'Listening… Say "Squad"';
+      setStatus('Listening — say "squad", or "squad" plus a command…');
+      speak('Voice door is on. Say squad to meet the crew, or squad plus a command.');
+    } catch (e) {
+      setStatus('Could not start listening. Try tapping again.');
+    }
+  });
+})();
+</script>
+</body>
+</html>

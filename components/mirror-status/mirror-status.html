@@ -1,0 +1,27 @@
+<!-- COMPONENT: mirror-status — honest tile-count board for THE MIRROR.
+     Banked as Idea #2432 Dec 20, 2026; built Dec 20, 2026 (builder-update-20min round, 23:48 MST).
+     What: counts ONLY the tiles in THE MIRROR's own BANK array on its own page, grouped by kind
+       (iframe = official embed, video = house native file, door = honest one-tap door for a source
+       that blocks outside players), plus the page's stage frames.
+     Honest limits, printed in the part itself: page-only total, never a house-wide claim,
+       never claims a remote player is alive, never prints LIVE unverified for the house.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: READS ONLY ITS OWN PAGE; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers). -->
+<div class="mirror-status" id="{{PREFIX}}box">
+  <p class="mirror-status-title">{{TITLE}}</p>
+  <p class="mirror-status-note">{{NOTE}}</p>
+  <ul class="mirror-status-list" id="{{PREFIX}}list"></ul>
+  <p class="mirror-status-status" id="{{PREFIX}}status" role="status">MIRROR STATUS HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;
+function line(t){var li=document.createElement("li");li.textContent=t;list.appendChild(li);}
+if(typeof BANK==="undefined"||!BANK.length){line("MIRROR BANK NOT FOUND ON THIS PAGE — NO COUNT CLAIMED.");st.textContent="MIRROR STATUS: NO BANK ON THIS PAGE — NOTHING COUNTED, NOTHING CLAIMED.";return;}
+var counts={};for(var i=0;i<BANK.length;i++){var k=BANK[i].t||"unspecified";counts[k]=(counts[k]||0)+1;}
+var stages=document.querySelectorAll("iframe[title='LOW SQUAD live stage']").length;
+line("MIRROR TILES IN THIS PAGE'S BANK: "+BANK.length+" — COUNTED FROM THIS PAGE ITSELF.");
+for(var k in counts){line(k.toUpperCase()+": "+counts[k]);}
+line("STAGE FRAMES ON THIS PAGE: "+stages);
+st.textContent="MIRROR STATUS: "+BANK.length+" TILES COUNTED ON THIS PAGE ONLY — NEVER A HOUSE-WIDE CLAIM, NEVER CLAIMS A REMOTE PLAYER IS ALIVE, NEVER LIVE UNVERIFIED.";
+})();
+</script>

@@ -1,0 +1,65 @@
+<!-- COMPONENT: media-frame — our own-media player frame.
+     Banked Dec 17, 2026 (builder-capability-expansion-2h run #5).
+     What: one reusable responsive frame for media the house hosts ITSELF
+     (native clips in feed/, the StreamYard intro, house audio) — the
+     own-media hosting/CDN pattern queued since run #4. It attacks
+     replacement-meter gap #4: the paid builder's built-in media hosting.
+     Our answer is honest and owned: files live in the build itself, the
+     frame serves them with lazy metadata preload, a branded poster slate
+     that takes over on any error/stall (never a broken/black window),
+     full native controls, plays-through-in-full (no loop by default —
+     the play-through law), and a plain printed source line naming the
+     exact house file so QA can verify it exists in the build.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}      unique id prefix per instance, e.g. mf-
+       {{PREFIX_JS}}   JS-safe twin, e.g. MF_
+       {{SRC}}         house-relative media path, e.g. feed/morning-moves.mp4
+                       (must be a real file in the build — QA checks it)
+       {{KIND}}        video or audio
+       {{TITLE}}       clip title printed on the badge line
+       {{CAPTION}}     one-line caption under the frame
+       {{SOURCE_LINE}} plain truth line, e.g. HOUSE FILE: feed/morning-moves.mp4 — hosted in our own build, no outside CDN
+     Rules:
+       - OWN MEDIA ONLY: this frame is for files the house owns and hosts.
+         Platform content rides official embeds (river-card / feed engine),
+         never this frame — never re-host another platform's files.
+       - No autoplay-with-sound, ever. Muted autoplay is allowed only where
+         a page's feed law already calls for it; the default instance ships
+         controls + preload="metadata" and waits for the visitor.
+       - On error/stall the branded slate replaces the player area — a dead
+         file never shows as a broken window, and the failure is logged in
+         MANIFEST.md the same round (door fallback law).
+       - No fake CDN claim: until our own backend serves the live domain,
+         the source line says the file is hosted in our own build (staging).
+         Native .mp4s currently ship OUTSIDE the public deploy drop — an
+         instance on a deployed surface must say so or ride a media-inclusive
+         drop; never print a player for a file the drop does not carry.
+     Styles: .media-frame* rules live in shared style.css (dated section
+     Dec 17, 2026 — media-frame); media-frame.css here is the extract. -->
+<div class="media-frame" id="{{PREFIX}}media-frame">
+  <div class="media-frame-head">
+    <span class="media-frame-badge">🏠 HOUSE MEDIA</span>
+    <span class="media-frame-title">{{TITLE}}</span>
+  </div>
+  <div class="media-frame-box">
+    <video id="{{PREFIX}}media" class="media-frame-player" src="{{SRC}}" controls playsinline preload="metadata" aria-label="{{TITLE}}"></video>
+    <div id="{{PREFIX}}media-slate" class="media-frame-slate" hidden>
+      <div class="logo">LOW <span>SQUAD</span></div>
+      <p>THIS HOUSE CLIP IS NOT LOADING RIGHT NOW — THE DOOR BELOW CARRIES YOU TO THE FEED.</p>
+      <p><a class="btn dark" href="feed.html">📱 THE FEED</a></p>
+    </div>
+  </div>
+  <p class="media-frame-cap">{{CAPTION}}</p>
+  <p class="media-frame-source">{{SOURCE_LINE}}</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var v = document.getElementById(P + "media");
+  var slate = document.getElementById(P + "media-slate");
+  if (!v || !slate) return;
+  function showSlate() { slate.hidden = false; v.hidden = true; }
+  v.addEventListener("error", showSlate, true);
+  v.addEventListener("stalled", function () { if (v.readyState < 2 && v.networkState === 3) showSlate(); });
+})();
+</script>

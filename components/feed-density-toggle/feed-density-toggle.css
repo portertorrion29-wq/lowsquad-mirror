@@ -1,0 +1,13 @@
+/* feed-density-toggle — reference extract. Live rules live in shared style.css as one dated section. */
+.feed-density-toggle{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-density-toggle-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-density-toggle-note{color:#eee;line-height:1.6;margin:0}
+.feed-density-poster{width:100%;height:auto;border-radius:8px;margin:0 0 10px}
+.feed-density-toggle-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.feed-density-toggle-btn{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:8px;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}
+.feed-density-toggle-btn:hover,.feed-density-toggle-btn[aria-pressed="true"]{background:#9AFF2B;color:#000}
+.feed-density-toggle-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+.fdensity-compact{gap:6px!important}
+.fdensity-compact>section,.fdensity-compact>.feed-density-demo-card{padding:6px 8px!important;margin:0 0 6px!important;font-size:.88em;line-height:1.35}
+.feed-density-demo{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.feed-density-demo-card{border:1px solid #333;border-radius:10px;padding:10px;background:#111}

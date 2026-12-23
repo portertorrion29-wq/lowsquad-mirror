@@ -1,0 +1,18 @@
+<!-- COMPONENT: word-count — a plain count of the words actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #28, following reading-time).
+     What: the script counts the words in the page's own visible text and prints
+     that plain count with no minutes attached. It is a count of the PAGE — its
+     size — never a claim that anybody read it, spent time on it, or finished
+     anything.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE WORDS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="word-count" id="{{PREFIX}}box">
+  <p class="word-count-title">{{TITLE}}</p>
+  <p class="word-count-note">{{NOTE}}</p>
+  <p class="word-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE WORDS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var t=(document.body&&document.body.innerText)||"";var n=t.split(/\s+/).filter(function(w){return w.length>0;}).length;st.textContent="THIS PAGE HOLDS "+n+" WORDS \u2014 COUNTED FROM THE WORDS ACTUALLY ON THIS PAGE, WITH NO MINUTES ATTACHED. IT IS A COUNT OF THE PAGE ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

@@ -1,0 +1,32 @@
+<!-- COMPONENT: feed-trail-reverse — read the marked trail backward.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2868).
+     What: BUILD REVERSED TRAIL scans ONE named shell for cards carrying the
+       ftmark-marked class (set by FEED TRAIL MARK on the same page), collects
+       each marked card's own heading + position, and writes a plain-text trail
+       into a read-only box in REVERSE shell order (last marked first).
+       COPY REVERSED copies with the visitor's own clipboard and prints COPIED
+       only after the write resolves; fallback selects the text and says so.
+       CLEAR empties the box. A reversed export of marks already made only:
+       no card hidden, deleted, reordered in the shell, or claimed viewed.
+       Lives in the page only — saves nothing, sends nothing, never prints
+       LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} -->
+<div class="feed-trail-reverse" id="{{PREFIX}}box">
+  <img class="feed-trail-reverse-poster" src="assets/feed-trail-reverse-poster-2026-12-21.png" alt="FEED TRAIL REVERSE poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-reverse-title">{{TITLE}}</p>
+  <p class="feed-trail-reverse-note">{{NOTE}}</p>
+  <div class="feed-trail-reverse-row"><button type="button" class="feed-trail-reverse-btn" id="{{PREFIX}}build">BUILD REVERSED TRAIL</button><button type="button" class="feed-trail-reverse-btn" id="{{PREFIX}}copy">COPY REVERSED</button><button type="button" class="feed-trail-reverse-btn" id="{{PREFIX}}clear">CLEAR</button></div>
+  <textarea class="feed-trail-reverse-out" id="{{PREFIX}}out" readonly placeholder="Your marked trail, last marked first, will appear here as plain text."></textarea>
+  <p class="feed-trail-reverse-status" id="{{PREFIX}}status" role="status">FEED TRAIL REVERSE HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var b=document.getElementById(P+"build");var cp=document.getElementById(P+"copy");var cl=document.getElementById(P+"clear");var out=document.getElementById(P+"out");var st=document.getElementById(P+"status");if(!shell||!b||!cp||!cl||!out||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function marked(){var cs=cards();var r=[];cs.forEach(function(el,i){if(el.classList.contains("ftmark-marked"))r.push({i:i,n:cs.length,t:heading(el)});});return r;}
+function paint(msg){var m=marked();var base="FEED TRAIL REVERSE READY — "+m.length+" MARKED CARD"+(m.length===1?"":"S")+" FOUND IN THIS SHELL, COUNTED FROM THE SHELL ITSELF. A REVERSED EXPORT OF MARKS ONLY — NOTHING REMOVED, REORDERED IN THE SHELL, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+b.addEventListener("click",function(){var m=marked();if(!m.length){out.value="";paint("NO MARKS YET — USE FEED TRAIL MARK ABOVE TO MARK CARDS FIRST, THEN BUILD THE REVERSED TRAIL.");return;}var rev=m.slice().reverse();var lines=["LOW SQUAD — MY FEED TRAIL, REVERSED ("+m.length+" marked card"+(m.length===1?"":"s")+", last marked first)"];rev.forEach(function(x,j){lines.push((j+1)+". Card "+(x.i+1)+" of "+x.n+" — "+x.t);});lines.push("From THE FEED at low-squad-website.com — Watch, react, go live. Together.");out.value=lines.join("\n");paint("REVERSED TRAIL BUILT IN THE BOX — COPY IT TO RETRACE YOUR STEPS BACKWARD.");});
+cp.addEventListener("click",function(){if(!out.value){paint("BUILD THE REVERSED TRAIL FIRST, THEN COPY IT.");return;}function done(){paint("COPIED — YOUR REVERSED TRAIL IS ON YOUR CLIPBOARD.");}function fallback(){out.focus();out.select();paint("CLIPBOARD UNAVAILABLE HERE — THE REVERSED TRAIL IS SELECTED, COPY IT MANUALLY.");}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(done,fallback);}else{fallback();}});
+cl.addEventListener("click",function(){out.value="";paint("REVERSED TRAIL CLEARED — YOUR MARKS ON THE CARDS STAY AS THEY ARE.");});
+paint();})();
+</script>

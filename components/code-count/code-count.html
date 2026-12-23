@@ -1,0 +1,17 @@
+<!-- COMPONENT: code-count — a plain count of the code elements actually on the page.
+     Banked Dec 18, 2026 (builder-capability-expansion-2h run, following mark-count). Idea banked in the idea surge before building.
+     What: the script counts every code element actually on the page it runs on and prints
+     the classes counted from the page itself: total code elements (code), code elements carrying a title attribute, and code elements carrying text. It is a count of the PAGE's
+     code elements only — never a claim that anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE CODE ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="code-count" id="{{PREFIX}}box">
+  <p class="code-count-title">{{TITLE}}</p>
+  <p class="code-count-note">{{NOTE}}</p>
+  <p class="code-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE CODE ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("code");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" CODE ELEMENTS IN ALL \u2014 "+withTitle+" CODE ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" CODE ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE CODE ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S CODE ELEMENTS ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

@@ -1,0 +1,23 @@
+<!-- COMPONENT: feed-creator-board — the registry ranked by the creator each entry itself names.
+     Banked Dec 22, 2026 (builder-update-20min round, 10:21 MST) — Idea #3338, a real feed capability.
+     Why: queued feed-status-filter checked again — registry status still uniform, all 233 "verified", so it lands the first run the registry carries a second status.
+     What: reads feed-data.json once, groups by each entry's own creator (211 creators across 233 entries at bank time), ranks creators by true entry count, per creator play-in-place vs door-only split (embedSrc/src/tkId rule) and platform mix top 3; top 25 creators listed with their first 4 entries, the long tail counted true in the status line.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-creator-filter (a chip filter), feed-type-board (type), feed-hashtag-board (tags).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-creator-board" id="{{PREFIX}}box">
+  <img class="feed-creator-board-poster" src="assets/feed-creator-board-poster-2026-12-22.png" alt="FEED CREATOR BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-creator-board-title">{{TITLE}}</p>
+  <p class="feed-creator-board-note">{{NOTE}}</p>
+  <div class="feed-creator-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-creator-board-status" id="{{PREFIX}}status" role="status">FEED CREATOR BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};
+entries.forEach(function(e){var c=e.creator||"UNNAMED CREATOR";if(!by[c]){by[c]={items:[],plats:{},play:0,door:0};}by[c].items.push(e);var pl=e.platform||"UNNAMED PLATFORM";by[c].plats[pl]=(by[c].plats[pl]||0)+1;if(e.embedSrc||e.src||e.tkId){by[c].play++;}else{by[c].door++;}});
+var names=Object.keys(by).sort(function(a,b){return by[b].items.length-by[a].items.length||(a<b?-1:1);});box.innerHTML="";
+var TOP=25;names.slice(0,TOP).forEach(function(c,idx){var g=by[c];var sec=document.createElement("div");sec.className="feed-creator-board-group";var h=document.createElement("p");h.className="feed-creator-board-creator";h.textContent="#"+(idx+1)+" "+c+" \u2014 "+g.items.length+(g.items.length===1?" ENTRY":" ENTRIES")+" \u2014 "+g.play+" PLAY IN PLACE / "+g.door+" DOOR ONLY";sec.appendChild(h);var mix=Object.keys(g.plats).sort(function(a,b){return g.plats[b]-g.plats[a];}).slice(0,3).map(function(k){return k+" "+g.plats[k];}).join(" \u00b7 ");var mp=document.createElement("p");mp.className="feed-creator-board-mix";mp.textContent="PLATFORM MIX: "+mix;sec.appendChild(mp);var ul=document.createElement("ul");ul.className="feed-creator-board-list";g.items.slice(0,4).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+var tail=names.slice(TOP);var tailN=0;tail.forEach(function(c){tailN+=by[c].items.length;});var singles=names.filter(function(c){return by[c].items.length===1;}).length;
+st.textContent="FEED CREATOR BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+names.length+" CREATORS \u2014 TOP "+Math.min(TOP,names.length)+" RANKED ABOVE ("+tail.length+" MORE CREATORS HOLD "+tailN+" ENTRIES IN THE LONG TAIL, "+singles+" CREATORS WITH ONE ENTRY EACH) \u2014 RANKED FROM EACH ENTRY'S OWN CREATOR IN feed-data.json \u2014 REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";}).catch(function(){st.textContent="FEED CREATOR BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

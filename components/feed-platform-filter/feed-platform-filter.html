@@ -1,0 +1,25 @@
+<!-- COMPONENT: feed-platform-filter — filter the river by platform, counted from the data itself.
+     Banked as Idea #2503 Dec 21, 2026; built Dec 21, 2026 (builder-update-20min round, queued-next from feed-auto-pull Idea #2493).
+     What: reads the house feed registry (feed-data.json, same origin), groups its entries by the platform
+       string each entry itself carries, and renders one chip per platform with the count counted from the
+       data itself, plus an ALL chip with the registry total. Tapping a chip lists only that platform's
+       entries (title + hashtags, as carried in the registry) under the chips. No platform or count is
+       hardcoded; a platform with no entries gets no chip.
+     Honest limits, printed in the part itself: registry facts only; listing an entry never claims its
+       remote player is alive; never prints LIVE unverified; saves nothing, sends nothing off-origin.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-platform-filter" id="{{PREFIX}}box">
+  <p class="feed-platform-filter-title">{{TITLE}}</p>
+  <p class="feed-platform-filter-note">{{NOTE}}</p>
+  <p class="feed-platform-filter-chips" id="{{PREFIX}}chips"></p>
+  <ul class="feed-platform-filter-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-platform-filter-status" id="{{PREFIX}}status" role="status">FEED PLATFORM FILTER HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var chips=document.getElementById(P+"chips");var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!chips||!list||!st)return;
+var entries=[];
+function show(name){list.innerHTML="";var n=0;for(var i=0;i<entries.length;i++){var e=entries[i];if(name!=="ALL"&&e.platform!==name)continue;n++;var li=document.createElement("li");var tags=(e.hashtags||[]).join(" ");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED")+(tags?" \u2014 "+tags:"");list.appendChild(li);}st.textContent="FEED PLATFORM FILTER: SHOWING "+n+" OF "+entries.length+" REGISTRY ENTRIES"+(name==="ALL"?".":" FOR "+name.toUpperCase()+".")+" COUNTS COUNTED FROM feed-data.json ITSELF \u2014 REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";var bs=chips.querySelectorAll("button");for(var j=0;j<bs.length;j++){bs[j].classList.toggle("is-on",bs[j].getAttribute("data-p")===name);}}
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){entries=(d&&d.entries)?d.entries:[];var counts={};for(var i=0;i<entries.length;i++){var p=entries[i].platform||"UNNAMED PLATFORM";counts[p]=(counts[p]||0)+1;}var names=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b);});function chip(name,label){var b=document.createElement("button");b.type="button";b.className="feed-platform-filter-chip";b.setAttribute("data-p",name);b.textContent=label;b.addEventListener("click",function(){show(name);});chips.appendChild(b);chips.appendChild(document.createTextNode(" "));}chip("ALL","ALL \u00b7 "+entries.length);for(var k=0;k<names.length;k++){chip(names[k],names[k].toUpperCase()+" \u00b7 "+counts[names[k]]);}show("ALL");}).catch(function(){st.textContent="FEED PLATFORM FILTER: THE REGISTRY DID NOT ANSWER \u2014 NO FILTER CLAIMED, THE RIVER STANDS AS LOADED.";});
+})();
+</script>

@@ -1,0 +1,14 @@
+<!-- COMPONENT: p-count-receipt — a receipt strip counted only from the p-count instances actually present on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1388 before building; built Dec 19, 2026 (builder-update-20min round, following p-count #1385).
+     What: the script scans THE PAGE IT RUNS ON for p-count instances (.p-count) actually present, lists each instance by its box id, and prints the total for THIS page only. It NEVER prints a house-wide p total or a claim anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="p-count-receipt" id="{{PREFIX}}box">
+  <p class="p-count-receipt-title">{{TITLE}}</p>
+  <p class="p-count-receipt-note">{{NOTE}}</p>
+  <ul class="p-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="p-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE P-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".p-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="P-COUNT INSTANCE "+(ds[i].id||"(no id)")+" — COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="P-COUNT INSTANCES ON THIS PAGE "+ds.length+" — COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY READ ONE.";})();
+</script>

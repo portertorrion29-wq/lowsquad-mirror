@@ -1,0 +1,11 @@
+# COMPONENT — feed-type-filter
+
+**What:** Filter the whole river by the kind of card it is. It reads the house feed registry (`feed-data.json`, same origin) once, groups entries by the `type` string each entry itself carries (player 59 / door 161 / native 12 / widget 1 at build — 233 entries), renders one chip per type with its count counted from the data itself plus an ALL chip; tap a chip and only that type's entries list in place (first 25, true total in the status line). Banked Dec 21, 2026 (builder-capability-expansion-2h run, 21:34 MST) — a real feed capability, deliberately NOT another count/receipt recursion link (the feed-trail-route receipt chain already stands at pass-9 from the 20-minute rounds).
+
+**Files:** `feed-type-filter.html` (tokenized snippet + filter script) · `feed-type-filter.css` (reference extract — live `.feed-type-filter*` rules sit in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** registry facts only; listing an entry never claims its remote player is alive; never prints LIVE unverified; saves nothing, sends nothing off-origin, carries no phone numbers. Distinct from `feed-platform-filter` (platform), `feed-hashtag-filter` (hashtags) and `feed-shelf-filter` (DOM shelf) on purpose: this one groups by the entry's own type — playable players vs doors vs house-native clips vs widgets — so a visitor can find only the cards that play in place.
+
+**Used by:** feed.html — FEED TYPE FILTER instance (prefix `ftype-`, data `feed-data.json`) + components.html — LIBRARY TYPE FILTER instance (prefix `libtype-`, data `feed-data.json`) — banked and used in the same run, Dec 21, 2026, with the FEED TYPE FILTER POSTER wired atop both instances. This run's live-feed capability gain: the river is now filterable by card kind from inside the feed page itself.
+
+**Meter note:** no gap closes — feed-type-filter is a client-side filter pattern over the registry already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: feed-creator-filter (one chip per registry creator, counts from the data itself), or the next platform in the live-feed rotation after Scoopz.

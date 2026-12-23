@@ -1,0 +1,77 @@
+<!-- COMPONENT: accordion — the in-place expand/collapse pattern.
+     Banked Dec 17, 2026 (builder growth rep, following capability run #10).
+     What: titled rows that open one at a time in place. Opening a row
+     closes the others; closing a row never removes it — every row and
+     panel stays in the DOM. The status line counts the rows themselves.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}    unique id prefix per instance, e.g. acc-
+       {{TITLE}}     accordion heading
+       {{ROWS}}      row markup (pattern below)
+     Row pattern:
+       <div class="accordion-row">
+         <button class="accordion-btn" type="button" aria-expanded="false"
+           aria-controls="{{PREFIX}}panel-1" id="{{PREFIX}}btn-1">
+           <span>TRUE ROW TITLE</span><span aria-hidden="true">+</span>
+         </button>
+         <div class="accordion-panel" id="{{PREFIX}}panel-1" hidden>
+           <p>TRUE COPY</p>
+           <p><a class="accordion-door" href="DOOR_URL">DOOR LABEL</a></p>
+         </div>
+       </div>
+     Rules:
+       - STAY INSIDE: rows open on THIS page; a door inside a panel is
+         the only way out, and it is the visitor's own tap.
+       - TRUE COPY ONLY: titles and panels are the page's own verified
+         copy. No invented counts, no phone numbers, never LIVE unverified.
+       - ONE OPEN AT A TIME: opening a row closes the rest, so the page
+         never becomes a wall of open text.
+       - NOTHING DELETED: a closed panel is hidden, not removed.
+       - ACCESSIBLE: native buttons, aria-expanded kept in sync,
+         arrow keys move between row buttons.
+       - TRANSIENT: the accordion saves nothing — no localStorage.
+     Styles: .accordion* rules live in shared style.css (dated section
+     Dec 17, 2026 — accordion); accordion.css here is the extract. -->
+<div class="accordion" id="{{PREFIX}}box">
+  <span class="accordion-label">{{TITLE}}</span>
+  <!-- {{ROWS}} -->
+  <p class="accordion-status" id="{{PREFIX}}status" role="status">ALL ROWS CLOSED — TAP A ROW TO OPEN IT IN PLACE.</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var box = document.getElementById(P + "box");
+  if (!box) return;
+  var status = document.getElementById(P + "status");
+  var btns = Array.prototype.slice.call(box.querySelectorAll(".accordion-btn"));
+  function panelFor(btn) { return document.getElementById(btn.getAttribute("aria-controls")); }
+  function report(openIdx) {
+    if (!status) return;
+    status.textContent = openIdx < 0
+      ? "ALL ROWS CLOSED — " + btns.length + " ROWS ON THIS BOARD. TAP A ROW TO OPEN IT IN PLACE."
+      : "OPEN ROW " + (openIdx + 1) + " OF " + btns.length + " — THE OTHER ROWS STAY RIGHT HERE, CLOSED, NOTHING DELETED.";
+  }
+  function toggle(btn) {
+    var panel = panelFor(btn);
+    var willOpen = btn.getAttribute("aria-expanded") !== "true";
+    btns.forEach(function (b) {
+      b.setAttribute("aria-expanded", "false");
+      var p = panelFor(b); if (p) p.hidden = true;
+      var mark = b.querySelector("[data-acc-mark]"); if (mark) mark.textContent = "+";
+    });
+    if (willOpen) {
+      btn.setAttribute("aria-expanded", "true");
+      if (panel) panel.hidden = false;
+      var m = btn.querySelector("[data-acc-mark]"); if (m) m.textContent = "−";
+      report(btns.indexOf(btn));
+    } else { report(-1); }
+  }
+  btns.forEach(function (btn) { btn.addEventListener("click", function () { toggle(btn); }); });
+  box.addEventListener("keydown", function (e) {
+    var i = btns.indexOf(document.activeElement);
+    if (i < 0) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); btns[(i + 1) % btns.length].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); btns[(i - 1 + btns.length) % btns.length].focus(); }
+  });
+  report(-1);
+})();
+</script>

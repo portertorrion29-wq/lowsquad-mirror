@@ -1,0 +1,17 @@
+<!-- COMPONENT: iframe-count — a plain count of the iframe elements actually on the page.
+     Banked Dec 19, 2026 (builder-update-20min round) as Idea #1253 in the idea surge before building; built Dec 19, 2026 (builder-update-20min round, following audio-count).
+     What: the script counts every iframe element actually on the page it runs on and prints
+     the classes counted from the page itself: total iframe elements (iframe), iframe elements carrying a title attribute, and iframe elements carrying a src attribute. It is a count of the PAGE's
+     iframe elements only — never a claim that anybody viewed anything through one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE IFRAME ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="iframe-count" id="{{PREFIX}}box">
+  <p class="iframe-count-title">{{TITLE}}</p>
+  <p class="iframe-count-note">{{NOTE}}</p>
+  <p class="iframe-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE IFRAME ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("iframe");var withTitle=0;var withSrc=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("src"))withSrc++;}st.textContent="THIS PAGE CARRIES "+ds.length+" IFRAME ELEMENTS IN ALL \u2014 "+withTitle+" IFRAME ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withSrc+" IFRAME ELEMENTS CARRYING A SRC ATTRIBUTE \u2014 COUNTED FROM THE IFRAME ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S IFRAME ELEMENTS ONLY \u2014 NO VIEWING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

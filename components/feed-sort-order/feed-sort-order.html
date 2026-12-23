@@ -1,0 +1,38 @@
+<!-- COMPONENT: feed-sort-order — sort the whole registry in place by each entry's own fields.
+     Banked Dec 22, 2026 (builder-capability-expansion-2h run, 07:34 MST) — a real feed capability, NOT another count/receipt recursion link.
+     Why this one: the queued feed-status-filter was checked again first — the registry status field is still uniform,
+       all 233 entries "verified", so a status filter would ship one chip and filter nothing; it lands the first run
+       the registry carries a second status. This run ships the sort instead.
+     What: reads the house feed registry (feed-data.json, same origin) once and re-orders its entries in place by a
+       mode the visitor picks — AS SHIPPED (the registry's own order), NEWEST VERIFIED and OLDEST VERIFIED (each
+       entry's own verified date in the registry; at bank time 2026-12-18 x1 / 2026-12-17 x179 / 2026-12-16 x53 of 233),
+       TITLE A-Z and CREATOR A-Z (each entry's own title / creator line). Ties keep the shipped order (stable sort).
+       The first 25 entries list in place under the picked order; the status line prints the true total.
+     Honest limits, printed in the part itself: a sort re-orders the registry only — it never claims a remote player
+       answered just now, never prints LIVE unverified; saves nothing, sends nothing off-origin.
+       Distinct from the feed filters (platform / rail / creator / type / surface / play-mode / hashtag / verified-date):
+       those narrow the river; this one re-orders the whole river without dropping a single entry.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-sort-order" id="{{PREFIX}}box">
+  <img class="feed-sort-order-poster" src="assets/feed-sort-order-poster-2026-12-22.png" alt="FEED SORT ORDER poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-sort-order-title">{{TITLE}}</p>
+  <p class="feed-sort-order-note">{{NOTE}}</p>
+  <p class="feed-sort-order-chips" id="{{PREFIX}}chips"></p>
+  <ul class="feed-sort-order-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-sort-order-status" id="{{PREFIX}}status" role="status">FEED SORT ORDER HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var chips=document.getElementById(P+"chips");var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!chips||!list||!st)return;
+var entries=[];
+var MODES=[["shipped","AS SHIPPED"],["newest","NEWEST VERIFIED"],["oldest","OLDEST VERIFIED"],["title","TITLE A-Z"],["creator","CREATOR A-Z"]];
+function key(e,m){if(m==="newest"||m==="oldest")return e.verified||"";if(m==="title")return (e.title||e.id||"").toUpperCase();if(m==="creator")return (e.creator||"").toUpperCase();return "";}
+function ordered(m){var idx=entries.map(function(e,i){return [e,i];});if(m!=="shipped"){idx.sort(function(a,b){var ka=key(a[0],m),kb=key(b[0],m);var c=ka<kb?-1:(ka>kb?1:0);if(m==="newest")c=-c;return c||(a[1]-b[1]);});}return idx.map(function(x){return x[0];});}
+function label(m){for(var i=0;i<MODES.length;i++)if(MODES[i][0]===m)return MODES[i][1];return m;}
+function show(m){var hits=ordered(m);list.innerHTML="";if(!hits.length){var li=document.createElement("li");li.textContent="THE REGISTRY IS EMPTY ON THIS PAGE.";list.appendChild(li);}
+for(var j=0;j<hits.length&&j<25;j++){var e=hits[j];var li2=document.createElement("li");li2.textContent=(e.verified||"NO DATE")+" \u2014 "+(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED")+" \u2014 "+(e.creator||"UNNAMED CREATOR");list.appendChild(li2);}
+st.textContent="FEED SORT ORDER: "+label(m)+" \u2014 ALL "+hits.length+" REGISTRY ENTRIES RE-ORDERED, NONE DROPPED"+(hits.length>25?" \u2014 FIRST 25 LISTED.":".")+" ORDER DERIVED FROM EACH ENTRY'S OWN FIELDS IN feed-data.json \u2014 REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";}
+function build(){chips.innerHTML="";for(var n=0;n<MODES.length;n++){(function(m,l){var b=document.createElement("button");b.type="button";b.className="feed-sort-order-chip";b.textContent=l;b.addEventListener("click",function(){show(m);});chips.appendChild(b);chips.appendChild(document.createTextNode(" "));})(MODES[n][0],MODES[n][1]);}show("shipped");}
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){entries=(dd&&dd.entries)?dd.entries:[];build();}).catch(function(){st.textContent="FEED SORT ORDER: THE REGISTRY DID NOT ANSWER \u2014 NO SORT CLAIMED, THE RIVER STANDS AS LOADED.";});
+})();
+</script>

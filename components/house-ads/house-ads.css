@@ -1,0 +1,27 @@
+/* ===== HOUSE ADS + KO-FI BAR — Dec 20, 2026 (Torrion: "build our own personal ads so I get paid
+   through Stripe" + "Add Ko-fi to ALL") =====
+   Our own ads in network-style breaks between content. #9AFF2B system, charcoal depth like the AI
+   board backgrounds. Never a popunder, never over a player, never pausing a video. */
+.house-ad, .house-ad-slot { margin:0 0 18px; transition:opacity .35s ease; }
+.house-ad.ha-fade, .house-ad-slot.ha-fade { opacity:0; }
+.ha-tag { display:inline-block; color:var(--ha-accent,#9AFF2B); font-size:11px; font-weight:bold; letter-spacing:1.5px; margin:0 0 6px; }
+.ha-card { display:flex; align-items:center; gap:16px; text-decoration:none; background:linear-gradient(135deg,#101010 0%,#050505 55%,#0d130a 100%); border:2px solid var(--ha-border,#9AFF2B); border-radius:12px; padding:16px 18px; box-shadow:0 0 18px rgba(154,255,43,.12); transition:box-shadow .15s ease, transform .15s ease; }
+.ha-card:hover { box-shadow:0 0 28px rgba(154,255,43,.35); transform:translateY(-2px); }
+.ha-icon { font-size:42px; line-height:1; min-width:52px; text-align:center; }
+.ha-body { flex:1; min-width:0; }
+.ha-big { display:block; color:#fff; font-size:20px; font-weight:800; line-height:1.25; margin:0 0 4px; }
+.ha-sub { display:block; color:#ddd; font-size:14px; line-height:1.5; }
+.ha-cta { flex:none; background:var(--ha-btnbg,#9AFF2B); color:var(--ha-btncolor,#000); font-weight:800; font-size:14px; padding:10px 16px; border-radius:8px; white-space:nowrap; }
+.ha-dots { display:block; text-align:center; margin-top:8px; }
+.ha-dots i { display:inline-block; width:7px; height:7px; border-radius:50%; background:#333; margin:0 3px; }
+.ha-dots i.on { background:var(--ha-accent,#9AFF2B); }
+@media (max-width:560px) { .ha-card { flex-wrap:wrap; } .ha-cta { width:100%; text-align:center; } }
+
+/* THE KO-FI BAR — the standing tip door on EVERY page (Torrion, Dec 20, 2026, 21:45 MST:
+   "Add Ko-fi to ALL"). Ko-fi is the ONE tip door, Stripe connected. */
+.kofi-bar { max-width:900px; margin:18px auto; padding:14px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; background:linear-gradient(135deg,#101010 0%,#050505 60%,#0d130a 100%); border:2px solid #9AFF2B; border-radius:12px; box-shadow:0 0 18px rgba(154,255,43,.12); }
+.kofi-bar-icon { font-size:30px; line-height:1; }
+.kofi-bar-text { flex:1; min-width:220px; color:#e8e8e8; font-size:15px; line-height:1.5; }
+.kofi-bar-text b { color:#9AFF2B; letter-spacing:.5px; }
+.kofi-bar-btn { flex:none; background:#9AFF2B; color:#000; font-weight:800; font-size:15px; text-decoration:none; padding:11px 18px; border-radius:8px; white-space:nowrap; }
+.kofi-bar-btn:hover { box-shadow:0 0 22px rgba(154,255,43,.45); }

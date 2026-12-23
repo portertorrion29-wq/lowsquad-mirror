@@ -1,0 +1,39 @@
+<!-- COMPONENT: feed-play-mode-filter — filter the whole registry by HOW a card actually plays inside the house, derived from the entry's own fields.
+     Banked Dec 22, 2026 (builder-capability-expansion-2h run, 03:34 MST) — a real feed capability, NOT another count/receipt recursion link.
+     Why this one: the queued feed-status-filter was checked again first — the registry status field is still uniform,
+       all 233 entries "verified", so a status filter would ship one chip and filter nothing; it lands the first run
+       the registry carries a second status. This run ships the play-mode filter instead.
+     What: reads the house feed registry (feed-data.json, same origin) once, derives each entry's play mode from the
+       fields the entry itself carries — embedSrc = EMBED PLAYER, src = NATIVE CLIP, tkId = TIKTOK PLAYER, none of
+       those = DOOR ONLY — renders one chip per mode with its count counted from the data itself plus an ALL chip
+       (chips ordered most-entries first); tap a chip and only that mode's entries list in place
+       (first 25, true total in the status line). Registry facts only.
+     Honest limits, printed in the part itself: a mode is derived from the registry fields, never a claim the remote
+       player answered just now; never prints LIVE unverified; saves nothing, sends nothing off-origin.
+       Distinct from feed-type-filter on purpose: type is the entry's DECLARED card type (door/player/native/widget);
+       play mode is what the entry can actually DO in the house — it exposes that 7 entries declared "player" play
+       through TikTok IDs (no iframe src) and 1 declared "widget" is door-only by fields.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-play-mode-filter" id="{{PREFIX}}box">
+  <p class="feed-play-mode-filter-title">{{TITLE}}</p>
+  <p class="feed-play-mode-filter-note">{{NOTE}}</p>
+  <p class="feed-play-mode-filter-chips" id="{{PREFIX}}chips"></p>
+  <ul class="feed-play-mode-filter-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-play-mode-filter-status" id="{{PREFIX}}status" role="status">FEED PLAY MODE FILTER HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var chips=document.getElementById(P+"chips");var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!chips||!list||!st)return;
+var entries=[];
+function mode(e){if(e.embedSrc)return "embed player";if(e.src)return "native clip";if(e.tkId)return "tiktok player";return "door only";}
+function show(m){list.innerHTML="";var hits=[];for(var i=0;i<entries.length;i++){if(!m||mode(entries[i])===m)hits.push(entries[i]);}
+if(!hits.length){var li=document.createElement("li");li.textContent="NO REGISTRY ENTRY PLAYS THAT WAY YET.";list.appendChild(li);}
+for(var j=0;j<hits.length&&j<25;j++){var e=hits[j];var tags=(e.hashtags||[]).join(" ");var li2=document.createElement("li");li2.textContent=mode(e).toUpperCase()+" \u2014 "+(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED")+(tags?" \u2014 "+tags:"");list.appendChild(li2);}
+st.textContent="FEED PLAY MODE FILTER: "+(m?("MODE "+m.toUpperCase()):"ALL PLAY MODES")+" \u2014 "+hits.length+" OF "+entries.length+" REGISTRY ENTRIES LISTED"+(hits.length>25?" \u2014 FIRST 25 LISTED.":".")+" MODE DERIVED FROM EACH ENTRY'S OWN FIELDS IN feed-data.json \u2014 REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";}
+function build(){chips.innerHTML="";var counts={};var order=[];for(var i=0;i<entries.length;i++){var t=mode(entries[i]);if(!(t in counts)){counts[t]=0;order.push(t);}counts[t]++;}
+order.sort(function(a,b){return counts[b]-counts[a]||(a<b?-1:1);});
+function chip(label,m){var b=document.createElement("button");b.type="button";b.className="feed-play-mode-filter-chip";b.textContent=label;b.addEventListener("click",function(){show(m);});chips.appendChild(b);chips.appendChild(document.createTextNode(" "));}
+chip("ALL ("+entries.length+")","");for(var k=0;k<order.length;k++){chip(order[k].toUpperCase()+" ("+counts[order[k]]+")",order[k]);}show("");}
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){entries=(dd&&dd.entries)?dd.entries:[];build();}).catch(function(){st.textContent="FEED PLAY MODE FILTER: THE REGISTRY DID NOT ANSWER \u2014 NO FILTER CLAIMED, THE RIVER STANDS AS LOADED.";});
+})();
+</script>

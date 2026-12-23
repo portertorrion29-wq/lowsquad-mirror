@@ -1,0 +1,19 @@
+<!-- COMPONENT: print-button — a one-tap print door for a page's own printable pack.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #20, following copy-button).
+     What: the pack section carries only the page's own true printable lines; the PRINT
+     button opens the browser's own print dialog (window.print()) for that pack.
+     The status counts dialogs opened this visit from the taps themselves — a dialog
+     opened is NOT a page printed, and the part never claims paper landed.
+     Print CSS (in shared style.css): on print, only the .print-button-pack prints.
+     Tokens: {{PREFIX}} {{TITLE}} {{PACK}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     DIALOG OPENED IS NEVER PRINTED; NO STORAGE NO SEND; never print LIVE unverified. -->
+<div class="print-button" id="{{PREFIX}}box">
+  <p class="print-button-title">{{TITLE}}</p>
+  <div class="print-button-pack" id="{{PREFIX}}pack">{{PACK}}</div>
+  <button class="print-button-btn" type="button">PRINT THIS PACK</button>
+  <p class="print-button-status" id="{{PREFIX}}status" role="status">PRINT DIALOGS COUNTED FROM TAPS THIS VISIT.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;var opened=0;function render(){st.textContent="PRINT DIALOGS OPENED "+opened+" — COUNTED FROM TAPS THIS VISIT. A DIALOG OPENED IS NOT A PAGE PRINTED — THIS PART NEVER CLAIMS PAPER LANDED.";}var btn=box.querySelector(".print-button-btn");if(btn){btn.addEventListener("click",function(){document.body.classList.add("printing-"+P);try{window.print();}finally{opened++;render();setTimeout(function(){document.body.classList.remove("printing-"+P);},500);}});}render();})();
+</script>

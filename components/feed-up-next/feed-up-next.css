@@ -1,0 +1,8 @@
+/* feed-up-next — reference extract. Live rules live in shared style.css as one dated section. */
+.feed-up-next{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-up-next-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-up-next-note{color:#eee;line-height:1.6;margin:0}
+.feed-up-next-list{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+.feed-up-next-btn{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:8px;color:#fff;padding:8px 12px;font-weight:700;text-align:left;cursor:pointer}
+.feed-up-next-btn:hover{background:#9AFF2B;color:#000}
+.feed-up-next-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

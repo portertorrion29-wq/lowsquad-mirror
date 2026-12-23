@@ -1,0 +1,14 @@
+<!-- COMPONENT: anchor-count-receipt — a receipt strip counted only from the anchor-count instances actually present on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1419 before building; built Dec 19, 2026 (builder-update-20min round, following anchor-count #1415).
+     What: the script scans THE PAGE IT RUNS ON for anchor-count instances (.anchor-count) actually present, lists each instance by its box id, and prints the total for THIS page only. It NEVER prints a house-wide anchor total or a claim anybody read, used, opened, clicked, or followed one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="anchor-count-receipt" id="{{PREFIX}}box">
+  <p class="anchor-count-receipt-title">{{TITLE}}</p>
+  <p class="anchor-count-receipt-note">{{NOTE}}</p>
+  <ul class="anchor-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="anchor-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE ANCHOR-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".anchor-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="ANCHOR-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="ANCHOR-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY READ, USED, OPENED, CLICKED, OR FOLLOWED ONE.";})();
+</script>

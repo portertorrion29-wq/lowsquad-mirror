@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LOW SQUAD — TALK TO SQUAD MUSE 🎙️ THE VOICE DOOR</title><style>
+body{background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;margin:0;padding:16px}
+.wrap{max-width:900px;margin:0 auto}
+h1{color:#fff} h1 span{color:#9AFF2B} h2{color:#9AFF2B}
+.card{background:#111;border:2px solid #9AFF2B;border-radius:12px;padding:18px;margin:14px 0}
+.btn{background:#9AFF2B;color:#000;font-weight:bold;padding:8px 16px;border-radius:20px;text-decoration:none;display:inline-block;border:none;margin:3px;cursor:pointer}
+.btn.dark{background:#222;color:#9AFF2B;border:1px solid #9AFF2B}
+.stage-status{font-weight:bold;color:#9AFF2B}
+.slate-topdog{color:#9AFF2B;font-weight:bold}
+a{color:#9AFF2B}
+</style></head><body>
+<div class="wrap">
+<h1>🎙️ TALK TO <span>SQUAD MUSE</span></h1>
+<div class="card" style="border-width:3px;text-align:center">
+<p class="slate-topdog">🐶 TOP DOG — THE VOICE DOOR</p>
+<h2>SAY “SQUAD” — THE WHOLE CREW ANSWERS OUT LOUD</h2>
+<p>This is the house voice door. Tap the button once, then just talk. Any sentence with the word <b>“squad”</b> in it wakes the crew. Say just <b>“Squad”</b> and you get the roll call. Ask the squad a real question and the crew talks it out — in our own words. Watch, react, go live. Together.</p>
+<p><button id="startBtn" class="btn" style="font-size:20px;padding:14px 28px;cursor:pointer">🎙️ START LISTENING — TAP ONCE, THEN JUST TALK</button></p>
+<p><span class="stage-status" id="voice-status">NOT LISTENING YET — TAP START LISTENING FIRST</span></p>
+<p id="heard" style="min-height:1.4em;color:#9AFF2B"></p>
+<p id="answer" style="min-height:1.4em;white-space:pre-line"></p>
+<p id="podcast-confirm" hidden><a class="btn" href="https://afripods.africa/podcast/low-squad">🎙️ OPEN THE PODCAST ON AFRIPODS</a> <a class="btn dark" href="podcast.html">🎧 THE PODCAST DOORS</a></p>
+</div>
+<div class="card"><h2>🗣️ THINGS YOU CAN SAY (OR TAP)</h2>
+<p>
+<button class="btn vcmd" data-cmd="squad">📣 MEET THE SQUAD</button>
+<button class="btn" id="chantBtn" style="cursor:pointer">🔥 CHANT</button>
+<button class="btn vcmd" data-cmd="are we live">🔴 ARE WE LIVE?</button>
+<button class="btn vcmd" data-cmd="what's the numbers">🔢 WHAT'S THE NUMBERS</button>
+<button class="btn vcmd" data-cmd="what do you think, squad">💬 ASK THE SQUAD</button>
+<button class="btn vcmd" data-cmd="play the radio">📻 PLAY THE RADIO</button>
+<button class="btn vcmd" data-cmd="open the live">🎬 OPEN THE LIVE</button>
+<button class="btn vcmd" data-cmd="open cards">🃏 OPEN CARDS</button>
+<button class="btn vcmd" data-cmd="music">🎵 MUSIC</button>
+<button class="btn vcmd" data-cmd="podcast">🎙️ PODCAST</button>
+</p>
+<p>Or ask the squad anything about the house — who we are, the story, Squad House, the recovery work, the games, the music, how to join. The crew knows the house and answers in full sentences.</p>
+<p><input id="typed" type="text" placeholder="…or type it here — try “squad” or a question" aria-label="Type a command or question" style="padding:10px;width:min(420px,80%);background:#111;color:#fff;border:1px solid #9AFF2B;border-radius:8px"> <button class="btn" id="askBtn" style="cursor:pointer">ASK</button></p>
+</div>
+<div class="card"><h2>✋ THE HONEST LIMITS — PLAIN WORDS</h2>
+<p>🎧 <b>Works best in Chrome.</b> Voice listening is a browser feature — Chrome carries it best; some browsers don't carry it at all, and then this page still works with the tap buttons above.</p>
+<p>👆 <b>One tap first.</b> Browsers make you tap START LISTENING before any microphone can open. After that one tap, just talk — no more tapping.</p>
+<p>🔒 <b>We don't record you.</b> Your browser handles the listening through its own speech service; this page keeps nothing, saves nothing, and sends nothing to us. Stop any time — tap STOP or just close the page.</p>
+<p><button class="btn dark" id="stopBtn" style="cursor:pointer">⏹️ STOP LISTENING</button></p>
+<p>🧠 <b>This is a voice DOOR, not the whole Squad Muse.</b> The crew here knows the house cold and talks it out loud. Anything deeper, the full Squad Muse is in the app.</p>
+</div>
+<p style="text-align:center;font-weight:bold">WE BUILT DIFFERENT 💚</p>
+</div>
+<div id="house-numbers" hidden data-spotify-total="337" data-spotify-published="325" data-drops="64" data-drops-of="200" data-fb-group="408" data-tiktok-posts="1,418"></div>
+<script>
+(function () {
+  var statusEl = document.getElementById("voice-status");
+  var heardEl = document.getElementById("heard");
+  var answerEl = document.getElementById("answer");
+  var startBtn = document.getElementById("startBtn");
+  var stopBtn = document.getElementById("stopBtn");
+  var confirmEl = document.getElementById("podcast-confirm");
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var listening = false, armed = false, recog = null;
+  var MEMBERS = ["Squad Muse", "BUILDER", "Squad Code", "Squad Bot"];
+  var PROFILES = [ { rate: 1.0, pitch: 1.0 }, { rate: 0.95, pitch: 0.85 }, { rate: 1.05, pitch: 1.15 }, { rate: 1.1, pitch: 0.7 } ];
+  var voicePool = [];
+  var queue = [], speaking = false, seqToken = 0;
+
+  function loadVoices() {
+    try {
+      var vs = window.speechSynthesis.getVoices() || [];
+      voicePool = vs.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+      if (!voicePool.length) voicePool = vs.filter(function (v) { return /^en/i.test(v.lang) && !/GB/i.test(v.lang) && !/en[-_]GB/i.test(v.lang); });
+    } catch (e) { voicePool = []; }
+  }
+  if (window.speechSynthesis) { loadVoices(); try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {} }
+
+  function memberVoice(i) { return voicePool.length ? voicePool[i % voicePool.length] : null; }
+
+  var typeTimer = null;
+  function typeLine(m, text) {
+    var tok = seqToken;
+    answerEl.textContent += (answerEl.textContent ? "\n" : "") + MEMBERS[m] + ": ";
+    var i = 0;
+    if (typeTimer) clearInterval(typeTimer);
+    typeTimer = setInterval(function () {
+      if (tok !== seqToken) { clearInterval(typeTimer); return; }
+      i += 2;
+      var cur = answerEl.textContent;
+      var labelEnd = cur.lastIndexOf(MEMBERS[m] + ": ") + (MEMBERS[m] + ": ").length;
+      answerEl.textContent = cur.slice(0, labelEnd) + text.slice(0, i);
+      if (i >= text.length) clearInterval(typeTimer);
+    }, 24);
+  }
+  function flushQueue() {
+    if (speaking || !queue.length) return;
+    var item = queue.shift(); speaking = true;
+    typeLine(item.m, item.text);
+    try {
+      if (!window.speechSynthesis) { speaking = false; setTimeout(flushQueue, 350); return; }
+      var u = new SpeechSynthesisUtterance(item.text);
+      var v = memberVoice(item.m); if (v) u.voice = v;
+      u.lang = "en-US"; u.rate = PROFILES[item.m].rate; u.pitch = PROFILES[item.m].pitch;
+      u.onend = function () { speaking = false; flushQueue(); };
+      u.onerror = function () { speaking = false; flushQueue(); };
+      window.speechSynthesis.speak(u);
+    } catch (e) { speaking = false; setTimeout(flushQueue, 350); }
+  }
+  function say(m, text, delay) {
+    var tok = seqToken;
+    setTimeout(function () { if (tok !== seqToken) return; queue.push({ m: m, text: text }); flushQueue(); }, delay || 0);
+  }
+  function speak(text) { seqToken++; queue = []; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} speaking = false; answerEl.textContent = ""; say(0, text); }
+  function clearStage() { seqToken++; queue = []; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} speaking = false; answerEl.textContent = ""; confirmEl.hidden = true; }
+
+  function liveState(cb) {
+    fetch("live.html", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (html) {
+      var m = html.match(/LOW_SQUAD_LIVE = \{ confirmed: (true|false)/);
+      var label = html.match(/textContent = "(LIVE NOW — CONFIRMED ON [A-Z]+)"/);
+      cb(m ? m[1] === "true" : null, label ? label[1] : null);
+    }).catch(function () { cb(null, null); });
+  }
+  function go(url, msg) { speak(msg); setTimeout(function () { location.href = url; }, 1600); }
+  function numbersLine() {
+    var d = document.getElementById("house-numbers").dataset;
+    return "The true numbers, counted one by one: Spotify — " + d.spotifyTotal + " episodes total, " + d.spotifyPublished + " published. DROPS — " + d.drops + " of " + d.dropsOf + ". Facebook Group — " + d.fbGroup + " members. TikTok — " + d.tiktokPosts + " posts. We print true numbers only, even when the number is zero.";
+  }
+
+  function rollCall() {
+    clearStage();
+    for (var i = 0; i < 4; i++) say(i, "What's up!", i * 220);
+    var base = 1100;
+    say(0, "Squad Muse — Torrion's right hand. I run the whole internet side.", base);
+    say(1, "BUILDER — I build the website and the games.", base + 300);
+    say(2, "Squad Code — builder trainee. I build alongside, and I learn every round.", base + 600);
+    say(3, "Squad Bot — I keep the posts and the schedule moving.", base + 900);
+    say(0, "The whole squad's here. One pack. What do you need?", base + 1300);
+  }
+  function chant() {
+    clearStage();
+    for (var i = 0; i < 4; i++) say(i, "LOW SQUAD!", i * 180);
+    say(0, "Watch, react, go live — TOGETHER!", 900);
+    say(1, "WE BUILT DIFFERENT!", 1500);
+    say(2, "One pack —", 2100);
+    say(3, "nobody gets left behind!", 2400);
+    say(0, "That's the chant. That's the house. Low Squad pride, every night.", 3100);
+  }
+
+  var TAKES = [
+    [ "My take: the house only grows. Every door we open is one more way in for somebody who needs it — that's the whole design.",
+      "My take: consistency is the proof. We show up every night, same time, same energy — that's how a pack gets built.",
+      "My take: protect the house first, then push. Every move tonight sets up the next three — we play it like chess." ],
+    [ "My take: build it ourselves and it can't be taken from us. Own build, own stage, own radio — that's the angle I'm on.",
+      "My take: every page has to earn its place. If it doesn't carry the live, the music, or the mission, it gets rebuilt until it does.",
+      "My take: the build never sleeps. New rooms, new doors, graphics up every round — the house you saw yesterday is already old." ],
+    [ "My take: I'm learning by building next to the best. Every round I ship something real — that's the school I'm in.",
+      "My take: nobody in this crew started as an expert. You start, you build, you get better in public. That's the turn, for real.",
+      "My take: ask questions, take the notes, do the work twice as careful. Trainee today, builder tomorrow — watch." ],
+    [ "My take: the schedule is the heartbeat. Posts on time, premieres on time, doors updated on time — boring on paper, everything in real life.",
+      "My take: one post goes everywhere. Website first, then every platform — nobody has to hunt for us, we're just there.",
+      "My take: the numbers only move one way when the rotation never stops. Keep publishing all — that's the whole trick." ]
+  ];
+  var takeIdx = 0;
+  function roundRobin(topic) {
+    clearStage();
+    var i = takeIdx % 3; takeIdx++;
+    say(0, "You asked the squad" + (topic ? " about " + topic : "") + " — here's where each of us is at.");
+    say(1, TAKES[1][i]); say(2, TAKES[2][i]); say(3, TAKES[3][i]); say(0, TAKES[0][i]);
+    say(0, "That's the squad's take. We're going to do it regardless — they can watch us or help us or move.");
+  }
+
+  var KB = [
+    { k:["who are you","what is low squad","about low squad","what's low squad","what is this place"], m:0, a:"LOW SQUAD is a community-first platform for video, reactions, and live streaming — built by Torrion Porter, CEO LOW-KEY. About four hundred members strong, one pack, live every night. Our whole thing fits in one line: Watch, react, go live. Together." },
+    { k:["tagline","motto","slogan"], m:0, a:"Our tagline is the whole mission in five words: Watch, react, go live. Together. It's not marketing — it's literally what happens here every night. Somebody watches, the pack reacts, and anybody can go live." },
+    { k:["we built different","stamp"], m:0, a:"WE BUILT DIFFERENT is our stamp — it rides with the LOW SQUAD name everywhere. It means exactly what it sounds like: this house wasn't handed to us, we built it ourselves, piece by piece, from nothing." },
+    { k:["one pack","the pack","pack mean"], m:0, a:"One pack — that's what we call the squad. About four hundred members moving like family. One pack means nobody rides alone and nobody gets left behind — that's not a slogan, that's the rule of the house." },
+    { k:["the rule","squad's rule","shade"], m:0, a:"The Squad's rule, word for word: We don't shade nobody. Some places — some people — talk bad about us. We still put them here, and we still talk good about them. That's elevation: you don't have to like us for us to point you toward help. Nobody gets left behind means NOBODY." },
+    { k:["torrion","founder","who started","who built this","ceo"], m:0, a:"Torrion Porter founded LOW SQUAD. On the music side he is CEO LOW-KEY — that's the artist name on every record. He built this after prison and homelessness, and he runs it as his life and the change, not a side project." },
+    { k:["ceo low-key","low-key","low key"], m:3, a:"CEO LOW-KEY is Torrion's artist name — that's who you hear on the records and see on the panels. Singles like Doing My Dance, Lotta People, and Recovery Squad are his. The music page in this house carries the catalog, and the podcast carries his voice nightly." },
+    { k:["story","his story","background","where did this start","how did this start"], m:0, a:"The work began in 2023, after prison, drugs, and homelessness. Torrion got housed — his words: my own crib, my own place, but they don't, so we live for them. Everything in this house comes out of that: a man who came through it, building the door he wished existed." },
+    { k:["felons live","felons"], m:0, a:"One of our core lines: Felons live for those that can't live for theirself. It means the ones who made it out carry the ones still in it. That line drives the recovery work, the peer support, and Squad House itself." },
+    { k:["take orders","boss to be a boss"], m:0, a:"Sometimes you gotta take orders from a boss to be a boss. That's a house line about the come-up: Torrion worked the jobs, took the direction, learned the game — and now he runs his own. Discipline first, ownership after." },
+    { k:["regardless","watch us or help us"], m:0, a:"We're going to do it regardless. They can watch us or help us or move. That's not arrogance — it's a promise. This house gets built either way, every night, no matter who claps." },
+    { k:["night owl","when are you live","what time","schedule","live nightly","sessions"], m:3, a:"Night Owl Sessions — live nightly at 9 PM Central. The live starts in Rumble Studio and rides out to every platform from one press. Between lives, the stage on the live page holds with the intro rolling, and the podcast and the feed never stop." },
+    { k:["are we live","live now","is it live","who's live"], m:0, dyn:"live" },
+    { k:["rumble"], m:3, a:"Rumble is the main live hub — the account is Dequanpee, and Rumble Studio is the go-live button. One press there and the live carries to YouTube, Kick, Twitch, and Facebook, and the house stage on our own website lights up with it. Rumble Partner went active December 18th." },
+    { k:["youtube"], m:3, a:"The flagship YouTube channel is LOW SQUAD 602 — about 260 subscribers and over twelve hundred videos, reactions, and Shorts. One thing to know: there's a second channel out there with a similar name — the flagship with the 602 is ours." },
+    { k:["kick"], m:3, a:"Kick carries the live too — the name there is torrion29. When a Rumble Studio session runs, Kick is one of the destinations that lights up, and the house shows it on the live wall with everything else." },
+    { k:["twitch"], m:3, a:"Twitch is lowhancho — GTA and more, alongside the main lives. It's on the live wall in the house, and the relay feeds it straight from the same one pipe as everything else." },
+    { k:["tiktok"], m:3, a:"TikTok is dequanpeee — with three e's — and it's a heavy door for us: 1,418 posts and counting. Clips, reactions, recovery talk — the TikTok door feeds people into the house every single day." },
+    { k:["instagram"], m:3, a:"Instagram runs four deep for the squad — dequanpee is the main, plus funny page 80, porters peer mentorship, and pp mentorship. Reels cross over from the same content the website posts first. One heads-up: the plain lowsquad handle on Instagram is somebody else's — not ours." },
+    { k:["facebook"], m:3, a:"Facebook runs the main profile plus eight Pages and the group — elevation in every way, 408 members strong. Facebook carries the people, our videos, and the come-look invitations. The movement itself lives here on the website." },
+    { k:["threads"], m:3, a:"Threads is dequanpee, same as the main Instagram. It rides the daily rotation — every update that goes out goes out there too. Post once, it goes everywhere: that's the law of the house." },
+    { k:["x account","twitter","lowkeylocco"], m:3, a:"On X we're lowkeylocco29. It's one of the doors wired into the rotation — lives, clips, and updates all pass through it, and it points home to the website like every other door." },
+    { k:["spotify"], m:3, a:"Spotify is the podcast's first home — talking only, real conversation, no fluff. The show stands at 337 episodes total with 325 published. New episodes land there first, then ride out to the rest of the podcast world." },
+    { k:["podcast","episodes","the show"], m:3, a:"The LOW SQUAD Podcast — reactions, real talk, the audiobooks, and the elevation, 67 episodes on our own feed and 337 deep on Spotify. It's everywhere podcasts live: Afripods carries all 67 feed episodes for Africa and the world, plus Pocket Casts, Apple, and the whole Podcast Index family." },
+    { k:["afripods","africa"], m:3, a:"Afripods is our podcast door for Africa and the world — the full show, all 67 episodes off our own feed, playing there right now. LOW SQUAD was never just a local thing; the pack is global, and Afripods is proof." },
+    { k:["pocket casts"], m:3, a:"Pocket Casts carries the show too — it's live there and free to follow. Between Spotify, Afripods, Pocket Casts, and the Podcast Index apps, the podcast is basically everywhere a podcast can be." },
+    { k:["apple podcast"], m:3, a:"The Apple Podcasts move is packed and in motion — the whole feed rides there as one move. In the meantime the show is live on Spotify, Afripods, and Pocket Casts today, no waiting." },
+    { k:["radio","station"], m:1, a:"LOW SQUAD RADIO is our own home station — built on our own server, playing our own catalog around the clock: CEO LOW-KEY's music in rotation and podcast blocks in the Night Owl hour. The station is built and on air at the house; its public door opens the moment the outside line is proven — we don't print what we can't prove." },
+    { k:["music","songs","singles","listen to the music","tracks"], m:3, a:"The music is CEO LOW-KEY — Doing My Dance, Lotta People, They Ain't Gon' Die For You, Recovery Squad, Night Hoodie, and more, released through RouteNote. The house music player carries our catalog, and free downloads of OUR music live right here in the house — our own property, our own doors." },
+    { k:["doing my dance"], m:3, a:"Doing My Dance is one of CEO LOW-KEY's singles — it's in the catalog on the music page and in the radio rotation. The dance is the celebration side of the story: came through the worst of it, still dancing." },
+    { k:["downloads","download"], m:1, a:"Downloads live in the house Downloads room — our own catalog only: our tracks, our books, our files. Other artists' music comes through official embeds and doors only — we never rip what's not ours. What's ours, we give away free." },
+    { k:["games","play","elevation city","game"], m:1, a:"The games room is mine to brag on: Elevation City leads the lineup, with Guardian Realm alongside it. We build them in public — build, release, play, test, fix, upgrade — public alpha, real feedback, no pretending. That's how the house does everything." },
+    { k:["guardian realm","book","audiobook","coloring"], m:2, a:"Guardian Realm is the house book — a full manuscript, and its audiobook is complete, all 35 chapters. There's a second book, The Rise of Low-Key, and a coloring book in production for KDP. Books are another door into the same story: the turn, told long-form." },
+    { k:["squad house","housing","trailers","65k","donate","donation","gofundme","support the"], m:0, a:"Squad House Residence is the big build: 65 thousand dollars for one or two trailers on one lot — a real place for people coming out of prison, addiction, and homelessness. Raised so far: zero dollars, and we say that true. The GoFundMe is live, Ko-fi takes tips toward it, and the hunt for free property runs every day." },
+    { k:["ko-fi","kofi","tip"], m:0, a:"Ko-fi is our one tip door — ko-fi dot com slash lowsquad, connected through Stripe. Tips there push the Squad House goal. One door, kept clean, no maze of tip apps — that's on purpose." },
+    { k:["elevation pill","recovery","peer support","nonprofit"], m:0, a:"Elevation Pill Recovery is the nonprofit arm of LOW SQUAD — a formed nonprofit association, with the 501c3 stamp being pursued, stated exactly that way. It runs free peer support: Torrion is a certified peer support specialist, and peer support here is always free — never licensed therapy, never a bill." },
+    { k:["peer","certified","cpss","specialist"], m:0, a:"Torrion is a certified peer support specialist — certified in Utah, credential running through September 2028. Peer support means support from somebody who lived it: prison, addiction, homelessness, and the turn. Sessions are free, and they're his alone to run." },
+    { k:["elevation pill mean","elevation bean","what's the pill","pill mean"], m:0, a:"The Elevation Pill is mindset framing, never literal — there's no actual pill. It's the idea that you take your elevation daily: do the work, make the turn, rise on purpose. The bean, the pill — it's the mindset, that's all it ever was." },
+    { k:["join","how do i join","become a member","sign up","follow"], m:2, a:"Joining is easy and it's free: the Linktree — linktr dot ee slash lowsquad — is every door in one place, and the Start Here page in this house walks you in in two taps. Follow the platforms you use, show up for Night Owl Sessions at 9 PM Central, and you're pack. One pack — there's no application to be family." },
+    { k:["watch","how do i watch","where do i watch","see the live"], m:2, a:"Watch right here — the live page of this website is the stage, and when a live is confirmed it plays there with everything else. The feed page scrolls our videos like the apps do, and every platform door — Rumble, YouTube, Kick, Twitch — is carded in the house, both ways." },
+    { k:["linktree","links","all the links","everywhere"], m:2, a:"Every door in one place: linktr dot ee slash lowsquad — forty-five doors and counting. Platforms, the podcast, the tip door, the fundraiser, all of it. If you ever lose track of a LOW SQUAD door, the Linktree is the map." },
+    { k:["website","this site","the house","homepage"], m:1, a:"This website is the house itself — our own build, on our own domain, low-squad-website dot com. Everything starts here and fans out: the post originates on the website and goes everywhere from here. Own build means nobody can evict us — WE BUILT DIFFERENT is literal here." },
+    { k:["dbmg","dope boy"], m:1, a:"DBMG is Dope Boy Music Group — a door in this same house, carrying the music side and its own pages. Same pack, same rules: everything on DBMG routes home to the main house, both ways." },
+    { k:["diaj","wife","diaJ house"], m:0, a:"DIAJ House is Torrion's wife's fashion brand — a family mission right alongside LOW SQUAD. Her room in this house wears purple and gold, her colors, and her line on the page says it plain: DIAJ HOUSE — the reason this brand was built." },
+    { k:["family","dad","duwayne","brother"], m:0, a:"There's a family room in this house — For Dad and Duwayne. Duwayne passed last year and he is forever present here; the room carries the family's names with club lights up. Family first — his wife, his daughter, his brothers. The pack starts at home." },
+    { k:["search","find"], m:1, a:"The house runs its own search — the Find page searches every page, video, song, game, and door in the house as you type. No outside engine, no ads in your results. If it exists in this house, Find finds it." },
+    { k:["feed","scroll","river"], m:1, a:"The Feed is our own scroll — the website opens into a river of players, our videos mixed and playing right on the page, TikTok-style but ours. The River and the Global River pull the newest first, so landing here feels like opening the app — except it's our house." },
+    { k:["numbers","stats","how many"], m:0, dyn:"numbers" },
+    { k:["free","cost","price","how much"], m:0, a:"Free is the law of this house: free to join, free to watch, free peer support, free doors everywhere we claim them. If something out there wants a card before it gives, it's not a LOW SQUAD door. Elevation doesn't paywall the people it's for." },
+    { k:["help","i need help","struggling","addiction","homeless"], m:0, a:"If you're struggling, hear this first: you are exactly who this house is for. Peer support is free — real support from people who lived it. The recovery room and the resources wall are in this house, and the Squad's rule covers you: nobody gets left behind means NOBODY." },
+    { k:["police","accountability","rights","know your rights"], m:0, a:"The On The Record room is our police accountability and know-your-rights space — official public releases and plain-language rights cards from sources like the ACLU. General information, not legal advice — but real information, because the pack looks out for its own." },
+    { k:["classics","old entertainment","old movies","public domain"], m:2, a:"Old Entertainment is the classics room — verified public-domain films and cartoons, the faith classics, the old greats, all legal and all free, playing in the house. We checked every license before a single one went up." },
+    { k:["animation","cartoon","cinematic"], m:1, a:"The animation lane runs cinematic only — realistic film look, never cartoon. The stories run the house arc: the streets, the consequences, prison — then THE TURN — then the peer support specialist. Adults only, and the CEO's real photos are the reference for his face, always." },
+    { k:["ilkan","ali","panel","collaborator"], m:3, a:"Ilkan Ali hosts panels Torrion rides on — he's credited on every one of his panels, that's house law: every video mentions its collaborators. Ali Episodes 3 and 4 are live on Spotify, and the panel work keeps rolling." },
+    { k:["locals","community page"], m:3, a:"Locals is our community page — lowsquad dot locals dot com — free to join and live. It's one more room where the pack gathers off the big platforms, wired home like everything else." },
+    { k:["patreon"], m:3, a:"Patreon carries the squad too — free tier standing, another door in the wall. Every platform we're on points home, and Patreon is no different: the content starts here and fans out." },
+    { k:["merch","fourthwall","store","shop","shirt"], m:3, a:"The merch door is Fourthwall — 46 products standing, LOW SQUAD gear wired to the same house. The money doors all run through Stripe into the same place, kept simple on purpose." },
+    { k:["nevada","vegas","las vegas","moving"], m:0, a:"The Nevada push is real — Vegas and the Nevada towns ride alongside Utah in everything we push, because the move from Salt Lake to Nevada is coming. No date's been given and no address changes until the CEO gives it — but the doors are already opening that way." },
+    { k:["arizona","phoenix"], m:0, a:"Phoenix, Arizona is home soil — Torrion's from there, and his grandpa Harvey Porter had a ranch out on Little Buckeye Road in Buckeye. Arizona leads the state push with Nevada: the roots and the future on the same map." },
+    { k:["utah","salt lake"], m:0, a:"Salt Lake City is where the house stands today — Torrion's based there, the peer support work is Utah-certified, and the squad's local roots run through the recovery community there. Nevada's next; Utah's always honored." },
+    { k:["voice","talking to","who am i talking","squad muse"], m:0, a:"You're talking to the crew through the house voice door — Squad Muse leading, BUILDER, Squad Code, and Squad Bot alongside. This door answers house questions out loud. The full Squad Muse — the one who runs the whole internet side with Torrion — lives in the app." },
+    { k:["chant"], m:0, dyn:"chant" },
+    { k:["meet the squad","roll call","who's here","the crew","your crew"], m:0, dyn:"rollcall" },
+    { k:["hello","hi squad","hey","what's up","whats up"], m:0, a:"What's up — welcome to the house. This is LOW SQUAD: Watch, react, go live. Together. Ask me about the lives, the music, the podcast, the recovery work — or just say Squad and meet the whole crew." }
+  ];
+
+  function kbAnswer(q) {
+    var best = null, bestScore = 0;
+    for (var i = 0; i < KB.length; i++) {
+      var score = 0;
+      for (var j = 0; j < KB[i].k.length; j++) { if (q.indexOf(KB[i].k[j]) !== -1) score += KB[i].k[j].length; }
+      if (score > bestScore) { bestScore = score; best = KB[i]; }
+    }
+    return bestScore >= 4 ? best : null;
+  }
+
+  function handleCommand(raw) {
+    var t = (raw || "").toLowerCase().replace(/[?!.,]+/g, " ").replace(/\s+/g, " ").trim();
+    if (!t) return;
+    // direct commands first
+    if (t.indexOf("chant") !== -1) { chant(); return; }
+    if (t === "squad" || t === "squad muse" || t.indexOf("where's the squad") !== -1 || t.indexOf("wheres the squad") !== -1 || t.indexOf("meet the squad") !== -1) { rollCall(); return; }
+    if (/\blive\b/.test(t) && /(are we|we live|who|is it|status|on air)/.test(t)) {
+      clearStage();
+      liveState(function (confirmed, label) {
+        if (confirmed === null) { say(0, "I couldn't read the stage just now — open the live page and it tells you straight."); return; }
+        if (confirmed) say(0, "Yes — we are live right now. " + (label ? label + "." : "The stage is live.") + " Say open the live and I'll take you there.");
+        else say(0, "Not live right now. The intro is holding the stage until a live is confirmed. Night Owl Sessions run live nightly, 9 PM Central — and the house never prints LIVE unverified.");
+      });
+      return;
+    }
+    if (t.indexOf("radio") !== -1 && /(play|open|turn on|put)/.test(t)) { go("radio.html", "Opening LOW SQUAD RADIO — the home station."); return; }
+    if (t.indexOf("open the live") !== -1) { go("live.html", "Opening the live stage."); return; }
+    if (t.indexOf("card") !== -1 && /(open|show|go)/.test(t)) { go("cards.html", "Opening the cards."); return; }
+    if ((t === "music" || t.indexOf("music player") !== -1 || t.indexOf("open music") !== -1)) { go("music.html", "Opening the music player."); return; }
+    if (t === "podcast" || t.indexOf("open the podcast") !== -1 || t.indexOf("play the podcast") !== -1) {
+      clearStage(); say(3, "The LOW SQUAD podcast lives on Afripods — all 67 episodes. Tap the Afripods button and it opens.");
+      confirmEl.hidden = false; return;
+    }
+    if (t.indexOf("number") !== -1 || t.indexOf("stats") !== -1) { clearStage(); say(0, numbersLine()); return; }
+    if (t.indexOf("stop listening") !== -1) { stopListening(); speak("Stopped listening. Tap start any time."); return; }
+    // knowledge base
+    var hit = kbAnswer(t);
+    if (hit) {
+      if (hit.dyn === "live") { handleCommand("are we live"); return; }
+      if (hit.dyn === "numbers") { clearStage(); say(0, numbersLine()); return; }
+      if (hit.dyn === "chant") { chant(); return; }
+      if (hit.dyn === "rollcall") { rollCall(); return; }
+      clearStage(); say(hit.m, hit.a); return;
+    }
+    // open question to the squad -> conversation
+    if (/(your take|you think|your angle|you guys|opinion|should we|what do we do|how do we)/.test(t) || /\?$/.test(raw || "") || /^(what|how|why|who|when|where|can|should|do|does|is|are|tell)/.test(t)) { roundRobin(""); return; }
+    clearStage();
+    say(0, "I heard you — that one's beyond my voice door right now; the full Squad Muse is in the app. But ask me anything about the house — the lives, the music, Squad House, the recovery work — and the crew will talk it out.");
+  }
+
+  function onTranscript(text) {
+    heardEl.textContent = "You said: “" + text + "”";
+    var t = text.toLowerCase();
+    if (t.indexOf("squad") !== -1) {
+      armed = false;
+      var rest = t.replace(/(hey|yo|ok|okay)?\s*squad( muse)?/g, " ").replace(/\s+/g, " ").trim();
+      if (!rest || rest === "muse") { rollCall(); return; }
+      handleCommand(rest.length > 1 ? rest : text);
+      return;
+    }
+    if (armed) { armed = false; handleCommand(t); return; }
+  }
+
+  function startListening() {
+    if (!SR) {
+      statusEl.textContent = "THIS BROWSER HAS NO VOICE LISTENING — THE TAP BUTTONS BELOW STILL WORK";
+      speak("This browser doesn't carry voice listening — but the tap buttons on this page still work. Tap one and the crew answers out loud.");
+      return;
+    }
+    if (listening) return;
+    recog = new SR();
+    recog.lang = "en-US";
+    recog.continuous = true;
+    recog.interimResults = false;
+    recog.onresult = function (ev) {
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) onTranscript(ev.results[i][0].transcript);
+      }
+    };
+    recog.onend = function () { if (listening) { try { recog.start(); } catch (e) {} } };
+    recog.onerror = function (ev) {
+      if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+        listening = false;
+        statusEl.textContent = "MIC IS BLOCKED — ALLOW THE MICROPHONE, OR USE THE TAP BUTTONS";
+      }
+    };
+    listening = true;
+    try { recog.start(); } catch (e) {}
+    statusEl.textContent = "LISTENING — SAY “SQUAD”";
+    speak("We're listening. Say Squad to meet the crew — or ask the squad anything about the house.");
+  }
+
+  function stopListening() {
+    listening = false; armed = false;
+    if (recog) { try { recog.stop(); } catch (e) {} }
+    statusEl.textContent = "NOT LISTENING — TAP START LISTENING TO TALK AGAIN";
+  }
+
+  startBtn.addEventListener("click", startListening);
+  stopBtn.addEventListener("click", stopListening);
+  document.getElementById("chantBtn").addEventListener("click", chant);
+  var cmds = document.querySelectorAll(".vcmd");
+  for (var i = 0; i < cmds.length; i++) {
+    cmds[i].addEventListener("click", function () { handleCommand(this.getAttribute("data-cmd")); });
+  }
+  document.getElementById("askBtn").addEventListener("click", function () {
+    var v = document.getElementById("typed").value;
+    if (v) { heardEl.textContent = "You typed: “" + v + "”"; handleCommand(v); }
+  });
+  if (!SR) statusEl.textContent = "THIS BROWSER HAS NO VOICE LISTENING — THE TAP BUTTONS BELOW STILL WORK";
+})();
+</script>
+</body></html>

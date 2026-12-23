@@ -1,0 +1,18 @@
+<!-- COMPONENT: output-count — a plain count of the output elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following data-count). Idea #940 banked in the idea surge before building.
+     What: the script counts every output element actually on the page it runs on and prints
+     the classes counted from the page itself: total output elements (output), output elements carrying a name attribute,
+     and output elements carrying text. It is a count of the PAGE's
+     output elements only — never a claim that anybody read, submitted, or acted on one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE OUTPUT ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="output-count" id="{{PREFIX}}box">
+  <p class="output-count-title">{{TITLE}}</p>
+  <p class="output-count-note">{{NOTE}}</p>
+  <p class="output-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE OUTPUT ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("output");var withName=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("name"))withName++;if(ds[i].textContent&&ds[i].textContent.trim().length)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" OUTPUT ELEMENTS IN ALL \u2014 "+withName+" OUTPUT ELEMENTS CARRYING A NAME ATTRIBUTE AND "+withText+" OUTPUT ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE OUTPUT ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S OUTPUT ELEMENTS ONLY \u2014 NO READING, SUBMITTING, OR ACTING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

@@ -1,0 +1,31 @@
+<!-- COMPONENT: feed-freshness — the river's own stale stamp.
+     Banked as Idea #2406 Dec 20, 2026; built Dec 21, 2026 (builder-update-20min round, 23:48 MST scheduled run).
+     What: fetches the house feed registry (feed-data.json) same-origin and prints ONLY what the
+       registry itself carries: its generated date, its entry count, and the newest + oldest
+       verified dates among its entries — plus the age in days of the newest verified entry,
+       counted against the day the page is viewed. A stale river says so on the page.
+     Honest limits, printed in the part itself: registry-only facts, never claims a remote
+       player is alive, never prints LIVE unverified; saves/sends nothing.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-freshness" id="{{PREFIX}}box">
+  <p class="feed-freshness-title">{{TITLE}}</p>
+  <p class="feed-freshness-note">{{NOTE}}</p>
+  <ul class="feed-freshness-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-freshness-status" id="{{PREFIX}}status" role="status">FEED FRESHNESS HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;
+function line(t){var li=document.createElement("li");li.textContent=t;list.appendChild(li);}
+fetch(D).then(function(r){return r.json();}).then(function(d){
+var es=(d&&d.entries)?d.entries:[];var vs=[];for(var i=0;i<es.length;i++){if(es[i].verified)vs.push(es[i].verified);}vs.sort();
+var newest=vs.length?vs[vs.length-1]:"NONE IN REGISTRY";var oldest=vs.length?vs[0]:"NONE IN REGISTRY";
+line("REGISTRY GENERATED: "+((d&&d.generated)?d.generated:"NOT STATED IN REGISTRY"));
+line("ENTRIES IN REGISTRY: "+es.length+" — COUNTED FROM feed-data.json ITSELF.");
+line("NEWEST VERIFIED ENTRY: "+newest);
+line("OLDEST VERIFIED ENTRY: "+oldest);
+if(vs.length){var age=Math.floor((Date.now()-new Date(newest+"T00:00:00").getTime())/86400000);line("STALE STAMP: THE NEWEST VERIFIED ENTRY IS "+age+" DAY"+(age===1?"":"S")+" OLD TODAY — COUNTED ON THIS DEVICE, THIS LOAD.");}
+st.textContent="FEED FRESHNESS: REGISTRY FACTS ONLY — NEVER CLAIMS A REMOTE PLAYER IS ALIVE, NEVER LIVE UNVERIFIED.";
+}).catch(function(){line("REGISTRY UNREACHABLE FROM THIS PAGE — FRESHNESS NOT CLAIMED.");st.textContent="FEED FRESHNESS: COULD NOT READ feed-data.json — NO FRESHNESS CLAIMED.";});
+})();
+</script>

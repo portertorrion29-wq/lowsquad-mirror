@@ -1,0 +1,86 @@
+<!-- COMPONENT: countdown — the guarded next-session clock.
+     Banked Dec 17, 2026 (builder-capability-expansion-2h run #12, following skip-link).
+     What: a live ticking countdown to the next Night Owl Session
+     (nightly 9 PM CT, America/Chicago), computed on the visitor's own
+     device from the real clock. It rides the live-stage gate pattern:
+     this clock NEVER prints LIVE. At the session hour it says SESSION
+     TIME and points at the LIVE stage, where a live prints only when
+     one is verified on the platform's public page.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}     unique id prefix per instance, e.g. cd-
+       {{TITLE}}      card title, e.g. NEXT NIGHT OWL SESSION
+       {{DOOR_HREF}}  the house LIVE stage door, e.g. live.html
+       {{DOOR_LABEL}} door label, e.g. OPEN THE LIVE STAGE →
+     Rules:
+       - REAL SESSION TIME ONLY: nightly 21:00 America/Chicago is a
+         house fact. If it changes, change the script constants AND
+         the printed copy in the same edit — never let them disagree.
+       - TIMEZONE-TRUE: the target is computed in America/Chicago via
+         Intl, never from the visitor's local hour, so every visitor
+         counts down to the same real session.
+       - NEVER LIVE UNVERIFIED: a scheduled time is not a live. At
+         zero the part says SESSION TIME — CHECK THE STAGE. It never
+         prints LIVE, LIVE NOW, ON AIR, or any live claim.
+       - NO STORAGE, NO SEND: the clock reads the device clock once a
+         second, saves nothing, sends nothing.
+     Styles: .countdown* rules live in shared style.css (dated section
+     Dec 17, 2026 — countdown); countdown.css here is the extract. -->
+<div class="countdown" id="{{PREFIX}}box">
+  <span class="countdown-label">{{TITLE}} — NIGHTLY 9 PM CT</span>
+  <p class="countdown-clock" id="{{PREFIX}}clock" role="timer">— : — : —</p>
+  <p class="countdown-note">Night Owl Sessions run live nightly at 9 PM CT. This clock counts to the scheduled session only — a scheduled time is not a live. When it reaches zero, check the stage: a live prints LIVE there only when one is verified.</p>
+  <p><a class="countdown-door" href="{{DOOR_HREF}}">{{DOOR_LABEL}}</a></p>
+  <p class="countdown-status" id="{{PREFIX}}status" role="status">COUNTING TO TONIGHT'S SESSION — 9 PM CT, COUNTED FROM YOUR DEVICE CLOCK AGAINST CENTRAL TIME.</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var clock = document.getElementById(P + "clock");
+  var status = document.getElementById(P + "status");
+  if (!clock) return;
+  var TZ = "America/Chicago", HOUR = 21, MIN = 0;
+  function partsInTZ(d) {
+    var f = new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hour12: false });
+    var out = {};
+    f.formatToParts(d).forEach(function (p) { out[p.type] = parseInt(p.value, 10); });
+    if (out.hour === 24) out.hour = 0;
+    return out;
+  }
+  function tzToUTC(y, mo, da, h, mi) {
+    var guess = Date.UTC(y, mo - 1, da, h, mi, 0);
+    for (var i = 0; i < 3; i++) {
+      var p = partsInTZ(new Date(guess));
+      var seen = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+      var want = Date.UTC(y, mo - 1, da, h, mi, 0);
+      if (seen === want) break;
+      guess += (want - seen);
+    }
+    return guess;
+  }
+  function nextSession(now) {
+    var p = partsInTZ(now);
+    var today = tzToUTC(p.year, p.month, p.day, HOUR, MIN);
+    if (now.getTime() < today) return today;
+    var nd = new Date(Date.UTC(p.year, p.month - 1, p.day + 1));
+    return tzToUTC(nd.getUTCFullYear(), nd.getUTCMonth() + 1, nd.getUTCDate(), HOUR, MIN);
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var now = new Date();
+    var target = nextSession(now);
+    var ms = target - now.getTime();
+    var totalSec = Math.floor(ms / 1000);
+    var h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
+    clock.textContent = pad(h) + " : " + pad(m) + " : " + pad(s);
+    if (status) {
+      if (partsInTZ(now).hour === HOUR) {
+        status.textContent = "SESSION TIME — CHECK THE STAGE. THIS CLOCK NEVER PRINTS LIVE; THE STAGE PRINTS LIVE ONLY WHEN A LIVE IS VERIFIED. THE CLOCK ABOVE ALREADY COUNTS TO THE NEXT NIGHTLY SESSION.";
+      } else {
+        status.textContent = "NEXT SESSION IN " + h + "H " + m + "M — TONIGHT 9 PM CT (OR THE NEXT NIGHTLY SESSION). COUNTED FROM YOUR DEVICE CLOCK AGAINST CENTRAL TIME. THIS CLOCK NEVER PRINTS LIVE.";
+      }
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>

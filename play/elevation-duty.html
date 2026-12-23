@@ -1,0 +1,2288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>Elevation Duty — LOW SQUAD</title>
+<script src="assets/three.min.js"></script>
+<style>
+:root{--lime:#9AFF2B;--lime-dim:#6fd41a;--bg:#050705;--panel:rgba(8,12,6,.82);--line:rgba(154,255,43,.45);--txt:#eef5e6;--mut:#9db08f;--red:#ff3b30;--amber:#ffb340;--cyan:#d8b25a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+button{min-height:40px;min-width:40px;cursor:pointer;font-family:inherit}
+#game{position:fixed;inset:0}
+#game canvas{display:block;width:100%!important;height:100%!important;image-rendering:auto}
+canvas{display:block}
+/* ---------- HUD ---------- */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+.plate{background:rgba(6,10,5,.62);border:1px solid rgba(154,255,43,.28);padding:7px 10px;backdrop-filter:blur(2px)}
+#topLeft{position:absolute;top:0;left:0;width:178px;border-left:none;border-top:none}
+.brand{font-weight:900;letter-spacing:.06em;font-size:15px}
+.brand b{color:#fff}.brand span{color:var(--lime)}
+#daily{font-size:11px;color:var(--amber);margin-top:2px;letter-spacing:.04em}
+.barWrap{margin-top:7px}
+.barLabel{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:var(--mut)}
+.bar{height:10px;background:#1a2413;border:1px solid #33482a;margin-top:2px}
+.bar>i{display:block;height:100%;background:var(--lime);transition:width .15s}
+#armorBar>i{background:var(--cyan)}
+#hpBar.low>i{background:var(--red)}
+#topCenter{display:none}
+#objBox{margin-top:7px;border-top:1px solid rgba(154,255,43,.25);padding-top:6px}
+#objTitle{font-size:10px;letter-spacing:.22em;color:var(--amber);font-weight:900}
+#objText{font-size:12px;line-height:1.4;color:#e6f0da;margin-top:2px}
+#objCount{font-size:12px;font-weight:900;color:var(--lime);letter-spacing:.06em;margin-top:3px}
+#waveRow{margin-top:7px;border-top:1px solid rgba(154,255,43,.25);padding-top:6px}
+#waveTxt{font-size:17px;font-weight:900;letter-spacing:.12em}
+#scoreTxt{font-size:12px;color:var(--lime);font-weight:700;letter-spacing:.06em;margin-top:1px}
+#streakTxt{font-size:11px;color:var(--amber);letter-spacing:.08em;margin-top:1px}
+#topRight{position:absolute;top:0;right:0;text-align:right;width:150px}
+#radar{display:block;margin-left:auto;background:rgba(5,10,4,.7);border:1px solid rgba(154,255,43,.28);border-right:none;border-top:none;width:96px;height:96px}
+#killfeed{margin-top:6px;font-size:11px;line-height:1.45;min-height:54px;max-width:150px;margin-left:auto}
+#killfeed div{background:rgba(0,0,0,.55);padding:2px 8px;margin-top:3px;border-right:3px solid var(--lime);animation:kf 4s forwards}
+#killfeed div.boss{border-right-color:var(--red);color:#ffb3ae}
+@keyframes kf{0%{opacity:0;transform:translateX(12px)}8%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+#bottomRight{position:absolute;right:0;bottom:0;width:182px;text-align:right;padding:7px 10px 8px;border-right:none;border-bottom:none}
+#ammoTxt{font-size:28px;font-weight:900;line-height:1;letter-spacing:.02em}
+#ammoTxt small{font-size:16px;color:var(--mut)}
+#wepTxt{font-size:12px;letter-spacing:.14em;color:var(--lime);font-weight:800;margin-top:3px}
+#reloadTxt{font-size:11px;color:var(--amber);letter-spacing:.12em;height:14px}
+#wepSlots{display:flex;gap:6px;justify-content:flex-end;margin-top:6px;pointer-events:auto}
+#wepSlots button{background:#101a0a;color:var(--mut);border:1px solid #33482a;font-size:11px;font-weight:800;letter-spacing:.06em;padding:6px 9px;min-height:36px}
+#wepSlots button.on{color:#0a0f05;background:var(--lime);border-color:var(--lime)}
+#bottomLeft{position:absolute;left:0;bottom:0;width:178px;padding:7px 10px;border-left:none;border-bottom:none}
+#streakBtn{pointer-events:auto;width:100%;background:#16240c;color:var(--amber);border:1px solid var(--amber);font-weight:900;letter-spacing:.08em;padding:9px 10px;font-size:12px}
+#streakBtn.ready{background:var(--amber);color:#140f00;animation:pulse 1s infinite}
+@keyframes pulse{50%{filter:brightness(1.35)}}
+#perkTxt{font-size:11px;color:var(--cyan);margin-top:6px;min-height:15px;letter-spacing:.06em}
+#qualityRow{display:flex;gap:6px;margin-top:6px;pointer-events:auto}
+#qualityRow button{flex:1;background:#101a0a;color:var(--mut);border:1px solid #33482a;font-size:11px;font-weight:800;min-height:36px}
+#qualityRow button.on{color:#0a0f05;background:var(--lime)}
+/* crosshair + feedback — dynamic spread driven by movement + fire */
+#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;--sp:6px;transition:none}
+#cross i{position:absolute;background:var(--lime);box-shadow:0 0 4px #000;transition:transform .07s ease-out}
+#cross .t{left:24px;top:0;width:3px;height:12px;transform:translateY(calc(-1 * var(--sp)))}#cross .b{left:24px;bottom:0;width:3px;height:12px;transform:translateY(var(--sp))}
+#cross .l{left:0;top:24px;width:12px;height:3px;transform:translateX(calc(-1 * var(--sp)))}#cross .r{right:0;top:24px;width:12px;height:3px;transform:translateX(var(--sp))}
+#cross .dot{left:24px;top:24px;width:4px;height:4px}
+#cross.firing{--sp:11px} #cross.moving{--sp:9px} #cross.ads{--sp:2px}
+#reloadBarWrap{height:4px;background:#1a2413;border:1px solid #33482a;margin-top:6px;overflow:hidden;display:none}
+#reloadBarWrap.on{display:block}
+#reloadBar{height:100%;width:0%;background:var(--amber);transition:width .05s linear}
+#dmgFlash{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(255,40,20,.28) 100%);opacity:0;pointer-events:none;transition:opacity .12s}
+#dmgFlash.on{opacity:1;transition:none}
+#lowHpPulse{position:absolute;inset:0;box-shadow:inset 0 0 90px rgba(255,30,20,.0);pointer-events:none}
+#lowHpPulse.low{animation:lowPulse 1.1s ease-in-out infinite}
+@keyframes lowPulse{0%,100%{box-shadow:inset 0 0 70px rgba(255,30,20,.18)}50%{box-shadow:inset 0 0 120px rgba(255,30,20,.42)}}
+#hitmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);width:30px;height:30px;opacity:0}
+#hitmark i{position:absolute;background:#fff;box-shadow:0 0 6px var(--lime)}
+#hitmark .a{left:13px;top:0;width:4px;height:10px}#hitmark .b{left:13px;bottom:0;width:4px;height:10px}
+#hitmark .c{left:0;top:13px;width:10px;height:4px}#hitmark .d{right:0;top:13px;width:10px;height:4px}
+#hitmark.kill i{background:var(--red)}
+#hitmark.show{opacity:1;transition:none}
+#hitmark{transition:opacity .18s}
+#elim{position:absolute;left:50%;top:58%;transform:translateX(-50%);font-weight:900;letter-spacing:.22em;font-size:17px;color:var(--lime);text-shadow:0 2px 10px #000;opacity:0}
+#elim.show{opacity:1;transition:none}#elim{transition:opacity .5s}
+#banner{position:absolute;left:50%;top:24%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .3s}
+#banner.show{opacity:1}
+#banner .big{font-size:34px;font-weight:900;letter-spacing:.2em;color:#fff;text-shadow:0 0 18px rgba(154,255,43,.8)}
+#banner .sub{color:var(--lime);letter-spacing:.3em;font-size:13px;font-weight:800;margin-top:4px}
+#dmgLayer{position:absolute;inset:0;overflow:hidden}
+.dmgNum{position:absolute;font-weight:900;font-size:16px;color:#fff;text-shadow:0 1px 4px #000;transform:translate(-50%,-50%);animation:rise .65s forwards}
+.dmgNum.crit{color:var(--amber);font-size:20px}.dmgNum.kill{color:var(--red)}
+@keyframes rise{to{transform:translate(-50%,-160%);opacity:0}}
+#dirHit{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%)}
+#dirHit i{position:absolute;left:50%;top:-6px;margin-left:-26px;width:52px;height:16px;background:radial-gradient(ellipse at 50% 100%,rgba(255,59,48,.95),transparent 70%);opacity:0;transform-origin:26px 81px}
+#vignette{position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(255,0,0,0);transition:box-shadow .2s}
+#vignette.hurt{box-shadow:inset 0 0 140px rgba(255,30,20,.55)}
+/* ---------- touch controls ---------- */
+#touch{position:fixed;inset:0;z-index:6;pointer-events:none}
+#stick{position:absolute;left:18px;bottom:118px;width:124px;height:124px;border:2px solid rgba(154,255,43,.35);border-radius:50%;background:rgba(10,16,7,.35);pointer-events:auto}
+#stickKnob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(154,255,43,.4);border:2px solid var(--lime)}
+.tbtn{position:absolute;pointer-events:auto;background:rgba(10,16,7,.6);border:2px solid var(--line);color:var(--lime);font-weight:900;letter-spacing:.06em;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center}
+#btnFire{right:20px;bottom:118px;width:96px;height:96px;font-size:15px;background:rgba(60,10,5,.55);border-color:rgba(255,90,60,.7);color:#ffd9d2}
+#btnFire:active{background:rgba(255,59,48,.5)}
+#btnAds{right:128px;bottom:104px;width:62px;height:62px;font-size:11px}
+#btnReload{right:34px;bottom:228px;width:62px;height:62px;font-size:11px}
+#btnJump{left:158px;bottom:118px;width:62px;height:62px;font-size:11px}
+#btnCrouch{left:158px;bottom:196px;width:62px;height:62px;font-size:11px}
+#btnPause{position:absolute;top:6px;right:160px;pointer-events:auto;background:rgba(6,10,5,.62);border:1px solid rgba(154,255,43,.28);color:var(--txt);padding:6px 10px;font-weight:800;letter-spacing:.08em;font-size:11px;min-height:32px}
+@media (hover:hover) and (pointer:fine){#stick,#btnFire,#btnAds,#btnJump,#btnReload,#btnCrouch{opacity:.35;pointer-events:none}}
+/* ---------- screens ---------- */
+.screen{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 120%,rgba(154,255,43,.16),transparent 55%),rgba(2,4,2,.78);padding:16px}
+.screen.hidden{display:none}
+.card{max-width:620px;width:100%;background:rgba(6,10,5,.92);border:1px solid var(--line);padding:26px 26px 22px;max-height:92vh;overflow:auto}
+.logo{font-size:13px;letter-spacing:.34em;color:var(--mut);font-weight:800}
+h1{margin:6px 0 2px;font-size:44px;line-height:.95;font-weight:900;letter-spacing:.02em}
+h1 .w{color:#fff} h1 .g{color:var(--lime)}
+.tag{color:var(--lime);font-weight:700;letter-spacing:.08em;margin:4px 0 12px}
+.missionBox{border:1px solid var(--amber);background:rgba(255,179,64,.07);padding:12px 14px;margin-top:12px;text-align:left}
+.missionBox h3{margin:0 0 6px;font-size:13px;letter-spacing:.16em;color:var(--amber)}
+.missionBox ol{margin:0;padding-left:20px;font-size:13.5px;line-height:1.55;color:#e8f0dc}
+.missionBox b{color:var(--lime)}
+.card p{color:#c9d6bd;line-height:1.5;font-size:14px;margin:8px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:13px;color:#c9d6bd;margin:12px 0}
+.cols b{color:var(--lime)}
+.bigBtn{display:block;width:100%;margin-top:14px;background:var(--lime);color:#0a0f05;border:none;font-size:17px;font-weight:900;letter-spacing:.14em;padding:15px}
+.bigBtn:active{filter:brightness(1.2)}
+.ghostBtn{display:block;width:100%;margin-top:8px;background:transparent;color:var(--lime);border:1px solid var(--line);font-size:13px;font-weight:800;letter-spacing:.12em;padding:11px}
+#finalStats{font-size:15px;line-height:1.7;color:#dbe8cf}
+#finalStats b{color:var(--lime)}
+#errBox{position:fixed;left:8px;bottom:8px;z-index:99;color:#ff9d94;font-size:12px;max-width:90vw;white-space:pre-wrap}
+#versionLine{font-size:12px;font-weight:900;letter-spacing:.22em;color:var(--amber);margin-top:6px}
+#bestLine{font-size:12px;color:var(--cyan);letter-spacing:.06em;margin-top:4px;min-height:15px}
+#cityTxt{font-size:11px;color:var(--lime);letter-spacing:.1em;margin-top:3px;font-weight:800}
+.cityLabel{font-size:11px;letter-spacing:.22em;color:var(--mut);font-weight:800;margin-top:14px}
+.cityRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.cityRow button{flex:1 1 30%;background:#101a0a;color:var(--mut);border:1px solid #33482a;font-size:11px;font-weight:800;letter-spacing:.05em;padding:9px 6px;min-height:40px;line-height:1.35}
+.cityRow button small{display:block;font-size:9px;color:var(--mut);letter-spacing:.12em}
+.cityRow button.on{color:#0a0f05;background:var(--lime);border-color:var(--lime)}
+.cityRow button.on small{color:#243b0d}
+#cityDesc{border:1px solid var(--line);background:rgba(154,255,43,.05);padding:10px 12px}
+.panelBox{display:none;text-align:left;background:rgba(154,255,43,.06);border:1px solid var(--line);padding:12px 14px;margin-top:10px;font-size:13px;line-height:1.55;color:#dbe8cf}
+.panelBox.open{display:block}
+.panelBox h3{margin:0 0 6px;font-size:13px;letter-spacing:.14em;color:var(--lime)}
+.panelBox ul{margin:4px 0;padding-left:18px}
+#btnFsTouch{position:absolute;top:6px;left:188px;pointer-events:auto;background:rgba(6,10,5,.62);border:1px solid rgba(154,255,43,.28);color:var(--txt);padding:6px 10px;font-weight:800;letter-spacing:.08em;font-size:11px;min-height:32px}
+#fbText{width:100%;background:#0a0f05;color:var(--txt);border:1px solid var(--line);padding:10px;font-family:inherit;font-size:14px;resize:vertical}
+#fbType{width:100%;background:#0a0f05;color:var(--txt);border:1px solid var(--line);padding:10px;font-family:inherit;font-size:14px;margin-bottom:8px;min-height:44px}
+#fbMeta{font-size:11px;color:var(--mut);margin-top:8px;line-height:1.5}
+#fbNote{font-size:11px;color:var(--mut)}
+/* ---------- mission picker ---------- */
+.missionGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;text-align:left}
+.missionCard{background:#101a0a;color:var(--txt);border:1px solid #33482a;padding:12px 13px;text-align:left;min-height:44px;width:100%}
+.missionCard .mName{font-size:14px;font-weight:900;letter-spacing:.05em;color:#fff;line-height:1.25}
+.missionCard .mCity{font-size:10px;letter-spacing:.18em;color:var(--lime);font-weight:800;margin-top:2px}
+.missionCard .mObj{font-size:12px;line-height:1.45;color:#c9d6bd;margin-top:5px}
+.missionCard.sel,.missionCard:focus-visible{border-color:var(--lime);background:rgba(154,255,43,.1);outline:2px solid var(--lime);outline-offset:1px}
+.missionCard.cont{border-color:var(--amber);background:rgba(255,179,64,.08)}
+.missionCard.cont .mCity{color:var(--amber)}
+@media (max-width:640px){.missionGrid{grid-template-columns:1fr}}
+body.fs-fallback{position:fixed;inset:0;width:100%;height:100dvh}
+body.fs-fallback #game,body.fs-fallback #game canvas{width:100%!important;height:100%!important}
+#lockHint{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);background:rgba(6,10,5,.88);border:1px solid var(--lime);color:var(--txt);padding:11px 16px;font-size:13px;font-weight:800;letter-spacing:.05em;display:none;z-index:8;pointer-events:auto;max-width:92vw;text-align:center}
+#lockHint.show{display:block}
+#stick{touch-action:none}
+#touch .tbtn{touch-action:none}
+@media (min-width:1600px){
+ /* 1080p+ desktop: HUD stays pinned to edges, center stays completely clear */
+ #topLeft{width:186px} #bottomRight{width:190px} #bottomLeft{width:186px}
+ #radar{width:104px;height:104px}
+}
+@media (max-width:640px){
+ h1{font-size:34px}.cols{grid-template-columns:1fr}
+ #topLeft{width:43vw;max-width:172px;padding:6px 8px}
+ #topLeft .brand{font-size:11px}
+ #daily{font-size:9px;line-height:1.35}
+ #cityTxt{font-size:9px}
+ #objText{font-size:11px}
+ #waveTxt{font-size:14px}#scoreTxt{font-size:11px}
+ #topRight{width:34vw;max-width:130px}
+ #radar{width:72px;height:72px}
+ #bottomRight{bottom:248px;right:0;width:46vw;max-width:172px;padding:6px 8px}
+ #ammoTxt{font-size:22px}
+ #wepSlots{flex-wrap:wrap}
+ #wepSlots button{padding:5px 6px;font-size:10px}
+ #bottomLeft{bottom:248px;left:0;width:42vw;max-width:160px;padding:6px 8px}
+ #streakBtn{font-size:10px;padding:8px 6px}
+ #btnPause{top:6px;right:36vw}
+ #btnFsTouch{left:45vw}
+ #killfeed{font-size:10px;max-width:34vw}
+ .missionBox ol{font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" style="display:none">
+  <div id="vignette"></div><div id="dmgFlash"></div><div id="lowHpPulse"></div>
+  <div class="plate" id="topLeft">
+    <div class="brand"><b>LOW</b> <span>SQUAD</span> · ELEVATION DUTY</div>
+    <div id="cityTxt">LOW CITY — DUSTLINE</div>
+    <div id="objBox">
+      <div id="objTitle">★ YOUR ORDERS</div>
+      <div id="objText">Hold the Arizona outpost. Clear every hostile in the wave.</div>
+      <div id="objCount">POST: SONORAN DESERT, ARIZONA</div>
+    </div>
+    <div class="barWrap"><div class="barLabel"><span>HEALTH</span><span id="hpTxt">100</span></div><div class="bar" id="hpBar"><i style="width:100%"></i></div></div>
+    <div class="barWrap"><div class="barLabel"><span>PACK ARMOR</span><span id="armorTxt">0</span></div><div class="bar" id="armorBar"><i style="width:0%"></i></div></div>
+    <div id="waveRow">
+      <div id="waveTxt">WAVE 1</div>
+      <div id="scoreTxt">SCORE 0</div>
+      <div id="streakTxt">STREAK 0</div>
+    </div>
+    <div id="daily">DAILY: —</div>
+  </div>
+  <div id="topRight">
+    <canvas id="radar" width="110" height="110"></canvas>
+    <div id="killfeed"></div>
+  </div>
+  <div class="plate" id="bottomLeft">
+    <button id="streakBtn">NO STREAK REWARD READY</button>
+    <div id="perkTxt"></div>
+    <div id="qualityRow"><button id="qHigh" class="on">QUALITY: HIGH</button><button id="qLow">LOW</button><button id="qBug">REPORT BUG</button></div>
+  </div>
+  <div class="plate" id="bottomRight">
+    <div id="ammoTxt">12 <small>/ 12</small></div>
+    <div id="wepTxt">P-9 “SIDEARM” PISTOL</div>
+    <div id="reloadTxt"></div>
+    <div id="reloadBarWrap"><div id="reloadBar"></div></div>
+    <div id="wepSlots">
+      <button data-w="0" class="on">1 · PST</button><button data-w="1">2 · SMG</button><button data-w="2">3 · SG</button><button data-w="3">4 · RFL</button>
+    </div>
+  </div>
+  <div id="dirHit"><i id="dirArc"></i></div>
+  <div id="cross"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i><i class="dot"></i></div>
+  <div id="hitmark"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+  <div id="elim">ELIMINATED</div>
+  <div id="banner"><div class="big" id="bannerBig">WAVE 1</div><div class="sub" id="bannerSub">HOLD THE BLOCK</div></div>
+  <div id="dmgLayer"></div>
+  <button id="lockHint" type="button">🖱 CLICK TO CAPTURE MOUSE — OR DRAG TO LOOK</button>
+</div>
+
+<div id="touch" style="display:none">
+  <div id="stick"><div id="stickKnob"></div></div>
+  <div class="tbtn" id="btnFire">FIRE</div>
+  <div class="tbtn" id="btnAds">ADS</div>
+  <div class="tbtn" id="btnReload">RLD</div>
+  <div class="tbtn" id="btnJump">JUMP</div>
+  <div class="tbtn" id="btnCrouch">CRCH</div>
+  <button id="btnPause">❚❚ PAUSE</button>
+  <button id="btnFsTouch">⛶ FULLSCREEN</button>
+</div>
+
+<div class="screen" id="startScreen">
+  <div class="card">
+    <div class="logo">LOW SQUAD PRESENTS</div>
+    <h1><span class="w">ELEVATION</span> <span class="g">DUTY</span></h1>
+    <div id="versionLine">PUBLIC ALPHA v1.3 · PREVIEW FIX PASS — FULLSCREEN · FIRE · SAVES · BANNER · RADAR · GAMEPAD</div>
+    <div id="bestLine"></div>
+    <div class="missionBox">
+      <h3>YOUR ORDERS — WHAT THIS GAME IS</h3>
+      <ol>
+        <li><b>THE PLACE:</b> A highway outpost in the Arizona desert — Phoenix side of the state. Saguaros, red rock, one road in. This is your post.</li>
+        <li><b>THE JOB:</b> Waves of armed hostiles are coming through the gates to take it. Clear every hostile in the wave to hold the post. Nobody gets left behind.</li>
+        <li><b>HOW YOU SURVIVE:</b> Stay behind cover — sandbags, rocks, wrecks. Crouch (C) behind low cover and their shots can't reach you. Watch the radar on the right edge of the screen, watch your ammo, and reload (R) before you're empty.</li>
+        <li><b>THE THREATS:</b> A Juggernaut heavy every 5th wave. Tanker convoys from Wave 3. The Sandman walks every 10th wave — put him down fast.</li>
+      </ol>
+    </div>
+    <div class="cityLabel">CHOOSE YOUR POST — HOME IS ARIZONA. THE OTHER POSTS ARE REAL PLACES, REMIXED AND RENAMED OURS.</div>
+    <div class="cityRow" id="cityRow"></div>
+    <p id="cityDesc"></p>
+    <div class="tag">Watch, react, go live. Together. — One Squad holding real ground: an Arizona desert outpost, wave after wave.</div>
+    <p>You hold a <b style="color:#ffb340">highway outpost in Arizona</b> — real Sonoran Desert ground: saguaros, red-rock mesas on the horizon, a water tower, gas pumps and one long road in. Armed crews roll through the gates in waves — <b>CARTEL DEL SOL</b> raiders, <b>IRONHOUND MERCENARIES</b>, <b>STATE GUARD</b> troopers with armored tanker convoys, and <b>STREET RAIDERS</b> running licks — every one a grown adult and a real threat. A human heavy, the <b style="color:#ff6b60">JUGGERNAUT</b>, leads every 5th wave. Every 10th wave the lights cut red and the local <b style="color:#ff6b60">SANDMAN</b> walks — a burned-faced street legend with a four-blade rake gauntlet. A man, not a ghost. Four guns: <b style="color:#9AFF2B">P-9 pistol · Night Owl SMG · Mule-12 shotgun · Pack Rifle</b>. Cover is life: crouch behind sandbags, rocks and wrecks, or get dropped. The other posts on the selector above are the same war in other real places, remixed under our names — Arizona is home.</p>
+    <div class="cols">
+      <div><b>MOVE</b> — WASD / Arrow keys / left stick</div><div><b>LOOK</b> — Mouse (click to capture) / drag / drag right side on touch</div>
+      <div><b>FIRE</b> — Click / hold FIRE</div><div><b>ADS ZOOM</b> — Right-click / ADS</div>
+      <div><b>WEAPONS</b> — 1–4 or tap slots</div><div><b>RELOAD</b> — R</div>
+      <div><b>STREAK</b> — Q or STREAK button</div><div><b>PAUSE</b> — P / Esc</div>
+      <div><b>FULLSCREEN</b> — F or ⛶ button · Esc exits fullscreen</div><div><b>EXIT</b> — Pause → FULLSCREEN / EXIT, or Esc</div>
+      <div><b>SPRINT</b> — Shift</div><div><b>JUMP</b> — Space</div>
+      <div><b>CROUCH</b> — C / Ctrl · hide behind cover</div><div><b>PRONE</b> — Z · belly down, lowest profile</div>
+      <div><b>GAMEPAD</b> — sticks move/aim · triggers fire/aim · full support</div><div><b>STANCE</b> — B / CRCH button cycles stand → crouch → prone</div>
+    </div>
+    <p style="font-size:12px;color:var(--mut)">Streak rewards — 3: <b style="color:var(--amber)">STREET SCAN</b> · 5: <b style="color:var(--amber)">SKY HAMMER</b> · 7: <b style="color:var(--amber)">PACK ARMOR</b>. Downed hostiles sometimes drop perks: RAPID HANDS (fast reload) or VITALITY (+health). Roadmap: 4 weapon classes now, 12 planned.</p>
+    <button class="bigBtn" id="btnStart">▶ &nbsp;PLAY — CHOOSE YOUR MISSION</button>
+    <button class="ghostBtn" id="btnStartLow">PLAY IN LOW QUALITY (PHONES)</button>
+    <button class="ghostBtn" id="btnFsStart">⛶ &nbsp;FULLSCREEN</button>
+    <button class="ghostBtn" id="btnNightmare">NIGHTMARE EVENT: AUTO — EVERY 10TH WAVE</button>
+    <button class="ghostBtn" id="btnNotes">PATCH NOTES — v1.2</button>
+    <div class="panelBox" id="notesPanel">
+      <h3>PATCH NOTES — PUBLIC ALPHA v1.3 · “PREVIEW FIX PASS”</h3>
+      <ul>
+        <li><b>FULLSCREEN:</b> real fullscreen is now exited before the full-window fallback is touched — the two could stack and leave every ⛶ button lying about which mode you were in. A browser fullscreen error (sandboxed / embedded frames that refuse the request) now drops into fallback mode instead of leaving the button dead.</li>
+        <li><b>FIRE:</b> the trigger is click-buffered now. A semi-auto click landing a hair before the weapon finished cycling used to be silently eaten; it is held and fires the instant the gun is ready. The trigger only resets after a shot actually leaves — same fix for mouse, the touch FIRE button and the controller trigger.</li>
+        <li><b>SAVES:</b> progress now also saves when you pause and when the tab is hidden or closed mid-run — not only at wave clear. If a browser blocks device storage (private / sandboxed frames), the run's records are kept for the session instead of vanishing, and the BEST line still updates.</li>
+        <li><b>WAVE BANNER:</b> a fresh banner can no longer be cut short by the previous banner's hide timer. Wave-scheduled arrivals — the faction callout, the Juggernaut, tanker convoys and the Sandman — are now tied to the run and wave that scheduled them: die and restart inside the delay and the old run's boss or convoy no longer drops into your new run.</li>
+        <li><b>RADAR (MINIMAP):</b> the radar is player-relative now — up is the way you are facing, so a hostile you are looking straight at sits above the center dot instead of below it when you face south. Spawn gates show as lime ticks at the rim and a facing wedge marks your heading. Range is unchanged (74, or 90 crouched / prone).</li>
+        <li><b>GAMEPAD:</b> a pad reporting no axes or buttons (sleeping pads, some browser / console-pad quirks) used to throw inside the frame loop every frame — freezing that frame's update and parking a permanent ⚠ error on screen. Bad pads are now skipped and read as “no pad”, and one bad poll can never take the frame down with it.</li>
+        <li><b>SHARPER ON DESKTOP:</b> high quality now starts with the full 2048 shadow map from the first frame (it used to stay at 1024 until you toggled quality off and back on).</li>
+      </ul>
+      <h3>v1.2 · “HOSTILES AT THE GATE”</h3>
+      <ul>
+        <li><b>HOSTILE SPAWN — FOUND &amp; FIXED:</b> waves were entering only through the far gates — 55 to 71 units out, past the edge of your radar and a ~20-second walk from the fight — and trickling in one at a time, so a fresh wave read as “no hostiles spawned” while the HUD counted them down. Hostiles now come through the gate and step onto the block (~38 units out, on radar from the first second), the first three of every wave deploy the moment the wave starts, and the rest follow on a faster spawn timer. First contact lands in the opening seconds of every wave. Wave sizes, boss waves and Nightmare waves are unchanged.</li>
+        <li><b>RADAR REACHES THE GATES:</b> standing radar range is up (74, was 62; 90 crouched or prone) so an incoming wave shows as contacts the moment it enters — no more empty radar on a live wave.</li>
+        <li><b>SLOW FRAMES NO LONGER SLOW THE WAR:</b> the frame-time clamp is eased (.08, was .05) — on a struggling phone or an embedded preview running under 20fps, game time (spawns included) was silently running at a fraction of real speed. The war now keeps real time even when the frames can't.</li>
+      </ul>
+      <h3>v1.1 · “MOVE EVERY DIRECTION + MISSION PICKER”</h3>
+      <ul>
+        <li><b>MOVEMENT REGRESSION — FOUND &amp; FIXED:</b> a stale gamepad or touch-stick value could sit in the input mix forever and silently cancel your keyboard — forward still worked while backward and one strafe direction read as zero, so you felt stuck. A disconnected pad now zeroes its input every frame, the touch stick resets on any pointer-up / cancel / lost-capture anywhere on screen, and strafe / backward now accelerate on their own axis at exactly the same rate as forward. Diagonals included.</li>
+        <li><b>NO MORE AUTO-PAUSE TRAP:</b> on the live site, pressing Play could instantly pause the game — the embedded frame fires a window blur when mouse capture engages, and blur was set to pause + wipe your keys. Blur now only clears held keys (no stuck drift); only a truly hidden tab pauses. After Play, keyboard focus moves off the button so Space / arrows can never re-trigger Deploy or scroll the menu mid-run.</li>
+        <li><b>SPAWN CAN'T TRAP YOU:</b> collision now pushes you out even if a spawn lands dead-center on a prop, every mission spawn is checked clear of cover before you drop, and entering / exiting fullscreen clears held inputs so nothing sticks through the switch. Saves load exactly as before.</li>
+        <li><b>NEW — MISSION PICKER:</b> Play now opens a mission picker before you spawn. Eight playable choices from the start: FIRST POST (the original opening, as a tutorial), HOLD THE OUTPOST in Dustline, FLATS DEFENSE in Snowfield, UNDER THE EL in Steelport, BROWNSTONE BLOCK in Crown City, LEVEE WATCH in Bayou City, CONVOY INTERCEPT (starts at Wave 3 — tanker convoys), and SANDMAN HUNT (forces your city's Nightmare wave). Each drops you at its own checked spawn. Returning players get a CONTINUE card at their saved city and best wave — picking any mission never overwrites your records. Picker works with mouse, touch, keyboard (↑ ↓ / number keys / Enter) and controller (D-pad + A, B goes back).</li>
+      </ul>
+      <h3>v1.0 · “SMOOTH MOVE + REAL DESERT DETAIL”</h3>
+      <ul>
+        <li><b>MOVEMENT, REBUILT FOR FEEL:</b> true acceleration + deceleration — you ease into a run and settle out of it instead of snapping. Strafe lean tilts the view a touch, sprint opens the FOV slightly, landing dips the camera, and footsteps kick up real dust when you move fast. Same top speeds, much better feel on keyboard, stick and touch.</li>
+        <li><b>MORE ARIZONA ON THE GROUND:</b> the outpost got denser without getting busier — rust barrels and traffic cones at the gates, scattered Sonoran pebbles and cracked-earth detail, extra saguaros crowding the walls, drifting dust motes in the evening air, and a tumbleweed that rolls through the South Block. Still one place: Sonoran Desert, Phoenix side.</li>
+        <li><b>FEEDBACK YOU CAN READ:</b> the crosshair now breathes — tight when you ADS, wide when you sprint or fire — a thin reload bar fills under your ammo, a soft red edge-flash marks incoming hits (separate from the hurt vignette), and low health pulses gently so you feel it without it shouting. Hit flashes and damage numbers stay exactly where the shot landed.</li>
+        <li><b>1080p DESKTOP, SMOOTH PHONES:</b> high quality now targets a clean 1080p+ presentation on desktop (full-resolution canvas, capped pixel ratio) and an adaptive step-down watches frame rate — if a phone dips, it eases resolution before it ever stutters. HUD stays pinned to the edges at every size; the center is always the fight.</li>
+        <li><b>FULLSCREEN, NO FIGHTING IT:</b> F, the ⛶ buttons, or a double-click on the playfield all toggle fullscreen; Esc always exits cleanly and mouse capture re-locks on its own after the switch. Saves, best scores and your city choice are untouched — same device save as v0.9.</li>
+      </ul>
+      <h3>v0.9 · “FULLSCREEN + MOVEMENT FIX”</h3>
+      <ul>
+        <li><b>FULLSCREEN &amp; EXIT FIXED:</b> the ⛶ button and the <b>F</b> key now enter fullscreen reliably, update every button label (start, pause and in-game), resize the game to fill the screen, and fall back to a full-window mode when a browser or embedded frame blocks true fullscreen — so you are never stuck without an exit. Esc exits fullscreen; the pause menu's FULLSCREEN / EXIT button always works both ways.</li>
+        <li><b>MOUSE CAPTURE FIXED:</b> pointer lock no longer kicks you into pause when you toggle fullscreen or when the browser briefly drops the lock. If capture is blocked, a “CLICK TO CAPTURE MOUSE” prompt appears and drag-to-look keeps the game playable.</li>
+        <li><b>RESPONSIVE MOVEMENT:</b> movement is now truly analog — a gentle stick tilt walks, a full tilt runs — instead of snapping every input to full speed. Stuck keys are cleared when the window loses focus, and pausing clears all held inputs so you never resume mid-drift.</li>
+        <li><b>KEYBOARD:</b> Arrow keys move alongside WASD, F toggles fullscreen, and toggle keys (crouch / prone / pause / weapons) no longer repeat-fire when held.</li>
+        <li><b>TOUCH:</b> look-drag now works anywhere on the playfield (buttons and the stick still take priority), the stick has a proper deadzone so it doesn't drift, and cancelled touches reset cleanly.</li>
+        <li><b>CONTROLLER:</b> sticks use a radial deadzone with smooth rescaling, the D-pad also moves, touch / keyboard / gamepad no longer overwrite each other, and disconnecting a pad clears its input instead of leaving you running.</li>
+      </ul>
+      <h3>v0.8 · “CLEAR VIEW · REAL ARIZONA”</h3>
+      <ul>
+        <li><b>CLEAR VIEW HUD:</b> everything moved OFF the middle of the screen. Health, your orders, wave and streak now line the LEFT edge; radar, killfeed and ammo line the RIGHT edge. The center of the screen is yours — you can see the fight.</li>
+        <li><b>YOUR ORDERS, ALWAYS ON SCREEN:</b> a plain-English orders box sits on the left rail — what the job is, plus a live count of hostiles left in the wave. No more guessing what you're doing.</li>
+        <li><b>REAL ARIZONA GROUND:</b> the outpost now sits in a real-looking state landscape — red-rock mesas on the horizon, a water tower east of the walls, an ARIZONA state sign at the HQ gate and highway signs along the road. One place, grounded: the Sonoran Desert, Phoenix side.</li>
+        <li><b>START SCREEN, CLEANED UP:</b> the wall of text is gone — your orders come first, then a short briefing, then deploy.</li>
+      </ul>
+      <h3>v0.7 — “THE LOW CITIES”</h3>
+      <ul>
+        <li><b>FIVE LOW CITIES:</b> why one place? The warzone now remixes five real American cities under LOW SQUAD names — <b>DUSTLINE</b> (Phoenix, AZ), <b>SNOWFIELD</b> (Salt Lake City, UT), <b>STEELPORT</b> (Chicago, IL), <b>CROWN CITY</b> (New York, NY) and <b>BAYOU CITY</b> (New Orleans, LA). Not the real names — our cities, our streets, our war. Pick on the start screen or switch live from the pause menu; your city saves on this device.</li>
+        <li><b>EVERY CITY FIGHTS DIFFERENT:</b> each Low City carries its own sky, fog, light and ground — Dustline's orange dust dusk, Snowfield's falling snow and pale cold light, Steelport's lake-wind grit under the elevated rail, Crown City's packed brownstone rows, Bayou City's thick green humidity and gas-lamp amber. Street signs, the big wall sign, wave zone names and spawn gates all change per city.</li>
+        <li><b>EVERY CITY HAS ITS OWN SANDMAN:</b> the Nightmare Wave legend is local now — THE SANDMAN OF PHOENIX in Dustline, OF THE FLATS in Snowfield, OF THE LOOP in Steelport, OF CROWN CITY, and OF THE BAYOU. Same rake gauntlet. Same reputation. Different streets.</li>
+        <li><b>PHOENIX STAYS HOME:</b> Dustline is the original Phoenix warzone, untouched — saguaros, the dry wash, Central Ave, the Sandman of Phoenix. Nothing was taken from it; four cities were added around it.</li>
+      </ul>
+      <h3>v0.6 — “COVER IS LIFE”</h3>
+      <ul>
+        <li><b>COVER IS LIFE:</b> the warzone fights different now. CROUCH (C / Ctrl / controller / CRCH button) drops you behind sandbags, barricades, rocks, wrecks and brush — low cover only protects you while crouched. Troopers and operatives now SHOOT from range with tracers: line-of-sight is everything, and breaking it breaks their fire. Rushing open ground gets you dropped.</li>
+        <li><b>ENEMIES THINK:</b> hostiles steer around cover instead of walking through it, some flank wide instead of charging straight down your sights, and STREET RAIDERS ambush out of concealment near you from Wave 2. Crouch and your radar reaches further — patience pays.</li>
+        <li><b>MORE DESERT:</b> rock clusters, dry brush, two ghost-town shacks and a dry wash now break up the long sightlines across the Phoenix zones — empty desert, nowhere safe, cover is life.</li>
+        <li><b>PRONE TOO:</b> Z drops you flat — eye at dirt level, slowest crawl, hardest target on the block. Prone, even sandbag lines and brush become full cover and enemy fire has to find a gap. The controller (B) and the CRCH touch button cycle stance: stand → crouch → prone.</li>
+        <li><b>EVERYWHERE ACCESS — CONTROLLER SUPPORT:</b> full standard-mapping gamepad — left stick move, right stick aim, RT fire, LT aim, LB/RB switch weapon, A jump, X reload, Y streak, B crouch, Start pause. Playable NOW on PC, laptop, phone and mobile — and in console browsers (Xbox Edge / PlayStation browser) with a controller plugged in. <b>HONEST NOTE:</b> native Xbox / PlayStation store apps are the roadmap step — those need Microsoft / Sony approval and are not out yet.</li>
+      </ul>
+      <h3>v0.5 — “FIX-IT SWEEP + NIGHTMARE”</h3>
+      <ul>
+        <li><b>NEW — NIGHTMARE WAVE:</b> every 10th wave — or force it with the NIGHTMARE EVENT toggle on this screen — the block cuts to emergency red, fog rolls in, a whispering stinger sounds, and <b>THE SANDMAN OF PHOENIX</b> walks: a burned-faced street legend in dark work clothes with an original four-blade rake gauntlet. He's a man with a reputation — no ghost, no powers — stalking from cover to cover, then rushing in bursts. Big health bar, huge 5,000-point payout. Put him down and the lights come back.</li>
+        <li><b>FIX — STREAK REWARDS UPGRADE:</b> holding STREET SCAN no longer stalls your run — at a 5-streak it upgrades to SKY HAMMER, at 7 to PACK ARMOR.</li>
+        <li><b>FIX — STREET SCAN RESTORES CLEAN:</b> when the scan ends, enemy materials restore exactly — no leftover orange tint, no broken hit-flash afterwards.</li>
+        <li><b>FIX — HIT-FLASH:</b> hit flashes now only touch real body materials — never health bars, lenses or glass.</li>
+        <li><b>FIX — PAUSED ARRIVALS:</b> boss and convoy arrivals scheduled while you were paused now land when you resume instead of vanishing.</li>
+        <li><b>FIX — ESC RESUMES:</b> Esc now resumes from the pause screen as well as pausing.</li>
+        <li><b>FIX — RESTART CLEANUP:</b> restarting a run clears leftover tracers, particles, damage numbers and shockwave rings from the last run — and resets the nightmare lighting if you died in the fog.</li>
+        <li><b>FIX — RELOAD CANCEL:</b> switching weapons mid-reload now fully cancels the reload timer.</li>
+      </ul>
+      <h3>v0.4 — “PHOENIX DUST”</h3>
+      <ul>
+        <li><b>THE SKY IS FIXED:</b> removed the last space-flavored visuals — it's all Phoenix dust and streetlight now. The starfield and the moon are GONE. In their place: a dusty orange-brown dusk haze, smoke drifting through the evening air, heat shimmer on the horizon and sodium city light pollution washing the sky out — no visible stars, like a real desert city after sundown.</li>
+        <li><b>PLAZA MONUMENT GROUNDED:</b> the glowing orb on the Central Plaza monument is out — it's a caged sodium street lamp now, warm amber light over the plaza.</li>
+        <li><b>SUPPLY DROPS, NOT POWER-UPS:</b> the floating spinning gems are gone. Perks now drop as real gear on the street — a stenciled ammo can (RAPID HANDS) and a medkit box (VITALITY).</li>
+        <li><b>NO MORE TELEPORT-IN:</b> hostiles don't flash in with a burst of light anymore — they arrive through the gates kicking up street dust.</li>
+        <li><b>SMALL STUFF GROUNDED TOO:</b> the rifle scope glass lost its sci-fi cyan tint, the HUD's cyan accents are now brass, and the low sun over Phoenix does the lighting — same dusk rig, real street feel.</li>
+        <li>Everything else from v0.3 stands: all-human factions, tanker convoys, the human Juggernaut, all four guns, streaks and saves.</li>
+      </ul>
+      <h3>v0.3 — “REAL ONES ONLY”</h3>
+      <ul>
+        <li><b>GROWN &amp; GROUNDED — NO KID STUFF:</b> every robot, alien and zombie is GONE. Every hostile is now a real adult human — CARTEL DEL SOL raiders, IRONHOUND MERCENARIES, STATE GUARD troopers and STREET RAIDERS — real builds, faces, skin tones, hair/caps/helmets and faction gear, moving naturally with stride-synced steps, stagger when hit, and fall-and-fade deaths.</li>
+        <li><b>JUGGERNAUT REBUILT AS A HUMAN HEAVY:</b> the Wave-5 boss is a big armored man — State Guard / mercenary plate, ballistic mask, backpack rig. No sci-fi, no horns, no machines.</li>
+        <li><b>STREAK RENAMED:</b> PULSE SCAN is now <b>STREET SCAN</b> — the block lights up every hostile for 9 seconds. SKY HAMMER stays as called-in airstrike support; PACK ARMOR stays.</li>
+        <li><b>STREET RAIDERS</b> join as the fourth faction, working the East Alley in dark street gear with red accents.</li>
+      </ul>
+      <h3>v0.2 — “PHOENIX DROP”</h3>
+      <ul>
+        <li><b>NEW WARZONE — PHOENIX, ARIZONA:</b> the arena grew into a multi-zone battlefield — North Street &amp; HQ front, Central Plaza, East Alley, South Block — desert-night heat, saguaros, Phoenix street signs, sandbag lines, barricades, wrecked cars, smoke pockets, distant fires and shockwave explosions.</li>
+        <li><b>NEW HUMAN ENEMY FORCES:</b> CARTEL DEL SOL raiders, IRONHOUND MERCENARIES and STATE GUARD troopers — realistic adult proportions, jointed limbs, faces, hair/caps/helmets, varied skin tones and gear — moving naturally: stride-synced steps, smooth turns, torso counter-rotation, stagger and fall when hit. Wave banners call out who's inbound.</li>
+        <li><b>STATE GUARD TANKER CONVOYS:</b> from Wave 3, an armored tanker + trooper escorts roll through the warzone as a heavy wave event — cut it off or let it pass.</li>
+        <li><b>JUGGERNAUT BOSS</b> every 5th wave, heavier mixed faction waves.</li>
+        <li><b>LOW SQUAD POLICE</b> is the law in this Phoenix — HQ signage and barricades carry the Squad's name.</li>
+        <li><b>FULLSCREEN</b> support, in-game <b>REPORT BUG</b> button and player <b>FEEDBACK</b> panel.</li>
+        <li><b>PROGRESS SAVING:</b> best score, best wave, best streak, daily challenge state and quality setting now save on this device.</li>
+      </ul>
+      <h3>v0.1 — FIRST DROP</h3>
+      <ul><li>Original arena, 4 weapons, killstreak rewards, perk drops, daily challenge, radar, mobile touch controls.</li></ul>
+    </div>
+    <button class="ghostBtn" id="btnIssues">KNOWN ISSUES</button>
+    <div class="panelBox" id="issuesPanel">
+      <h3>KNOWN ISSUES — HONEST LIST</h3>
+      <ul>
+        <li>Battlefield expansion is <b>still in progress</b> — five Low Cities are live (Dustline, Snowfield, Steelport, Crown City, Bayou City) and more remixed cities and districts are coming.</li>
+        <li>All hostiles are human faction fighters as of v0.3 — enemy variety comes from faction gear, builds and the tanker convoys, not creature types.</li>
+        <li><b>Online multiplayer is NOT live yet</b> — this alpha is single-player. Online play is on the roadmap, not in this build.</li>
+        <li>Characters are stylized-realistic in our own web engine — <b>not photoreal</b>. Detail and animation keep improving every patch.</li>
+        <li><b>Console:</b> no native Xbox / PlayStation store app yet — that needs Microsoft / Sony approval. The game plays today in console browsers (Xbox Edge / PlayStation browser) with full controller support.</li>
+        <li>The Sandman is a man, not a ghost — he staggers, bleeds and drops like anyone else. He just doesn't stop coming.</li>
+        <li>On some phones HIGH quality may dip — use the LOW quality toggle if it stutters.</li>
+        <li>Saved progress lives on this device/browser only.</li>
+      </ul>
+    </div>
+    <button class="ghostBtn" id="btnBugStart">REPORT A BUG</button>
+    <button class="ghostBtn" id="btnFbStart">PLAYER FEEDBACK</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="missionScreen">
+  <div class="card">
+    <div class="logo">LOW SQUAD · ELEVATION DUTY</div>
+    <h1 style="font-size:30px"><span class="w">CHOOSE YOUR</span> <span class="g">MISSION</span></h1>
+    <p style="margin-top:6px">Every post is open from the start. Pick one to deploy — your best score, best wave and saved city are kept no matter what you pick. Tap a mission, use ↑ ↓ + Enter, press its number key, or use the controller D-pad + A.</p>
+    <div class="missionGrid" id="missionGrid"></div>
+    <button class="ghostBtn" id="btnMissionBack">← BACK</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="pauseScreen">
+  <div class="card" style="max-width:420px;text-align:center">
+    <h1 style="font-size:30px"><span class="w">PAUSED</span></h1>
+    <p>The block holds its breath. Nobody gets left behind.</p>
+    <div class="cityLabel" style="text-align:left">SWITCH LOW CITY — TAKES EFFECT NOW</div>
+    <div class="cityRow" id="cityRowPause"></div>
+    <button class="bigBtn" id="btnResume">RESUME</button>
+    <button class="ghostBtn" id="btnMissionsPause">CHOOSE A DIFFERENT MISSION</button>
+    <button class="ghostBtn" id="btnRestart2">RESTART RUN</button>
+    <button class="ghostBtn" id="btnFsPause">⛶ &nbsp;FULLSCREEN / EXIT FULLSCREEN</button>
+    <button class="ghostBtn" id="btnBugPause">REPORT A BUG / FEEDBACK</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="feedbackScreen">
+  <div class="card" style="max-width:520px">
+    <div class="logo">ELEVATION DUTY · PUBLIC ALPHA v1.3</div>
+    <h1 style="font-size:28px"><span class="w">REPORT</span> <span class="g">&amp; FEEDBACK</span></h1>
+    <p>Tell the Squad what broke or what you think. Be as raw as you want — it all gets read.</p>
+    <select id="fbType"><option value="BUG REPORT">BUG REPORT</option><option value="PLAYER FEEDBACK">PLAYER FEEDBACK</option></select>
+    <textarea id="fbText" rows="6" placeholder="What happened? What wave, what gun, what did you see? Or just tell us how it feels…"></textarea>
+    <div id="fbMeta"></div>
+    <button class="bigBtn" id="fbCopy">COPY REPORT</button>
+    <button class="ghostBtn" id="fbDownload">DOWNLOAD AS .TXT</button>
+    <button class="ghostBtn" id="fbMail">SEND BY EMAIL</button>
+    <button class="ghostBtn" id="fbClose">CLOSE</button>
+    <p id="fbNote">Nothing sends automatically from this page — copy it, download it, or email it from your own mail app so it actually reaches the Squad.</p>
+  </div>
+</div>
+
+<div class="screen hidden" id="overScreen">
+  <div class="card" style="max-width:460px;text-align:center">
+    <div class="logo">THE BLOCK FELL — THIS TIME</div>
+    <h1 style="font-size:34px"><span class="w">GAME</span> <span class="g">OVER</span></h1>
+    <div id="finalStats"></div>
+    <button class="bigBtn" id="btnRestart">↻ &nbsp;RUN IT BACK</button>
+    <button class="ghostBtn" id="btnMissionsOver">CHOOSE A DIFFERENT MISSION</button>
+  </div>
+</div>
+<div id="errBox"></div>
+
+<script>
+"use strict";
+window.addEventListener('error',function(e){var b=document.getElementById('errBox');if(b)b.textContent='⚠ '+(e.message||e.error);});
+/* ================= AUDIO (synth, no assets) ================= */
+var AC=null;
+function audio(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(AC&&AC.state==='suspended')AC.resume(); return AC; }
+function beep(freq,dur,type,vol,slide){ var ac=audio(); if(!ac)return; var o=ac.createOscillator(),g=ac.createGain(); o.type=type||'square'; o.frequency.setValueAtTime(freq,ac.currentTime); if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),ac.currentTime+dur); g.gain.setValueAtTime(vol||.12,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+dur); }
+function noiseBurst(dur,vol,fc){ var ac=audio(); if(!ac)return; var n=ac.createBufferSource(),buf=ac.createBuffer(1,ac.sampleRate*dur,ac.sampleRate),d=buf.getChannelData(0); for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length); n.buffer=buf; var f=ac.createBiquadFilter(); f.type='lowpass'; f.frequency.value=fc||1200; var g=ac.createGain(); g.gain.value=vol||.25; n.connect(f); f.connect(g); g.connect(ac.destination); n.start(); }
+function sfxShot(w){ if(w===2){noiseBurst(.18,.5,700);} else if(w===3){noiseBurst(.22,.4,2500);beep(160,.18,'sawtooth',.1,-100);} else if(w===1){noiseBurst(.07,.28,3200);} else {noiseBurst(.1,.34,2000);} }
+function sfxHit(kill){ beep(kill?520:880,.06,'square',.08, kill?-260:0); }
+function sfxBoom(){ noiseBurst(.5,.6,300); beep(70,.45,'sine',.3,-40); }
+/* ================= CONFIG ================= */
+var LIME=0x9AFF2B;
+var WEAPONS=[
+ {name:'P-9 “SIDEARM” PISTOL',short:'PST',dmg:46, head:2.2, rate:240, auto:false, mag:12, reload:1100, spread:.008, pellets:1, range:75, kick:.02,  zoom:50, snd:0},
+ {name:'VK SMG “NIGHT OWL”',short:'SMG',dmg:21, head:1.8, rate:62,  auto:true,  mag:36, reload:1250, spread:.028, pellets:1, range:55, kick:.007, zoom:52, snd:1},
+ {name:'MULE-12 SHOTGUN',  short:'SG', dmg:13, head:1.5, rate:820, auto:false, mag:6,  reload:2300, spread:.075, pellets:8, range:30, kick:.045, zoom:56, snd:2},
+ {name:'AR-9 “PACK RIFLE”',short:'RFL',dmg:34, head:2.0, rate:118, auto:true,  mag:30, reload:1500, spread:.012, pellets:1, range:100,kick:.012, zoom:42, snd:3}
+];
+var DAILIES=['DAILY: DROP 25 HOSTILES — ELEVATION EVERY DAY','DAILY: CLEAR WAVE 5 — BOSS CHECK','DAILY: LAND 10 HEADSHOTS — AIM HIGH, LIVE HIGHER','DAILY: BUILD A 7-STREAK — ONE PACK','DAILY: SURVIVE TO WAVE 7 — NOBODY GETS LEFT BEHIND','DAILY: 15 SHOTGUN DROPS — CLOSE & LOUD','DAILY: CLEAR 3 WAVES WITHOUT DROPPING BELOW 50 HP'];
+/* GROWN & GROUNDED: every hostile is a real adult human — one human stat line, variety comes from the factions below */
+var ENEMY_TYPES=[
+ {kind:'raider',hp:95, speed:2.95,dmg:13, score:150, scale:1, name:'RAIDER'}
+];
+var FACTIONS=[
+ {name:'CARTEL DEL SOL',       col:0x6e5636, accent:0xffd23f, pants:0x3a3125, unit:'RAIDER',   helm:false},
+ {name:'IRONHOUND MERCENARIES',col:0x2c2f36, accent:0xd8402e, pants:0x1d1f24, unit:'OPERATIVE',helm:false},
+ {name:'STATE GUARD',          col:0x4a5230, accent:0xe8e4d0, pants:0x3d4429, unit:'TROOPER',  helm:true},
+ {name:'STREET RAIDERS',       col:0x232323, accent:0xc2261b, pants:0x191919, unit:'RAIDER',   helm:false}
+];
+var SKINS=[0x8d5524,0xa0663a,0xc68642,0xe0ac69,0xf1c27d,0x6b4423,0x4a2e1b,0xffdbac];
+var HAIRCOLS=[0x0d0d0d,0x1f150e,0x3a2617,0x555049,0x777268];
+/* ================= STATE ================= */
+var S={mode:'menu',hp:100,maxHp:100,armor:0,wave:0,score:0,kills:0,shots:0,hits:0,streak:0,bestStreak:0,hsKills:0,sgKills:0,cleanWaves:0,minHp:100,
+ wep:0,ammo:[],reloading:false,reloadEnd:0,lastShot:0,ads:false,shake:0,vy:0,grounded:true,
+ reward:null,perkReloadUntil:0,pulseUntil:0,spawnLeft:0,spawnTimer:0,between:0,fov:70,quality:'high',time:0,nightmareMode:'auto',
+ crouch:false,prone:false,ambushT:22,padSprint:false,padLatch:false,_pb:null,
+ _vx:0,_vz:0,_lean:0,_landDip:0,_stepT:0,_wasGrounded:true,_fpsAcc:0,_fpsN:0,_fpsT:0,_prScale:1,_crossT:0};
+WEAPONS.forEach(function(w){S.ammo.push(w.mag);});
+/* ================= SAVE — progress on this device (localStorage) ================= */
+var SAVE_KEY='elevationDuty.v02.save';
+var SAVE={highScore:0,bestWave:0,bestStreak:0,quality:'high',dailyDate:'',dailyDone:false,nightmare:'auto',city:0};
+var _memSave=null; /* session copy of the save — used when this browser/frame blocks localStorage, so a run's records never just vanish */
+try{ var _raw=localStorage.getItem(SAVE_KEY); if(_raw){ var _p=JSON.parse(_raw); for(var _k in SAVE){ if(_p[_k]!=null)SAVE[_k]=_p[_k]; } } }catch(e){}
+if(SAVE.dailyDate!==new Date().toDateString()){ SAVE.dailyDate=new Date().toDateString(); SAVE.dailyDone=false; }
+S.nightmareMode=SAVE.nightmare||'auto';
+function persist(){
+ try{
+  SAVE.highScore=Math.max(SAVE.highScore,S.score); SAVE.bestWave=Math.max(SAVE.bestWave,S.wave); SAVE.bestStreak=Math.max(SAVE.bestStreak,S.bestStreak);
+  SAVE.quality=S.quality; SAVE.nightmare=S.nightmareMode||'auto'; SAVE.city=CUR_CITY;
+  if(SAVE.dailyDate!==new Date().toDateString()){ SAVE.dailyDate=new Date().toDateString(); SAVE.dailyDone=false; }
+  _memSave=JSON.stringify(SAVE);
+  try{ localStorage.setItem(SAVE_KEY,_memSave); }catch(e2){ /* storage blocked (private / sandboxed frame): _memSave still holds this session's records */ }
+ }catch(e){}
+ updateBestLine();
+}
+function updateBestLine(){ var b=document.getElementById('bestLine'); if(b)b.textContent=SAVE.highScore?('BEST — SCORE '+SAVE.highScore+' · WAVE '+SAVE.bestWave+' · STREAK '+SAVE.bestStreak):''; }
+addEventListener('pagehide',function(){ if(S.mode==='play'||S.mode==='between'||S.mode==='pause')persist(); });
+function refreshDaily(){ var d=document.getElementById('daily'); if(d)d.textContent=DAILIES[new Date().getDate()%DAILIES.length]+(SAVE.dailyDone?' · ✓ DONE TODAY':''); }
+function evalDaily(){
+ if(SAVE.dailyDone)return;
+ var idx=new Date().getDate()%DAILIES.length, ok=false;
+ if(idx===0)ok=S.kills>=25; else if(idx===1)ok=S.wave>=5; else if(idx===2)ok=S.hsKills>=10;
+ else if(idx===3)ok=S.bestStreak>=7; else if(idx===4)ok=S.wave>=7; else if(idx===5)ok=S.sgKills>=15;
+ else if(idx===6)ok=S.cleanWaves>=3;
+ if(ok){ SAVE.dailyDone=true; banner('DAILY COMPLETE','ELEVATION EVERY DAY'); beep(880,.18,'square',.12,240); persist(); refreshDaily(); }
+}
+var player={pos:new THREE.Vector3(0,1.7,16),yaw:Math.PI,pitch:0,vel:new THREE.Vector3()};
+var keys={},enemies=[],particles=[],tracers=[],pickups=[],dmgNums=[];
+var lastT=performance.now();
+/* ================= THREE SETUP ================= */
+var container=document.getElementById('game');
+var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
+container.appendChild(renderer.domElement);
+/* software-GL (audit/VM) detection: drop to light rendering so the page stays fast */
+var SOFTWARE_GL=false;
+try{var glx=renderer.getContext();var dbg=glx.getExtension('WEBGL_debug_renderer_info');var rn=dbg?String(glx.getParameter(dbg.UNMASKED_RENDERER_WEBGL)):'';if(/swiftshader|llvmpipe|software|angle \(google/i.test(rn)){SOFTWARE_GL=true;}}catch(e){}
+if(SOFTWARE_GL){renderer.setPixelRatio(.6);renderer.shadowMap.enabled=false;}
+var scene=new THREE.Scene(); scene.background=new THREE.Color(0x2a170a); scene.fog=new THREE.Fog(0x38220f,26,185);
+var camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,300);
+var hemiLight=new THREE.HemisphereLight(0xffd9b0,0x2a1a0c,1.25); scene.add(hemiLight);
+scene.add(new THREE.AmbientLight(0x445544,.85));
+var duskLight=new THREE.DirectionalLight(0xffb877,1.9); duskLight.position.set(18,32,10); duskLight.castShadow=!SOFTWARE_GL;
+duskLight.shadow.mapSize.set(2048,2048); duskLight.shadow.camera.left=-72; duskLight.shadow.camera.right=72; duskLight.shadow.camera.top=72; duskLight.shadow.camera.bottom=-72;
+scene.add(duskLight);
+var limeGlow=new THREE.PointLight(LIME,60,40,1.6); limeGlow.position.set(0,6,-20); scene.add(limeGlow);
+/* ---- materials ---- */
+function mat(c,r,m,e,ei){return new THREE.MeshStandardMaterial({color:c,roughness:r==null?.7:r,metalness:m||0,emissive:e||0x000000,emissiveIntensity:ei||0});}
+var MAT={ground:mat(0x2a2015,.5,.3),road:mat(0x14161a,.22,.7),wall:mat(0x232b20,.8,.1),crate:mat(0x2a331f,.8),crate2:mat(0x39412a,.8),dark:mat(0x14181f,.6,.4),lime:mat(LIME,.4,0,LIME,.9),white:mat(0xf2f5ec,.5)};
+/* ---- LOW CITIES: recolorable collections, filled by the builders below and driven by applyCity() ---- */
+var HAZE_MATS=[],DRIFT_MATS=[],LAMP_MATS=[],POOL_MATS=[],LAMP_LIGHTS=[],SKYLINE_MATS=[],HORIZON_MATS=[],DESERT_PROPS=[],STREET_SIGNS=[],CITY_SIGN=null;
+var CUR_CITY=0;
+/* ---- arena ---- */
+var ARENA=58;
+(function buildArena(){
+ var g=new THREE.Mesh(new THREE.PlaneGeometry(360,360),MAT.ground); g.rotation.x=-Math.PI/2; g.receiveShadow=true; scene.add(g);
+ var road=new THREE.Mesh(new THREE.PlaneGeometry(14,ARENA*2+16),MAT.road); road.rotation.x=-Math.PI/2; road.position.y=.01; road.receiveShadow=true; scene.add(road);
+ var road2=road.clone(); road2.rotation.z=Math.PI/2; scene.add(road2);
+ // glowing center line strips
+ for(var i=-3;i<=3;i++){ if(!i)continue; var s=new THREE.Mesh(new THREE.BoxGeometry(.18,.02,4),MAT.lime); s.position.set(0,.02,i*9); scene.add(s); }
+ // perimeter walls
+ function wall(x,z,w,d,h){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h||4,d),MAT.wall);m.position.set(x,(h||4)/2,z);m.castShadow=m.receiveShadow=true;scene.add(m);return m;}
+ wall(0,-ARENA,ARENA*2+2,1); wall(0,ARENA,ARENA*2+2,1); wall(-ARENA,0,1,ARENA*2+2); wall(ARENA,0,1,ARENA*2+2);
+ // cover crates
+ var spots=[[-8,-6],[8,-10],[-12,6],[12,8],[0,-16],[-5,14],[6,18],[-18,-14],[18,-18],[-20,16],[20,14],[0,4]];
+ spots.forEach(function(p,i){var c=new THREE.Mesh(new THREE.BoxGeometry(2.4,2.4,2.4),i%2?MAT.crate:MAT.crate2);c.position.set(p[0],1.2,p[1]);c.rotation.y=i*.7;c.castShadow=c.receiveShadow=true;scene.add(c);
+   if(i%3===0){var c2=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.6,1.6),MAT.crate2);c2.position.set(p[0]+.4,3.2,p[1]);c2.rotation.y=i;c2.castShadow=true;scene.add(c2);} });
+ // city silhouettes outside walls
+ for(var b=0;b<26;b++){var a=b/26*Math.PI*2,r=86+Math.random()*26,h=10+Math.random()*26;
+   var bdM=mat(0x151d18,.9); SKYLINE_MATS.push(bdM);
+   var bd=new THREE.Mesh(new THREE.BoxGeometry(8+Math.random()*6,h,8+Math.random()*6),bdM);
+   bd.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r); scene.add(bd);
+   var win=new THREE.Mesh(new THREE.PlaneGeometry(bd.geometry.parameters.width*.8,h*.75),
+     new THREE.MeshBasicMaterial({map:winTexture(),transparent:true,opacity:.85}));
+   win.position.copy(bd.position); win.lookAt(0,h*.5,0); win.translateZ(bd.geometry.parameters.depth/2+.06); scene.add(win);}
+ // spawn gates (lime frames)
+ [[0,-ARENA],[0,ARENA],[-ARENA,0],[ARENA,0]].forEach(function(p){
+   var f=new THREE.Mesh(new THREE.BoxGeometry(p[0]===0?7:.6,5,p[0]===0?.6:7),MAT.dark); f.position.set(p[0],2.5,p[1]); scene.add(f);
+   var trim=new THREE.Mesh(new THREE.BoxGeometry(p[0]===0?7.4:.8,.3,p[0]===0?.8:7.4),MAT.lime); trim.position.set(p[0],5.05,p[1]); scene.add(trim);});
+ // big signs
+ makeSign('LOW SQUAD',0,9.5,-ARENA+1.2,0,15);
+ makeSign('ELEVATION DUTY',-ARENA+1.2,8,0,Math.PI/2,13);
+ makeSign('NOBODY LEFT BEHIND',ARENA-1.2,8,0,-Math.PI/2,13);
+ makeSign('NIGHT OWL SESSIONS · 9PM',0,8,ARENA-1.2,Math.PI,12);
+})();
+/* ---- atmosphere: streetlights, wet streets, skyline glow, props ---- */
+(function buildAtmosphere(){
+ // PHOENIX EVENING SKY — no stars, no moon: dusty orange-brown dusk haze, drifting smoke
+ var hazeTex=(function(){var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d');var gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+ // and sodium city light pollution wash the whole sky out, like a real desert city after sundown.
+ [[-70,26,-80,150,44,0xd97a2e,.16],[70,24,60,160,48,0xc8641e,.14],[0,30,-110,190,52,0xe08a34,.15],[-40,22,95,150,40,0xb85a1e,.13],[90,28,-40,140,42,0xd97a2e,.12]].forEach(function(hz){
+   var hm=new THREE.SpriteMaterial({map:hazeTex,color:hz[5],transparent:true,opacity:hz[6],depthWrite:false,fog:false});
+   HAZE_MATS.push({m:hm,base:hz[6]});
+   var hs=new THREE.Sprite(hm); hs.position.set(hz[0],hz[1],hz[2]); hs.scale.set(hz[3],hz[4],1); scene.add(hs);
+ });
+ // low smoke drift hanging in the evening air
+ [[-30,15,-55,60,16],[25,18,40,70,18],[0,13,70,55,14],[-55,16,20,64,15]].forEach(function(sm2){
+   var smm=new THREE.SpriteMaterial({map:hazeTex,color:0x4a3826,transparent:true,opacity:.20,depthWrite:false,fog:false});
+   DRIFT_MATS.push(smm);
+   var sms=new THREE.Sprite(smm); sms.position.set(sm2[0],sm2[1],sm2[2]); sms.scale.set(sm2[3],sm2[4],1); scene.add(sms);
+ });
+ // streetlights with warm light pools (4 real lights, rest emissive + fake pools)
+ var lampPos=[[-9,-18],[9,-18],[-9,0],[9,0],[-9,18],[9,18],[-22,-9],[22,-9],[-22,9],[22,9]];
+ var poolMat=new THREE.MeshBasicMaterial({color:0xffc46a,transparent:true,opacity:.10,blending:THREE.AdditiveBlending,depthWrite:false});
+ POOL_MATS.push(poolMat);
+ lampPos.forEach(function(p,idx){
+   var pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,5.4,8),MAT.dark); pole.position.set(p[0],2.7,p[1]); pole.castShadow=true; scene.add(pole);
+   var lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,10,10),new THREE.MeshBasicMaterial({color:0xffd9a0})); lamp.position.set(p[0],5.45,p[1]); scene.add(lamp); LAMP_MATS.push(lamp.material);
+   var pool=new THREE.Mesh(new THREE.CircleGeometry(4.6,20),poolMat); pool.rotation.x=-Math.PI/2; pool.position.set(p[0],.03,p[1]); scene.add(pool);
+   if(idx%3===0){var pl=new THREE.PointLight(0xffc46a,26,17,1.7); pl.position.set(p[0],5.2,p[1]); scene.add(pl); LAMP_LIGHTS.push(pl);}
+ });
+ // wet puddles — glossy dark patches with neon sheen streaks
+ var pudMat=new THREE.MeshStandardMaterial({color:0x14242c,roughness:.05,metalness:.9,transparent:true,opacity:.88});
+ var sheenMat=new THREE.MeshBasicMaterial({color:0x9AFF2B,transparent:true,opacity:.13,blending:THREE.AdditiveBlending,depthWrite:false});
+ for(var q=0;q<16;q++){
+   var px=(Math.random()-.5)*56,pz=(Math.random()-.5)*56,pr=1.2+Math.random()*2.6;
+   var pud=new THREE.Mesh(new THREE.CircleGeometry(pr,18),pudMat); pud.rotation.x=-Math.PI/2; pud.rotation.z=Math.random()*3; pud.position.set(px,.025,pz); pud.scale.y=.55+Math.random()*.4; scene.add(pud);
+   var sh=new THREE.Mesh(new THREE.PlaneGeometry(pr*1.7,.22),sheenMat); sh.rotation.x=-Math.PI/2; sh.rotation.z=Math.random()*3; sh.position.set(px,.035,pz); scene.add(sh);
+ }
+ // neon base strips along the perimeter walls
+ [[0,-ARENA+0.6,ARENA*2,0],[0,ARENA-0.6,ARENA*2,0],[-ARENA+0.6,0,ARENA*2,1],[ARENA-0.6,0,ARENA*2,1]].forEach(function(s){
+   var strip=new THREE.Mesh(new THREE.BoxGeometry(s[3]?0.12:s[2],.14,s[3]?s[2]:0.12),MAT.lime); strip.position.set(s[0],.35,s[1]); scene.add(strip); });
+ // bollards with lime tips
+ for(var b2=-3;b2<=3;b2++){ if(!b2)continue;
+   [-ARENA+3,ARENA-3].forEach(function(z){ var bo=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,1,8),MAT.dark); bo.position.set(b2*8,.5,z); scene.add(bo);
+     var tip=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.12,8),MAT.lime); tip.position.set(b2*8,1.02,z); scene.add(tip); }); }
+ // parked street cars (original low-poly sedans) with headlights + lime underglow
+ var carCols=[0x5a2320,0x22384a,0x3a3f45,0x4a3a20];
+ [[-11,-24,.4],[12,22,-.3],[-24,10,1.2],[24,-12,2.4]].forEach(function(c,ci){
+   var car=new THREE.Group(); var cm=mat(carCols[ci],.35,.6);
+   var body=new THREE.Mesh(new THREE.BoxGeometry(2,0.62,4.4),cm); body.position.y=.55; body.castShadow=true; car.add(body);
+   var cab=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.55,2.2),mat(0x0d141c,.15,.8)); cab.position.set(0,1.1,-.2); car.add(cab);
+   [[-.95,-1.5],[.95,-1.5],[-.95,1.5],[.95,1.5]].forEach(function(w){ var wh=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.24,12),MAT.dark); wh.rotation.z=Math.PI/2; wh.position.set(w[0],.36,w[1]); car.add(wh); });
+   [-0.7,0.7].forEach(function(x){ var hl=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),new THREE.MeshBasicMaterial({color:0xfff2c0})); hl.position.set(x,.62,2.22); car.add(hl);
+     var tl=new THREE.Mesh(new THREE.BoxGeometry(.28,.08,.05),new THREE.MeshBasicMaterial({color:0xff4030})); tl.position.set(x,.66,-2.22); car.add(tl); });
+   var ug=new THREE.Mesh(new THREE.PlaneGeometry(2.6,5),new THREE.MeshBasicMaterial({color:0x9AFF2B,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false}));
+   ug.rotation.x=-Math.PI/2; ug.position.y=.04; car.add(ug);
+   car.position.set(c[0],0,c[1]); car.rotation.y=c[2]; scene.add(car);
+ });
+ // extra neon signage
+ makeSign('ELEVATION CITY',12,6.5,-ARENA+1.2,0,10);
+ makeSign('ONE PACK',-12,6.5,ARENA-1.2,Math.PI,9);
+})();
+/* ================= COVER SYSTEM — hide-and-kill: obstacles, collision, line-of-sight =================
+   Every solid prop registers here. h = height: standing eye is 1.7, crouched eye is 1.05 —
+   low cover (sandbags, barricades, wrecks, brush) only breaks enemy fire while you CROUCH. */
+var OBSTACLES=[];
+function regOb(x,z,r,h,nc,city){ OBSTACLES.push({x:x,z:z,r:r,h:h,nc:!!nc,city:(city==null?-1:city)}); }
+// existing warzone props
+[[-8,-6],[8,-10],[-12,6],[12,8],[0,-16],[-5,14],[6,18],[-18,-14],[18,-18],[-20,16],[20,14],[0,4]].forEach(function(p){regOb(p[0],p[1],1.7,2.6);});
+[[-44,-6],[44,-40],[-44,40],[30,46],[-6,-46],[50,16],[-50,-44]].forEach(function(p){regOb(p[0],p[1],1.7,4);});
+[[-14,-24],[16,-8],[-20,20],[24,26],[0,32],[-32,-32],[36,6],[-40,12],[10,-40]].forEach(function(p){regOb(p[0],p[1],1.7,.85);}); // sandbag lines — crouch cover
+[[-6,-34],[20,14],[-26,-4],[8,44],[42,-20],[-46,-26],[30,-46]].forEach(function(p){regOb(p[0],p[1],1.8,1.15);}); // police barricades
+[[-26,-18],[28,-28],[-38,28],[40,34],[-14,48],[48,-44],[-11,-24],[12,22],[-24,10],[24,-12]].forEach(function(p){regOb(p[0],p[1],2.4,1.2);}); // wrecks + parked cars
+regOb(0,0,1.3,4.4); // plaza monument
+regOb(45,-14,3.6,6); regOb(45,-6,3.6,6); regOb(54,-10,3.6,6); regOb(49.5,6,1.7,1.5); // east alley buildings + dumpster
+function collide(pos,rad){
+ for(var i=0;i<OBSTACLES.length;i++){ var o=OBSTACLES[i]; if(o.nc)continue; if(o.city>=0&&o.city!==CUR_CITY)continue;
+   var dx=pos.x-o.x,dz=pos.z-o.z,rr=o.r+rad,d2=dx*dx+dz*dz;
+   if(d2<rr*rr){ if(d2>.0001){ var d=Math.sqrt(d2); pos.x=o.x+dx/d*rr; pos.z=o.z+dz/d*rr; }
+     else { pos.x=o.x+rr; pos.z=o.z; } /* dead-center overlap: push out east instead of leaving the player stuck inside the prop */ } }
+}
+/* spawn safety: walk outward in a spiral until the spot is clear of every solid prop,
+   so no mission spawn / respawn can ever drop the player inside cover */
+function ensureClearSpawn(pos,rad){
+ function blocked(x,z){ for(var i=0;i<OBSTACLES.length;i++){ var o=OBSTACLES[i]; if(o.nc)continue; if(o.city>=0&&o.city!==CUR_CITY)continue;
+   var dx=x-o.x,dz=z-o.z,rr=o.r+rad+.35; if(dx*dx+dz*dz<rr*rr)return true; } return false; }
+ if(!blocked(pos.x,pos.z))return pos;
+ for(var ring=1;ring<=10;ring++){ var step=ring*.9;
+   for(var a=0;a<8;a++){ var nx=pos.x+Math.cos(a*Math.PI/4)*step, nz=pos.z+Math.sin(a*Math.PI/4)*step;
+     nx=Math.max(-ARENA+1.6,Math.min(ARENA-1.6,nx)); nz=Math.max(-ARENA+1.6,Math.min(ARENA-1.6,nz));
+     if(!blocked(nx,nz)){ pos.x=nx; pos.z=nz; return pos; } } }
+ return pos;
+}
+function losBlocked(x1,z1,x2,z2,minH){
+ for(var i=0;i<OBSTACLES.length;i++){ var o=OBSTACLES[i]; if(o.h<minH)continue; if(o.city>=0&&o.city!==CUR_CITY)continue;
+   var dx=x2-x1,dz=z2-z1,L2=dx*dx+dz*dz; if(!L2)continue;
+   var t=((o.x-x1)*dx+(o.z-z1)*dz)/L2; t=Math.max(0,Math.min(1,t));
+   var px=x1+dx*t-o.x,pz=z1+dz*t-o.z;
+   if(px*px+pz*pz<o.r*o.r)return true; }
+ return false;
+}
+/* ---- more desert: rock clusters, dry brush, ghost-town shacks, a dry wash ---- */
+(function buildCover(){
+ var rockM2=mat(0x5a4632,.95), woodM=mat(0x4f3a22,.9), woodM2=mat(0x3d2c1a,.9);
+ function rockCluster(x,z,s){
+   var g=new THREE.Group();
+   for(var ri=0;ri<3;ri++){ var rk=new THREE.Mesh(new THREE.DodecahedronGeometry((.8+Math.random()*.7)*s),rockM2);
+     rk.position.set((Math.random()-.5)*1.6*s,.42*s,(Math.random()-.5)*1.6*s); rk.scale.y=.72; rk.rotation.set(Math.random()*3,Math.random()*3,0); rk.castShadow=true; g.add(rk); }
+   g.position.set(x,0,z); scene.add(g); regOb(x,z,1.5*s,1.7);
+ }
+ [[-16,-32,1.2],[22,-34,1],[14,30,1.15],[6,-28,.9],[-2,22,1],[-34,2,1.1],[38,-38,.95],[-28,36,1.05]].forEach(function(p){rockCluster(p[0],p[1],p[2]);});
+ function brush(x,z){
+   var g=new THREE.Group(); var bm=mat(0x54451f,.95), bm2=mat(0x3f4a1e,.95);
+   for(var bi2=0;bi2<6;bi2++){ var cone=new THREE.Mesh(new THREE.ConeGeometry(.16,1+Math.random()*.5,5),bi2%2?bm:bm2);
+     cone.position.set((Math.random()-.5)*1.1,.5,(Math.random()-.5)*1.1); cone.rotation.z=(Math.random()-.5)*.5; g.add(cone); }
+   g.position.set(x,0,z); scene.add(g); regOb(x,z,1,1.1,true); // concealment — breaks fire when crouched, no collision
+ }
+ [[-20,-2],[26,4],[-6,26],[18,40],[-36,-24],[44,20],[4,-40],[-48,-12],[30,-16],[-44,24]].forEach(function(p){brush(p[0],p[1]);});
+ function shack(x,z,ry){
+   var g=new THREE.Group();
+   for(var wi2=0;wi2<4;wi2++){ var pl=new THREE.Mesh(new THREE.BoxGeometry(1.1,2.6,.12),wi2%2?woodM:woodM2); pl.position.set(-1.65+wi2*1.1,1.3,0); pl.rotation.z=(Math.random()-.5)*.05; pl.castShadow=true; g.add(pl); }
+   var pl2=new THREE.Mesh(new THREE.BoxGeometry(.12,2.3,3.4),woodM2); pl2.position.set(-2.2,1.15,1.7); pl2.castShadow=true; g.add(pl2);
+   var roof=new THREE.Mesh(new THREE.BoxGeometry(4.6,.1,4),mat(0x2e2a26,.8,.3)); roof.position.set(0,2.75,.8); roof.rotation.z=.06; g.add(roof);
+   g.position.set(x,0,z); g.rotation.y=ry; scene.add(g); regOb(x,z,2.7,2.6);
+ }
+ shack(-30,-44,.4); shack(34,44,2.4);
+ // dry wash — a shallow sand channel cutting the south block (visual break in the sightlines)
+ var wash=new THREE.Mesh(new THREE.PlaneGeometry(105,8),mat(0x3a2a16,.95)); wash.rotation.x=-Math.PI/2; wash.rotation.z=.12; wash.position.set(0,.014,40); wash.receiveShadow=true; scene.add(wash); DESERT_PROPS.push(wash);
+})();
+/* radial glow texture — defined early because the warzone builder uses it for smoke/fire sprites */
+var sparkTex=(function(){var c=document.createElement('canvas');c.width=c.height=32;var g=c.getContext('2d');var gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(255,255,255,.7)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);return new THREE.CanvasTexture(c);})();
+/* ================= WARZONE EXPANSION — battlefield everywhere ================= */
+var smokePuffs=[],fireFX=[],shockRings=[],expLightT=0,nextAmbExp=6;
+var expLight=new THREE.PointLight(0xff8a30,0,70,1.8); scene.add(expLight);
+function spawnExplosion(pos,big){
+ burst(pos.clone().setY(1.1),0xffa030,big?30:18,big?2:1.4);
+ burst(pos.clone().setY(1.1),0xff5030,big?16:10,1.1);
+ burst(pos.clone().setY(1.5),0x888888,big?12:7,.7);
+ var ring=new THREE.Mesh(new THREE.RingGeometry(.6,.88,28),new THREE.MeshBasicMaterial({color:0xffc46a,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}));
+ ring.rotation.x=-Math.PI/2; ring.position.copy(pos).setY(.25); scene.add(ring);
+ shockRings.push({m:ring,t:0,life:.55,big:big?2.4:1.5});
+ expLight.position.copy(pos).setY(2.5); expLight.intensity=big?130:75; expLightT=.35;
+ var d=player.pos.distanceTo(pos); if(d<28)S.shake=Math.min(.95,S.shake+(big?.7:.45)*(1-d/30));
+}
+(function buildWarzone(){
+ var sandM=mat(0x8a7a52,1), charM=mat(0x27292c,.75,.35), darkB=mat(0x1b211c,.85,.1);
+ function sandbagLine(x,z,ry){
+   var g=new THREE.Group();
+   for(var row=0;row<2;row++)for(var i=-2;i<=2;i++){
+     var s=new THREE.Mesh(new THREE.SphereGeometry(.34,9,7),sandM);
+     s.position.set(i*.6+(row?.3:0),.2+row*.3,0); s.scale.set(1.3,.62,.85); s.castShadow=true; g.add(s);
+   }
+   g.position.set(x,0,z); g.rotation.y=ry; scene.add(g);
+ }
+ [[-14,-24,.3],[16,-8,1.2],[-20,20,-.4],[24,26,.9],[0,32,0],[-32,-32,.7],[36,6,1.57],[-40,12,1.1],[10,-40,-.2]].forEach(function(p){sandbagLine(p[0],p[1],p[2]);});
+ function barricade(x,z,ry){
+   var g=new THREE.Group();
+   var b=new THREE.Mesh(new THREE.BoxGeometry(3.4,1.15,.28),darkB); b.position.y=.62; b.castShadow=true; g.add(b);
+   var stripe=new THREE.Mesh(new THREE.BoxGeometry(3.4,.18,.3),MAT.lime); stripe.position.y=.95; g.add(stripe);
+   var lc=document.createElement('canvas'); lc.width=512; lc.height=72; var lg=lc.getContext('2d');
+   lg.fillStyle='#101408'; lg.fillRect(0,0,512,72); lg.font='900 34px Arial'; lg.textAlign='center'; lg.textBaseline='middle';
+   lg.fillStyle='#e8f5d8'; lg.fillText('LOW SQUAD POLICE',256,38);
+   var lt=new THREE.CanvasTexture(lc); lt.colorSpace=THREE.SRGBColorSpace;
+   var lab=new THREE.Mesh(new THREE.PlaneGeometry(2.7,.38),new THREE.MeshBasicMaterial({map:lt})); lab.position.set(0,.55,.16); g.add(lab);
+   [-1.4,1.4].forEach(function(lx){var leg=new THREE.Mesh(new THREE.BoxGeometry(.18,.5,.7),MAT.dark); leg.position.set(lx,.25,0); g.add(leg);});
+   g.position.set(x,0,z); g.rotation.y=ry; scene.add(g);
+ }
+ [[-6,-34,.2],[20,14,1.35],[-26,-4,-.9],[8,44,0],[42,-20,1.57],[-46,-26,.5],[30,-46,-.3]].forEach(function(p){barricade(p[0],p[1],p[2]);});
+ function wreckCar(x,z,ry,tilt,smokeAt){
+   var car=new THREE.Group();
+   var body=new THREE.Mesh(new THREE.BoxGeometry(2,.62,4.4),charM); body.position.y=.55; body.castShadow=true; car.add(body);
+   var cab=new THREE.Mesh(new THREE.BoxGeometry(1.7,.5,2.1),mat(0x0d141c,.3,.6)); cab.position.set(.12,1.05,-.3); cab.rotation.z=.1; car.add(cab);
+   [[-.95,-1.5],[.95,1.5],[-.95,1.5]].forEach(function(w){var wh=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.24,10),MAT.dark); wh.rotation.z=Math.PI/2; wh.position.set(w[0],.36,w[1]); car.add(wh);});
+   var door=new THREE.Mesh(new THREE.BoxGeometry(.06,.85,1.1),charM); door.position.set(1.25,.6,.4); door.rotation.z=-.7; car.add(door);
+   car.position.set(x,0,z); car.rotation.y=ry; car.rotation.z=tilt; scene.add(car);
+   if(smokeAt)smokePuffs.push({x:x,z:z,base:1.4});
+ }
+ wreckCar(-26,-18,.8,.05,true); wreckCar(28,-28,2.2,-.04,true); wreckCar(-38,28,-.6,.07,false); wreckCar(40,34,1.1,0,true); wreckCar(-14,48,2.8,.03,false); wreckCar(48,-44,-.9,-.05,false);
+ // extra crate clusters in the new zones
+ [[-44,-6],[44,-40],[-44,40],[30,46],[-6,-46],[50,16],[-50,-44]].forEach(function(p,i){
+   var c=new THREE.Mesh(new THREE.BoxGeometry(2.4,2.4,2.4),i%2?MAT.crate:MAT.crate2); c.position.set(p[0],1.2,p[1]); c.rotation.y=i*.8; c.castShadow=c.receiveShadow=true; scene.add(c);
+   var c2=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.6,1.6),MAT.crate2); c2.position.set(p[0]+.5,3.2,p[1]+.3); c2.rotation.y=i; c2.castShadow=true; scene.add(c2);
+ });
+ // EAST ALLEY — building rows forming a narrow corridor
+ for(var ai=0;ai<4;ai++){
+   var ab=new THREE.Mesh(new THREE.BoxGeometry(4,6+ai,5.5),darkB); ab.position.set(45,3,-22+ai*8); ab.castShadow=true; scene.add(ab);
+   var ab2=new THREE.Mesh(new THREE.BoxGeometry(4,5+((ai+1)%3),5.5),darkB); ab2.position.set(54,2.5,-18+ai*8); ab2.castShadow=true; scene.add(ab2);
+ }
+ var dump=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.5,1.4),mat(0x274d22,.8)); dump.position.set(49.5,.75,6); dump.castShadow=true; scene.add(dump);
+ // LOW SQUAD HQ front — north zone
+ var hq=new THREE.Mesh(new THREE.BoxGeometry(26,11,6),mat(0x202a1e,.85,.1)); hq.position.set(0,5.5,-ARENA+3); hq.castShadow=hq.receiveShadow=true; scene.add(hq);
+ var door=new THREE.Mesh(new THREE.BoxGeometry(3.4,4.6,.3),MAT.dark); door.position.set(0,2.3,-ARENA+6.15); scene.add(door);
+ var doorTrim=new THREE.Mesh(new THREE.BoxGeometry(3.8,.28,.34),MAT.lime); doorTrim.position.set(0,4.75,-ARENA+6.15); scene.add(doorTrim);
+ for(var wi=-3;wi<=3;wi++){ if(!wi)continue; var win=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.3),new THREE.MeshBasicMaterial({color:wi%2?0xffd9a0:0x9AFF2B,transparent:true,opacity:.75})); win.position.set(wi*3.4,7.4,-ARENA+6.06); scene.add(win); }
+ makeSign('LOW SQUAD HQ',0,9.6,-ARENA+6.3,0,13);
+ // CENTRAL PLAZA — ring + monument
+ var plaza=new THREE.Mesh(new THREE.CircleGeometry(9.5,28),MAT.road); plaza.rotation.x=-Math.PI/2; plaza.position.y=.015; plaza.receiveShadow=true; scene.add(plaza);
+ var ring2=new THREE.Mesh(new THREE.RingGeometry(8.7,9.15,36),new THREE.MeshBasicMaterial({color:0x9AFF2B,transparent:true,opacity:.5,side:THREE.DoubleSide})); ring2.rotation.x=-Math.PI/2; ring2.position.y=.03; scene.add(ring2);
+ var ob=new THREE.Mesh(new THREE.BoxGeometry(1.2,4.2,1.2),MAT.dark); ob.position.set(0,2.1,0); ob.castShadow=true; scene.add(ob);
+ var lampHouse=new THREE.Mesh(new THREE.BoxGeometry(.62,.3,.62),MAT.dark); lampHouse.position.set(0,4.35,0); lampHouse.castShadow=true; scene.add(lampHouse);
+ var plazaLamp=new THREE.Mesh(new THREE.SphereGeometry(.26,12,10),new THREE.MeshBasicMaterial({color:0xffc46a})); plazaLamp.position.set(0,4.62,0); scene.add(plazaLamp); LAMP_MATS.push(plazaLamp.material);
+ var plazaLight=new THREE.PointLight(0xffb45e,26,17,1.7); plazaLight.position.set(0,4.7,0); scene.add(plazaLight); LAMP_LIGHTS.push(plazaLight);
+ makeSign('EAST ALLEY',ARENA-1.2,6.5,-14,-Math.PI/2,10);
+ makeSign('THE BATTLEFIELD',18,6.5,ARENA-1.2,Math.PI,12);
+ // extra lamps in the outer zones (emissive + fake pools, 2 real lights)
+ var poolMat2=new THREE.MeshBasicMaterial({color:0xffc46a,transparent:true,opacity:.10,blending:THREE.AdditiveBlending,depthWrite:false});
+ POOL_MATS.push(poolMat2);
+ [[-28,-28],[28,28],[-28,28],[28,-28],[0,-44],[-44,0],[44,44],[-48,44]].forEach(function(p,idx){
+   var pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,5.4,8),MAT.dark); pole.position.set(p[0],2.7,p[1]); scene.add(pole);
+   var lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,10,10),new THREE.MeshBasicMaterial({color:0xffd9a0})); lamp.position.set(p[0],5.45,p[1]); scene.add(lamp); LAMP_MATS.push(lamp.material);
+   var pool=new THREE.Mesh(new THREE.CircleGeometry(4.6,18),poolMat2); pool.rotation.x=-Math.PI/2; pool.position.set(p[0],.03,p[1]); scene.add(pool);
+   if(idx<1){var pl=new THREE.PointLight(0xffc46a,24,17,1.7); pl.position.set(p[0],5.2,p[1]); scene.add(pl); LAMP_LIGHTS.push(pl);}
+ });
+ // distant fires beyond the walls — glow sprites + flicker lights
+ [[-72,-20],[68,30],[0,-80],[74,-60],[-74,52],[30,78]].forEach(function(p,idx){
+   var sm=new THREE.SpriteMaterial({map:sparkTex,color:0xff7a20,transparent:true,opacity:.75,depthWrite:false});
+   var spr=new THREE.Sprite(sm); spr.position.set(p[0],3.5,p[1]); spr.scale.set(9,13,1); scene.add(spr);
+   var fl=null; if(idx<1){fl=new THREE.PointLight(0xff7a20,40,42,1.7); fl.position.set(p[0],4,p[1]); scene.add(fl);}
+   fireFX.push({s:spr,l:fl,ph:Math.random()*10});
+ });
+ // smoke pockets inside the warzone (wrecks + burning corners)
+ [[0,-48],[40,20],[-40,-40],[14,40],[-52,20],[52,-16]].forEach(function(p){smokePuffs.push({x:p[0],z:p[1],base:1});});
+ // build the actual smoke sprites
+ var built=[];
+ smokePuffs.forEach(function(sp){
+   for(var i=0;i<4;i++){
+     var m2=new THREE.SpriteMaterial({map:sparkTex,color:0x666666,transparent:true,opacity:.13,depthWrite:false});
+     var s2=new THREE.Sprite(m2); s2.position.set(sp.x+(Math.random()-.5)*2,sp.base+i*1.7,sp.z+(Math.random()-.5)*2);
+     s2.scale.set(4+i*1.6,4+i*1.6,1); scene.add(s2);
+     built.push({s:s2,baseY:sp.base,topY:sp.base+7.5,ph:Math.random()*7,spd:.35+Math.random()*.3});
+   }
+ });
+ smokePuffs=built;
+ // ---- PHOENIX, ARIZONA: saguaros, desert rock, sand, street signs, heat-haze horizon ----
+ var cactusM=mat(0x2e5d33,.9), rockM=mat(0x5a4632,.95), sandPatchM=mat(0x6b5636,.95);
+ function saguaro(x,z,s){
+   var g=new THREE.Group();
+   var trunk=new THREE.Mesh(new THREE.CylinderGeometry(.15,.19,2.6,8),cactusM); trunk.position.y=1.3; trunk.castShadow=true; g.add(trunk);
+   var top=new THREE.Mesh(new THREE.SphereGeometry(.15,8,8),cactusM); top.position.y=2.6; g.add(top);
+   function arm(sd,hy,ah){ var hz=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.55,7),cactusM); hz.rotation.z=Math.PI/2; hz.position.set(sd*.36,hy,0); g.add(hz);
+     var vt=new THREE.Mesh(new THREE.CylinderGeometry(.1,.11,ah,7),cactusM); vt.position.set(sd*.62,hy+ah/2-.1,0); vt.castShadow=true; g.add(vt);
+     var tp=new THREE.Mesh(new THREE.SphereGeometry(.1,7,7),cactusM); tp.position.set(sd*.62,hy+ah-.1,0); g.add(tp); }
+   arm(-1,1.45,1.05); arm(1,1.15,.8);
+   g.position.set(x,0,z); g.scale.setScalar(s||1); g.rotation.y=Math.random()*3; scene.add(g); DESERT_PROPS.push(g);
+ }
+ [[-52,-52,1.2],[52,-50,1],[-54,30,1.35],[54,52,1.1],[-30,-54,.9],[36,54,1.25],[-66,0,1.4],[68,-30,1.2],[0,-68,1.3],[20,68,1.1],[-68,-40,1],[66,64,1.3],[58,-64,1.15]].forEach(function(p){saguaro(p[0],p[1],p[2]);});
+ for(var rk=0;rk<16;rk++){ var ra=Math.random()*Math.PI*2, rr=63+Math.random()*20;
+   var rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.4+Math.random()*.8),rockM);
+   rock.position.set(Math.cos(ra)*rr,.3,Math.sin(ra)*rr); rock.rotation.set(Math.random()*3,Math.random()*3,0); scene.add(rock); DESERT_PROPS.push(rock); }
+ // sand drifts creeping over the asphalt at the edges
+ [[-40,-48],[44,-30],[-48,44],[20,52],[52,8],[-16,-52]].forEach(function(p){
+   var sp=new THREE.Mesh(new THREE.CircleGeometry(3+Math.random()*2.5,14),sandPatchM); sp.rotation.x=-Math.PI/2; sp.rotation.z=Math.random()*3; sp.position.set(p[0],.02,p[1]); sp.scale.y=.6; scene.add(sp); DESERT_PROPS.push(sp); });
+ // Phoenix street signs
+ function streetSign(text,x,z,ry){
+   var pole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,3.6,7),MAT.dark); pole.position.set(x,1.8,z); scene.add(pole);
+   STREET_SIGNS.push(makeSign(text,x,3.9,z,ry,7));
+ }
+ streetSign('CENTRAL AVE',13,-13,.5); streetSign('W VAN BUREN ST',-15,19,-.45); streetSign('WASHINGTON ST',25,41,.25);
+ makeSign('LOW SQUAD POLICE',-17,6.5,ARENA-1.2,Math.PI,11);
+ CITY_SIGN=makeSign('PHOENIX, ARIZONA',-ARENA+1.2,8.5,-26,Math.PI/2,15);
+ // heat-haze horizon glow — warm desert night air under the neon
+ [[-100,0],[100,0],[0,-100],[0,100]].forEach(function(p){
+   var hm2=new THREE.SpriteMaterial({map:sparkTex,color:0xff8a3a,transparent:true,opacity:.17,depthWrite:false});
+   HORIZON_MATS.push(hm2);
+   var hs=new THREE.Sprite(hm2); hs.position.set(p[0],11,p[1]); hs.scale.set(110,26,1); scene.add(hs);
+ });
+})();
+function winTexture(){var c=document.createElement('canvas');c.width=64;c.height=128;var x=c.getContext('2d');x.fillStyle='rgba(0,0,0,0)';x.fillRect(0,0,64,128);
+ for(var i=0;i<170;i++){x.fillStyle=Math.random()<.16?'rgba(154,255,43,.9)':(Math.random()<.5?'rgba(255,230,160,.85)':'rgba(170,220,255,.7)');if(Math.random()<.8)x.fillRect(4+Math.random()*52,4+Math.random()*118,5,7);} 
+ var t=new THREE.CanvasTexture(c);return t;}
+function drawSignCanvas(c,text){var g=c.getContext('2d');
+ g.fillStyle='#050705';g.fillRect(0,0,1024,160);g.strokeStyle='#9AFF2B';g.lineWidth=8;g.strokeRect(8,8,1008,144);
+ g.font='900 92px Arial';g.textAlign='center';g.textBaseline='middle';
+ var parts=text.split(' ');g.fillStyle='#ffffff';g.fillText(text,512,84);
+ // redraw: first word white, rest lime — cheap two-pass
+ g.fillStyle='#050705';g.fillRect(10,10,1004,140);g.strokeStyle='#9AFF2B';g.strokeRect(8,8,1008,144);
+ var first=parts[0],rest=parts.slice(1).join(' ');g.textAlign='left';
+ var wf=g.measureText(first+' ').width,wt=g.measureText(text).width,sx=512-wt/2;
+ g.fillStyle='#fff';g.fillText(first,sx,84);g.fillStyle='#9AFF2B';g.fillText(rest,sx+wf,84);
+}
+function redrawSign(mesh,text){ if(!mesh||!mesh.userData.signCanvas)return; drawSignCanvas(mesh.userData.signCanvas,text); mesh.userData.signTex.needsUpdate=true; }
+function makeSign(text,x,y,z,ry,w){var c=document.createElement('canvas');c.width=1024;c.height=160;
+ drawSignCanvas(c,text);
+ var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*160/1024),new THREE.MeshBasicMaterial({map:t}));
+ m.position.set(x,y,z);m.rotation.y=ry;scene.add(m);
+ m.userData.signCanvas=c; m.userData.signTex=t;
+ // cap real point lights per sign — too many lights stall low-end GPUs and software rendering; later signs stay emissive-only
+ if((makeSign._lc=(makeSign._lc||0)+1)<=4){ var pl=new THREE.PointLight(LIME,18,w*1.4,1.8);pl.position.set(x,y,z);pl.translateZ(2);scene.add(pl);} return m; }
+/* ================= THE LOW CITIES — real cities, remixed. Our names, our streets. =================
+   Phoenix stays home as DUSTLINE; Salt Lake City, Chicago, New York and New Orleans are remixed
+   into SNOWFIELD, STEELPORT, CROWN CITY and BAYOU CITY. Each city carries its own sky, fog, light,
+   ground, signage, wave zones, spawn gates, weather and its own Sandman legend. */
+var CITIES=[
+ {name:'DUSTLINE',from:'PHOENIX, ARIZONA',sign:'DUSTLINE, ARIZONA',sandman:'THE SANDMAN OF PHOENIX',
+  zones:['CENTRAL PLAZA','NORTH STREET — HQ FRONT','EAST ALLEY','SOUTH BLOCK','THE BATTLEFIELD'],
+  streets:['CENTRAL AVE','W VAN BUREN ST','WASHINGTON ST'],gates:[[0,-55],[0,55],[-55,0],[55,0]],
+  sky:0x2a170a,fog:0x38220f,fogNear:26,fogFar:185,hemiSky:0xffd9b0,hemiGround:0x2a1a0c,hemiInt:1.25,sun:0xffb877,sunInt:1.9,
+  lamp:0xffc46a,pool:0xffc46a,haze:0xd97a2e,drift:0x4a3826,horizon:0xff8a3a,ground:0x2a2015,skyline:0x151d18,
+  pColor:0,pFall:0,pDrift:0,pSize:.16,pOpacity:.9,
+  desc:'<b>DUSTLINE — remixed from Phoenix, Arizona.</b> The original warzone and home turf: orange-brown dust haze, sodium streetlights, saguaros at the walls and a dry wash cutting the South Block. And when the lights cut red, it is <b>THE SANDMAN OF PHOENIX</b> who walks.'},
+ {name:'SNOWFIELD',from:'SALT LAKE CITY, UTAH',sign:'SNOWFIELD, UTAH',sandman:'THE SANDMAN OF THE FLATS',
+  zones:['THE FLATS','TEMPLE YARDS','SUGAR ROW','THE DEPOT','TRACTION AVE'],
+  streets:['STATE ST','S TEMPLE','900 SOUTH'],gates:[[-55,-22],[55,24],[-22,55],[24,-55]],
+  sky:0x18242f,fog:0x24384a,fogNear:13,fogFar:125,hemiSky:0xbfd4e6,hemiGround:0x141a20,hemiInt:1.1,sun:0xd6e6f5,sunInt:1.3,
+  lamp:0xdcefff,pool:0xbfe0ff,haze:0x9fc4e8,drift:0x5a6a78,horizon:0x7fa8cc,ground:0x8b99a6,skyline:0x18222c,
+  pColor:0xffffff,pFall:2.3,pDrift:.7,pSize:.17,pOpacity:.9,
+  desc:'<b>SNOWFIELD — remixed from Salt Lake City, Utah.</b> A valley city locked in winter: snow falling through pale streetlight, drifts banked against the barricades, a frozen pond on the south side and breath fogging in the cold. The local legend walks the Flats — <b>THE SANDMAN OF THE FLATS</b> — and the snow covers his tracks.'},
+ {name:'STEELPORT',from:'CHICAGO, ILLINOIS',sign:'STEELPORT, ILLINOIS',sandman:'THE SANDMAN OF THE LOOP',
+  zones:['THE LOOP','SOUTH YARDS','THE EL LINE','RIVER NORTH','PILSEN BLOCKS'],
+  streets:['S STATE ST','WACKER DR','THE EL'],gates:[[-30,-55],[30,55],[-55,30],[55,-30]],
+  sky:0x12181e,fog:0x1c262e,fogNear:17,fogFar:150,hemiSky:0xaebfd0,hemiGround:0x11151a,hemiInt:1.05,sun:0xd9e4ee,sunInt:1.5,
+  lamp:0xe8f1ff,pool:0xcfe2ff,haze:0x8fa8bd,drift:0x3c4650,horizon:0x5f7d99,ground:0x22262a,skyline:0x0f141a,
+  pColor:0xb9c9d6,pFall:.5,pDrift:7,pSize:.1,pOpacity:.45,
+  desc:'<b>STEELPORT — remixed from Chicago, Illinois.</b> Lake wind that never quits, grit blowing sideways under the elevated rail, steel and brick on every corner. Shootings pop off under the El line, and when the red lights come on, <b>THE SANDMAN OF THE LOOP</b> rides the last train in.'},
+ {name:'CROWN CITY',from:'NEW YORK, NEW YORK',sign:'CROWN CITY',sandman:'THE SANDMAN OF CROWN CITY',
+  zones:['CROWN PLAZA','THE BROWNSTONES','KINGS AVE','THE HEIGHTS','UPTOWN YARDS'],
+  streets:['KINGS AVE','5TH AVE','UPTOWN BLVD'],gates:[[-14,-55],[14,55],[-55,-14],[55,14]],
+  sky:0x1d1712,fog:0x2a211a,fogNear:19,fogFar:160,hemiSky:0xffd2a0,hemiGround:0x181210,hemiInt:1.15,sun:0xffc98a,sunInt:1.7,
+  lamp:0xffd9a0,pool:0xffc46a,haze:0xcf9455,drift:0x453729,horizon:0xe08a3a,ground:0x2b2622,skyline:0x17120e,
+  pColor:0,pFall:0,pDrift:0,pSize:.16,pOpacity:.9,
+  desc:'<b>CROWN CITY — remixed from New York, New York.</b> Brownstone rows down the west wall, tower shadows, a million windows and every one of them dark. The tightest sightlines of any Low City — and <b>THE SANDMAN OF CROWN CITY</b> knows every stoop on the block.'},
+ {name:'BAYOU CITY',from:'NEW ORLEANS, LOUISIANA',sign:'BAYOU CITY, LOUISIANA',sandman:'THE SANDMAN OF THE BAYOU',
+  zones:['THE QUARTER','BAYOU FLATS','GARDEN ROW','THE LEVEE','BACKATOWN'],
+  streets:['BOURBON ROW','CANAL ST','ROYAL ROW'],gates:[[-55,40],[55,-40],[40,55],[-40,-55]],
+  sky:0x0d1710,fog:0x15231a,fogNear:11,fogFar:118,hemiSky:0xcfe0b8,hemiGround:0x0e150c,hemiInt:1.0,sun:0xffb066,sunInt:1.45,
+  lamp:0xffa64d,pool:0xff9a3d,haze:0x86b06a,drift:0x2c3a26,horizon:0xd98a3a,ground:0x1e241a,skyline:0x0c110c,
+  pColor:0xd8ffb0,pFall:.35,pDrift:1.1,pSize:.12,pOpacity:.5,
+  desc:'<b>BAYOU CITY — remixed from New Orleans, Louisiana.</b> Humidity you can see, gas lamps burning amber through green fog, moss hanging off dead trees down by the levee. Sound carries wrong in swamp air — <b>THE SANDMAN OF THE BAYOU</b> is always closer than he sounds.'}
+];
+var CITY=CITIES[0];
+/* ---- per-city landmark props (built once, toggled per city; obstacles carry the city index) ---- */
+var CITY_PROPS=[null,null,null,null,null];
+(function buildCityProps(){
+ // SNOWFIELD — snow drifts + a frozen pond
+ var snowG=new THREE.Group();
+ var snowM=mat(0xdfe9f2,1), snowRockM=mat(0x9fb2c2,.9);
+ [[-18,-20],[22,-14],[-30,18],[16,26],[34,-34],[-38,-30],[8,-42],[-8,44],[44,16],[-48,4],[26,44],[-24,-46]].forEach(function(p,i){
+   var md=new THREE.Mesh(new THREE.SphereGeometry(1.6+(i%3)*.5,10,8),snowM); md.scale.y=.38; md.position.set(p[0],.05,p[1]); md.castShadow=true; snowG.add(md); regOb(p[0],p[1],1.9,.8,false,1);
+   if(i%3===0){ var rk2=new THREE.Mesh(new THREE.DodecahedronGeometry(.85),snowRockM); rk2.position.set(p[0]+2.2,.3,p[1]+1); rk2.rotation.set(i,i*2,0); snowG.add(rk2); }
+ });
+ var pond=new THREE.Mesh(new THREE.CircleGeometry(5.5,22),mat(0xaecbe0,.25,.6)); pond.rotation.x=-Math.PI/2; pond.position.set(20,.02,36); snowG.add(pond);
+ scene.add(snowG); CITY_PROPS[1]=snowG;
+ // STEELPORT — the elevated rail across the north side
+ var steelG=new THREE.Group(); var steelM=mat(0x23282e,.5,.7);
+ for(var px=-40;px<=40;px+=16){ var pil=new THREE.Mesh(new THREE.CylinderGeometry(.45,.55,7,10),steelM); pil.position.set(px,3.5,-46); pil.castShadow=true; steelG.add(pil); regOb(px,-46,.95,7,false,2); }
+ var beam=new THREE.Mesh(new THREE.BoxGeometry(88,1.3,3.2),steelM); beam.position.set(0,7.4,-46); beam.castShadow=true; steelG.add(beam);
+ var beam2=new THREE.Mesh(new THREE.BoxGeometry(88,.5,4.4),mat(0x171b20,.6,.6)); beam2.position.set(0,8.25,-46); steelG.add(beam2);
+ scene.add(steelG); CITY_PROPS[2]=steelG;
+ // CROWN CITY — brownstone rows down the west wall
+ var crownG=new THREE.Group(); var stoneCols=[0x4a3226,0x3c2a20,0x54402e];
+ for(var bi2=0;bi2<5;bi2++){ var bz=-40+bi2*20, bh=9+(bi2%3);
+   var bs=new THREE.Mesh(new THREE.BoxGeometry(7,bh,15),mat(stoneCols[bi2%3],.85,.05)); bs.position.set(-51,bh/2,bz); bs.castShadow=true; crownG.add(bs);
+   var winP=new THREE.Mesh(new THREE.PlaneGeometry(11,bh*.68),new THREE.MeshBasicMaterial({map:winTexture(),transparent:true,opacity:.85}));
+   winP.position.set(-47.4,bh*.52,bz); winP.rotation.y=Math.PI/2; crownG.add(winP);
+   var stoop=new THREE.Mesh(new THREE.BoxGeometry(2.2,.8,3.4),mat(0x2e2a26,.9)); stoop.position.set(-46.4,.4,bz); crownG.add(stoop);
+   regOb(-51,bz,5.6,9,false,3);
+ }
+ scene.add(crownG); CITY_PROPS[3]=crownG;
+ // BAYOU CITY — moss-draped dead trees, iron fences, gas lamps
+ var bayouG=new THREE.Group(); var treeM=mat(0x2a2118,.95), mossM=mat(0x4a5a3a,.95), ironM=mat(0x14161a,.45,.65);
+ [[-34,-38],[30,-42],[-44,26],[38,30],[12,48]].forEach(function(p,ti){
+   var tr=new THREE.Group();
+   var trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.34,3.6,8),treeM); trunk.position.y=1.8; trunk.rotation.z=.07; trunk.castShadow=true; tr.add(trunk);
+   for(var br=0;br<3;br++){ var bra=new THREE.Mesh(new THREE.CylinderGeometry(.07,.12,1.9,7),treeM); bra.position.set((br-1)*.7,3.9,(br%2)*.5-.25); bra.rotation.z=(br-1)*.8; tr.add(bra);
+     var moss=new THREE.Mesh(new THREE.ConeGeometry(.32,1.7,7),mossM); moss.position.set((br-1)*1.25,2.9,(br%2)*.5-.25); moss.rotation.x=Math.PI; tr.add(moss); }
+   tr.position.set(p[0],0,p[1]); tr.rotation.y=ti*1.3; bayouG.add(tr); regOb(p[0],p[1],.85,3.4,false,4);
+ });
+ [[-16,8,.4],[18,-6,-.3],[-6,-30,1.1],[24,20,.9]].forEach(function(f){
+   var fen=new THREE.Mesh(new THREE.BoxGeometry(7,.95,.09),ironM); fen.position.set(f[0],.48,f[1]); fen.rotation.y=f[2]; bayouG.add(fen); regOb(f[0],f[1],2.6,.95,true,4);
+ });
+ [[-16,12],[18,-2],[24,24]].forEach(function(p){
+   var post=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,3,8),ironM); post.position.set(p[0],1.5,p[1]); bayouG.add(post);
+   var bulb=new THREE.Mesh(new THREE.SphereGeometry(.17,9,9),new THREE.MeshBasicMaterial({color:0xffa64d})); bulb.position.set(p[0],3.05,p[1]); bayouG.add(bulb);
+ });
+ scene.add(bayouG); CITY_PROPS[4]=bayouG;
+})();
+/* ---- weather particles: Snowfield snow, Steelport wind grit, Bayou swamp motes ---- */
+var WPN=240, wpPos=new Float32Array(WPN*3);
+for(var wi3=0;wi3<WPN;wi3++){ wpPos[wi3*3]=(Math.random()-.5)*124; wpPos[wi3*3+1]=Math.random()*38; wpPos[wi3*3+2]=(Math.random()-.5)*124; }
+var wpGeo=new THREE.BufferGeometry(); wpGeo.setAttribute('position',new THREE.BufferAttribute(wpPos,3));
+var wpMat=new THREE.PointsMaterial({color:0xffffff,size:.17,transparent:true,opacity:.9,depthWrite:false});
+var wpPoints=new THREE.Points(wpGeo,wpMat); wpPoints.frustumCulled=false; wpPoints.visible=false; scene.add(wpPoints);
+function updateWeather(dt){
+ if(!wpPoints.visible)return; var C=CITIES[CUR_CITY];
+ for(var i=0;i<WPN;i++){ var y=wpPos[i*3+1]-C.pFall*dt, x=wpPos[i*3]+C.pDrift*dt*(0.6+((i*7)%10)/14);
+   if(y<0)y=38; if(x>62)x=-62; wpPos[i*3]=x; wpPos[i*3+1]=y; }
+ wpGeo.attributes.position.needsUpdate=true;
+}
+/* ---- the switch: palette, props, gates, signs, UI ---- */
+function applyCity(idx){
+ if(typeof NM_ON!=='undefined'&&NM_ON)nightmareOff();
+ CUR_CITY=idx; var C=CITIES[idx]; CITY=C;
+ scene.background.setHex(C.sky); scene.fog.color.setHex(C.fog); scene.fog.near=C.fogNear; scene.fog.far=C.fogFar;
+ hemiLight.color.setHex(C.hemiSky); hemiLight.groundColor.setHex(C.hemiGround); hemiLight.intensity=C.hemiInt;
+ duskLight.color.setHex(C.sun); duskLight.intensity=C.sunInt;
+ MAT.ground.color.setHex(C.ground);
+ SKYLINE_MATS.forEach(function(m){m.color.setHex(C.skyline);});
+ HAZE_MATS.forEach(function(h){h.m.color.setHex(C.haze);});
+ DRIFT_MATS.forEach(function(m){m.color.setHex(C.drift);});
+ HORIZON_MATS.forEach(function(m){m.color.setHex(C.horizon);});
+ LAMP_MATS.forEach(function(m){m.color.setHex(C.lamp);});
+ POOL_MATS.forEach(function(m){m.color.setHex(C.pool);});
+ LAMP_LIGHTS.forEach(function(l){l.color.setHex(C.lamp);});
+ DESERT_PROPS.forEach(function(o){o.visible=(idx===0);});
+ CITY_PROPS.forEach(function(g,gi){ if(g)g.visible=(gi===idx); });
+ if(C.pColor){ wpPoints.visible=true; wpMat.color.setHex(C.pColor); wpMat.size=C.pSize; wpMat.opacity=C.pOpacity; } else wpPoints.visible=false;
+ spawnGates=C.gates.map(function(g){return new THREE.Vector3(g[0],0,g[1]);});
+ redrawSign(CITY_SIGN,C.sign);
+ STREET_SIGNS.forEach(function(s,si){ redrawSign(s,C.streets[si%C.streets.length]); });
+ var vl=document.getElementById('versionLine'); if(vl)vl.textContent='PUBLIC ALPHA v1.3 · ARIZONA WARZONE — '+C.name;
+ var ct=document.getElementById('cityTxt'); if(ct)ct.textContent='LOW CITY — '+C.name+' · REMIXED FROM '+C.from;
+ var cd=document.getElementById('cityDesc'); if(cd)cd.innerHTML=C.desc;
+ document.querySelectorAll('.cityRow').forEach(function(row){ for(var bi=0;bi<row.children.length;bi++)row.children[bi].classList.toggle('on',bi===idx); });
+ SAVE.city=idx; persist();
+}
+function buildCityButtons(){
+ ['cityRow','cityRowPause'].forEach(function(id){
+   var row=document.getElementById(id); if(!row)return; row.innerHTML='';
+   CITIES.forEach(function(c,ci){ var b=document.createElement('button'); b.innerHTML=c.name+'<small>REMIXED FROM '+c.from+'</small>';
+     b.addEventListener('click',function(){ applyCity(ci); beep(660,.07,'square',.07,120); }); row.appendChild(b); });
+ });
+}
+/* ================= REAL ARIZONA — state landscape: red-rock mesas, water tower, state + highway signs =================
+   Grounded dressing so the outpost reads as a real place in a real state — the Sonoran Desert, Phoenix side.
+   Everything here is scenery (outside the walls or flat signage); mesas + tower hide with the other desert props off-Dustline. */
+(function buildArizona(){
+ var mesaM=mat(0x8a4a2c,.95), mesaM2=mat(0x74401f,.95), mesaTopM=mat(0xa05a34,.95);
+ function mesa(x,z,w,h){
+   var g=new THREE.Group();
+   var base=new THREE.Mesh(new THREE.CylinderGeometry(w*.62,w,7,7),mesaM); base.position.y=3.5; base.scale.z=.55; g.add(base);
+   var mid=new THREE.Mesh(new THREE.CylinderGeometry(w*.5,w*.6,h*.45,7),mesaM2); mid.position.y=7+h*.22; mid.scale.z=.55; g.add(mid);
+   var top=new THREE.Mesh(new THREE.CylinderGeometry(w*.52,w*.52,h*.16,7),mesaTopM); top.position.y=7+h*.45+h*.08; top.scale.z=.55; g.add(top);
+   g.position.set(x,0,z); g.rotation.y=Math.random()*3; scene.add(g); DESERT_PROPS.push(g);
+ }
+ mesa(-95,-60,26,15); mesa(90,-75,32,19); mesa(-105,25,22,12); mesa(100,55,28,16); mesa(-40,-105,36,20); mesa(45,105,30,14);
+ // water tower east of the walls — small-town Arizona skyline
+ var wt=new THREE.Group(); var steelM2=mat(0x6a7076,.5,.6);
+ [[-2.4,-2.4],[2.4,-2.4],[-2.4,2.4],[2.4,2.4]].forEach(function(l){ var leg=new THREE.Mesh(new THREE.CylinderGeometry(.22,.28,11,7),steelM2); leg.position.set(l[0],5.5,l[1]); wt.add(leg); });
+ var tank2=new THREE.Mesh(new THREE.CylinderGeometry(4.4,4.4,5,14),mat(0x9aa0a4,.45,.5)); tank2.position.y=13.5; wt.add(tank2);
+ var cone2=new THREE.Mesh(new THREE.CylinderGeometry(.4,4.5,2.2,14),mat(0x707880,.5,.5)); cone2.position.y=17.1; wt.add(cone2);
+ wt.position.set(82,0,18); scene.add(wt); DESERT_PROPS.push(wt);
+ DESERT_PROPS.push(makeSign('ARIZONA',77.4,13.5,18,-Math.PI/2,8));
+ // the state sign at the HQ gate + highway signs along the road
+ DESERT_PROPS.push(makeSign('ARIZONA · EST 1912',-14,6.5,-ARENA+1.2,0,10));
+ DESERT_PROPS.push(makeSign('HWY 10 — TUCSON',8.5,3.1,34,0,5.5));
+ DESERT_PROPS.push(makeSign('HWY 17 — FLAGSTAFF',-8.5,3.1,-34,Math.PI,5.5));
+})();
+/* ================= DETAIL PASS v1.0 — denser Sonoran ground, still one Arizona place =================
+   Barrels, cones, pebbles, extra saguaros at the walls, drifting dust and a rolling tumbleweed.
+   All cheap geometry, no extra lights — detail that reads at 1080p and costs nothing on phones. */
+var TUMBLE=null, DUSTPTS=null, DUSTPOS=null;
+(function buildDetailPass(){
+ var rustM=mat(0x7a3a22,.75,.35), rustM2=mat(0x5a4a3a,.8,.3), coneM=mat(0xd8541e,.6,.1), coneW=mat(0xe8e4d0,.5);
+ function barrel(x,z,m){
+   var b=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.05,11),m||rustM); b.position.set(x,.53,z); b.castShadow=true; scene.add(b);
+   var rim=new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.08,11),rustM2); rim.position.set(x,.92,z); scene.add(rim);
+   regOb(x,z,.55,1.05);
+ }
+ barrel(-7.5,-52); barrel(-6.6,-51.2,rustM2); barrel(9,-52.5); barrel(48,8,rustM2); barrel(-48,-8); barrel(14,50); barrel(-14,50,rustM2);
+ function cone(x,z){
+   var g=new THREE.Group();
+   var c=new THREE.Mesh(new THREE.ConeGeometry(.28,.72,10),coneM); c.position.y=.42; c.castShadow=true; g.add(c);
+   var band=new THREE.Mesh(new THREE.CylinderGeometry(.19,.23,.16,10),coneW); band.position.y=.42; g.add(band);
+   var base=new THREE.Mesh(new THREE.BoxGeometry(.52,.06,.52),coneM); base.position.y=.03; g.add(base);
+   g.position.set(x,0,z); g.rotation.y=Math.random()*3; scene.add(g);
+ }
+ cone(3.5,-30); cone(-3.5,28); cone(18,-2); cone(-18,4); cone(6,12); cone(-6,-14);
+ // scattered pebbles + cracked detail — flat, no collision, pure ground richness
+ var pebM=mat(0x6b5636,.95), pebM2=mat(0x4a3a28,.95);
+ for(var pi=0;pi<42;pi++){
+   var px=(Math.random()-.5)*104, pz=(Math.random()-.5)*104;
+   if(Math.abs(px)<8&&Math.abs(pz)<8)continue;
+   var peb=new THREE.Mesh(new THREE.DodecahedronGeometry(.12+Math.random()*.22),pi%2?pebM:pebM2);
+   peb.position.set(px,.06,pz); peb.scale.y=.55; peb.rotation.set(Math.random()*3,Math.random()*3,0); scene.add(peb);
+ }
+ // extra saguaros crowding the inside walls (Dustline only — they hide with DESERT_PROPS elsewhere)
+ function miniSag(x,z,s){
+   var g=new THREE.Group(); var cm=mat(0x2e5d33,.9);
+   var tr=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,2.1,7),cm); tr.position.y=1.05; tr.castShadow=true; g.add(tr);
+   var arm=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.7,6),cm); arm.position.set(.32,1.15,0); arm.rotation.z=.5; g.add(arm);
+   g.position.set(x,0,z); g.scale.setScalar(s); scene.add(g); DESERT_PROPS.push(g); regOb(x,z,.5,2.1,false,0);
+ }
+ miniSag(-54,-48,1); miniSag(54,44,.9); miniSag(-52,18,1.1); miniSag(52,-20,.95);
+ // drifting dust motes — one Points cloud, animated in the main loop, zero per-frame allocation
+ var DN=90; DUSTPOS=new Float32Array(DN*3);
+ for(var di=0;di<DN;di++){ DUSTPOS[di*3]=(Math.random()-.5)*110; DUSTPOS[di*3+1]=.4+Math.random()*3.2; DUSTPOS[di*3+2]=(Math.random()-.5)*110; }
+ var dg=new THREE.BufferGeometry(); dg.setAttribute('position',new THREE.BufferAttribute(DUSTPOS,3));
+ DUSTPTS=new THREE.Points(dg,new THREE.PointsMaterial({color:0xd8a86a,size:.13,transparent:true,opacity:.5,depthWrite:false}));
+ DUSTPTS.frustumCulled=false; scene.add(DUSTPTS);
+ // the tumbleweed — a wireframe desert ball that rolls the South Block on the wind
+ var tw=new THREE.Group(); var twM=new THREE.MeshBasicMaterial({color:0x8a6a3a,wireframe:true,transparent:true,opacity:.75});
+ for(var ti=0;ti<3;ti++){ var ring=new THREE.Mesh(new THREE.TorusGeometry(.55,.05,5,11),twM); ring.rotation.set(ti*1.05,ti*.7,ti*1.3); tw.add(ring); }
+ tw.position.set(-50,0.58,38); scene.add(tw); TUMBLE={m:tw,spd:3.2};
+})();
+/* ---- view weapon ---- */
+var gunGroup=new THREE.Group(); camera.add(gunGroup); scene.add(camera);
+var gunParts={};
+var gunGroup=new THREE.Group(); camera.add(gunGroup); scene.add(camera);
+var gunParts={};
+var gunModels=[];
+(function buildGuns(){
+ var gunM=mat(0x1a201a,.32,.75), gunM2=mat(0x2c3626,.45,.5), darkM=mat(0x0b0d0a,.5,.4);
+ function finish(g,muzzleZ){
+   var flash=new THREE.Mesh(new THREE.ConeGeometry(.075,.24,8),new THREE.MeshBasicMaterial({color:0xffd76a,transparent:true,opacity:0}));
+   flash.rotation.x=-Math.PI/2; flash.position.set(.22,-.155,muzzleZ-.14); g.add(flash);
+   var fl=new THREE.PointLight(0xffc46a,0,10,2); fl.position.set(.22,-.13,muzzleZ-.1); g.add(fl);
+   g.userData.flash=flash; g.userData.light=fl; g.visible=false; gunGroup.add(g); gunModels.push(g);
+ }
+ function box(g,w,h,d,x,y,z,m,r){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||gunM);b.position.set(x,y,z);if(r)b.rotation.x=r;g.add(b);return b;}
+ function tube(g,r,len,x,y,z,m){var t=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,10),m||darkM);t.rotation.x=Math.PI/2;t.position.set(x,y,z);g.add(t);return t;}
+ // 0 — PISTOL: compact slide + frame
+ var p=new THREE.Group();
+ box(p,.075,.09,.3,.22,-.17,-.48,gunM); box(p,.07,.05,.34,.22,-.115,-.5,gunM2);
+ tube(p,.02,.1,.22,-.13,-.68); box(p,.07,.19,.09,.22,-.31,-.4,darkM,.35);
+ box(p,.02,.05,.02,.22,-.06,-.62,MAT.lime); box(p,.055,.13,.07,.22,-.3,-.52,gunM2,.15);
+ finish(p,-.7);
+ // 1 — SMG: long body, curved mag, stock, suppressor
+ var sm=new THREE.Group();
+ box(sm,.085,.13,.5,.22,-.19,-.55,gunM); tube(sm,.035,.22,.22,-.16,-.92,gunM2);
+ box(sm,.06,.2,.08,.22,-.34,-.55,gunM2,.3); box(sm,.07,.18,.09,.22,-.31,-.36,darkM,.3);
+ box(sm,.06,.08,.16,.22,-.17,-.22,gunM2); box(sm,.025,.06,.025,.22,-.09,-.66,MAT.lime);
+ box(sm,.05,.05,.2,.22,-.27,-.78,gunM2);
+ finish(sm,-1.05);
+ // 2 — SHOTGUN: thick twin tubes + pump
+ var sg=new THREE.Group();
+ box(sg,.1,.15,.46,.22,-.19,-.52,gunM);
+ tube(sg,.032,.42,.22,-.13,-.82); tube(sg,.026,.42,.22,-.2,-.82,gunM2);
+ box(sg,.11,.09,.2,.22,-.2,-.72,mat(0x4a3520,.7)); box(sg,.07,.19,.09,.22,-.32,-.34,darkM,.3);
+ box(sg,.02,.05,.02,.22,-.08,-.98,MAT.lime); box(sg,.06,.07,.18,.22,-.18,-.24,gunM2);
+ finish(sg,-1.05);
+ // 3 — RIFLE: long barrel, scope, stock, long mag
+ var rf=new THREE.Group();
+ box(rf,.09,.14,.62,.22,-.19,-.6,gunM); tube(rf,.02,.34,.22,-.155,-1.05);
+ tube(rf,.032,.2,.22,-.07,-.62,gunM2); var lens=new THREE.Mesh(new THREE.CircleGeometry(.026,10),new THREE.MeshBasicMaterial({color:0x24382a})); lens.position.set(.22,-.07,-.73); lens.rotation.y=Math.PI; rf.add(lens);
+ box(rf,.06,.19,.08,.22,-.34,-.58,gunM2,.12); box(rf,.07,.18,.09,.22,-.31,-.38,darkM,.3);
+ box(rf,.06,.09,.2,.22,-.18,-.24,gunM2); box(rf,.025,.05,.025,.22,-.1,-.85,MAT.lime);
+ finish(rf,-1.24);
+ gunModels[0].visible=true; gunParts.flash=gunModels[0].userData.flash; gunParts.light=gunModels[0].userData.light;
+})();
+var muzzleWorld=new THREE.Vector3();
+/* ================= ENEMIES — real adult humans only ================= */
+var spawnGates=[new THREE.Vector3(0,0,-ARENA+3),new THREE.Vector3(0,0,ARENA-3),new THREE.Vector3(-ARENA+3,0,0),new THREE.Vector3(ARENA-3,0,0)];
+/* ---- realistic-proportioned human builder: jointed limbs, faces, hair/gear — no boxes for bodies ---- */
+var HMAT={},HBUILD=null;
+function hm(c,r,m){var store=HBUILD||HMAT; var k=c+'_'+(r||.8)+'_'+(m||0); if(!store[k])store[k]=mat(c,r||.8,m||0); return store[k];}
+function buildHumanMesh(faction,boss){
+ HBUILD={}; // materials cached per-enemy so hit-flash / death-fade never bleed across raiders
+ var grp=new THREE.Group();
+ var skin=SKINS[Math.floor(Math.random()*SKINS.length)];
+ var skinM=hm(skin,.65), skinD=hm(skin,.78), clothM=hm(faction.col,.92), accentM=hm(faction.accent,.55,.2),
+     pantsM=hm(faction.pants,.95), darkM=hm(0x17181c,.55,.35), gloveM=hm(0x1c1c20,.85),
+     hairM=hm(HAIRCOLS[Math.floor(Math.random()*HAIRCOLS.length)],.95);
+ function sph(r,m,sx,sy,sz){var s=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),m); if(sx)s.scale.set(sx,sy,sz); return s;}
+ function cyl(rt,rb,h,m,seg){return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||9),m);}
+ // torso group pivots at the hips so the upper body can counter-rotate against the stride
+ var torsoG=new THREE.Group(); torsoG.position.y=.98; grp.add(torsoG);
+ var pelvis=sph(.19,pantsM,1.18,.72,.85); pelvis.position.y=.98; pelvis.userData.part='body'; grp.add(pelvis);
+ var chest=cyl(.205,.16,.58,clothM); chest.position.y=.30; chest.scale.set(1,1,.8); chest.userData.part='body'; torsoG.add(chest);
+ var vest=cyl(.218,.19,.36,boss?hm(0x2b2f36,.5,.5):darkM); vest.position.set(0,.33,.015); vest.scale.set(1,1,.84); vest.userData.part='body'; torsoG.add(vest);
+ var band=cyl(.222,.222,.05,accentM); band.position.y=.17; band.scale.set(1,1,.84); band.userData.part='body'; torsoG.add(band);
+ [-1,1].forEach(function(sd){var sh=sph(.088,clothM,1,1,1); sh.position.set(sd*.265,.52,0); sh.userData.part='body'; torsoG.add(sh);});
+ var neck=cyl(.055,.06,.12,skinM); neck.position.y=.63; torsoG.add(neck);
+ // head — skull, jaw, nose, eyes, ears + hair / cap / helmet
+ var head=new THREE.Group(); head.position.y=.76; torsoG.add(head);
+ var skull=sph(.135,skinM,.94,1.1,.98); skull.userData.part='head'; head.add(skull);
+ var jaw=sph(.09,skinD,1,.68,.9); jaw.position.set(0,-.075,.028); jaw.userData.part='head'; head.add(jaw);
+ var nose=sph(.028,skinM,1,1,1); nose.position.set(0,-.012,.132); head.add(nose);
+ [-1,1].forEach(function(sd){
+   var eye=new THREE.Mesh(new THREE.SphereGeometry(.016,6,6),new THREE.MeshBasicMaterial({color:0x120d08})); eye.position.set(sd*.05,.02,.122); head.add(eye);
+   var brow=cyl(.008,.008,.05,hairM,5); brow.rotation.z=Math.PI/2; brow.position.set(sd*.05,.058,.124); head.add(brow);
+   var ear=sph(.03,skinM,1,1,1); ear.position.set(sd*.128,-.01,0); head.add(ear);
+ });
+ var style=boss?2:(faction.helm?2:Math.floor(Math.random()*3));
+ if(style===0){ var hair=sph(.142,hairM,1,1.02,1); hair.position.set(0,.028,-.014); hair.userData.part='head'; head.add(hair); }
+ else if(style===1){ var cap=cyl(.148,.15,.07,accentM); cap.position.y=.085; head.add(cap);
+   var brim=cyl(.088,.088,.016,accentM); brim.position.set(0,.055,.145); brim.scale.set(1,1,1.35); head.add(brim); }
+ else { var helm=sph(.158,boss?hm(0x333a44,.4,.6):darkM,1,1.06,1); helm.position.y=.032; helm.userData.part='head'; head.add(helm);
+   var rim=cyl(.163,.163,.02,darkM); rim.position.y=.005; head.add(rim); }
+ if(boss){ var mask=sph(.1,darkM,1.05,.72,.6); mask.position.set(0,-.055,.085); head.add(mask); }
+ // arms — shoulder pivot -> upper arm -> elbow pivot -> forearm -> hand
+ function makeArm(sd){
+   var piv=new THREE.Group(); piv.position.set(sd*.27,.50,0); torsoG.add(piv);
+   var up=cyl(.05,.058,.30,clothM); up.position.y=-.15; up.userData.part='body'; piv.add(up);
+   var fore=new THREE.Group(); fore.position.y=-.30; piv.add(fore);
+   var elbow=sph(.055,clothM,1,1,1); fore.add(elbow);
+   var fa=cyl(.042,.05,.27,skinM); fa.position.y=-.135; fa.userData.part='body'; fore.add(fa);
+   var hand=sph(.056,gloveM,.9,1.2,.95); hand.position.y=-.31; fore.add(hand);
+   return {piv:piv,fore:fore};
+ }
+ var aL=makeArm(-1), aR=makeArm(1);
+ // raider rifle prop in the right hand
+ var gun=new THREE.Group();
+ var gb=cyl(.035,.035,.36,darkM); gb.rotation.x=Math.PI/2; gun.add(gb);
+ var bar=cyl(.013,.013,.22,darkM); bar.rotation.x=Math.PI/2; bar.position.set(0,.02,-.28); gun.add(bar);
+ var mg=cyl(.02,.02,.14,darkM); mg.position.set(0,-.09,.02); gun.add(mg);
+ gun.position.set(0,-.33,.06); aR.fore.add(gun);
+ // legs — hip pivot -> thigh -> knee pivot -> shin -> boot
+ function makeLeg(sd){
+   var piv=new THREE.Group(); piv.position.set(sd*.11,.98,0); grp.add(piv);
+   var th=cyl(.062,.078,.42,pantsM); th.position.y=-.21; th.userData.part='body'; piv.add(th);
+   var knee=new THREE.Group(); knee.position.y=-.42; piv.add(knee);
+   var kp=sph(.066,pantsM,1,1,1); knee.add(kp);
+   var sh2=cyl(.048,.06,.40,pantsM); sh2.position.y=-.20; sh2.userData.part='body'; knee.add(sh2);
+   var boot=sph(.078,darkM,.85,.55,1.55); boot.position.set(0,-.44,.05); knee.add(boot);
+   return {piv:piv,knee:knee};
+ }
+ var lL=makeLeg(-1), lR=makeLeg(1);
+ if(boss){ // juggernaut armor: shoulder shells, chest plate, backpack, knee shells
+   [-1,1].forEach(function(sd){
+     var pad=sph(.12,hm(0x39424f,.4,.7),1.3,.7,1.1); pad.position.set(sd*.30,.56,0); pad.userData.part='body'; torsoG.add(pad);
+     var kpad=sph(.085,hm(0x39424f,.4,.7),1,1,1); kpad.position.set(0,0,.06); (sd<0?lL:lR).knee.add(kpad);
+   });
+   var plate=cyl(.24,.21,.4,hm(0x39424f,.4,.7)); plate.position.set(0,.33,.03); plate.scale.set(1,1,.86); plate.userData.part='body'; torsoG.add(plate);
+   var pack=cyl(.13,.15,.5,hm(0x2b3442,.5,.6)); pack.position.set(0,.32,-.26); pack.userData.part='body'; torsoG.add(pack);
+ }
+ // overhead health bar
+ var barBG=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.14),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.6,depthWrite:false}));
+ barBG.position.y=boss?2.85:2.12; grp.add(barBG);
+ var barFG=new THREE.Mesh(new THREE.PlaneGeometry(1.02,.09),new THREE.MeshBasicMaterial({color:boss?0xff3b30:0x9AFF2B,depthWrite:false}));
+ barFG.position.set(0,boss?2.85:2.12,.012); grp.add(barFG);
+ grp.userData.hpBar=barFG;
+ grp.userData.armL=aL.piv; grp.userData.armR=aR.piv; grp.userData.armL2=aL.fore; grp.userData.armR2=aR.fore;
+ grp.userData.legL=lL.piv; grp.userData.legR=lR.piv; grp.userData.legL2=lL.knee; grp.userData.legR2=lR.knee;
+ grp.userData.head=head; grp.userData.torso=torsoG;
+ grp.scale.setScalar((boss?1.34:.94+Math.random()*.13));
+ grp.traverse(function(o){o.userData.root=grp; if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial)o.castShadow=true;});
+ HBUILD=null;
+ return grp;
+}
+function spawnEnemy(boss,forceF){
+ var faction=forceF||((S.waveForce&&Math.random()<.65)?S.waveForce:FACTIONS[Math.floor(Math.random()*FACTIONS.length)]);
+ var type,mesh,human=true;
+ if(boss){
+   faction=(Math.random()<.5)?FACTIONS[2]:FACTIONS[1]; // State Guard or Ironhound heavy
+   type={kind:'raider',hp:1500,speed:2.0,dmg:26,score:1500,scale:1,name:'JUGGERNAUT'};
+   mesh=buildHumanMesh(faction,true);
+ } else {
+   type=ENEMY_TYPES[0]; mesh=buildHumanMesh(faction,false);
+ }
+ var gate=spawnGates[Math.floor(Math.random()*spawnGates.length)];
+ var gx=gate.x+(Math.random()*6-3), gz=gate.z+(Math.random()*6-3);
+ /* ENTER THE BLOCK, DON'T LINGER AT THE GATE (v1.2 spawn fix): the gates sit 55–71
+    units out — beyond radar range and a ~20-second walk from the fight — so a fresh
+    wave read as "no hostiles spawned" while the HUD counted them down. Hostiles now
+    come through the gate and step onto the block: their entry point is pulled in to
+    ~38 units from the plaza, inside radar range and seconds from the firing band. */
+ var gl=Math.hypot(gx,gz); if(gl>38){ var gp=(gl-38)/gl; gx-=gx*gp; gz-=gz*gp; }
+ mesh.position.set(gx,0,gz);
+ mesh.rotation.y=Math.atan2(player.pos.x-mesh.position.x,player.pos.z-mesh.position.z);
+ scene.add(mesh);
+ var hpMul=1+(S.wave-1)*.16;
+ var e={mesh:mesh,type:type,boss:!!boss,human:human,faction:faction,
+   displayName:boss?('JUGGERNAUT — '+faction.name):(faction.name+' '+faction.unit),
+   hp:Math.round(type.hp*hpMul),maxHp:Math.round(type.hp*hpMul),
+   speed:type.speed*(boss?1:.9+Math.random()*.25),dmg:type.dmg,score:type.score,
+   state:'walk',stagger:0,attackCd:0,deathT:0,wob:Math.random()*10,hitFlash:0,yaw:mesh.rotation.y,
+   shotCd:1+Math.random()*1.6,flank:Math.random()<.3?(Math.random()<.5?-1:1):0};
+ mesh.userData.enemy=e; enemies.push(e);
+ // arrival dust — boots hitting the street kick up Phoenix dust, nothing teleports in
+ burst(mesh.position.clone().setY(.5),0x9a7a4e,7,.6);
+ return e;
+}
+/* ---- STATE GUARD armored tanker — heavy convoy wave event ---- */
+function buildTankerMesh(){
+ var g=new THREE.Group();
+ var olive=mat(0x4a5230,.55,.45), oliveD=mat(0x39401f,.6,.4), steel=mat(0x6a6f66,.35,.8), darkM2=mat(0x14161a,.5,.5);
+ var chassis=new THREE.Mesh(new THREE.BoxGeometry(2.4,.5,7.4),darkM2); chassis.position.y=.75; chassis.userData.part='body'; g.add(chassis);
+ var cab=new THREE.Mesh(new THREE.BoxGeometry(2.3,1.25,1.9),olive); cab.position.set(0,1.6,2.6); cab.userData.part='body'; g.add(cab);
+ var shield=new THREE.Mesh(new THREE.BoxGeometry(2.0,.6,.12),mat(0x0d141c,.15,.8)); shield.position.set(0,1.85,3.57); shield.rotation.x=-.18; g.add(shield);
+ var plow=new THREE.Mesh(new THREE.BoxGeometry(2.6,.9,.25),steel); plow.position.set(0,.55,3.85); plow.rotation.x=.5; plow.userData.part='body'; g.add(plow);
+ var tank=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,4.4,14),steel); tank.rotation.x=Math.PI/2; tank.position.set(0,1.75,-.9); tank.userData.part='body'; g.add(tank);
+ var tankBand=new THREE.Mesh(new THREE.CylinderGeometry(1.09,1.09,.5,14),oliveD); tankBand.rotation.x=Math.PI/2; tankBand.position.set(0,1.75,-.9); g.add(tankBand);
+ var hatch=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.3,10),olive); hatch.position.set(0,2.95,-.9); g.add(hatch);
+ var pipe=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,3.6,7),oliveD); pipe.rotation.x=Math.PI/2; pipe.position.set(.8,1.1,-.9); g.add(pipe);
+ [[-1.18,2.5],[1.18,2.5],[-1.18,-.3],[1.18,-.3],[-1.18,-2.6],[1.18,-2.6]].forEach(function(w){
+   var wh=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.3,12),darkM2); wh.rotation.z=Math.PI/2; wh.position.set(w[0],.52,w[1]); g.add(wh); });
+ [-0.75,0.75].forEach(function(x){ var hl=new THREE.Mesh(new THREE.SphereGeometry(.1,8,8),new THREE.MeshBasicMaterial({color:0xfff2c0})); hl.position.set(x,1.35,3.6); g.add(hl); });
+ // STATE GUARD side panels
+ [-1,1].forEach(function(sd){
+   var c=document.createElement('canvas'); c.width=512; c.height=96; var x2=c.getContext('2d');
+   x2.fillStyle='#39401f'; x2.fillRect(0,0,512,96); x2.font='900 52px Arial'; x2.textAlign='center'; x2.textBaseline='middle'; x2.fillStyle='#e8e4d0'; x2.fillText('STATE GUARD',256,50);
+   var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+   var p=new THREE.Mesh(new THREE.PlaneGeometry(3.4,.64),new THREE.MeshBasicMaterial({map:t})); p.position.set(sd*1.06,1.75,-.9); p.rotation.y=sd*Math.PI/2; g.add(p);
+ });
+ var barBG=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.2),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.6,depthWrite:false})); barBG.position.y=3.6; g.add(barBG);
+ var barFG=new THREE.Mesh(new THREE.PlaneGeometry(2.1,.13),new THREE.MeshBasicMaterial({color:0xff3b30,depthWrite:false})); barFG.position.set(0,3.6,.012); g.add(barFG);
+ g.userData.hpBar=barFG;
+ g.traverse(function(o){o.userData.root=g; if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial)o.castShadow=true;});
+ return g;
+}
+function spawnConvoy(){
+ var horiz=Math.random()<.5, lane=[-24,0,24][Math.floor(Math.random()*3)];
+ var mesh=buildTankerMesh(), dirVec, startPos;
+ if(horiz){ startPos=new THREE.Vector3(-ARENA-6,0,lane); dirVec=new THREE.Vector3(1,0,0); mesh.rotation.y=Math.PI/2; }
+ else { startPos=new THREE.Vector3(lane,0,-ARENA-6); dirVec=new THREE.Vector3(0,0,1); mesh.rotation.y=0; }
+ mesh.position.copy(startPos); scene.add(mesh);
+ var e={mesh:mesh,type:{kind:'tanker',name:'TANKER'},boss:false,tanker:true,boomed:false,dirVec:dirVec,human:false,faction:FACTIONS[2],
+   displayName:'STATE GUARD — ARMORED TANKER',hp:1300,maxHp:1300,speed:6.2,dmg:0,score:1000,
+   state:'walk',stagger:0,attackCd:0,deathT:0,wob:0,hitFlash:0,yaw:mesh.rotation.y};
+ mesh.userData.enemy=e; enemies.push(e);
+ for(var k=0;k<4;k++){ var esc=spawnEnemy(false,FACTIONS[2]);
+   if(esc)esc.mesh.position.set(startPos.x+(Math.random()*7-3.5),0,startPos.z+(Math.random()*7-3.5)); }
+ banner('⚠ STATE GUARD CONVOY','ARMORED TANKER ROLLING THROUGH — CUT IT OFF');
+ killfeed('— STATE GUARD TANKER CONVOY INBOUND —',true);
+ sfxBoom();
+}
+/* ================= NIGHTMARE WAVE — THE SANDMAN OF PHOENIX (original LOW SQUAD slasher) =================
+   A burned-faced street legend in dark work clothes with an original four-blade RAKE GAUNTLET.
+   A man with a reputation — not a ghost, no powers: he stalks cover to cover, then rushes. */
+var COVER=[[-8,-6],[8,-10],[-12,6],[12,8],[0,-16],[-5,14],[6,18],[-20,-14],[20,-18],[-26,-18],[28,-28],[-14,-24],[16,-8],[24,26],[-20,20],[0,32]];
+var SAND_FACTION={name:'THE SANDMAN',col:0x1a140f,accent:0x8a1610,pants:0x120e0a,unit:'OF PHOENIX',helm:false};
+function sfxStinger(){
+ var ac=audio(); if(!ac)return;
+ // the whisper — breathy band-passed noise sweeping up through the dark, then a low two-note dread hit
+ try{
+  var dur=1.1, buf=ac.createBuffer(1,Math.floor(ac.sampleRate*dur),ac.sampleRate), d=buf.getChannelData(0);
+  for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(.35+.65*Math.sin(i/d.length*Math.PI));
+  var src=ac.createBufferSource(); src.buffer=buf;
+  var bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=7;
+  bp.frequency.setValueAtTime(700,ac.currentTime); bp.frequency.exponentialRampToValueAtTime(2600,ac.currentTime+dur*.8);
+  var g=ac.createGain(); g.gain.setValueAtTime(.0001,ac.currentTime); g.gain.exponentialRampToValueAtTime(.22,ac.currentTime+.25); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);
+  src.connect(bp); bp.connect(g); g.connect(ac.destination); src.start();
+ }catch(e){}
+ beep(196,1.3,'sine',.10,-70); setTimeout(function(){beep(185,.9,'sine',.09,-50);},300);
+}
+function buildSandmanMesh(){
+ var grp=buildHumanMesh(SAND_FACTION,false);
+ var ud=grp.userData;
+ // burned face — scarred, darkened skin across the whole head. A man. Not a ghost.
+ if(ud.head){
+   ud.head.traverse(function(o){ if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial){ o.material=o.material.clone(); o.material.color.multiplyScalar(.6); o.material.roughness=.95; } });
+   for(var si=0;si<3;si++){ var scar=new THREE.Mesh(new THREE.BoxGeometry(.16,.014,.012),new THREE.MeshBasicMaterial({color:0x2a0d08})); scar.position.set(-.02+si*.015,.03-si*.05,.13); scar.rotation.z=.5; ud.head.add(scar); }
+ }
+ // THE RAKE GAUNTLET — original design: steel palm plate + four short rake blades on the right forearm
+ if(ud.armR2){
+   for(var ci=ud.armR2.children.length-1;ci>=0;ci--){ if(ud.armR2.children[ci].isGroup)ud.armR2.remove(ud.armR2.children[ci]); } // no rifle for him
+   var gnt=new THREE.Group(); var steel=mat(0x565b60,.35,.85), darkSteel=mat(0x2c2f33,.45,.7);
+   var plate=new THREE.Mesh(new THREE.BoxGeometry(.11,.05,.16),darkSteel); plate.position.set(0,-.30,.02); gnt.add(plate);
+   for(var bi=0;bi<4;bi++){
+     var blade=new THREE.Mesh(new THREE.BoxGeometry(.016,.30-(bi%2)*.05,.035),steel); blade.position.set(-.045+bi*.03,-.44,.05+bi*.008); blade.rotation.x=.18; gnt.add(blade);
+     var tip=new THREE.Mesh(new THREE.ConeGeometry(.012,.07,5),steel); tip.position.set(-.045+bi*.03,-.60,.075+bi*.008); tip.rotation.x=Math.PI+.18; gnt.add(tip);
+   }
+   gnt.position.set(0,-.02,.02); ud.armR2.add(gnt);
+ }
+ // big boss health bar, riding high over his head
+ grp.children.forEach(function(ch){
+   if(ch.isMesh&&ch.geometry&&ch.geometry.type==='PlaneGeometry'){
+     ch.geometry=new THREE.PlaneGeometry(ch===ud.hpBar?1.94:2.06, ch===ud.hpBar?.13:.2);
+     ch.position.y=2.52;
+   }
+ });
+ grp.scale.setScalar(1.24);
+ return grp;
+}
+function spawnSandman(){
+ var mesh=buildSandmanMesh();
+ var gate=spawnGates[Math.floor(Math.random()*spawnGates.length)];
+ mesh.position.set(gate.x+(Math.random()*4-2),0,gate.z+(Math.random()*4-2));
+ mesh.rotation.y=Math.atan2(player.pos.x-mesh.position.x,player.pos.z-mesh.position.z);
+ scene.add(mesh);
+ var hpMul=1+(S.wave-1)*.16, hp=Math.round(2600*hpMul);
+ var e={mesh:mesh,type:{kind:'sandman',name:CITY.sandman},boss:true,sandman:true,human:true,faction:SAND_FACTION,
+   displayName:CITY.sandman,hp:hp,maxHp:hp,speed:1.7,dmg:34,score:5000,barHalf:.97,
+   state:'walk',stagger:0,attackCd:0,deathT:0,wob:Math.random()*10,hitFlash:0,yaw:mesh.rotation.y,
+   phase:'stalk',phaseT:2.5,coverPt:null};
+ mesh.userData.enemy=e; enemies.push(e);
+ killfeed('— '+CITY.sandman+' HAS COME —',true);
+ sfxStinger();
+ burst(mesh.position.clone().setY(.5),0x5a0f08,10,.7);
+ return e;
+}
+/* nightmare atmosphere — emergency red, fog, and a light that follows the fear */
+var NM_ON=false, NM_SAVED=null, hemiRef=null;
+scene.traverse(function(o){ if(o.isHemisphereLight)hemiRef=o; });
+var nmLight=new THREE.PointLight(0xff2413,0,55,1.6); nmLight.position.set(0,7,0); scene.add(nmLight);
+function nightmareOn(){
+ if(NM_ON)return; NM_ON=true;
+ NM_SAVED={bg:scene.background.getHex(),fog:scene.fog.color.getHex(),near:scene.fog.near,far:scene.fog.far,
+   dc:duskLight.color.getHex(),di:duskLight.intensity,lc:limeGlow.color.getHex(),
+   hc:hemiRef?hemiRef.color.getHex():0,hi:hemiRef?hemiRef.intensity:0};
+ scene.background.setHex(0x140303); scene.fog.color.setHex(0x1c0403); scene.fog.near=5; scene.fog.far=64;
+ duskLight.color.setHex(0xff3020); duskLight.intensity=1.05; limeGlow.color.setHex(0xff2c18);
+ if(hemiRef){hemiRef.color.setHex(0x883322); hemiRef.intensity=.55;}
+ banner('NIGHTMARE WAVE',CITY.sandman+' WALKS THE BLOCK');
+}
+function nightmareOff(){
+ if(!NM_ON||!NM_SAVED)return; NM_ON=false; var s=NM_SAVED;
+ scene.background.setHex(s.bg); scene.fog.color.setHex(s.fog); scene.fog.near=s.near; scene.fog.far=s.far;
+ duskLight.color.setHex(s.dc); duskLight.intensity=s.di; limeGlow.color.setHex(s.lc);
+ if(hemiRef){hemiRef.color.setHex(s.hc); hemiRef.intensity=s.hi;}
+ nmLight.intensity=0;
+}
+function nmLabel(){
+ var b=$('btnNightmare'); if(!b)return;
+ b.textContent=S.nightmareMode==='off'?'NIGHTMARE EVENT: OFF':(S.nightmareMode==='next'?'NIGHTMARE EVENT: NEXT WAVE — THE SANDMAN COMES':'NIGHTMARE EVENT: AUTO — EVERY 10TH WAVE');
+}
+/* his hunt: stalk cover → wind up (blades up, whisper) → rush in a burst → slash → stalk again */
+function updateSandman(e,dist,dt){
+ var ud=e.mesh.userData; e.phaseT-=dt;
+ var targetYaw=Math.atan2(player.pos.x-e.mesh.position.x,player.pos.z-e.mesh.position.z);
+ var dyaw=targetYaw-(e.yaw||0); while(dyaw>Math.PI)dyaw-=Math.PI*2; while(dyaw<-Math.PI)dyaw+=Math.PI*2;
+ e.yaw=(e.yaw||0)+Math.max(-4*dt,Math.min(4*dt,dyaw)); e.mesh.rotation.y=e.yaw;
+ function limbs(spd,gauntletX){
+   var sw=Math.sin(e.wob),cw=Math.cos(e.wob);
+   if(ud.armL)ud.armL.rotation.x=sw*.5;
+   if(ud.armR)ud.armR.rotation.x=gauntletX;
+   if(ud.armL2)ud.armL2.rotation.x=-.3-Math.max(0,-sw)*.3;
+   if(ud.armR2)ud.armR2.rotation.x=-.9;
+   if(ud.legL)ud.legL.rotation.x=-sw*.55; if(ud.legR)ud.legR.rotation.x=sw*.55;
+   if(ud.legL2)ud.legL2.rotation.x=Math.max(0,sw)*.5; if(ud.legR2)ud.legR2.rotation.x=Math.max(0,-sw)*.5;
+   if(ud.torso)ud.torso.rotation.y=-sw*.06;
+   e.mesh.position.y=Math.abs(cw)*.035;
+ }
+ function walkTo(tx,tz,spd){
+   var dx=tx-e.mesh.position.x,dz=tz-e.mesh.position.z,d=Math.hypot(dx,dz);
+   if(d>.4){ e.mesh.position.x+=dx/d*spd*dt; e.mesh.position.z+=dz/d*spd*dt; collide(e.mesh.position,.55); e.wob+=dt*spd*3.05; return false; }
+   return true;
+ }
+ if(e.phase==='stalk'){
+   if(!e.coverPt||e.phaseT<=0){
+     var cp=COVER[Math.floor(Math.random()*COVER.length)];
+     e.coverPt={x:player.pos.x+(cp[0]-player.pos.x)*.45+(Math.random()*6-3), z:player.pos.z+(cp[1]-player.pos.z)*.45+(Math.random()*6-3)};
+     e.phaseT=3+Math.random()*2.5;
+   }
+   var arrived=walkTo(e.coverPt.x,e.coverPt.z,1.7);
+   limbs(1.7,-.4);
+   if(arrived||e.phaseT<=0){ e.phase='windup'; e.phaseT=.7; sfxStinger(); banner("HE'S COMING",'THE SANDMAN RUSHES'); }
+ } else if(e.phase==='windup'){
+   limbs(0,-2.4+Math.sin(S.time*30)*.08);
+   if(e.phaseT<=0){ e.phase='rush'; e.phaseT=2.4; }
+ } else { // rush
+   walkTo(player.pos.x,player.pos.z,5.6);
+   limbs(5.6,-1.5+Math.sin(S.time*22)*.25);
+   if(dist<2.1){
+     e.attackCd-=dt;
+     if(e.attackCd<=0){ e.attackCd=.8; hurtPlayer(e.dmg,e.mesh.position); }
+     e.phase='stalk'; e.phaseT=0; e.coverPt=null;
+   } else if(e.phaseT<=0){ e.phase='stalk'; e.phaseT=0; e.coverPt=null; }
+ }
+}
+/* ================= FX ================= */
+var sparkTex=(function(){var c=document.createElement('canvas');c.width=c.height=32;var g=c.getContext('2d');var gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(255,255,255,.7)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);return new THREE.CanvasTexture(c);})();
+function burst(pos,color,count,power){
+ if(S.quality==='low')count=Math.ceil(count/2);
+ for(var i=0;i<count;i++){
+   var m=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array([0,0,0]),3)),
+     new THREE.PointsMaterial({size:.16,map:sparkTex,color:color,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+   m.position.copy(pos); scene.add(m);
+   particles.push({m:m,vel:new THREE.Vector3((Math.random()-.5)*5*power,Math.random()*4*power,(Math.random()-.5)*5*power),life:.45+Math.random()*.25,t:0});}
+}
+function tracer(from,to,color){
+ var geo=new THREE.BufferGeometry().setFromPoints([from,to]);
+ var l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:color||0xd8ff9a,transparent:true,opacity:.9}));
+ scene.add(l); tracers.push({l:l,t:0,life:.06});
+}
+function dmgNumber(pos,txt,cls){
+ var el=document.createElement('div'); el.className='dmgNum '+(cls||''); el.textContent=txt;
+ document.getElementById('dmgLayer').appendChild(el);
+ dmgNums.push({el:el,pos:pos.clone(),t:0});
+}
+/* ================= PICKUPS (perks) ================= */
+function dropPickup(pos){
+ var kind=Math.random()<.5?'reload':'vitality';
+ // grounded supply drop: a stenciled ammo can (fast hands) or a medkit box (vitality) sitting on the street
+ var m=new THREE.Group();
+ var canBody=new THREE.Mesh(new THREE.BoxGeometry(.58,.36,.4),mat(kind==='reload'?0x4a5230:0xd8d2c4,.6,.25)); canBody.position.y=.18; m.add(canBody);
+ var canStripe=new THREE.Mesh(new THREE.BoxGeometry(.6,.09,.42),mat(kind==='reload'?0xffb340:0xc2261b,.55,.15)); canStripe.position.y=.24; m.add(canStripe);
+ var canLid=new THREE.Mesh(new THREE.BoxGeometry(.5,.07,.32),mat(0x22261e,.5,.4)); canLid.position.y=.4; m.add(canLid);
+ m.position.copy(pos).setY(.55); m.rotation.y=Math.random()*3; m.userData.kind=kind; scene.add(m);
+ var l=new THREE.PointLight(kind==='reload'?0xffb340:0xffe2b0,8,6,1.8); l.position.copy(m.position).setY(1); scene.add(l);
+ pickups.push({m:m,l:l,kind:kind,t:0});
+}
+/* ================= HUD helpers ================= */
+var $=function(id){return document.getElementById(id);};
+function killfeed(txt,boss){var d=document.createElement('div');if(boss)d.className='boss';d.textContent=txt;$('killfeed').prepend(d);while($('killfeed').children.length>4)$('killfeed').lastChild.remove();setTimeout(function(){if(d.parentNode)d.remove();},4100);}
+function banner(big,sub){$('bannerBig').textContent=big;$('bannerSub').textContent=sub;var bEl=$('banner');bEl.classList.add('show');clearTimeout(banner._t);banner._t=setTimeout(function(){bEl.classList.remove('show');},2100);}
+function showHitmark(kill){var h=$('hitmark');h.className=kill?'kill show':'show';h.id='hitmark';clearTimeout(showHitmark._t);showHitmark._t=setTimeout(function(){h.classList.remove('show');},kill?160:90);}
+function showElim(txt){var e=$('elim');e.textContent=txt||'ELIMINATED';e.classList.add('show');clearTimeout(showElim._t);showElim._t=setTimeout(function(){e.classList.remove('show');},650);}
+function updateHUD(){
+ $('hpTxt').textContent=Math.max(0,Math.ceil(S.hp)); $('hpBar').firstElementChild.style.width=Math.max(0,S.hp/S.maxHp*100)+'%';
+ $('hpBar').className='bar'+(S.hp<30?' low':'');
+ $('armorTxt').textContent=Math.round(S.armor); $('armorBar').firstElementChild.style.width=Math.min(100,S.armor)+'%';
+ $('waveTxt').textContent='WAVE '+Math.max(1,S.wave);
+ $('scoreTxt').textContent='SCORE '+S.score;
+ $('streakTxt').textContent='STREAK '+S.streak+(S.bestStreak?' · BEST '+S.bestStreak:'');
+ var _obj=$('objText'),_oc=$('objCount');
+ if(_obj&&_oc){
+   var _alive=enemies.filter(function(e){return e.state!=='dead';}).length;
+   var _left=_alive+(S.spawnLeft||0);
+   if(S.mode==='menu'||S.wave===0){_obj.textContent='Hold the Arizona outpost. Clear every hostile in the wave.';_oc.textContent='POST: SONORAN DESERT, ARIZONA';}
+   else if(typeof NM_ON!=='undefined'&&NM_ON){_obj.textContent='Nightmare wave — put the Sandman down.';_oc.textContent='HOSTILES LEFT: '+_left;}
+   else if(S.wave===((S._mission&&S._mission.startWave)||0)+1&&S._missionObj){_obj.textContent=S._missionObj;_oc.textContent='HOSTILES LEFT: '+_left;}
+   else if(S.wave%5===0){_obj.textContent='Boss wave — drop the Juggernaut, clear the rest.';_oc.textContent='HOSTILES LEFT: '+_left;}
+   else{_obj.textContent='Clear the wave. Use cover — crouch behind sandbags, rocks and wrecks.';_oc.textContent='HOSTILES LEFT: '+_left;}
+ }
+ var w=WEAPONS[S.wep];
+ $('ammoTxt').innerHTML=(S.reloading?'--':S.ammo[S.wep])+' <small>/ '+w.mag+'</small>';
+ $('wepTxt').textContent=w.name;
+ $('reloadTxt').textContent=S.reloading?'RELOADING…':(S.ammo[S.wep]===0?'PRESS R — RELOAD':'');
+ var btn=$('streakBtn');
+ if(S.reward){btn.textContent='⚡ '+S.reward+' READY — TAP / Q';btn.classList.add('ready');}
+ else{btn.textContent='STREAK: '+(S.streak>=7?'—':(S.streak>=5?'NEXT AT 7 · PACK ARMOR':S.streak>=3?'NEXT AT 5 · SKY HAMMER':'NEXT AT 3 · STREET SCAN'));btn.classList.remove('ready');}
+ var perks=[];
+ if(performance.now()<S.perkReloadUntil)perks.push('RAPID HANDS '+Math.ceil((S.perkReloadUntil-performance.now())/1000)+'s');
+ if(performance.now()<S.pulseUntil)perks.push('STREET SCAN ACTIVE');
+ if(S.prone)perks.push('PRONE — BELLY DOWN · COVER HOLDS · RADAR +');
+ else if(S.crouch)perks.push('CROUCHED — COVER HOLDS · RADAR +');
+ $('perkTxt').textContent=perks.join(' · ');
+ document.querySelectorAll('#wepSlots button').forEach(function(b,i){b.classList.toggle('on',i===S.wep);});
+}
+/* radar */
+var _radarCtx=null;
+function drawRadar(){
+ if(!_radarCtx)_radarCtx=$('radar').getContext('2d');
+ var c=_radarCtx,W=110,C=W/2;c.clearRect(0,0,W,W);
+ c.strokeStyle='rgba(154,255,43,.5)';c.beginPath();c.arc(C,C,52,0,7);c.stroke();c.beginPath();c.arc(C,C,26,0,7);c.stroke();
+ /* player-relative plot: up on the radar is the way you are facing. The old world-locked
+    plot put a hostile you were looking straight at BELOW the center dot whenever you
+    faced south — contacts now sit where they sit relative to you. */
+ var sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);
+ var pulse=performance.now()<S.pulseUntil;
+ var rng=(S.crouch||S.prone)?90:74;
+ var sc=pulse?52/95:52/rng;
+ function plot(wx,wz){ var dx=wx-player.pos.x,dz=wz-player.pos.z; return [C+(dx*cy-dz*sy)*sc, C+(dx*sy+dz*cy)*sc]; }
+ /* spawn gates — lime ticks clamped to the rim, so an incoming wave's side reads at a glance */
+ c.fillStyle='rgba(154,255,43,.8)';
+ spawnGates.forEach(function(g){ var p=plot(g.x,g.z); c.fillRect(Math.max(4,Math.min(W-8,p[0])),Math.max(4,Math.min(W-8,p[1])),4,4); });
+ enemies.forEach(function(e){ if(e.state==='dead')return;
+   var dx=e.mesh.position.x-player.pos.x,dz=e.mesh.position.z-player.pos.z;
+   var d=Math.sqrt(dx*dx+dz*dz); if(d>rng&&!pulse)return;
+   var p=plot(e.mesh.position.x,e.mesh.position.z);
+   c.fillStyle=(e.boss||e.tanker)?'#ff3b30':(pulse?'#ffb340':'rgba(255,90,60,.85)');
+   c.beginPath();c.arc(Math.max(4,Math.min(W-4,p[0])),Math.max(4,Math.min(W-4,p[1])),(e.boss||e.tanker)?4:2.5,0,7);c.fill(); });
+ /* facing wedge + center dot */
+ c.fillStyle='#9AFF2B';c.beginPath();c.moveTo(C,C-9);c.lineTo(C-5,C+4);c.lineTo(C+5,C+4);c.closePath();c.fill();
+ c.fillStyle='#eef5e6';c.beginPath();c.arc(C,C,2,0,7);c.fill();
+}
+/* ================= WAVES ================= */
+var ZONES=['CENTRAL PLAZA','NORTH STREET — HQ FRONT','EAST ALLEY','SOUTH BLOCK','THE BATTLEFIELD']; // Dustline default — live waves read CITY.zones
+function startWave(){
+ S.wave++; S.minHp=S.hp; S.waveForce=FACTIONS[Math.floor(Math.random()*FACTIONS.length)];
+ var wf=S.waveForce;
+ var _run=S._runId||0, _wv=S.wave;
+ setTimeout(function(){ if((S._runId||0)===_run&&S.wave===_wv&&(S.mode==='play'||S.mode==='between'))banner('⚠ '+wf.name+' INBOUND','WAVE '+_wv+' — COMING FROM EVERYWHERE'); },2350);
+ if(S.wave>=3&&S.wave%3===0){ setTimeout(function(){ if((S._runId||0)===_run&&S.wave===_wv&&S.mode!=='over'&&S.mode!=='menu')spawnConvoy(); },6000); }
+ var n=6+S.wave*3; S.spawnLeft=n; S.spawnTimer=0;
+ /* v1.2 spawn fix: the first three hostiles of every wave deploy IMMEDIATELY instead of
+    trickling in one at a time — first contact now lands in the opening seconds, and the
+    rest of the wave follows on the (faster) spawn timer in the main loop. */
+ var _vg=Math.min(3,S.spawnLeft); for(var _vi=0;_vi<_vg;_vi++){ spawnEnemy(false); S.spawnLeft--; } S.spawnTimer=.55;
+ var isNM=(S.nightmareMode==='next')||(S.nightmareMode!=='off'&&S.wave%10===0);
+ if(isNM){
+   if(S.nightmareMode==='next'){S.nightmareMode='auto'; nmLabel(); persist();}
+   S.spawnLeft=Math.max(1,Math.floor(n*.45)-_vg); /* nightmare total unchanged — the vanguard already deployed counts toward it */
+   setTimeout(function(){ if((S._runId||0)===_run&&S.wave===_wv&&S.mode!=='over'&&S.mode!=='menu'){ nightmareOn(); spawnSandman(); } },1600);
+ } else if(S.wave%5===0){S.spawnLeft=n-_vg; setTimeout(function(){if((S._runId||0)===_run&&S.wave===_wv&&S.mode!=='over'&&S.mode!=='menu'){spawnEnemy(true);banner('⚠ BOSS INBOUND','JUGGERNAUT — WAVE '+_wv);}},2500);}
+ banner('WAVE '+S.wave, isNM?'NIGHTMARE WAVE — SOMETHING IS ON THE BLOCK':(S.wave===1?'YOUR ORDERS: CLEAR ALL '+n+' HOSTILES — COVER IS LIFE':(S.wave%5===0?'BOSS WAVE — HOLD THE BLOCK':'DEFEND: '+CITY.zones[S.wave%CITY.zones.length]+' · '+n+' HOSTILES')));
+ killfeed(isNM?'— NIGHTMARE WAVE '+S.wave+' —':'— WAVE '+S.wave+' INBOUND —', isNM);
+ updateHUD();
+}
+function checkWaveEnd(){
+ if(S.mode!=='play')return;
+ if(S.spawnLeft<=0 && enemies.filter(function(e){return e.state!=='dead';}).length===0){
+   S.mode='between'; S.between=3.2; S.score+=250; banner('WAVE CLEAR','+250 · NEXT WAVE INCOMING'); beep(660,.15,'square',.1,220);
+   if(S.minHp>=50)S.cleanWaves++; else S.cleanWaves=0;
+   evalDaily(); persist();
+ }
+}
+/* ================= COMBAT ================= */
+var raycaster=new THREE.Raycaster();
+function shoot(){
+ var now=performance.now(), w=WEAPONS[S.wep];
+ if(S.mode!=='play'||S.reloading)return false;
+ if(now-S.lastShot<w.rate)return false; /* not a dropped click — the caller keeps the trigger held and fires the instant the gun cycles */
+ if(S.ammo[S.wep]<=0){beep(200,.05,'square',.06);startReload();return true;}
+ S.lastShot=now; S.ammo[S.wep]--; S.shots++;
+ sfxShot(S.wep);
+ gunParts.flash.material.opacity=.95; gunParts.light.intensity=26;
+ gunGroup.position.z=.06; S.shake=Math.min(.5,S.shake+w.kick*6);
+ player.pitch+=w.kick*(S.ads?.45:1); 
+ gunParts.flash.getWorldPosition(muzzleWorld);
+ var meshes=[]; enemies.forEach(function(e){if(e.state!=='dead')e.mesh.traverse(function(o){if(o.isMesh)meshes.push(o);});});
+ var anyHit=false;
+ for(var p=0;p<w.pellets;p++){
+   var dir=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
+   dir.x+=(Math.random()-.5)*2*w.spread*(S.ads?.4:1); dir.y+=(Math.random()-.5)*2*w.spread*(S.ads?.4:1); dir.z+=(Math.random()-.5)*2*w.spread*(S.ads?.4:1); dir.normalize();
+   raycaster.set(camera.position,dir); raycaster.far=w.range;
+   var hits=raycaster.intersectObjects(meshes,false);
+   var end=camera.position.clone().add(dir.clone().multiplyScalar(w.range));
+   if(hits.length){
+     var h=hits[0]; end=h.point;
+     var root=h.object.userData.root; var e=root?root.userData.enemy:null;
+     if(e&&e.state!=='dead'){
+       var part=h.object.userData.part; var crit=part==='head';
+       var dist=camera.position.distanceTo(h.point);
+       var falloff=dist>w.range*.6? .65:1;
+       var dmg=Math.round(w.dmg*(crit?w.head:1)*falloff);
+       anyHit=true; damageEnemy(e,dmg,crit,h.point,dir);
+     } else { burst(h.point,0xcccccc,3,.4); }
+   }
+   tracer(muzzleWorld.clone(),end, S.wep===3?0xffb340:0xd8ff9a);
+ }
+ if(anyHit)S.hits++;
+ if(S.ammo[S.wep]===0)startReload();
+ updateHUD();
+ return true;
+}
+/* enemy ranged fire — 3-round bursts from the band; cover (LOS) and crouch break their aim */
+function enemyShoot(e,dist){
+ var shots=0;
+ var iv=setInterval(function(){
+   if(e.state==='dead'||S.mode==='over'||S.mode==='menu'){clearInterval(iv);return;}
+   if(S.mode==='pause')return;
+   shots++;
+   var from=e.mesh.position.clone().setY(1.42); from.x+=Math.sin(e.yaw||0)*.45; from.z+=Math.cos(e.yaw||0)*.45;
+   var hitCh=Math.max(.08,.34-dist*.006-(S.prone?.18:(S.crouch?.12:0))-((keys.ShiftLeft||keys.ShiftRight)?.05:0));
+   var hit=Math.random()<hitCh;
+   var to=player.pos.clone();
+   if(!hit){ to.x+=(Math.random()-.5)*2.6; to.y+=(Math.random()-.5)*1.3; to.z+=(Math.random()-.5)*2.6; }
+   tracer(from,to,0xff7a50);
+   noiseBurst(.08,.15,1800);
+   if(hit)hurtPlayer(e.faction===FACTIONS[2]?8:7,e.mesh.position);
+   if(shots>=3)clearInterval(iv);
+ },130);
+}
+function damageEnemy(e,dmg,crit,point,dir){
+ e.hp-=dmg; e.hitFlash=1;
+ if(!e.tanker){ e.mesh.position.add(dir.clone().setY(0).multiplyScalar(crit?.5:.28));
+ e.stagger=Math.min(.5,(e.stagger||0)+(crit?.4:.22)); }
+ e.mesh.rotation.z=(Math.random()-.5)*.22;
+ burst(point,crit?0xffb340:0xffe9a8,crit?10:6,crit?1.1:.7);
+ burst(point,0xff5040,3,.6);
+ dmgNumber(point.clone().add(new THREE.Vector3(0,.25,0)),dmg+(crit?' CRIT':''),crit?'crit':'');
+ showHitmark(false); sfxHit(false);
+ if(e.hp<=0)killEnemy(e,crit); else if(e.boss)S.shake=Math.min(.6,S.shake+.12);
+}
+function killEnemy(e,crit){
+ e.state='dead'; e.deathT=0; e.fallDir=Math.random()<.5?-1:1; S.kills++; if(crit)S.hsKills++; if(S.wep===2)S.sgKills++; S.streak++; S.bestStreak=Math.max(S.bestStreak,S.streak);
+ var pts=e.score+(crit?50:0)+(S.streak>=5?25:0); S.score+=pts;
+ showHitmark(true); sfxHit(true); showElim(e.boss?'BOSS ELIMINATED +'+pts:'ELIMINATED +'+pts);
+ killfeed('✕ '+(e.displayName||e.type.name)+'  +'+pts, e.boss);
+ burst(e.mesh.position.clone().setY(1.3),LIME,e.boss?26:12,1.2);
+ if(e.sandman){S.shake=.8;nightmareOff();banner('THE SANDMAN IS DOWN','THE BLOCK CAN BREATHE AGAIN · +'+pts);killfeed('— '+CITY.sandman+' — ELIMINATED —',true);}
+ else if(e.boss){S.shake=.9;sfxBoom();spawnExplosion(e.mesh.position.clone(),true);banner('BOSS DOWN','THE BLOCK HOLDS · +'+pts);}
+ if(e.tanker){banner('TANKER DESTROYED','CONVOY BROKEN · +'+pts);}
+ if(Math.random()<.14&&!e.boss)dropPickup(e.mesh.position.clone());
+ // streak rewards — a held reward UPGRADES as the streak climbs (3 scan → 5 hammer → 7 armor)
+ var newReward=null;
+ if(!S.reward){
+   if(S.streak===3)newReward='STREET SCAN';
+   else if(S.streak===5)newReward='SKY HAMMER';
+   else if(S.streak>=7)newReward='PACK ARMOR';
+ } else if(S.reward==='STREET SCAN'&&S.streak>=5)newReward='SKY HAMMER';
+ else if(S.reward==='SKY HAMMER'&&S.streak>=7)newReward='PACK ARMOR';
+ if(newReward){S.reward=newReward;banner('STREAK REWARD READY',S.reward+' — PRESS Q');beep(990,.12,'square',.1,200);}
+ updateHUD(); checkWaveEnd();
+}
+function startReload(){
+ var w=WEAPONS[S.wep]; if(S.reloading||S.ammo[S.wep]===w.mag)return;
+ S.reloading=true; var dur=w.reload*(performance.now()<S.perkReloadUntil?.45:1);
+ S.reloadStart=performance.now(); S.reloadDur=dur;
+ S.reloadEnd=performance.now()+dur; beep(300,.07,'square',.07); setTimeout(function(){beep(420,.07,'square',.07);},dur*.6);
+ updateHUD();
+}
+function switchWeapon(i){
+ if(i===S.wep||S.mode==='over')return; S.wep=i; S.reloading=false; S.reloadEnd=0; beep(500,.05,'square',.06);
+ gunModels.forEach(function(g,gi){g.visible=gi===i;});
+ gunParts.flash=gunModels[i].userData.flash; gunParts.light=gunModels[i].userData.light;
+ updateHUD();
+}
+function useStreak(){
+ if(!S.reward||S.mode!=='play')return; var r=S.reward; S.reward=null;
+ if(r==='STREET SCAN'){S.pulseUntil=performance.now()+9000;banner('STREET SCAN','ALL HOSTILES LIT FOR 9s');beep(1200,.2,'sine',.12,300);
+   enemies.forEach(function(e){e.mesh.traverse(function(o){if(o.isMesh&&o.material&&o.material.emissive){o.userData._scanOrig=o.material;o.material=o.material.clone();o.material.emissive=new THREE.Color(0xff8800);o.material.emissiveIntensity=.7;}});});
+   setTimeout(function(){enemies.forEach(function(e){e.mesh.traverse(function(o){if(o.userData._scanOrig){o.material=o.userData._scanOrig;delete o.userData._scanOrig;}});});},9000);}
+ else if(r==='SKY HAMMER'){banner('SKY HAMMER','DANGER CLOSE — BRACE');var n=0;
+   var iv=setInterval(function(){ n++;
+     var t=enemies.filter(function(e){return e.state!=='dead';})[Math.floor(Math.random()*Math.max(1,enemies.filter(function(e){return e.state!=='dead';}).length))];
+     var pos=t?t.mesh.position.clone():new THREE.Vector3((Math.random()-.5)*40,0,(Math.random()-.5)*40);
+     spawnExplosion(pos.clone(),false); sfxBoom(); S.shake=.8;
+     enemies.slice().forEach(function(e){if(e.state!=='dead'&&e.mesh.position.distanceTo(pos)<6.5){e.hp-=260;if(e.hp<=0)killEnemy(e,false);else{e.stagger=.6;burst(e.mesh.position.clone().setY(1.2),0xffa030,8,1);}}});
+     if(n>=6)clearInterval(iv);
+   },380);}
+ else if(r==='PACK ARMOR'){S.armor=100;banner('PACK ARMOR','+100 ARMOR — ONE PACK');beep(520,.18,'square',.1,180);}
+ updateHUD();
+}
+function hurtPlayer(dmg,fromPos){
+ var absorbed=Math.min(S.armor,dmg*.7); S.armor-=absorbed; S.hp-=(dmg-absorbed); S.minHp=Math.min(S.minHp,S.hp);
+ S.streak=0; if(S.reward&&S.streak===0){/* reward kept once earned */}
+ $('vignette').classList.add('hurt'); setTimeout(function(){$('vignette').classList.remove('hurt');},220);
+ var _df=$('dmgFlash'); if(_df){_df.classList.add('on'); clearTimeout(hurtPlayer._ft); hurtPlayer._ft=setTimeout(function(){_df.classList.remove('on');},130);}
+ var _lp=$('lowHpPulse'); if(_lp)_lp.classList.toggle('low',S.hp>0&&S.hp<32);
+ // direction indicator: rotate arc to attacker bearing relative to view
+ var ang=Math.atan2(fromPos.x-player.pos.x,fromPos.z-player.pos.z);
+ var rel=ang-player.yaw+Math.PI;
+ $('dirArc').style.transform='rotate('+(-rel*180/Math.PI+180)+'deg)'; $('dirArc').style.opacity=1;
+ setTimeout(function(){$('dirArc').style.opacity=0;},650);
+ S.shake=Math.min(.7,S.shake+.25); noiseBurst(.12,.2,500); updateHUD();
+ if(S.hp<=0)gameOver();
+}
+/* ================= MISSIONS — every post open from the start =================
+   Built only from places and scenarios already in the game: the five Low Cities,
+   the Wave-3 tanker convoys and the Nightmare / Sandman wave. The original opening
+   stays as the FIRST POST tutorial. Picking a mission never writes over saved
+   records — persist() only ever raises best score / wave / streak. */
+var MISSIONS=[
+ {id:'tutorial', name:'FIRST POST — TUTORIAL', city:0, spawn:{x:0,z:16,yaw:Math.PI}, startWave:0, obj:'The original opening. Learn the post — cover is life, watch the radar, reload before you are empty. Clear Wave 1 and keep going.'},
+ {id:'dustline', name:'HOLD THE OUTPOST', city:0, spawn:{x:-10,z:26,yaw:Math.PI}, startWave:0, obj:'Dustline defense from the South Block. Waves through every gate — hold the Arizona post.'},
+ {id:'snowfield', name:'FLATS DEFENSE', city:1, spawn:{x:-14,z:-4,yaw:-Math.PI/2}, startWave:0, obj:'Snowfield, remixed from Salt Lake City. Snow falling, drifts for cover — hold the Flats.'},
+ {id:'steelport', name:'UNDER THE EL', city:2, spawn:{x:6,z:-18,yaw:0}, startWave:0, obj:'Steelport, remixed from Chicago. Fight under the elevated rail on the north side.'},
+ {id:'crowncity', name:'BROWNSTONE BLOCK', city:3, spawn:{x:16,z:4,yaw:Math.PI/2}, startWave:0, obj:'Crown City, remixed from New York. The tightest sightlines of any Low City — hold the block.'},
+ {id:'bayoucity', name:'LEVEE WATCH', city:4, spawn:{x:-6,z:20,yaw:Math.PI}, startWave:0, obj:'Bayou City, remixed from New Orleans. Green fog, gas lamps, sound carries wrong — hold the levee.'},
+ {id:'convoy', name:'CONVOY INTERCEPT', city:0, spawn:{x:10,z:-2,yaw:.6}, startWave:2, obj:'Starts at Wave 3 in Dustline — State Guard tanker convoys roll from Wave 3. Cut it off or let it pass.'},
+ {id:'nightmare', name:'SANDMAN HUNT — NIGHTMARE', city:-1, spawn:{x:0,z:16,yaw:Math.PI}, startWave:0, nightmare:true, obj:'Forces the Nightmare wave in your current Low City — the local Sandman walks. Put him down fast.'}
+];
+function missionById(id){ for(var i=0;i<MISSIONS.length;i++)if(MISSIONS[i].id===id)return MISSIONS[i]; return MISSIONS[0]; }
+S._mission=MISSIONS[0];
+var missionSel=0, missionCards=[];
+function openMissionPicker(){
+ audio();
+ S.mode='missions'; S._intentionalUnlock=true; hideLockHint(); clearHeldInputs();
+ if(document.exitPointerLock)document.exitPointerLock();
+ $('startScreen').classList.add('hidden'); $('overScreen').classList.add('hidden'); $('pauseScreen').classList.add('hidden');
+ buildMissionCards();
+ $('missionScreen').classList.remove('hidden');
+ selectMissionCard(Math.min(missionSel,missionCards.length-1),true);
+}
+function closeMissionPicker(backTo){
+ $('missionScreen').classList.add('hidden');
+ if(backTo==='pause'&&S._pickerFromPause){ S.mode='pause'; $('pauseScreen').classList.remove('hidden'); }
+ else { S.mode='menu'; $('startScreen').classList.remove('hidden'); }
+ S._pickerFromPause=false;
+}
+function buildMissionCards(){
+ var grid=$('missionGrid'); grid.innerHTML=''; missionCards=[];
+ if(SAVE.bestWave>0){
+   var cont={id:'continue', name:'CONTINUE — WAVE '+SAVE.bestWave+' · '+CITIES[Math.max(0,Math.min(CITIES.length-1,SAVE.city|0))].name, city:(SAVE.city|0), spawn:{x:0,z:16,yaw:Math.PI}, startWave:Math.max(0,SAVE.bestWave-1), cont:true,
+     obj:'Pick up in your saved city at your best wave — a fresh run from Wave '+SAVE.bestWave+'. Best score '+SAVE.highScore+' · best streak '+SAVE.bestStreak+' stay on record whatever you choose.'};
+   missionCards.push(cont);
+ }
+ MISSIONS.forEach(function(m){ missionCards.push(m); });
+ missionCards.forEach(function(m,i){
+   var b=document.createElement('button'); b.className='missionCard'+(m.cont?' cont':'');
+   var cityName=m.city>=0?('LOW CITY — '+CITIES[m.city].name+' · REMIXED FROM '+CITIES[m.city].from):('LOW CITY — '+(CITY?CITY.name:'DUSTLINE')+' · YOUR CURRENT CITY');
+   b.innerHTML='<span class="mName">'+(i+1)+'. '+m.name+'</span><br><span class="mCity">'+cityName+'</span><div class="mObj">'+m.obj+'</div>';
+   b.addEventListener('click',function(){ startGame(missionCards[i]); });
+   grid.appendChild(b);
+ });
+}
+function selectMissionCard(i,focusIt){
+ if(!missionCards.length)return;
+ missionSel=Math.max(0,Math.min(missionCards.length-1,i));
+ var cards=$('missionGrid').children;
+ for(var k=0;k<cards.length;k++)cards[k].classList.toggle('sel',k===missionSel);
+ if(focusIt&&cards[missionSel])cards[missionSel].focus({preventScroll:true});
+}
+function missionPadNav(gp,btn,pressed,dt){
+ /* controller in the picker: D-pad / left stick steps the selection (with a repeat
+    delay), A deploys, B goes back */
+ S._padNavT=(S._padNavT||0)-dt;
+ var ax=gp.axes[0]||0, ay=gp.axes[1]||0;
+ var step=0;
+ if(pressed(14)||pressed(12))step=-1; else if(pressed(15)||pressed(13))step=1;
+ if(S._padNavT<=0){ if(ay<-.55||ax<-.55)step=-1; else if(ay>.55||ax>.55)step=1; if(step)S._padNavT=.28; }
+ if(step){ selectMissionCard(missionSel+step,true); beep(520,.05,'square',.05,60); }
+ if(pressed(0)){ var m=missionCards[missionSel]; if(m)startGame(m); }
+ if(pressed(1))closeMissionPicker('menu');
+}
+/* ================= GAME FLOW ================= */
+function startGame(m){
+ if(!m||!m.id)m=S._mission||MISSIONS[0];
+ if(m.id==='continue'){ m={id:'continue',name:m.name,city:m.city,spawn:m.spawn,startWave:m.startWave,obj:m.obj}; }
+ S._mission=m;
+ if(m.city>=0&&m.city!==CUR_CITY)applyCity(m.city);
+ S._pendingSpawn=m.spawn||{x:0,z:16,yaw:Math.PI};
+ S._pendingWave=m.startWave||0;
+ if(m.nightmare)S.nightmareMode='next';
+ audio(); resetGame();
+ $('startScreen').classList.add('hidden'); $('overScreen').classList.add('hidden'); $('pauseScreen').classList.add('hidden'); $('missionScreen').classList.add('hidden');
+ $('hud').style.display='block'; $('touch').style.display='block';
+ /* focus fix: get keyboard focus OFF the Deploy / mission button — a focused button
+    eats Space (re-triggering start) and arrows (scrolling the menu card) mid-run */
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ S.mode='play'; S._playStartT=performance.now(); startWave();
+ if(m.id!=='tutorial'){ var _mRun=S._runId||0; setTimeout(function(){ if((S._runId||0)===_mRun&&(S.mode==='play'||S.mode==='between'))banner(m.name.toUpperCase(),m.obj); },2600); }
+ lockPointer();
+}
+function resetGame(){
+ S._runId=(S._runId||0)+1; /* every scheduled arrival from an older run is now stale and will no-op */
+ enemies.forEach(function(e){scene.remove(e.mesh);}); enemies=[];
+ pickups.forEach(function(p){scene.remove(p.m);scene.remove(p.l);}); pickups=[];
+ particles.forEach(function(p){scene.remove(p.m);}); particles=[];
+ tracers.forEach(function(t){scene.remove(t.l);}); tracers=[];
+ dmgNums.forEach(function(d){d.el.remove();}); dmgNums=[];
+ shockRings.forEach(function(r){scene.remove(r.m);}); shockRings=[];
+ nightmareOff();
+ S.hp=100;S.maxHp=100;S.armor=0;S.wave=S._pendingWave||0;S.score=0;S.kills=0;S.shots=0;S.hits=0;S.streak=0;S.bestStreak=0;S.hsKills=0;S.sgKills=0;S.cleanWaves=0;S.minHp=100;S.reward=null;S.pulseUntil=0;S.perkReloadUntil=0;
+ S.wep=0;S.ammo=WEAPONS.map(function(w){return w.mag;});S.reloading=false;S.crouch=false;S.prone=false;S.ambushT=22;
+ S._vx=0;S._vz=0;S._lean=0;S._landDip=0;S._speedNow=0;
+ var _lp2=$('lowHpPulse'); if(_lp2)_lp2.classList.remove('low');
+ gunModels.forEach(function(g,gi){g.visible=gi===0;}); gunParts.flash=gunModels[0].userData.flash; gunParts.light=gunModels[0].userData.light;
+ var _sp=S._pendingSpawn||{x:0,z:16,yaw:Math.PI};
+ player.pos.set(_sp.x,1.7,_sp.z); ensureClearSpawn(player.pos,.55); player.yaw=_sp.yaw; player.pitch=0; player.grounded=true; S.vy=0;
+ S._missionObj=(S._mission&&S._mission.obj)?S._mission.obj:null;
+ $('killfeed').innerHTML=''; updateHUD();
+}
+function gameOver(){
+ S.mode='over'; S._intentionalUnlock=true; hideLockHint(); clearHeldInputs(); document.exitPointerLock&&document.exitPointerLock();
+ evalDaily(); persist();
+ $('finalStats').innerHTML='Low City: <b>'+CITY.name+'</b> — remixed from '+CITY.from+'<br>Waves survived: <b>'+S.wave+'</b><br>Score: <b>'+S.score+'</b><br>Eliminations: <b>'+S.kills+'</b><br>Best streak: <b>'+S.bestStreak+'</b><br>Accuracy: <b>'+(S.shots?Math.min(100,Math.round(S.hits/S.shots*100)):0)+'%</b><br>All-time best — Score: <b>'+SAVE.highScore+'</b> · Wave: <b>'+SAVE.bestWave+'</b>';
+ $('overScreen').classList.remove('hidden');
+}
+function clearHeldInputs(){ for(var k in keys)keys[k]=false; mouseDown=false; mouseRDown=false; fireHeld=false; padFire=false; dragging=false;
+ S._vx=0;S._vz=0;
+ if(typeof joy!=='undefined'){joy.x=0;joy.y=0;joy.id=null;} if(typeof padJoy!=='undefined'){padJoy.x=0;padJoy.y=0;}
+ var kn=document.getElementById('stickKnob'); if(kn)kn.style.transform='translate(0,0)'; }
+function pauseGame(on){
+ if(S.mode==='play'&&on){S.mode='pause';clearHeldInputs();persist();$('pauseScreen').classList.remove('hidden');hideLockHint();S._intentionalUnlock=true; if(document.exitPointerLock)document.exitPointerLock();}
+ else if(S.mode==='pause'&&!on){S.mode='play';$('pauseScreen').classList.add('hidden');lockPointer();}
+}
+function setQuality(q){
+ S.quality=q;
+ if(SOFTWARE_GL)q='low';
+ /* 1080p desktop target: on a wide screen, high quality renders at full device pixels
+    (capped at 2x) so a 1920×1080 display gets a true 1080p+ image; low quality and the
+    adaptive step-down below trade pixels for frame rate on phones instead of stuttering. */
+ var basePR=q==='high'?Math.min(devicePixelRatio||1,2):1;
+ S._prScale=1;
+ renderer.setPixelRatio(basePR);
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.shadowMap.enabled=q==='high'; duskLight.castShadow=q==='high';
+ if(duskLight.shadow&&duskLight.shadow.mapSize)duskLight.shadow.mapSize.set(q==='high'?2048:1024,q==='high'?2048:1024);
+ scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});
+ var qh=$('qHigh'),ql=$('qLow'); if(qh)qh.classList.toggle('on',q==='high'); if(ql)ql.classList.toggle('on',q==='low');
+ persist();
+}
+/* ================= INPUT ================= */
+function isTouch(){return ('ontouchstart' in window||navigator.maxTouchPoints>0)&&!window.matchMedia('(pointer:fine)').matches;}
+function isCoarseOnly(){return 'ontouchstart' in window||navigator.maxTouchPoints>0;}
+function showLockHint(){ var h=$('lockHint'); if(h&&S.mode==='play'&&!isCoarseOnly())h.classList.add('show'); }
+function hideLockHint(){ var h=$('lockHint'); if(h)h.classList.remove('show'); }
+function lockPointer(){
+ if(isCoarseOnly()&&!window.matchMedia('(pointer:fine)').matches)return; /* touch-only device: drag look instead */
+ if(document.pointerLockElement===renderer.domElement)return;
+ try{
+   var p=renderer.domElement.requestPointerLock&&renderer.domElement.requestPointerLock();
+   if(p&&p.catch)p.catch(function(){ showLockHint(); });
+ }catch(e){ showLockHint(); }
+ clearTimeout(S._lockHintT);
+ S._lockHintT=setTimeout(function(){ if(S.mode==='play'&&document.pointerLockElement!==renderer.domElement)showLockHint(); },450);
+}
+document.addEventListener('pointerlockchange',function(){
+ if(document.pointerLockElement===renderer.domElement){ hideLockHint(); return; }
+ /* Lock was lost. Do NOT auto-pause for exits we caused ourselves (pause / game over),
+    for fullscreen toggles (browsers drop the lock while switching), or within a short
+    grace window after entering play — the player can click to re-capture, or drag to look. */
+ if(S.mode!=='play'||isCoarseOnly())return;
+ if(S._intentionalUnlock){ S._intentionalUnlock=false; return; }
+ if(S._lastFsChange&&performance.now()-S._lastFsChange<900)return;
+ if(S._playStartT&&performance.now()-S._playStartT<900)return;
+ showLockHint();
+});
+document.addEventListener('pointerlockerror',function(){ showLockHint(); });
+$('lockHint').addEventListener('click',function(){ hideLockHint(); lockPointer(); });
+var mouseDown=false,mouseRDown=false,dragging=false,lastMX=0,lastMY=0,padFire=false;
+var padJoy={x:0,y:0},padLook={x:0,y:0};
+/* radial deadzone with rescaling: below the zone = 0, above it the remaining range maps smoothly 0→1 (no jump at the edge) */
+function dzRadial(x,y,dz){ var m=Math.hypot(x,y); if(m<=dz)return{x:0,y:0,mag:0}; var s=Math.min(1,(m-dz)/(1-dz))/ (m||1); return{x:x*s,y:y*s,mag:Math.min(1,(m-dz)/(1-dz))}; }
+function dzAxis(v,dz){ var a=Math.abs(v); if(a<=dz)return 0; return Math.sign(v)*Math.min(1,(a-dz)/(1-dz)); }
+/* ================= GAMEPAD — standard mapping: sticks move/aim, RT fire, LT aim, LB/RB weapons, A jump, X reload, Y streak, B crouch, Start pause ================= */
+function pollGamepad(dt){
+ var gps=[]; try{ gps=(navigator.getGamepads?navigator.getGamepads():[])||[]; }catch(e){ gps=[]; }
+ var gp=null;
+ for(var gi=0;gi<gps.length;gi++){ if(gps[gi]&&gps[gi].connected&&gps[gi].axes&&gps[gi].buttons){gp=gps[gi];break;} }
+ if(!gp){ /* NO PAD THIS FRAME: zero its input. Leaving the last polled stick value in
+   padJoy forever was the movement regression — a pad that drifted, slept or unplugged
+   kept cancelling the keyboard (forward still worked; backward / one strafe read zero). */
+   padJoy.x=0; padJoy.y=0; padFire=false; S.padSprint=false; return; }
+ if(!S._pb)S._pb=[];
+ function btn(i){return !!(gp.buttons&&gp.buttons[i]&&gp.buttons[i].pressed);}
+ function pressed(i){var c=btn(i),was=!!S._pb[i];S._pb[i]=c;return c&&!was;}
+ if(S.mode==='menu'){ if(pressed(0))openMissionPicker(); return; }
+ if(S.mode==='missions'){ missionPadNav(gp,btn,pressed,dt); return; }
+ if(S.mode==='over'){ if(pressed(0))startGame(); return; }
+ if(pressed(9)){ if(S.mode==='play')pauseGame(true); else if(S.mode==='pause')pauseGame(false); }
+ if(S.mode!=='play'&&S.mode!=='between'){ padJoy.x=0;padJoy.y=0; return; }
+ var mv=dzRadial(gp.axes[0]||0,gp.axes[1]||0,.16);
+ /* D-pad (12–15) also moves, merged with the stick */
+ var dpx=(btn(15)?1:0)-(btn(14)?1:0), dpy=(btn(13)?1:0)-(btn(12)?1:0);
+ padJoy.x=Math.max(-1,Math.min(1,mv.x+dpx)); padJoy.y=Math.max(-1,Math.min(1,mv.y+dpy));
+ var lx=dzAxis(gp.axes[2]||0,.14), ly=dzAxis(gp.axes[3]||0,.14);
+ if(lx||ly){ var curve=function(v){return v*Math.abs(v)*.55+v*.45;}; player.yaw-=curve(lx)*3.1*dt; player.pitch-=curve(ly)*2.6*dt; player.pitch=Math.max(-1.35,Math.min(1.35,player.pitch)); }
+ var rt=btn(7);
+ padFire=rt&&!S.padLatch; if(!rt)S.padLatch=false;
+ if(btn(6)){S.ads=true;S._padAds=true;} else if(S._padAds){S.ads=false;S._padAds=false;}
+ S.padSprint=btn(10);
+ if(pressed(0))jump();
+ if(pressed(2))startReload();
+ if(pressed(3))useStreak();
+ if(pressed(1)||pressed(11))cycleStance();
+ if(pressed(4))switchWeapon((S.wep+3)%4);
+ if(pressed(5))switchWeapon((S.wep+1)%4);
+}
+addEventListener('gamepadconnected',function(e){ if(S.mode==='play'||S.mode==='between')banner('CONTROLLER CONNECTED',(e.gamepad&&e.gamepad.id?e.gamepad.id.slice(0,26):'GAMEPAD')+' · STICKS MOVE / AIM'); if(S.mode==='play')hideLockHint(); });
+addEventListener('gamepaddisconnected',function(){ padJoy.x=0;padJoy.y=0; padFire=false; S.padSprint=false; S._pb=[]; });
+renderer.domElement.addEventListener('mousedown',function(e){ if(S.mode!=='play')return; if(e.button===0){mouseDown=true;} if(e.button===2){mouseRDown=true;S.ads=true;} });
+addEventListener('mouseup',function(e){ if(e.button===0)mouseDown=false; if(e.button===2){mouseRDown=false; if(!S._padAds)S.ads=false;} });
+addEventListener('blur',function(){ /* Do NOT auto-pause on window blur: on the live (embedded) site,
+   engaging pointer lock / fullscreen fires a blur while the player is right there — pausing +
+   wiping keys there read as "the character is stuck." Blur only clears held inputs so nothing
+   drifts; a genuinely hidden tab still pauses via visibilitychange below. */ clearHeldInputs(); });
+document.addEventListener('visibilitychange',function(){ if(document.hidden&&S.mode==='play')pauseGame(true); });
+renderer.domElement.addEventListener('contextmenu',function(e){e.preventDefault();});
+document.addEventListener('mousemove',function(e){
+ if(S.mode!=='play')return;
+ if(document.pointerLockElement===renderer.domElement){
+   var s=S.ads?.0011:.0021; player.yaw-=e.movementX*s; player.pitch-=e.movementY*s;
+ } else if(dragging&&e.pointerType!=='touch'){
+   player.yaw-=(e.clientX-lastMX)*.005; player.pitch-=(e.clientY-lastMY)*.005; lastMX=e.clientX; lastMY=e.clientY;
+ }
+ player.pitch=Math.max(-1.35,Math.min(1.35,player.pitch));
+});
+document.addEventListener('pointermove',function(e){
+ if(S.mode!=='play'||document.pointerLockElement===renderer.domElement)return;
+ if(dragging&&e.pointerType==='mouse'){ player.yaw-=(e.clientX-lastMX)*.005; player.pitch-=(e.clientY-lastMY)*.005; lastMX=e.clientX; lastMY=e.clientY; player.pitch=Math.max(-1.35,Math.min(1.35,player.pitch)); }
+});
+renderer.domElement.addEventListener('pointerdown',function(e){
+ if(e.pointerType==='touch')return; /* touch look is handled by the touch handlers below */
+ dragging=true;lastMX=e.clientX;lastMY=e.clientY;
+ if(S.mode==='play'&&document.pointerLockElement!==renderer.domElement)lockPointer();
+});
+addEventListener('pointerup',function(){dragging=false;});
+addEventListener('pointercancel',function(){dragging=false;});
+addEventListener('keydown',function(e){
+ var tg=e.target; if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT'||tg.isContentEditable))return;
+ if(S.mode==='missions'){
+   if(e.code==='ArrowDown'||e.code==='ArrowRight'){ e.preventDefault(); selectMissionCard(missionSel+1,true); return; }
+   if(e.code==='ArrowUp'||e.code==='ArrowLeft'){ e.preventDefault(); selectMissionCard(missionSel-1,true); return; }
+   if(e.code.indexOf('Digit')===0){ var dn=+e.code.slice(5); if(dn>=1&&dn<=missionCards.length){ selectMissionCard(dn-1,true); startGame(missionCards[dn-1]); } return; }
+   if(e.code==='Escape'){ closeMissionPicker('menu'); return; }
+   return; /* Enter / Space activate the focused mission card natively */
+ }
+ var wasDown=!!keys[e.code]; keys[e.code]=true;
+ if(S.mode==='play'&&(e.code==='Space'||e.code.indexOf('Arrow')===0))e.preventDefault();
+ if(e.repeat||wasDown)return; /* held keys must not re-toggle stance / pause / weapons */
+ if(e.code==='KeyF'){ toggleFs(); return; }
+ if(e.code==='KeyC'&&S.mode==='play'){S.crouch=!S.crouch;if(S.crouch)S.prone=false;}
+ if(e.code==='KeyZ'&&S.mode==='play'){S.prone=!S.prone;if(S.prone)S.crouch=false;}
+ if(e.code==='ControlLeft'||e.code==='ControlRight'){ if(S.mode==='play'){S.crouch=true;e.preventDefault();} }
+ if(e.code==='KeyR')startReload();
+ if(e.code==='KeyQ')useStreak();
+ if(e.code==='Digit1')switchWeapon(0); if(e.code==='Digit2')switchWeapon(1); if(e.code==='Digit3')switchWeapon(2); if(e.code==='Digit4')switchWeapon(3);
+ if(e.code==='KeyP'||e.code==='Escape'){ if(S.mode==='play')pauseGame(true); else if(S.mode==='pause'&&e.code==='KeyP')pauseGame(false); else if(S.mode==='pause'&&e.code==='Escape'&&!isFs())pauseGame(false); }
+});
+addEventListener('keyup',function(e){keys[e.code]=false;if(e.code==='ControlLeft'||e.code==='ControlRight')S.crouch=false;});
+addEventListener('wheel',function(e){ if(S.mode==='play')switchWeapon((S.wep+(e.deltaY>0?1:3))%4); });
+/* touch: joystick + look + buttons */
+var joy={x:0,y:0,id:null},lookTouch={id:null,lx:0,ly:0},fireHeld=false;
+var stick=$('stick'),knob=$('stickKnob');
+stick.addEventListener('pointerdown',function(e){joy.id=e.pointerId;stick.setPointerCapture(e.pointerId);moveJoy(e);});
+stick.addEventListener('pointermove',function(e){if(e.pointerId===joy.id)moveJoy(e);});
+function endJoy(e){if(e.pointerId===joy.id){joy.id=null;joy.x=joy.y=0;knob.style.transform='translate(0,0)';}}
+stick.addEventListener('pointerup',endJoy); stick.addEventListener('pointercancel',endJoy);
+/* the stick must reset even when the release lands off the stick or capture is lost —
+   a frozen joy value silently cancels keyboard movement in the opposite direction */
+stick.addEventListener('lostpointercapture',function(){joy.id=null;joy.x=joy.y=0;knob.style.transform='translate(0,0)';});
+addEventListener('pointerup',function(e){if(joy.id!==null&&e.pointerId===joy.id)endJoy(e);});
+addEventListener('pointercancel',function(e){if(joy.id!==null&&e.pointerId===joy.id)endJoy(e);});
+function moveJoy(e){var r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;var dx=e.clientX-cx,dy=e.clientY-cy;var raw=Math.hypot(dx,dy);var d=Math.min(38,raw);var a=Math.atan2(dy,dx);
+ /* deadzone: under 7px the stick reads zero (no drift); past it, magnitude rescales smoothly so a small push walks and a full push runs */
+ var mag=raw<=7?0:Math.min(1,(Math.min(raw,38)-7)/31);
+ joy.x=Math.cos(a)*mag;joy.y=Math.sin(a)*mag;knob.style.transform='translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px)';}
+/* Look-drag: any touch that lands on the playfield itself (not on the stick or a button —
+   those are separate elements and never reach this listener) steers the camera, so the
+   whole screen is a look surface instead of only the right 60%. */
+renderer.domElement.addEventListener('touchstart',function(e){for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];if(lookTouch.id===null){lookTouch.id=t.identifier;lookTouch.lx=t.clientX;lookTouch.ly=t.clientY;}}},{passive:true});
+renderer.domElement.addEventListener('touchmove',function(e){e.preventDefault();for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];if(t.identifier===lookTouch.id&&S.mode==='play'){var sens=S.ads?.0038:.0058;player.yaw-=(t.clientX-lookTouch.lx)*sens;player.pitch-=(t.clientY-lookTouch.ly)*sens;player.pitch=Math.max(-1.35,Math.min(1.35,player.pitch));lookTouch.lx=t.clientX;lookTouch.ly=t.clientY;}}},{passive:false});
+function endLook(e){for(var i=0;i<e.changedTouches.length;i++)if(e.changedTouches[i].identifier===lookTouch.id)lookTouch.id=null;}
+renderer.domElement.addEventListener('touchend',endLook);
+renderer.domElement.addEventListener('touchcancel',function(e){endLook(e);fireHeld=false;});
+function bindBtn(id,down,up){var el=$(id);el.addEventListener('contextmenu',function(e){e.preventDefault();});el.addEventListener('pointerdown',function(e){e.preventDefault();down();});if(up){el.addEventListener('pointerup',up);el.addEventListener('pointerleave',up);el.addEventListener('pointercancel',up);}}
+bindBtn('btnFire',function(){fireHeld=true;},function(){fireHeld=false;});
+bindBtn('btnAds',function(){S.ads=!S.ads;});
+bindBtn('btnReload',function(){startReload();});
+bindBtn('btnJump',function(){jump();});
+bindBtn('btnCrouch',function(){cycleStance();});
+$('btnPause').addEventListener('click',function(){pauseGame(true);});
+$('streakBtn').addEventListener('click',useStreak);
+document.querySelectorAll('#wepSlots button').forEach(function(b){b.addEventListener('click',function(){switchWeapon(+b.dataset.w);});});
+$('qHigh').addEventListener('click',function(){setQuality('high');});
+$('qLow').addEventListener('click',function(){setQuality('low');});
+$('btnStart').addEventListener('click',function(){ S._pickerFromPause=false; openMissionPicker(); });
+$('btnStartLow').addEventListener('click',function(){setQuality('low'); S._pickerFromPause=false; openMissionPicker();});
+$('btnMissionBack').addEventListener('click',function(){closeMissionPicker('menu');});
+$('btnMissionsPause').addEventListener('click',function(){ S._pickerFromPause=true; openMissionPicker(); });
+$('btnMissionsOver').addEventListener('click',function(){ S._pickerFromPause=false; openMissionPicker(); });
+$('btnResume').addEventListener('click',function(){pauseGame(false);});
+$('btnRestart').addEventListener('click',function(){startGame();});
+$('btnRestart2').addEventListener('click',function(){startGame();});
+/* ================= FULLSCREEN ================= */
+function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.body.classList.contains('fs-fallback'));}
+function fsResize(){ try{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}catch(e){} }
+function toggleFs(){
+ S._lastFsChange=performance.now();
+ try{
+   if(document.fullscreenElement||document.webkitFullscreenElement){
+     var ex=document.exitFullscreen||document.webkitExitFullscreen; if(ex)ex.call(document);
+     document.body.classList.remove('fs-fallback'); /* never leave the two modes stacked — the labels read isFs() and would lie */
+     setTimeout(function(){fsLabels();fsResize();},80); return;
+   }
+   if(document.body.classList.contains('fs-fallback')){ document.body.classList.remove('fs-fallback'); fsLabels(); setTimeout(fsResize,60); return; }
+   var el=document.documentElement, rq=el.requestFullscreen||el.webkitRequestFullscreen;
+   if(rq){
+     var pr=rq.call(el);
+     if(pr&&pr.catch)pr.catch(function(){ document.body.classList.add('fs-fallback'); S._lastFsChange=performance.now(); fsLabels(); setTimeout(fsResize,60); });
+   } else { document.body.classList.add('fs-fallback'); fsLabels(); setTimeout(fsResize,60); }
+ }catch(e){ document.body.classList.add('fs-fallback'); fsLabels(); setTimeout(fsResize,60); }
+}
+function fsLabels(){ var on=isFs();
+ var a=$('btnFsTouch'); if(a)a.textContent=on?'⛶ EXIT FULLSCREEN':'⛶ FULLSCREEN';
+ var b=$('btnFsStart'); if(b)b.textContent=on?'⛶  EXIT FULLSCREEN':'⛶  FULLSCREEN';
+ var c=$('btnFsPause'); if(c)c.textContent=on?'⛶  EXIT FULLSCREEN':'⛶  FULLSCREEN';
+}
+function onFsChange(){ S._lastFsChange=performance.now(); fsLabels(); setTimeout(fsResize,60); clearHeldInputs(); /* nothing held may stick through a fullscreen switch */
+ /* Browsers drop pointer lock while switching fullscreen — re-capture it so mouse look keeps working */
+ if(isFs()&&S.mode==='play')setTimeout(function(){ if(S.mode==='play')lockPointer(); },120);
+}
+document.addEventListener('fullscreenchange',onFsChange); document.addEventListener('webkitfullscreenchange',onFsChange);
+document.addEventListener('fullscreenerror',function(){ if(!isFs()){ document.body.classList.add('fs-fallback'); S._lastFsChange=performance.now(); fsLabels(); setTimeout(fsResize,60); } });
+$('btnFsStart').addEventListener('click',toggleFs);
+$('btnFsPause').addEventListener('click',toggleFs);
+$('btnFsTouch').addEventListener('click',toggleFs);
+/* easiest fullscreen of all: double-click / double-tap the playfield toggles it */
+renderer.domElement.addEventListener('dblclick',function(){ toggleFs(); });
+/* ================= PANELS: PATCH NOTES / KNOWN ISSUES ================= */
+$('btnNotes').addEventListener('click',function(){$('notesPanel').classList.toggle('open');});
+$('btnNightmare').addEventListener('click',function(){ S.nightmareMode=S.nightmareMode==='auto'?'next':(S.nightmareMode==='next'?'off':'auto'); nmLabel(); persist(); beep(660,.08,'square',.08,120); });
+$('btnIssues').addEventListener('click',function(){$('issuesPanel').classList.toggle('open');});
+/* ================= REPORT BUG / FEEDBACK ================= */
+function fbReport(){
+ return $('fbType').value+' — ELEVATION DUTY · PUBLIC ALPHA v1.3 · LOW CITY: '+CITY.name+' (REMIXED FROM '+CITY.from+')\n'+
+ 'Wave: '+S.wave+' · Score: '+S.score+' · Kills: '+S.kills+' · Weapon: '+WEAPONS[S.wep].name+' · Quality: '+S.quality.toUpperCase()+'\n'+
+ 'Saved best — Score: '+SAVE.highScore+' · Wave: '+SAVE.bestWave+' · Streak: '+SAVE.bestStreak+'\n'+
+ 'Device: '+navigator.userAgent+'\n---\n'+$('fbText').value;
+}
+function openFeedback(type){
+ if(type)$('fbType').value=type;
+ $('fbMeta').textContent='Auto-attached: PUBLIC ALPHA v1.3 · low city '+CITY.name+' · wave '+S.wave+' · score '+S.score+' · quality '+S.quality.toUpperCase()+' · saved best score '+SAVE.highScore;
+ if(S.mode==='play')pauseGame(true);
+ $('feedbackScreen').classList.remove('hidden');
+}
+$('btnBugStart').addEventListener('click',function(){openFeedback('BUG REPORT');});
+$('btnFbStart').addEventListener('click',function(){openFeedback('PLAYER FEEDBACK');});
+$('btnBugPause').addEventListener('click',function(){openFeedback('BUG REPORT');});
+$('qBug').addEventListener('click',function(){openFeedback('BUG REPORT');});
+$('fbClose').addEventListener('click',function(){$('feedbackScreen').classList.add('hidden');});
+$('fbCopy').addEventListener('click',function(){
+ var txt=fbReport(), btn=$('fbCopy');
+ function done(){ btn.textContent='✓ COPIED — SEND IT TO THE SQUAD'; setTimeout(function(){btn.textContent='COPY REPORT';},2200); }
+ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){fallback();}); } else fallback();
+ function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
+});
+$('fbDownload').addEventListener('click',function(){
+ var blob=new Blob([fbReport()],{type:'text/plain'}); var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob); a.download='elevation-duty-v13-report.txt'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+$('fbMail').addEventListener('click',function(){
+ var a=document.createElement('a');
+ a.href='mailto:?subject='+encodeURIComponent('Elevation Duty v1.3 — '+$('fbType').value)+'&body='+encodeURIComponent(fbReport());
+ document.body.appendChild(a); a.click(); a.remove();
+});
+function jump(){if(player.grounded&&S.mode==='play'){S.crouch=false;S.prone=false;S.vy=5.2;player.grounded=false;}}
+/* stance: stand → crouch → prone → stand (touch button + controller cycle through it) */
+function cycleStance(){ if(S.prone){S.prone=false;} else if(S.crouch){S.crouch=false;S.prone=true;} else {S.crouch=true;} }
+/* ================= MAIN LOOP ================= */
+var radarT=0;
+function animate(){
+ requestAnimationFrame(animate);
+ var nowT=performance.now(); var dt=Math.min((nowT-lastT)/1000,.08); lastT=nowT; S.time+=dt; /* clamp .08 (was .05): on a slow phone or an embedded preview frame running under 20fps, the old clamp silently ran the whole game — spawns included — at a fraction of real speed, so waves felt like they never arrived */
+ try{
+  try{pollGamepad(dt);}catch(e){ padJoy.x=0;padJoy.y=0; padFire=false; S.padSprint=false; }
+  if(S.mode==='play'||S.mode==='pause'||S.mode==='between'||S.mode==='over'){
+   var playing=S.mode==='play'||S.mode==='between';
+   /* --- movement --- */
+   if(playing){
+     /* Merge every input source instead of letting them overwrite each other:
+        keyboard (WASD + arrows) + touch stick + gamepad stick/D-pad, clamped to magnitude 1
+        with the analog magnitude PRESERVED — a gentle tilt walks, a full tilt runs. */
+     var kbF=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0), kbS=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+     var fwd=kbF-joy.y-padJoy.y, str=kbS+joy.x+padJoy.x;
+     var inMag=Math.hypot(fwd,str); if(inMag>1){fwd/=inMag;str/=inMag;inMag=1;}
+     S._moveMag=inMag; S._strafe=str; S._sprinting=((keys.ShiftLeft||keys.ShiftRight||S.padSprint)&&!S.prone&&inMag>.55);
+     var sprint=S._sprinting?1.55:1;
+     var spd=(S.ads?3.4:6.4)*sprint*(S.prone?.22:(S.crouch?.45:1))*Math.max(inMag,0);
+     var sin=Math.sin(player.yaw),cos=Math.cos(player.yaw);
+     var mx=(-sin*fwd+cos*str),mz=(-cos*fwd-sin*str);
+     if(inMag<.02){mx=0;mz=0;}
+     /* acceleration / deceleration — velocity eases toward the target instead of snapping.
+        Accel is fast (responsive) and decel slightly faster (no ice-skating), with a touch
+        more smoothing while ADS so precision aim doesn't jitter. */
+     var _acc=S.ads?16:13, _dec=15;
+     var _tx=mx*spd, _tz=mz*spd;
+     /* per-axis rates: strafe and backward accelerate/decelerate exactly like forward.
+        (One shared rate chosen from the X axis alone left the Z axis on the wrong rate
+        whenever you changed direction — part of the "stuck" feel.) */
+     var _kx=(Math.abs(_tx)>Math.abs(S._vx)?_acc:_dec), _kz=(Math.abs(_tz)>Math.abs(S._vz)?_acc:_dec);
+     S._vx+=(_tx-S._vx)*Math.min(1,dt*_kx); S._vz+=(_tz-S._vz)*Math.min(1,dt*_kz);
+     if(Math.abs(S._vx)<.02&&inMag<.02)S._vx=0; if(Math.abs(S._vz)<.02&&inMag<.02)S._vz=0;
+     S._speedNow=Math.hypot(S._vx,S._vz);
+     player.pos.x+=S._vx*dt; player.pos.z+=S._vz*dt;
+     player.pos.x=Math.max(-ARENA+1.2,Math.min(ARENA-1.2,player.pos.x));
+     player.pos.z=Math.max(-ARENA+1.2,Math.min(ARENA-1.2,player.pos.z));
+     collide(player.pos,.55);
+     /* strafe lean — the view rolls a fraction toward your strafe so movement reads in the body */
+     var _leanTgt=-(str||0)*.014*(S.ads?.4:1);
+     S._lean+=(_leanTgt-S._lean)*Math.min(1,dt*9);
+     /* footstep dust — only when actually moving fast on the ground */
+     if(player.grounded&&S._speedNow>3.2){ S._stepT-=dt*S._speedNow; if(S._stepT<=0){ S._stepT=2.6; burst(player.pos.clone().setY(.18),0x9a7a4e,2,.35); } }
+     if(keys.Space)jump();
+     var gY=S.prone?.55:(S.crouch?1.05:1.7);
+     if(!player.grounded){S._wasGrounded=false;S.vy-=13*dt;player.pos.y+=S.vy*dt;if(player.pos.y<=gY){player.pos.y=gY;player.grounded=true;S.vy=0;S._landDip=.09;}}
+     else { if(!S._wasGrounded)S._wasGrounded=true; player.pos.y+=(gY-player.pos.y)*Math.min(1,dt*11); }
+     if(S._landDip>0)S._landDip=Math.max(0,S._landDip-dt*.45);
+     var _fired=(mouseDown||fireHeld||padFire)?shoot():false;
+     if(_fired&&!WEAPONS[S.wep].auto){mouseDown=false;fireHeld=false;padFire=false;S.padLatch=true;}
+     if(S.reloading&&performance.now()>=S.reloadEnd){S.reloading=false;S.ammo[S.wep]=WEAPONS[S.wep].mag;updateHUD();}
+     /* spawning */
+     if(S.spawnLeft>0){S.spawnTimer-=dt;if(S.spawnTimer<=0){spawnEnemy(false);S.spawnLeft--;S.spawnTimer=Math.max(.3,.9-S.wave*.05);}}
+     /* ambush — raiders slip out of concealment near you; cover cuts both ways */
+     S.ambushT-=dt;
+     if(S.ambushT<=0&&S.wave>=2){ S.ambushT=24+Math.random()*10;
+       var nearC=COVER.filter(function(c){var d=Math.hypot(c[0]-player.pos.x,c[1]-player.pos.z);return d>9&&d<30;});
+       if(nearC.length){ for(var ai2=0;ai2<2;ai2++){ var ae=spawnEnemy(false,FACTIONS[3]); if(ae){ var cp2=nearC[Math.floor(Math.random()*nearC.length)]; ae.mesh.position.set(cp2[0]+(Math.random()*2-1),0,cp2[1]+(Math.random()*2-1)); } }
+         killfeed('— AMBUSH! RAIDERS OUT OF COVER —',true); banner('AMBUSH','THEY WERE HIDING — CHECK YOUR FLANKS'); noiseBurst(.3,.3,900); } }
+     if(S.mode==='between'){S.between-=dt;if(S.between<=0){S.mode='play';startWave();}}
+   }
+   /* --- enemies --- */
+   for(var i=enemies.length-1;i>=0;i--){var e=enemies[i];
+     if(e.tanker&&e.state!=='dead'){
+       if(playing){ e.mesh.position.add(e.dirVec.clone().multiplyScalar(e.speed*dt));
+         if(Math.random()<dt*7)burst(e.mesh.position.clone().add(e.dirVec.clone().multiplyScalar(-4)).setY(1.7),0x555555,2,.4);
+         if(Math.abs(e.mesh.position.x)>ARENA+12||Math.abs(e.mesh.position.z)>ARENA+12){ scene.remove(e.mesh); enemies.splice(i,1); continue; } }
+       var hbT=e.mesh.userData.hpBar; if(hbT){var hfT=Math.max(0,e.hp/e.maxHp); hbT.scale.x=Math.max(.001,hfT); hbT.position.x=-(1-hfT)*1.05;}
+       continue;
+     }
+     if(e.state==='dead'){ e.deathT+=dt;
+       if(e.tanker){ if(!e.boomed){e.boomed=true; spawnExplosion(e.mesh.position.clone(),true);} if(e.deathT>.25)e.mesh.traverse(function(o){if(o.isMesh&&o.material){o.material.transparent=true;o.material.opacity=Math.max(0,1-(e.deathT-.25)/.6);}}); if(e.deathT>.9){scene.remove(e.mesh);enemies.splice(i,1);} continue; }
+       var fd=e.fallDir||-1;
+       e.mesh.rotation.x=fd*Math.min(Math.PI/2,e.deathT*4.2);
+       if(e.deathT>.75)e.mesh.position.y-=dt*.55;
+       if(e.deathT>.55){var op=Math.max(0,1-(e.deathT-.55)/1.0); e.mesh.traverse(function(o){if(o.isMesh&&o.material){o.material.transparent=true;o.material.opacity=op;}});}
+       if(e.deathT>1.6){scene.remove(e.mesh);enemies.splice(i,1);} continue; }
+     if(!playing)continue;
+     var toP=new THREE.Vector3().subVectors(player.pos,e.mesh.position); toP.y=0;
+     var dist=toP.length();
+     if(e.stagger>0){e.stagger-=dt;e.mesh.rotation.z=Math.sin(S.time*40)*.12*e.stagger*2;
+       var udS=e.mesh.userData;
+       if(e.human){ if(udS.head)udS.head.rotation.x=-e.stagger*.7; if(udS.torso)udS.torso.rotation.x=-e.stagger*.35; }
+     }
+     else{
+       e.mesh.rotation.z=0;
+       var ud0=e.mesh.userData;
+       if(e.human){ if(ud0.head)ud0.head.rotation.x=0; if(ud0.torso)ud0.torso.rotation.x=.05; }
+       if(e.sandman){ updateSandman(e,dist,dt); }
+       else{
+       // ranged fire — they shoot from the band; cover (line-of-sight) and crouch break their fire
+       e.shotCd-=dt;
+       if(dist>=6&&dist<=30&&e.shotCd<=0&&!losBlocked(e.mesh.position.x,e.mesh.position.z,player.pos.x,player.pos.z,S.prone?.45:(S.crouch?.9:1.55))){ e.shotCd=1.8+Math.random()*1.4; enemyShoot(e,dist); }
+       // smooth turn toward the player — no snap, no sliding sideways
+       var txp=toP.x, tzp=toP.z;
+       if(e.flank&&dist>4){ var fof=Math.min(7,dist*.45)*e.flank; txp+=(-toP.z/(dist||1))*fof; tzp+=(toP.x/(dist||1))*fof; }
+       var targetYaw=Math.atan2(txp,tzp);
+       var dyaw=targetYaw-(e.yaw||0);
+       while(dyaw>Math.PI)dyaw-=Math.PI*2; while(dyaw<-Math.PI)dyaw+=Math.PI*2;
+       e.yaw=(e.yaw||0)+Math.max(-(e.boss?3.2:5.5)*dt,Math.min((e.boss?3.2:5.5)*dt,dyaw));
+       e.mesh.rotation.y=e.yaw;
+       if(dist>1.9){
+         // move along facing only, stride synced to ground speed so feet don't skate
+         e.mesh.position.x+=Math.sin(e.yaw)*e.speed*dt;
+         e.mesh.position.z+=Math.cos(e.yaw)*e.speed*dt;
+         collide(e.mesh.position,.5);
+         e.wob+=dt*e.speed*3.05; var ud=e.mesh.userData;
+         var sw=Math.sin(e.wob), cw=Math.cos(e.wob);
+         if(e.human){
+           if(ud.armL)ud.armL.rotation.x=sw*.55;
+           if(ud.armR)ud.armR.rotation.x=-sw*.55;
+           if(ud.armL2)ud.armL2.rotation.x=-.3-Math.max(0,-sw)*.35;
+           if(ud.armR2)ud.armR2.rotation.x=-.3-Math.max(0,sw)*.35;
+           if(ud.legL)ud.legL.rotation.x=-sw*.58;
+           if(ud.legR)ud.legR.rotation.x=sw*.58;
+           if(ud.legL2)ud.legL2.rotation.x=Math.max(0,sw)*.55;
+           if(ud.legR2)ud.legR2.rotation.x=Math.max(0,-sw)*.55;
+           if(ud.torso)ud.torso.rotation.y=-sw*.08;
+           if(ud.head)ud.head.rotation.y=sw*.06;
+         }
+         e.mesh.position.y=Math.abs(cw)*(e.human?.035:.045);
+       } else {
+         var ud2=e.mesh.userData;
+         if(e.human){
+           if(ud2.armR)ud2.armR.rotation.x=-1.25+Math.sin(S.time*16)*.12; // rifle raised, striking
+           if(ud2.armR2)ud2.armR2.rotation.x=-.25;
+           if(ud2.armL)ud2.armL.rotation.x=-.5+Math.cos(S.time*16)*.2;
+           if(ud2.legL)ud2.legL.rotation.x=.08; if(ud2.legR)ud2.legR.rotation.x=-.08;
+           if(ud2.legL2)ud2.legL2.rotation.x=.12; if(ud2.legR2)ud2.legR2.rotation.x=.05;
+           if(ud2.torso)ud2.torso.rotation.y=0;
+         }
+         e.attackCd-=dt;
+         if(e.attackCd<=0){e.attackCd=e.boss?.8:1.05; hurtPlayer(e.dmg,e.mesh.position);}
+       }
+       }
+     }
+     if(e.hitFlash>0){e.hitFlash-=dt*6;e.mesh.traverse(function(o){if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial){o.material.emissive=new THREE.Color(0xffffff);o.material.emissiveIntensity=Math.max(0,e.hitFlash)*.8;}});}
+     var hb=e.mesh.userData.hpBar; if(hb){var hf=Math.max(0,e.hp/e.maxHp); hb.scale.x=Math.max(.001,hf); hb.position.x=-(1-hf)*(e.barHalf||.51); if(!e.boss)hb.material.color.setHex(hf<.3?0xff3b30:0x9AFF2B);}
+   }
+   /* --- pickups --- */
+   for(var j=pickups.length-1;j>=0;j--){var pk=pickups[j];pk.t+=dt;pk.m.rotation.y+=dt*1.1;pk.m.position.y=.55;pk.l.position.copy(pk.m.position);
+     if(pk.m.position.distanceTo(player.pos)<1.7){
+       if(pk.kind==='reload'){S.perkReloadUntil=performance.now()+20000;banner('PERK: RAPID HANDS','RELOADS 55% FASTER · 20s');}
+       else{S.hp=Math.min(S.maxHp,S.hp+50);S.maxHp+=0;banner('PERK: VITALITY','+50 HEALTH');}
+       beep(760,.15,'square',.1,260); scene.remove(pk.m);scene.remove(pk.l);pickups.splice(j,1);updateHUD();
+     } else if(pk.t>25){scene.remove(pk.m);scene.remove(pk.l);pickups.splice(j,1);} }
+   checkWaveEnd();
+  }
+  /* --- fx always --- */
+  for(var a=particles.length-1;a>=0;a--){var p=particles[a];p.t+=dt;p.vel.y-=6*dt;p.m.position.add(p.vel.clone().multiplyScalar(dt));p.m.material.opacity=1-p.t/p.life;if(p.t>=p.life){scene.remove(p.m);particles.splice(a,1);}}
+  for(var b=tracers.length-1;b>=0;b--){var tr=tracers[b];tr.t+=dt;tr.l.material.opacity=.9*(1-tr.t/tr.life);if(tr.t>=tr.life){scene.remove(tr.l);tracers.splice(b,1);}}
+  for(var d=dmgNums.length-1;d>=0;d--){var dn=dmgNums[d];dn.t+=dt;
+    var v=dn.pos.clone().project(camera);
+    if(v.z<1){dn.el.style.left=((v.x*.5+.5)*innerWidth)+'px';dn.el.style.top=((-v.y*.5+.5)*innerHeight)+'px';}
+    if(dn.t>.66){dn.el.remove();dmgNums.splice(d,1);}}
+  /* --- warzone atmosphere: smoke, fires, shockwaves, ambient battle --- */
+  updateWeather(dt);
+  for(var s3=0;s3<smokePuffs.length;s3++){var sp3=smokePuffs[s3]; sp3.s.position.y+=dt*sp3.spd; sp3.s.position.x+=Math.sin(S.time*.7+sp3.ph)*dt*.25;
+    if(sp3.s.position.y>sp3.topY)sp3.s.position.y=sp3.baseY; }
+  for(var f3=0;f3<fireFX.length;f3++){var ff=fireFX[f3]; ff.s.scale.set(9+Math.sin(S.time*13+ff.ph)*1.4,13+Math.cos(S.time*17+ff.ph)*2.4,1); if(ff.l)ff.l.intensity=34+Math.sin(S.time*15+ff.ph)*10; }
+  for(var r3=shockRings.length-1;r3>=0;r3--){var rg=shockRings[r3]; rg.t+=dt; var rp2=rg.t/rg.life; var rs=1+rp2*22*rg.big; rg.m.scale.set(rs,rs,1); rg.m.material.opacity=.85*(1-rp2); if(rp2>=1){scene.remove(rg.m); shockRings.splice(r3,1);} }
+  if(expLightT>0){expLightT-=dt; expLight.intensity=Math.max(0,expLight.intensity-dt*300);}
+  if(NM_ON){ nmLight.intensity=26+Math.sin(S.time*7.3)*10+(Math.random()<.02?-16:0); nmLight.position.set(player.pos.x,6.5,player.pos.z); duskLight.intensity=1.05+Math.sin(S.time*23)*.08; }
+  if(playing){ nextAmbExp-=dt; if(nextAmbExp<=0){ nextAmbExp=7+Math.random()*8;
+    var aa=Math.random()*Math.PI*2, ar=30+Math.random()*22;
+    var ep=new THREE.Vector3(player.pos.x+Math.cos(aa)*ar,0,player.pos.z+Math.sin(aa)*ar);
+    ep.x=Math.max(-ARENA+4,Math.min(ARENA-4,ep.x)); ep.z=Math.max(-ARENA+4,Math.min(ARENA-4,ep.z));
+    spawnExplosion(ep,false); if(player.pos.distanceTo(ep)<36)sfxBoom(); } }
+  gunParts.flash.material.opacity*=Math.pow(.0001,dt*8); gunParts.light.intensity*=Math.pow(.0001,dt*7);
+  gunGroup.position.z+= (0-gunGroup.position.z)*Math.min(1,dt*14);
+  /* bob now follows actual smoothed speed, so it swells into a run and settles when you stop */
+  var _spdN=Math.min(1,(S._speedNow||0)/6.4);
+  var bobY=(playing&&_spdN>.08)?Math.sin(S.time*(7+_spdN*4))* .016*_spdN:0;
+  var bobX=(playing&&_spdN>.08)?Math.cos(S.time*(3.5+_spdN*2))* .008*_spdN:0;
+  /* sprint FOV kick (+4°) sells the speed; ADS zoom still wins when aiming */
+  var targetFov=S.ads?WEAPONS[S.wep].zoom:(70+(S._sprinting&&_spdN>.5?4:0));
+  if(Math.abs(camera.fov-targetFov)>.3){camera.fov+=(targetFov-camera.fov)*Math.min(1,dt*10);camera.updateProjectionMatrix();}
+  gunGroup.position.x+=(((S.ads?.0:.0))-gunGroup.position.x)*Math.min(1,dt*10);
+  var reloadDip=0,reloadTilt=0, _rp=0;
+  if(S.reloading&&S.reloadDur){_rp=Math.min(1,(performance.now()-S.reloadStart)/S.reloadDur); reloadDip=-.16*Math.sin(_rp*Math.PI); reloadTilt=.6*Math.sin(_rp*Math.PI);}
+  /* reload bar + crosshair state — cheap DOM writes, throttled by change */
+  var _rbw=$('reloadBarWrap'), _rb=$('reloadBar');
+  if(_rbw){ if(S.reloading){_rbw.classList.add('on'); if(_rb)_rb.style.width=Math.round(_rp*100)+'%';} else _rbw.classList.remove('on'); }
+  var _cx=$('cross'); if(_cx&&playing){ var _cls=S.ads?'ads':((performance.now()-S.lastShot<110)?'firing':(_spdN>.35?'moving':'')); if(_cx._c!==_cls){_cx._c=_cls; _cx.className=_cls;} }
+  gunGroup.position.y=bobY*.4+reloadDip;
+  gunGroup.rotation.x=reloadTilt;
+  // ADS: shift gun toward center by moving group
+  gunGroup.position.x = S.ads? -0.22 : 0;
+  S.shake*=Math.pow(.001,dt*2.2); if(S.shake<.001)S.shake=0;
+  var shx=(Math.random()-.5)*S.shake*.14, shy=(Math.random()-.5)*S.shake*.14;
+  camera.position.set(player.pos.x+shx+bobX,player.pos.y+bobY+shy-(S._landDip||0),player.pos.z);
+  camera.rotation.order='YXZ'; camera.rotation.y=player.yaw; camera.rotation.x=player.pitch; camera.rotation.z=shx*.4+(S._lean||0);
+  /* living desert: dust motes drift on the wind, tumbleweed rolls the South Block */
+  if(DUSTPTS&&DUSTPOS&&CUR_CITY===0){ for(var _di=0;_di<DUSTPOS.length;_di+=3){ DUSTPOS[_di]+=dt*.55; DUSTPOS[_di+1]+=Math.sin(S.time*.8+_di)*dt*.06; if(DUSTPOS[_di]>56)DUSTPOS[_di]=-56; } DUSTPTS.geometry.attributes.position.needsUpdate=true; DUSTPTS.visible=true; }
+  else if(DUSTPTS)DUSTPTS.visible=(CUR_CITY===0);
+  if(TUMBLE&&CUR_CITY===0){ TUMBLE.m.visible=true; TUMBLE.m.position.x+=TUMBLE.spd*dt; TUMBLE.m.rotation.z-=TUMBLE.spd*dt/.55; TUMBLE.m.position.y=.58+Math.abs(Math.sin(S.time*3.1))*.14; if(TUMBLE.m.position.x>56){TUMBLE.m.position.x=-56; TUMBLE.m.position.z=30+Math.random()*16;} }
+  else if(TUMBLE)TUMBLE.m.visible=false;
+  /* adaptive resolution — if play frames average under ~42fps for 2.5s, ease pixel ratio
+     down in steps (floor 0.7×) before the game ever feels stuttery; recovers never mid-fight */
+  if(playing&&dt>0){ S._fpsAcc+=dt; S._fpsN++; S._fpsT+=dt;
+    if(S._fpsT>2.5){ var _avg=S._fpsN/Math.max(.001,S._fpsAcc);
+      if(_avg<42&&S._prScale>.7&&!SOFTWARE_GL){ S._prScale=Math.max(.7,S._prScale-.15); var _bpr=(S.quality==='high'?Math.min(devicePixelRatio||1,2):1); renderer.setPixelRatio(_bpr*S._prScale); }
+      S._fpsAcc=0; S._fpsN=0; S._fpsT=0; } }
+  limeGlow.intensity=55+Math.sin(S.time*2.2)*10;
+  radarT+=dt; if(radarT>.12&&S.mode!=='menu'){radarT=0;drawRadar(); if(S.mode==='play')updateHUD();}
+ }catch(err){ var bx=$('errBox'); if(bx)bx.textContent='⚠ '+err.message; }
+ // menus / pause / game-over: render every 3rd frame — the scene is behind a card and full-rate rendering only burns battery and blocks the main thread on weak GPUs
+ if(S.mode==='play'||S.mode==='between'||((S.frame=(S.frame||0)+1)%3===0))renderer.render(scene,camera);
+}
+addEventListener('resize',function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+refreshDaily();
+updateBestLine();
+nmLabel();
+buildCityButtons();
+applyCity(Math.min(CITIES.length-1,Math.max(0,SAVE.city|0)));
+if(SAVE.quality==='low')setQuality('low');
+fsLabels();
+updateHUD();
+window.ELEVATION_DUTY={state:S,enemies:enemies,player:player,start:startGame,openMissions:openMissionPicker,missions:MISSIONS,missionCards:function(){return missionCards;},keys:keys,getJoy:function(){return {x:joy.x,y:joy.y};},getPadJoy:function(){return {x:padJoy.x,y:padJoy.y};},ensureClearSpawn:ensureClearSpawn,shoot:shoot,spawnConvoy:spawnConvoy,spawnSandman:spawnSandman,nightmareOn:nightmareOn,nightmareOff:nightmareOff,losBlocked:losBlocked,obstacles:OBSTACLES,cities:CITIES,applyCity:applyCity,getCity:function(){return CITY;},toggleFullscreen:toggleFs,isFullscreen:isFs,pause:pauseGame,version:'PUBLIC ALPHA v1.3'};
+animate();
+</script>
+<footer>🌳 EVERYTHING IN ONE PLACE — <a href="https://linktr.ee/lowsquad">linktr.ee/lowsquad</a></footer>
+</body>
+</html>

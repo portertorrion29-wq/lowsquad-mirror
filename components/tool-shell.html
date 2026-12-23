@@ -1,0 +1,25 @@
+<!-- COMPONENT: TOOL SHELL — a working client-side tool inside a house card.
+     The pattern behind desk.html (notes pad / day board), tools.html (all four
+     tools) and welcome.html (lane picker). Rules that make it a house tool:
+     - Runs 100% in the visitor's browser. No third-party calls, no uploads,
+       no account, no card. Say so on the page, plainly.
+     - State persists on the visitor's device via localStorage under a
+       'lowsquad-...' key; destructive clears sit behind a confirm() dialog.
+     - Build DOM with createElement/textContent for user text — never
+       innerHTML with visitor input.
+     - Buttons: .desk-btn (lime) / .desk-btn.dark; inputs: .field with a
+       .field-label; output: .tool-out (tools.html style block — promote to
+       style.css when a third page needs it). -->
+<div class="card"><h2>{{TOOL_HEADING}}</h2>
+<p>{{TOOL_PITCH — what it does + the runs-on-your-device line}}</p>
+<label class="field-label" for="{{FIELD_ID}}">{{FIELD_LABEL}}</label>
+<input id="{{FIELD_ID}}" class="field" type="text" placeholder="{{PLACEHOLDER}}">
+<div class="desk-row"><button id="{{GO_ID}}" class="desk-btn" type="button">{{GO_LABEL}}</button><button id="{{COPY_ID}}" class="desk-btn dark" type="button">COPY</button><span class="tool-note">{{STATUS_NOTE}}</span></div>
+<p id="{{OUT_ID}}" class="tool-out">{{EMPTY_STATE}}</p></div>
+<script>
+/* Pattern: read state -> render -> on change, save + re-render.
+   var K='lowsquad-{{tool-key}}';
+   try{ state=JSON.parse(localStorage.getItem(K)||'null')||DEFAULT; }catch(e){ state=DEFAULT; }
+   function save(){ try{ localStorage.setItem(K,JSON.stringify(state)); }catch(e){} }
+   Copy helper + confirm-before-clear follow the tools.html implementations. */
+</script>

@@ -1,0 +1,5 @@
+/* div-count component — reference extract. Live rules are the .div-count* section in shared style.css (Dec 19, 2026 — div-count, Idea #1395). */
+.div-count{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.div-count-title{font-weight:800;color:#fff;margin:0 0 10px}
+.div-count-note{color:#eee;line-height:1.6;margin:0}
+.div-count-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

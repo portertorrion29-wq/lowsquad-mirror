@@ -1,0 +1,31 @@
+<!-- COMPONENT: feed-density-toggle — compact/full density for the river.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2809 — the queued-next
+       named by the 13:34 builder-capability-expansion run in place of the
+       retired feed-shelf-filter receipt pass-11 chain).
+     What: two buttons over ONE named shell on the page it runs on. COMPACT adds
+       the fdensity-compact class to the shell (tighter padding, gaps and type
+       from the shared style.css section); FULL removes it and restores the
+       roomy layout. Density is a class, never a removal: no card is hidden,
+       deleted or reordered, and the scroll never breaks. The status line
+       counts density switches from the buttons themselves and the cards from
+       the shell itself. Saves nothing, sends nothing, never prints LIVE
+       unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}}
+     Rules: ONE SHELL PER INSTANCE; COMPACT NEVER REMOVES A CARD. -->
+<div class="feed-density-toggle" id="{{PREFIX}}box">
+  <img class="feed-density-poster" src="assets/feed-density-poster-2026-12-21.png" alt="FEED DENSITY poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-density-toggle-title">{{TITLE}}</p>
+  <p class="feed-density-toggle-note">{{NOTE}}</p>
+  <div class="feed-density-toggle-row"><button type="button" class="feed-density-toggle-btn" id="{{PREFIX}}compact" aria-pressed="false">▦ COMPACT — PACK THE RIVER TIGHT</button><button type="button" class="feed-density-toggle-btn" id="{{PREFIX}}full" aria-pressed="true">▤ FULL — THE ROOMY STAGE</button></div>
+  <p class="feed-density-toggle-status" id="{{PREFIX}}status" role="status">FEED DENSITY HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var bc=document.getElementById(P+"compact");var bf=document.getElementById(P+"full");var st=document.getElementById(P+"status");if(!shell||!bc||!bf||!st)return;
+function cards(){return shell.querySelectorAll(S).length;}
+var compact=false,switches=0;
+function paint(){shell.classList.toggle("fdensity-compact",compact);bc.setAttribute("aria-pressed",compact?"true":"false");bf.setAttribute("aria-pressed",compact?"false":"true");
+st.textContent="FEED DENSITY: "+(compact?"COMPACT":"FULL")+" — "+cards()+" CARDS IN THIS SHELL, "+(compact?"PACKED TIGHT TO SCAN MORE OF THE RIVER AT ONCE":"AT THE ROOMY STAGE LAYOUT")+" (NOTHING REMOVED OR REORDERED) — "+switches+" DENSITY SWITCH"+(switches===1?"":"ES")+" THIS VISIT, COUNTED FROM THE BUTTONS THEMSELVES. NO VIEW IS CLAIMED; NOTHING IS SAVED OR SENT.";}
+function set(v){if(v===compact)return;compact=v;switches++;paint();}
+bc.addEventListener("click",function(){set(true);});bf.addEventListener("click",function(){set(false);});
+paint();})();
+</script>

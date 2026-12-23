@@ -1,0 +1,20 @@
+<!-- COMPONENT: button-count — a plain count of the buttons actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #35, following form-count). Idea #830 banked in the idea surge before building.
+     What: the script counts every button-like element actually on the page it runs on —
+     button elements, input buttons (input type=button/submit/reset/image), link buttons
+     (a elements carrying a btn/button class), and role=button elements — and prints the
+     classes counted from the page itself: total buttons, button elements, input buttons,
+     link buttons, and role-button elements. It is a count of the PAGE's buttons only —
+     never a claim that anybody pressed, clicked, or activated anything.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE BUTTONS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="button-count" id="{{PREFIX}}box">
+  <p class="button-count-title">{{TITLE}}</p>
+  <p class="button-count-note">{{NOTE}}</p>
+  <p class="button-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE BUTTONS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var btns=document.querySelectorAll("button");var inputs=document.querySelectorAll("input[type='button'],input[type='submit'],input[type='reset'],input[type='image']");var links=document.querySelectorAll("a.btn,a.button,a[class*='btn']");var roles=document.querySelectorAll("[role='button']");var total=btns.length+inputs.length+links.length+roles.length;st.textContent="THIS PAGE CARRIES "+total+" BUTTONS IN ALL \u2014 "+btns.length+" BUTTON ELEMENTS, "+inputs.length+" INPUT BUTTONS, "+links.length+" LINK BUTTONS AND "+roles.length+" ROLE-BUTTON ELEMENTS \u2014 COUNTED FROM THE BUTTONS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S BUTTONS ONLY \u2014 NO PRESSING, CLICKING OR ACTIVATING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

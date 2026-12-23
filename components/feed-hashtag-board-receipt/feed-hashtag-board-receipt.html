@@ -1,0 +1,20 @@
+<!-- COMPONENT: feed-hashtag-board-receipt — a receipt for the FEED HASHTAG BOARD.
+     Banked Dec 22, 2026 as Idea #3475; built Dec 22, 2026 (builder-update-20min, 16:21 MST).
+     What: re-counts the registry's hashtags from feed-data.json itself (358 distinct hashtags of 233 entries at bank time; top #LOWSQUAD 219 / #OnePack 73 / #OpenMore 60) and prints that as a receipt for the Feed Hashtag Board (Idea #3312). Counts are re-counted true on the page that loads it.
+     Honest limits printed in the part: registry facts only; page total only, never house-wide; never a reach, engagement, play, view or live claim; never prints LIVE unverified; saves/sends nothing; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-hashtag-board-receipt" id="{{PREFIX}}box">
+  <img class="feed-hashtag-board-receipt-poster" src="assets/feed-hashtag-board-receipt-poster-2026-12-22.png" alt="FEED HASHTAG BOARD RECEIPT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-hashtag-board-receipt-title">{{TITLE}}</p>
+  <p class="feed-hashtag-board-receipt-note">{{NOTE}}</p>
+  <p class="feed-hashtag-board-receipt-line" id="{{PREFIX}}line">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+  <p class="feed-hashtag-board-receipt-status" id="{{PREFIX}}status" role="status">FEED HASHTAG BOARD RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var ln=document.getElementById(P+"line");var st=document.getElementById(P+"status");if(!ln||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};
+entries.forEach(function(e){(e.hashtags||[]).forEach(function(t){by[t]=(by[t]||0)+1;});});
+var keys=Object.keys(by).sort(function(a,b){return by[b]-by[a]||(a<b?-1:1);});
+ln.textContent="RECEIPT \u2014 FEED HASHTAG BOARD \u00b7 "+keys.length+" DISTINCT HASHTAGS \u00b7 "+entries.length+" ENTRIES \u00b7 TOP "+keys.slice(0,3).map(function(k){return k+" "+by[k];}).join(" \u00b7 ");
+st.textContent="FEED HASHTAG BOARD RECEIPT: THE HASHTAG BOARD COUNTS ARE RE-COUNTED TRUE FROM THE REGISTRY THIS PAGE LOADS \u2014 DISTINCT HASHTAGS AND PER-TAG ENTRY COUNTS FROM EACH ENTRY'S OWN HASHTAGS. PAGE TOTAL ONLY, NEVER HOUSE-WIDE. REGISTRY FACTS ONLY; NEVER A REACH, ENGAGEMENT, PLAY, VIEW OR LIVE CLAIM. SAVES NOTHING, SENDS NOTHING.";}).catch(function(){st.textContent="FEED HASHTAG BOARD RECEIPT: THE REGISTRY DID NOT ANSWER \u2014 NO RECEIPT CLAIMED.";ln.textContent="RECEIPT HAS NOT RUN \u2014 THE REGISTRY DID NOT ANSWER.";});})();
+</script>

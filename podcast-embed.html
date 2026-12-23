@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LOW SQUAD PODCAST — ALL EPISODES (Embed)</title><meta name="theme-color" content="#000000"><style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#000;font-family:Arial,Helvetica,sans-serif}
+.px{max-width:860px;margin:0 auto;padding:14px}
+.px-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #9AFF2B;padding-bottom:8px;margin-bottom:10px}
+.px-logo{font-size:22px;font-weight:bold;letter-spacing:1px;color:#fff}.px-logo span{color:#9AFF2B}
+.px-tag{color:#9AFF2B;font-weight:bold;font-size:11px;letter-spacing:1px;text-align:right}
+.px-line{text-align:center;color:#9AFF2B;font-weight:bold;letter-spacing:1px;font-size:14px;margin:0 0 6px}
+.px-sub{color:#ddd;font-size:13px;line-height:1.5;text-align:center;margin:0 0 14px}
+.px-count{color:#9AFF2B;font-weight:bold}
+.px-ep{border:2px solid #9AFF2B;border-radius:12px;background:#050505;padding:12px 14px;margin:0 0 12px}
+.px-ep h3{color:#fff;font-size:16px;margin:0 0 4px;line-height:1.35}
+.px-meta{color:#9AFF2B;font-size:11px;font-weight:bold;letter-spacing:1px;margin:0 0 8px}
+.px-ep p{color:#ccc;font-size:13px;line-height:1.5;margin:0 0 8px}
+.px-ep audio{width:100%;margin:4px 0 2px}
+.px-ep video{width:100%;border-radius:8px;background:#000;margin:4px 0 2px;display:block}
+.px-btn{background:#9AFF2B;color:#000;font-weight:bold;padding:8px 16px;border-radius:20px;text-decoration:none;font-size:13px;display:inline-block}
+.px-foot{border-top:2px solid #9AFF2B;padding-top:10px;text-align:center;margin-top:6px}
+.px-chant{color:#9AFF2B;font-weight:bold;font-size:12px;letter-spacing:.5px;margin:10px 0 0;text-align:center}
+.px-credit{color:#888;font-size:11px;letter-spacing:1px;margin-top:8px;text-align:center}
+.px-err{color:#ddd;font-size:13px;text-align:center;border:2px dashed #9AFF2B;border-radius:12px;padding:14px}
+</style><style id="ai-bg-layer">body::before{content:"";position:fixed;inset:0;background:url("assets-backgrounds/bg-night-city.webp") center/cover no-repeat;opacity:.16;z-index:-1;pointer-events:none}</style><!-- MICROSOFT CLARITY — project LOW SQUAD (zx6bs6e7vm), installed Dec 22, 2026 -->
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zx6bs6e7vm");</script>
+<link rel="stylesheet" href="app-install.css"><script src="app-install.js" defer></script></head><body>
+<div class="px">
+<div class="px-head"><div class="px-logo">LOW <span>SQUAD</span></div><div class="px-tag">🎙️ THE PODCAST — EMBED</div></div>
+<p class="px-line">LOW SQUAD — Watch, react, go live. Together.</p>
+<p class="px-sub">🎙️ <b>LOW SQUAD PODCAST with Torrion Porter</b> — every episode, playing right here. <span class="px-count" id="px-count">LOADING THE SHELF…</span></p>
+<div id="px-list"></div>
+<div class="px-foot">
+<a class="px-btn" href="https://www.low-squad-website.com/podcast" target="_top" rel="noopener">🎙️ THE PODCAST AT HOME — EVERY DOOR</a>
+<p class="px-chant">LOW SQUAD! Watch, react, go live — TOGETHER! WE BUILT DIFFERENT! One pack — nobody gets left behind!</p>
+<p class="px-credit">LOW SQUAD PODCAST by LOW SQUAD · WE BUILT DIFFERENT</p>
+</div>
+</div>
+<script>
+// PODCAST EMBED — reads the house's own podcast.xml (the same feed the
+// podcast doors carry) and builds a real player for every episode: audio
+// episodes get an audio player, video episodes get a video player. Nothing
+// is listed that the feed does not carry; if the feed cannot be read, the
+// card says so plain and doors home.
+(function(){
+  var list=document.getElementById("px-list"), count=document.getElementById("px-count");
+  function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function txt(el, tag){ var n=el.getElementsByTagName(tag)[0]; return n ? (n.textContent||"").trim() : ""; }
+  fetch("podcast.xml",{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("feed"); return r.text(); }).then(function(xml){
+    var doc=new DOMParser().parseFromString(xml,"text/xml");
+    var items=doc.getElementsByTagName("item"), out="", n=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i], enc=it.getElementsByTagName("enclosure")[0];
+      if(!enc) continue;
+      var url=enc.getAttribute("url")||"", type=(enc.getAttribute("type")||"").toLowerCase();
+      if(!url) continue;
+      var title=txt(it,"title")||"LOW SQUAD PODCAST — EPISODE";
+      var date=txt(it,"pubDate"), dur=txt(it,"itunes:duration");
+      var desc=txt(it,"description"); if(desc.length>220) desc=desc.slice(0,217)+"…";
+      var meta=[]; if(date) meta.push(esc(date.replace(/\s+\d{2}:\d{2}:\d{2}.*$/,""))); if(dur) meta.push("⏱ "+esc(dur));
+      out+='<div class="px-ep"><h3>'+esc(title)+'</h3>';
+      if(meta.length) out+='<p class="px-meta">'+meta.join(" · ")+'</p>';
+      if(desc) out+='<p>'+esc(desc)+'</p>';
+      if(type.indexOf("video")===0){
+        out+='<video controls preload="none" poster="podcast-art.png" src="'+esc(url)+'" aria-label="'+esc(title)+'"></video>';
+      } else {
+        out+='<audio controls preload="none" src="'+esc(url)+'" aria-label="'+esc(title)+'"></audio>';
+      }
+      out+='</div>'; n++;
+    }
+    if(!n) throw new Error("empty");
+    list.innerHTML=out;
+    count.textContent=n+" EPISODES ON THE SHELF";
+  }).catch(function(){
+    count.textContent="THE SHELF RIDES AT HOME";
+    list.innerHTML='<div class="px-err">The episode shelf could not load in this window — the full podcast, every episode and every door, is live at home. Tap the button below.</div>';
+  });
+})();
+</script>
+<script src="live-banner.js" defer></script></body></html>

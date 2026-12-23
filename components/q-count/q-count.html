@@ -1,0 +1,18 @@
+<!-- COMPONENT: q-count — a plain count of the q elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following cite-count). Idea #916 banked in the idea surge before building.
+     What: the script counts every q element actually on the page it runs on and prints
+     the classes counted from the page itself: total q elements (q), q elements carrying a cite attribute,
+     and q elements carrying text. It is a count of the PAGE's
+     q elements only — never a claim that anybody read or quoted one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE Q ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="q-count" id="{{PREFIX}}box">
+  <p class="q-count-title">{{TITLE}}</p>
+  <p class="q-count-note">{{NOTE}}</p>
+  <p class="q-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE Q ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var qs=document.querySelectorAll("q");var withCite=0;var withText=0;for(var i=0;i<qs.length;i++){if(qs[i].getAttribute("cite"))withCite++;if(qs[i].textContent&&qs[i].textContent.trim().length)withText++;}st.textContent="THIS PAGE CARRIES "+qs.length+" Q ELEMENTS IN ALL \u2014 "+withCite+" Q ELEMENTS CARRYING A CITE ATTRIBUTE AND "+withText+" Q ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE Q ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S Q ELEMENTS ONLY \u2014 NO READING OR QUOTING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

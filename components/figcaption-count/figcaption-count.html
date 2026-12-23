@@ -1,0 +1,17 @@
+<!-- COMPONENT: figcaption-count — a plain count of the figcaption elements actually on the page.
+     Banked Dec 19, 2026 (builder-update-20min round) as Idea #1194 in the idea surge before building; built Dec 19, 2026 (builder-update-20min round, following caption-count).
+     What: the script counts every figcaption element actually on the page it runs on and prints
+     the classes counted from the page itself: total figcaption elements (figcaption), figcaption elements carrying a title attribute, and figcaption elements carrying text. It is a count of the PAGE's
+     figcaption elements only — never a claim that anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE FIGCAPTION ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="figcaption-count" id="{{PREFIX}}box">
+  <p class="figcaption-count-title">{{TITLE}}</p>
+  <p class="figcaption-count-note">{{NOTE}}</p>
+  <p class="figcaption-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE FIGCAPTION ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("figcaption");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length>0)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" FIGCAPTION ELEMENTS IN ALL — "+withTitle+" FIGCAPTION ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" FIGCAPTION ELEMENTS CARRYING TEXT — COUNTED FROM THE FIGCAPTION ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S FIGCAPTION ELEMENTS ONLY — NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

@@ -1,0 +1,70 @@
+<!-- COMPONENT: search-filter — a live in-page filter box for a shelf.
+     Banked Dec 18, 2026 (builder-capability-expansion-2h run #16, following modal-dialog).
+     What: a text box that narrows a shelf of items AS THE VISITOR TYPES —
+     matching is case-insensitive over each item's own text, every typed
+     character re-filters in place, a CLEAR button and the Esc key empty
+     the box and restore the whole shelf, and an honest empty line shows
+     only when nothing matches. Filtered-out items stay in the DOM with
+     the hidden attribute — hidden is never deleted.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}       unique id prefix per instance, e.g. sf-
+       {{LABEL}}        the filter box's label
+       {{PLACEHOLDER}}  the input's placeholder text
+       {{ITEMS}}        the shelf items, each one an element carrying
+                        class "search-filter-item" (any inner markup)
+     Rules:
+       - COUNTED, NEVER TYPED: the status line counts SHOWING X OF Y
+         from the items themselves after every keystroke — never typed
+         in ahead of the build.
+       - HIDDEN IS NEVER DELETED: non-matching items stay in the DOM
+         hidden; nothing is removed, ever.
+       - REAL DOORS ONLY: items door to real house pages or verified
+         platform doors — QA checks them like any other link.
+       - CLEAR IS TRUE: the CLEAR button and Esc both empty the box
+         and show the full shelf again; the empty state is an honest
+         line, never a fake result.
+       - NO STORAGE, NO SEND: the part saves nothing, sends nothing,
+         and never prints LIVE unverified.
+     Styles: .search-filter* rules live in shared style.css (dated
+     section Dec 18, 2026 — search-filter); search-filter.css here is
+     the extract. -->
+<div class="search-filter" id="{{PREFIX}}box">
+  <label class="search-filter-label" for="{{PREFIX}}input">{{LABEL}}</label>
+  <div class="search-filter-row">
+    <input type="search" class="search-filter-input" id="{{PREFIX}}input" placeholder="{{PLACEHOLDER}}" autocomplete="off">
+    <button type="button" class="search-filter-clear" id="{{PREFIX}}clear">CLEAR</button>
+  </div>
+  <div class="search-filter-items">
+    {{ITEMS}}
+  </div>
+  <p class="search-filter-empty" id="{{PREFIX}}empty" hidden>NOTHING ON THIS SHELF MATCHES THAT — CLEAR THE BOX AND THE WHOLE SHELF COMES BACK. NOTHING WAS DELETED.</p>
+  <p class="search-filter-status" id="{{PREFIX}}status" role="status">SHELF COUNTED FROM THE ITEMS THEMSELVES.</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var box = document.getElementById(P + "box");
+  var input = document.getElementById(P + "input");
+  var clearBtn = document.getElementById(P + "clear");
+  var empty = document.getElementById(P + "empty");
+  var status = document.getElementById(P + "status");
+  if (!box || !input || !clearBtn || !empty || !status) return;
+  var items = Array.prototype.slice.call(box.querySelectorAll(".search-filter-item"));
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (it) {
+      var hit = !q || it.textContent.toLowerCase().indexOf(q) !== -1;
+      if (hit) { it.removeAttribute("hidden"); shown++; } else { it.setAttribute("hidden", ""); }
+    });
+    if (shown === 0) { empty.removeAttribute("hidden"); } else { empty.setAttribute("hidden", ""); }
+    status.textContent = q
+      ? "SHOWING " + shown + " OF " + items.length + " — FILTERED BY “" + input.value.trim().toUpperCase() + "”, COUNTED FROM THE ITEMS THEMSELVES. THE REST STAY ON THIS PAGE, HIDDEN — NEVER DELETED."
+      : "SHOWING ALL " + items.length + " — THE WHOLE SHELF, COUNTED FROM THE ITEMS THEMSELVES. TYPE TO NARROW IT IN PLACE.";
+  }
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", function (e) { if (e.key === "Escape") { input.value = ""; render(); } });
+  clearBtn.addEventListener("click", function () { input.value = ""; render(); input.focus(); });
+  render();
+})();
+</script>

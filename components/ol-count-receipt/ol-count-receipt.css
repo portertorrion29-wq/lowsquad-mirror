@@ -1,0 +1,6 @@
+/* ol-count-receipt component — reference extract. Live rules are the .ol-count-receipt* section in shared style.css (Dec 19, 2026 — ol-count-receipt, Idea #1464). */
+.ol-count-receipt{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.ol-count-receipt-title{font-weight:800;color:#fff;margin:0 0 10px}
+.ol-count-receipt-note{color:#eee;line-height:1.6;margin:0}
+.ol-count-receipt-list{color:#eee;line-height:1.6}
+.ol-count-receipt-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

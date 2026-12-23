@@ -1,0 +1,17 @@
+<!-- COMPONENT: bing-places-pin-await — a dated await card for the Bing Places listing created Dec 22, 2026.
+     Banked Dec 22, 2026 as Idea #3521; built Dec 22, 2026 (builder-update-20min, 18:01 MST).
+     What: state printed exactly as banked — listing created Dec 22, pending verification, Bing offered mail verification only, PIN postcard requested, listing goes live only when the mailed PIN is entered.
+     Honest limits printed in the part: no live listing claimed before that verification; no street address, no phone number; saves/sends nothing.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} -->
+<div class="bing-places-pin-await" id="{{PREFIX}}box">
+  <img class="bing-places-pin-await-poster" src="assets/bing-places-pin-await-poster-2026-12-22.png" alt="BING PLACES PIN AWAIT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="bing-places-pin-await-title">{{TITLE}}</p>
+  <p class="bing-places-pin-await-note">{{NOTE}}</p>
+  <p class="bing-places-pin-await-line" id="{{PREFIX}}line">AWAIT CARD HAS NOT RUN YET ON THIS PAGE.</p>
+  <p class="bing-places-pin-await-status" id="{{PREFIX}}status" role="status">BING PLACES PIN AWAIT CARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var ln=document.getElementById(P+"line");var st=document.getElementById(P+"status");if(!ln||!st)return;
+ln.textContent="AWAIT \u2014 BING PLACES LISTING CREATED DEC 22, 2026 \u00b7 STATE: PENDING VERIFICATION \u00b7 MAIL VERIFICATION ONLY \u00b7 PIN POSTCARD REQUESTED \u00b7 GOES LIVE ONLY WHEN THE MAILED PIN IS ENTERED";
+st.textContent="BING PLACES PIN AWAIT: STATE PRINTED EXACTLY AS BANKED DEC 22 \u2014 CREATED, PENDING MAIL VERIFICATION, PIN POSTCARD REQUESTED. NO LIVE LISTING CLAIMED BEFORE THAT VERIFICATION. NO ADDRESS OR PHONE NUMBER PRINTED. SAVES NOTHING, SENDS NOTHING. #TunnelEverything #TunnelVision #BingPlaces #LOWSQUAD #OnePack";})();
+</script>

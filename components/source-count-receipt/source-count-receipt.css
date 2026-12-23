@@ -1,0 +1,6 @@
+/* source-count-receipt component — reference extract. Live rules are the .source-count-receipt* section in shared style.css (Dec 20, 2026 — source-count-receipt, Idea #1756). */
+.source-count-receipt{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.source-count-receipt-title{font-weight:800;color:#fff;margin:0 0 10px}
+.source-count-receipt-note{color:#eee;line-height:1.6;margin:0}
+.source-count-receipt-list{color:#eee;line-height:1.6}
+.source-count-receipt-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

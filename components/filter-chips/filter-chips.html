@@ -1,0 +1,101 @@
+<!-- COMPONENT: filter-chips — the in-place shelf filter.
+     Banked Dec 17, 2026 (builder-capability-expansion-2h run #9).
+     What: a chip row that filters a shelf of cards IN PLACE. Each item
+     carries data-filter-tags (space-separated, lowercase). Tapping a chip
+     shows only matching items; ALL shows everything. Counts on the chips
+     are counted from the items themselves at load — the part invents no
+     numbers. The visitor's chip choice saves ONLY on their own device
+     (localStorage); RESET / ALL restores the full shelf.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}       unique id prefix per instance, e.g. filter-
+       {{STORAGE_KEY}}  localStorage key, e.g. lowsquad-filter-feed-v1
+       {{FILTER_TITLE}} chip-row heading
+       {{CHIPS}}        chip definitions: [{tag:"all",label:"ALL"}, ...]
+                        — the "all" chip is required and must be first
+       Items: any element inside {{PREFIX}}shelf with
+              data-filter-tags="tag1 tag2"
+     Rules:
+       - HIDE IS NOT DELETE: filtered-out items get the hidden attribute
+         and stay in the DOM — nothing is ever removed or deleted.
+       - HONEST STATUS: the status line always prints SHOWING X OF Y with
+         the true counts counted from the live DOM, and names the active
+         filter. An empty result prints an honest empty line, never a
+         faked card.
+       - Chips are real <button>s with aria-pressed — keyboard/touch-safe,
+         no drag library, no external code.
+       - Shelf copy is the page's own true copy: real doors only, true
+         numbers only, no phone numbers, never print LIVE unverified.
+       - Saved state is the active tag only. Never store credentials,
+         phone numbers, or private data in the filter.
+     Styles: .filter-chips* rules live in shared style.css (dated section
+     Dec 17, 2026 — filter-chips); filter-chips.css here is the extract. -->
+<div class="filter-chips" id="{{PREFIX}}board">
+  <div class="filter-chips-bar">
+    <span class="filter-chips-label">{{FILTER_TITLE}}</span>
+    <span class="filter-chips-tools">
+      <button class="filter-chips-btn" type="button" id="{{PREFIX}}reset">↩️ SHOW ALL</button>
+    </span>
+  </div>
+  <div class="filter-chips-row" id="{{PREFIX}}row" role="group" aria-label="{{FILTER_TITLE}}"></div>
+  <p class="filter-chips-status" id="{{PREFIX}}status" role="status">LOADING THE SHELF…</p>
+  <div class="filter-chips-shelf" id="{{PREFIX}}shelf">
+    <!-- ITEMS GO HERE — each item: <div class="filter-chips-item" data-filter-tags="...">…</div> -->
+  </div>
+  <p class="filter-chips-empty" id="{{PREFIX}}empty" hidden>NOTHING ON THIS SHELF MATCHES THAT CHIP YET — the cards are still here, just filtered out. Tap ALL to bring the whole shelf back.</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}", KEY = "{{STORAGE_KEY}}";
+  var CHIPS = {{CHIPS}};
+  var board = document.getElementById(P + "board");
+  if (!board) return;
+  var row = document.getElementById(P + "row"), shelf = document.getElementById(P + "shelf");
+  var st = document.getElementById(P + "status"), empty = document.getElementById(P + "empty");
+  var items = Array.prototype.slice.call(shelf.querySelectorAll("[data-filter-tags]"));
+  function tagsOf(el) { return (el.getAttribute("data-filter-tags") || "").split(/\s+/).filter(Boolean); }
+  function countFor(tag) {
+    if (tag === "all") return items.length;
+    return items.filter(function (el) { return tagsOf(el).indexOf(tag) > -1; }).length;
+  }
+  var active = "all";
+  function render() {
+    row.innerHTML = "";
+    CHIPS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.className = "filter-chips-chip"; b.type = "button";
+      b.textContent = c.label + " (" + countFor(c.tag) + ")";
+      b.setAttribute("data-filter-chip", c.tag);
+      b.setAttribute("aria-pressed", c.tag === active ? "true" : "false");
+      if (c.tag === active) b.classList.add("is-active");
+      row.appendChild(b);
+    });
+    var shown = 0;
+    items.forEach(function (el) {
+      var hit = active === "all" || tagsOf(el).indexOf(active) > -1;
+      el.hidden = !hit;
+      if (hit) shown++;
+    });
+    if (empty) empty.hidden = shown !== 0;
+    if (st) {
+      var label = "ALL";
+      CHIPS.forEach(function (c) { if (c.tag === active) label = c.label; });
+      st.textContent = "SHOWING " + shown + " OF " + items.length + " — FILTER: " + label + ". Filtered-out cards stay on the page, just hidden — nothing is deleted. Your chip saves on this device only.";
+    }
+  }
+  function save() { try { localStorage.setItem(KEY, active); } catch (e) {} }
+  function restore() {
+    var d = null; try { d = localStorage.getItem(KEY); } catch (e) {}
+    if (d && CHIPS.some(function (c) { return c.tag === d; })) active = d;
+    render();
+  }
+  board.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("button") : null; if (!btn) return;
+    var tag = btn.getAttribute("data-filter-chip");
+    if (tag) { active = tag; save(); render(); }
+  });
+  document.getElementById(P + "reset").addEventListener("click", function () {
+    active = "all"; try { localStorage.removeItem(KEY); } catch (e) {} render();
+  });
+  restore();
+})();
+</script>

@@ -1,0 +1,21 @@
+<!-- COMPONENT: RIVER CARD — one card in the multi-source feed river.
+     The single card design every platform source rides (feed.html / world.html).
+     Lives inside .feed-shell. Numbering is sequential and TOTAL is the true card
+     count of the river — recount the whole river whenever a card is added.
+     Sourcing law: OFFICIAL embeds of our own accounts only, IDs verified from
+     our public pages before shipping; a source that cannot embed ships as a
+     DOOR card (.feed-door inside .feed-embedwrap) instead — never a broken window.
+     Hashtags ride every card, dealt fresh from the Hashtag Bank (never the same
+     block twice in a row). Anchor id="card-N" + the share line are mandatory. -->
+<section class="feed-card2" id="card-{{N}}">
+<div class="feed-framebox embedbox">
+<span class="feed-badge">{{SOURCE_BADGE}}</span>
+<span class="feed-count">{{N}} / {{TOTAL}}</span>
+<div class="feed-embedwrap {{EMBED_KIND}}">{{OFFICIAL_EMBED_MARKUP}}</div>
+<div class="feed-bottombar">
+<p class="feed-cap">{{CAPTION}}</p>
+<p class="feed-sub">{{SUBLINE}}</p>
+<p class="feed-tags">{{HASHTAG_SET}}</p>
+<p class="feed-funnel">🏠 <a href="index.html">HOME BASE</a> · DBMG — the business side · <a href="https://linktr.ee/lowsquad">LINKTREE HUB</a></p><p class="feed-shareline"><a class="feed-share" href="#card-{{N}}" data-card="card-{{N}}">🔗 SHARE THIS CARD</a></p></div>
+</div>
+</section>

@@ -1,0 +1,62 @@
+<!-- COMPONENT: reveal-on-scroll — shelf cards that arrive into view as the visitor scrolls.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #17, following search-filter).
+     What: cards carry class "reveal-on-scroll-item"; an IntersectionObserver
+     adds the "is-in" class as each card enters the viewport, and the status
+     line counts REVEALED X OF Y from the cards themselves. Visitors who
+     prefer reduced motion — and browsers without IntersectionObserver —
+     get every card shown at once, no animation. Unrevealed cards stay in
+     the DOM, present and reachable — arriving late is never deleted.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}  unique id prefix per instance, e.g. rv-
+       {{TITLE}}   the shelf's heading line
+       {{ITEMS}}   the shelf items, each one an element carrying
+                   class "reveal-on-scroll-item" (any inner markup)
+     Rules:
+       - COUNTED, NEVER TYPED: the status counts REVEALED X OF Y from
+         the cards themselves — never typed in ahead of the build.
+       - REDUCED MOTION WINS: prefers-reduced-motion shows every card
+         at once with no transition; the observer is never even armed.
+       - NO OBSERVER, NO WALL: without IntersectionObserver every card
+         is shown at once — content never waits on a fancy browser.
+       - REAL DOORS ONLY: items door to real house pages or verified
+         platform doors — QA checks them like any other link.
+       - NO STORAGE, NO SEND: the part saves nothing, sends nothing,
+         and never prints LIVE unverified.
+     Styles: .reveal-on-scroll* rules live in shared style.css (dated
+     section Dec 18, 2026 — reveal-on-scroll); reveal-on-scroll.css here
+     is the extract. -->
+<div class="reveal-on-scroll" id="{{PREFIX}}box">
+  <p class="reveal-on-scroll-title">{{TITLE}}</p>
+  <div class="reveal-on-scroll-items">
+    {{ITEMS}}
+  </div>
+  <p class="reveal-on-scroll-status" id="{{PREFIX}}status" role="status">SHELF COUNTED FROM THE CARDS THEMSELVES.</p>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var box = document.getElementById(P + "box");
+  var status = document.getElementById(P + "status");
+  if (!box || !status) return;
+  var items = Array.prototype.slice.call(box.querySelectorAll(".reveal-on-scroll-item"));
+  function render() {
+    var shown = items.filter(function (it) { return it.classList.contains("is-in"); }).length;
+    status.textContent = "REVEALED " + shown + " OF " + items.length + " — COUNTED FROM THE CARDS THEMSELVES. EVERY CARD STAYS ON THIS PAGE — ARRIVING LATE IS NEVER DELETED.";
+  }
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) {
+    items.forEach(function (it) { it.classList.add("is-in"); });
+    render();
+    return;
+  }
+  items.forEach(function (it) { it.classList.add("is-armed"); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+    });
+    render();
+  }, { threshold: 0.15 });
+  items.forEach(function (it) { io.observe(it); });
+  render();
+})();
+</script>

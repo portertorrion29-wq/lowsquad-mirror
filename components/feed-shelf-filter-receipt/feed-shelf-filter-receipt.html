@@ -1,0 +1,16 @@
+<!-- COMPONENT: feed-shelf-filter-receipt — a pass-1 receipt counted only from the feed-shelf-filter instances actually on the page.
+     Banked as Idea #2712 Dec 21, 2026 (Work Wave 30-Min); built Dec 21, 2026 (builder-update-20min round).
+     What: scans THE PAGE IT RUNS ON for .feed-shelf-filter instances, lists each by box id, total for THIS page only.
+     Honest limits: NEVER a house-wide total, never claims anybody filtered or viewed a shelf card; saves/sends nothing.
+     Tokens: {{PREFIX}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="feed-shelf-filter-receipt" id="{{PREFIX}}box">
+  <p class="feed-shelf-filter-receipt-title">🧾 FEED SHELF FILTER RECEIPT — PASS 1</p>
+  <img class="feed-shelf-filter-receipt-poster" src="assets/feed-shelf-filter-receipt-poster-2026-12-21.png" alt="FEED SHELF FILTER RECEIPT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-shelf-filter-receipt-note">This pass-1 receipt counts only the feed-shelf-filter instances actually on this page, listed by box id. Total for this page only — never a house-wide total, never a claim anybody filtered or viewed a shelf card. Saves nothing, sends nothing. Hashtags: #TunnelEverything #TunnelVision #PartnerDoors #FeedShelf #LOWSQUAD #OnePack</p>
+  <ul class="feed-shelf-filter-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-shelf-filter-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".feed-shelf-filter");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="FEED SHELF FILTER INSTANCE "+(ds[i].id||"(no id)")+" — COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="FEED SHELF FILTER INSTANCES ON THIS PAGE: "+ds.length+" — COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY FILTERED OR VIEWED A SHELF CARD.";})();
+</script>

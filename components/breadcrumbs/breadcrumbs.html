@@ -1,0 +1,49 @@
+<!-- COMPONENT: breadcrumbs — the you-are-here trail.
+     Banked Dec 17, 2026 (builder-capability-expansion-2h run #13, following countdown).
+     What: a short trail at the top of a page that names the page's own
+     true place in the house — HOME BASE first, then the real section
+     doors that lead here, then this page itself as the last crumb.
+     The last crumb is NOT a link (you are already here); every earlier
+     crumb is a real house door that resolves inside the build.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}          unique id prefix per instance, e.g. crumb-
+       {{CRUMB_1_HREF}}    first ancestor door, e.g. index.html
+       {{CRUMB_1_LABEL}}   first ancestor label, e.g. HOME BASE
+       {{CRUMB_2_HREF}}    second ancestor door (delete this li if the
+                           page sits one level deep), e.g. feed.html
+       {{CRUMB_2_LABEL}}   second ancestor label, e.g. THE FEED
+       {{CURRENT_LABEL}}   this page's own label, e.g. THE FEED
+     Rules:
+       - TRUE PLACE ONLY: every crumb names a real page in the build and
+         every ancestor href resolves to that page. Never print a trail
+         to a page that does not exist, and never claim a section the
+         page does not belong to.
+       - CURRENT IS NOT A LINK: the last crumb carries
+         aria-current="page" and no href — a page never doors to itself.
+       - HOUSE DOORS ONLY: crumbs point inside the house, never off-site.
+       - STATUS COUNTS THE CRUMBS: the status line's count is counted
+         from the trail's own items by the script below — never typed
+         in ahead of the build.
+       - NO STORAGE, NO SEND: the part reads its own DOM once, saves
+         nothing, sends nothing, and never prints LIVE unverified.
+     Styles: .breadcrumbs* rules live in shared style.css (dated section
+     Dec 17, 2026 — breadcrumbs); breadcrumbs.css here is the extract. -->
+<nav class="breadcrumbs" id="{{PREFIX}}box" aria-label="Breadcrumb">
+  <ol class="breadcrumbs-list">
+    <li class="breadcrumbs-item"><a class="breadcrumbs-link" href="{{CRUMB_1_HREF}}">{{CRUMB_1_LABEL}}</a><span class="breadcrumbs-sep" aria-hidden="true">›</span></li>
+    <li class="breadcrumbs-item"><a class="breadcrumbs-link" href="{{CRUMB_2_HREF}}">{{CRUMB_2_LABEL}}</a><span class="breadcrumbs-sep" aria-hidden="true">›</span></li>
+    <li class="breadcrumbs-item"><span class="breadcrumbs-current" aria-current="page">{{CURRENT_LABEL}}</span></li>
+  </ol>
+  <p class="breadcrumbs-status" id="{{PREFIX}}status" role="status">YOU ARE HERE — TRAIL COUNTED FROM THIS PAGE.</p>
+</nav>
+<script>
+(function () {
+  var P = "{{PREFIX}}";
+  var box = document.getElementById(P + "box");
+  var status = document.getElementById(P + "status");
+  if (!box || !status) return;
+  var items = box.querySelectorAll(".breadcrumbs-item");
+  var current = box.querySelector(".breadcrumbs-current");
+  status.textContent = "YOU ARE HERE: " + (current ? current.textContent : "THIS PAGE") + " — " + items.length + " CRUMBS ON THIS TRAIL, COUNTED FROM THE TRAIL ITSELF. EVERY CRUMB BEFORE THIS PAGE IS A REAL HOUSE DOOR.";
+})();
+</script>

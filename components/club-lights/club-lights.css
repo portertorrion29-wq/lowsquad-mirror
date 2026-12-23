@@ -1,0 +1,71 @@
+/* club-lights — LOW SQUAD house component. Live rules live in THIS file;
+   pages link it directly (components/club-lights/club-lights.css).
+   Club-light beams, light drops and glow pulses in house branding ONLY:
+   black base, neon lime #9AFF2B primary, white/charcoal support.
+   Pure CSS. Animations touch transform/opacity ONLY (performance-safe).
+   No external assets. Original code, written for the house Dec 17, 2026. */
+
+/* ---------- the strip (hero / feed / stage) ---------- */
+.club-lights{position:relative;height:118px;margin:0 0 4px;overflow:hidden;
+  pointer-events:none;border-radius:0 0 14px 14px;
+  background:linear-gradient(180deg,rgba(154,255,43,.05),rgba(0,0,0,0) 70%)}
+.club-lights--hero{height:136px}
+.club-lights--stage{height:96px;margin:0;border:1px solid rgba(154,255,43,.35);
+  border-bottom:none;border-radius:14px 14px 0 0}
+
+/* ambient glow pulse behind the beams */
+.club-lights .cl-glow{position:absolute;left:50%;top:-46px;width:640px;max-width:92%;
+  height:190px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(154,255,43,.30) 0%,rgba(154,255,43,.10) 46%,rgba(154,255,43,0) 72%);
+  animation:cl-pulse 5.2s ease-in-out infinite}
+
+/* beams — cones of light dropping from the top, swaying slow */
+.club-lights .cl-beam{position:absolute;top:-14px;width:96px;height:170%;
+  transform-origin:50% 0;clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(154,255,43,.48),rgba(154,255,43,0) 78%);
+  animation:cl-sway 7s ease-in-out infinite alternate}
+.club-lights .cl-beam.cl-w{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 78%)}
+.club-lights .cl-beam.cl-c{background:linear-gradient(180deg,rgba(120,128,122,.34),rgba(120,128,122,0) 78%)}
+.cl-b1{left:6%;animation-duration:7.4s}
+.cl-b2{left:26%;animation-duration:6.2s;animation-delay:-2.1s}
+.cl-b3{left:46%;animation-duration:8.1s;animation-delay:-4.4s}
+.cl-b4{left:66%;animation-duration:6.8s;animation-delay:-1.3s}
+.cl-b5{left:85%;animation-duration:7.9s;animation-delay:-3.2s}
+
+/* light drops — small glowing points falling through the beams */
+.club-lights .cl-drop{position:absolute;top:-8px;width:5px;height:5px;border-radius:50%;
+  background:#9AFF2B;box-shadow:0 0 9px 2px rgba(154,255,43,.55);
+  animation:cl-fall 4.6s linear infinite}
+.club-lights .cl-drop.cl-w{background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.4)}
+.cl-d1{left:14%;animation-duration:4.6s}
+.cl-d2{left:33%;animation-duration:5.8s;animation-delay:-1.7s}
+.cl-d3{left:52%;animation-duration:4.1s;animation-delay:-2.9s}
+.cl-d4{left:71%;animation-duration:5.3s;animation-delay:-.8s}
+.cl-d5{left:88%;animation-duration:4.9s;animation-delay:-3.6s}
+.cl-d6{left:61%;animation-duration:6.4s;animation-delay:-5.1s}
+
+@keyframes cl-sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes cl-pulse{0%,100%{opacity:.65;transform:translateX(-50%) scale(1)}
+  50%{opacity:1;transform:translateX(-50%) scale(1.07)}}
+@keyframes cl-fall{0%{transform:translateY(0);opacity:0}
+  12%{opacity:1}82%{opacity:1}
+  100%{transform:translateY(150px);opacity:0}}
+
+/* ---------- memorial variant (family-dedication ONLY) ----------
+   No beams, no drops, no strobe. One soft warm glow breathing slowly
+   around the candle card. Respectful by design. */
+.club-memorial{position:relative}
+.club-memorial>*{position:relative;z-index:1}
+.club-memorial::before{content:"";position:absolute;left:50%;top:64px;z-index:0;
+  width:420px;max-width:88%;height:300px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,rgba(255,196,86,.26) 0%,rgba(255,150,40,.10) 48%,rgba(255,150,40,0) 72%);
+  animation:cl-breathe 7.5s ease-in-out infinite}
+@keyframes cl-breathe{0%,100%{opacity:.72;transform:translateX(-50%) scale(.98)}
+  50%{opacity:1;transform:translateX(-50%) scale(1.03)}}
+
+/* ---------- reduced motion: everything rests ---------- */
+@media (prefers-reduced-motion:reduce){
+  .club-lights .cl-glow,.club-lights .cl-beam,.club-lights .cl-drop,
+  .club-memorial::before{animation:none}
+  .club-lights .cl-drop{opacity:0}
+}

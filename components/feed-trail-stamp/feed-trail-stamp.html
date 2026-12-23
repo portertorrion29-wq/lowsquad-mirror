@@ -1,0 +1,28 @@
+<!-- COMPONENT: feed-trail-stamp — stamp the marked trail in place.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2931).
+     What: STAMP scans ONE named shell for cards carrying the ftmark-marked
+       class (set by FEED TRAIL MARK on the same page) and stamps each marked
+       card IN PLACE with a lime TRAIL #n badge in shell order — the number
+       lives on the card itself, not in a list. Re-stamping first lifts every
+       old badge, so numbers never double up. CLEAR STAMPS lifts every badge.
+       Badges only: no card removed, hidden, reordered in the shell, or
+       claimed viewed. Lives in the page only — saves nothing, sends nothing,
+       never prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} -->
+<div class="feed-trail-stamp" id="{{PREFIX}}box">
+  <img class="feed-trail-stamp-poster" src="assets/feed-trail-stamp-poster-2026-12-21.png" alt="FEED TRAIL STAMP poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-stamp-title">{{TITLE}}</p>
+  <p class="feed-trail-stamp-note">{{NOTE}}</p>
+  <div class="feed-trail-stamp-row"><button type="button" class="feed-trail-stamp-btn" id="{{PREFIX}}go">STAMP MY TRAIL</button><button type="button" class="feed-trail-stamp-btn" id="{{PREFIX}}clear">CLEAR STAMPS</button></div>
+  <p class="feed-trail-stamp-status" id="{{PREFIX}}status" role="status">FEED TRAIL STAMP HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var go=document.getElementById(P+"go");var cl=document.getElementById(P+"clear");var st=document.getElementById(P+"status");if(!shell||!go||!cl||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function marked(){return cards().filter(function(el){return el.classList.contains("ftmark-marked");});}
+function lift(){cards().forEach(function(el){el.classList.remove("ftstamp-stamped");var bs=el.querySelectorAll(".ftstamp-badge");Array.prototype.slice.call(bs).forEach(function(b){b.remove();});});}
+function paint(msg){var m=marked().length;var n=shell.querySelectorAll(".ftstamp-badge").length;var base="FEED TRAIL STAMP READY — "+m+" MARKED CARD"+(m===1?"":"S")+", "+n+" STAMP"+(n===1?"":"S")+" ON CARDS, COUNTED FROM THE SHELL ITSELF. STAMPS LIVE ON THE CARDS ONLY — THE SHELL ITSELF IS NEVER REORDERED, NOTHING REMOVED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+go.addEventListener("click",function(){lift();var m=marked();if(!m.length){paint("NO MARKS YET — USE FEED TRAIL MARK ABOVE TO MARK CARDS FIRST, THEN STAMP.");return;}m.forEach(function(el,i){el.classList.add("ftstamp-stamped");var b=document.createElement("span");b.className="ftstamp-badge";b.textContent="TRAIL #"+(i+1);el.appendChild(b);});paint("TRAIL STAMPED IN PLACE — EACH MARKED CARD CARRIES ITS OWN NUMBER.");});
+cl.addEventListener("click",function(){lift();paint("STAMPS LIFTED — YOUR MARKS ON THE CARDS STAY AS THEY ARE.");});
+paint();})();
+</script>

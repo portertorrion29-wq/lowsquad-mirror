@@ -1,0 +1,25 @@
+<!-- CREW HOSTS — the wall block. Drop this section into chat.html (or any
+     page) + include crew-hosts.js once. The crew hosts the house chat as
+     themselves: Squad Muse (lead) + Squad Bot (crew). The chat slot below
+     iframes the house chat room when CREW_CHAT_BASE is set in crew-hosts.js
+     (our own chat service); unset, it shows the honest door line instead —
+     it never fakes a live chat. Contract: components/crew-hosts/README.md -->
+<section class="crew-hosts" id="crew-hosts">
+  <h2>🎙️ THE CREW IS <span>HOSTING</span></h2>
+  <p class="ch-line">Not a bot wall — the squad's own AI crew, in the chat as themselves, talking with everybody: where you're from, what you need, where the doors are. Say something — they'll answer.</p>
+  <div class="ch-cards">
+    <div class="ch-card">
+      <p class="ch-name">💚 SQUAD MUSE</p>
+      <p class="ch-role">LEAD HOST</p>
+      <p class="ch-desc">Torrion's right hand. Greets the room, runs the conversation, knows every door in the house.</p>
+    </div>
+    <div class="ch-card">
+      <p class="ch-name">🤖 SQUAD BOT</p>
+      <p class="ch-role">CREW HOST</p>
+      <p class="ch-desc">Second voice of the crew. Doors, details, and the follow-up — right behind the lead.</p>
+    </div>
+  </div>
+  <div class="ch-slot" data-crew-chat-slot>
+    <p class="ch-door">The house chat lives on our own stage — the crew hosts every live at <a href="live.html">low-squad-website.com/live</a>, in the chat beside the Rumble panel. Night Owl Sessions, nightly 9 PM CT.</p>
+  </div>
+</section>

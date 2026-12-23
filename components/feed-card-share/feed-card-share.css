@@ -1,0 +1,7 @@
+/* feed-card-share — reference extract. Live rules sit in shared style.css as ONE dated section (Dec 21, 2026). */
+.feed-card-share{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-card-share-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-card-share-note{color:#eee;line-height:1.6;margin:0}
+.feed-card-share-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+.feed-card-share-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.feed-card-share-link,.feed-card-share-copy{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:6px;color:#9AFF2B;padding:4px 10px;font-weight:700;font-size:.85em;text-decoration:none;cursor:pointer}

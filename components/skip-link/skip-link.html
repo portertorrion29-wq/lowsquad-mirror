@@ -1,0 +1,25 @@
+<!-- COMPONENT: skip-link — the first-Tab jump into the content.
+     Banked Dec 17, 2026 (builder-capability-expansion-2h run #11, following back-to-top).
+     What: the very first element in <body>. Invisible until it receives
+     keyboard focus, then it appears in place and carries the visitor
+     straight past the shared nav to the page's main content target —
+     on feed.html that target is the river itself (#feedShell), so a
+     keyboard or screen-reader visitor lands IN THE FEED on the first
+     Tab + Enter instead of tabbing through every nav link.
+     Tokens (replace every one before shipping):
+       {{TARGET_ID}}  id of the main content element on the host page;
+                      that element MUST carry tabindex="-1" so focus lands
+       {{LABEL}}      link label, e.g. SKIP TO THE FEED
+     Rules:
+       - FIRST IN BODY: nothing focusable may come before it.
+       - REAL TARGET ONLY: the target id must exist on the same page and
+         be the page's main content — never point it at a door, an ad,
+         or another page.
+       - FOCUS-ONLY VISIBILITY: hidden until focused; never a visible
+         banner, never hover-triggered.
+       - NO SCRIPT, NO STORAGE: a plain anchor + CSS. It saves nothing,
+         sends nothing, and never claims anything reached the house.
+       - NEVER LIVE UNVERIFIED, no phone numbers, true copy only.
+     Styles: .skip-link rules live in shared style.css (dated section
+     Dec 17, 2026 — skip-link); skip-link.css here is the extract. -->
+<a class="skip-link" href="#{{TARGET_ID}}">{{LABEL}}</a>

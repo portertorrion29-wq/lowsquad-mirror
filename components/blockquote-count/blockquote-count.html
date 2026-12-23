@@ -1,0 +1,18 @@
+<!-- COMPONENT: blockquote-count — a plain count of the blockquotes actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following figure-count). Idea #870 banked in the idea surge before building.
+     What: the script counts every blockquote element actually on the page it runs on and prints
+     the classes counted from the page itself: total blockquotes (blockquote), blockquotes carrying a
+     cite attribute, and blockquotes carrying a footer or citation element. It is a count of the PAGE's
+     blockquotes only — never a claim that anybody read or agreed with one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE BLOCKQUOTES ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="blockquote-count" id="{{PREFIX}}box">
+  <p class="blockquote-count-title">{{TITLE}}</p>
+  <p class="blockquote-count-note">{{NOTE}}</p>
+  <p class="blockquote-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE BLOCKQUOTES ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var bqs=document.querySelectorAll("blockquote");var withCite=0;var withFoot=0;for(var i=0;i<bqs.length;i++){if(bqs[i].getAttribute("cite"))withCite++;if(bqs[i].querySelector("footer,cite"))withFoot++;}st.textContent="THIS PAGE CARRIES "+bqs.length+" BLOCKQUOTES IN ALL \u2014 "+withCite+" BLOCKQUOTES CARRYING A CITE ATTRIBUTE AND "+withFoot+" BLOCKQUOTES CARRYING A FOOTER OR CITATION ELEMENT \u2014 COUNTED FROM THE BLOCKQUOTES ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S BLOCKQUOTES ONLY \u2014 NO READING OR AGREEING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

@@ -1,0 +1,10 @@
+/* save-button — reference extract. Live rules are in shared style.css (dated section Dec 18, 2026 — save-button). */
+.save-button{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.save-button-title{font-weight:800;color:#fff;margin:0 0 10px}
+.save-button-note{color:#eee;line-height:1.6;margin:0}
+.save-button-field{width:100%;box-sizing:border-box;background:#111;color:#eee;border:1px solid #9AFF2B;border-radius:8px;padding:10px;margin-top:10px;line-height:1.5;font:inherit}
+.save-button-btn{background:#9AFF2B;color:#000;border:0;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer;margin-top:10px}
+.save-button-btn:hover{background:#fff}
+.save-button-clear{background:transparent;color:#9AFF2B;border:1px solid #9AFF2B;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer;margin-top:10px;margin-left:8px}
+.save-button-clear:hover{background:#9AFF2B;color:#000}
+.save-button-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

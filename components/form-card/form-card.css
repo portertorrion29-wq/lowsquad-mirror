@@ -1,0 +1,9 @@
+/* form-card — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — form-card). Keep both in sync. */
+.form-card-title{margin:4px 0}
+.form-card-intro{line-height:1.5}
+.form-card-label{display:block;margin:12px 0 4px;font-weight:700;color:#9AFF2B}
+.form-card-input{width:100%;box-sizing:border-box;background:#0a0a0a;color:#fff;border:2px solid #9AFF2B;border-radius:8px;padding:10px 12px;font:inherit}
+.form-card-textarea{resize:vertical}
+.form-card-route{border:1px solid #9AFF2B;color:#9AFF2B;padding:6px 10px;border-radius:8px;line-height:1.5}
+.form-card-status{line-height:1.5;color:#ccc}

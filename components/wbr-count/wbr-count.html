@@ -1,0 +1,17 @@
+<!-- COMPONENT: wbr-count — a plain count of the wbr elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following sup-count). Idea #1037 banked in the idea surge before building.
+     What: the script counts every wbr element actually on the page it runs on and prints
+     the classes counted from the page itself: total wbr elements (wbr), wbr elements carrying a title attribute, and wbr elements carrying a class. It is a count of the PAGE's
+     wbr elements only — never a claim that anybody read one. A wbr element is a void break-opportunity marker and carries no text, so no text class is counted.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE WBR ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="wbr-count" id="{{PREFIX}}box">
+  <p class="wbr-count-title">{{TITLE}}</p>
+  <p class="wbr-count-note">{{NOTE}}</p>
+  <p class="wbr-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE WBR ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("wbr");var withTitle=0;var withClass=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("class"))withClass++;}st.textContent="THIS PAGE CARRIES "+ds.length+" WBR ELEMENTS IN ALL \u2014 "+withTitle+" WBR ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withClass+" WBR ELEMENTS CARRYING A CLASS \u2014 COUNTED FROM THE WBR ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S WBR ELEMENTS ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

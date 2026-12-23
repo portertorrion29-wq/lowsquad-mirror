@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.lowsquad.app",
+        "sha256_cert_fingerprints": ["1F:2F:D6:22:7C:41:50:C6:58:B8:F4:75:95:40:57:8A:ED:5F:FC:32:D6:CC:74:6C:FB:3F:65:A0:97:5D:7B:DE"]
+      }
+    }]

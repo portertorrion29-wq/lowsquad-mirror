@@ -1,0 +1,18 @@
+<!-- COMPONENT: abbr-count — a plain count of the abbr elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following address-count). Idea #900 banked in the idea surge before building.
+     What: the script counts every abbr element actually on the page it runs on and prints
+     the classes counted from the page itself: total abbr elements (abbr), abbr elements carrying a title attribute,
+     and abbr elements carrying text. It is a count of the PAGE's
+     abbr elements only — never a claim that anybody read or expanded one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE ABBR ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="abbr-count" id="{{PREFIX}}box">
+  <p class="abbr-count-title">{{TITLE}}</p>
+  <p class="abbr-count-note">{{NOTE}}</p>
+  <p class="abbr-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE ABBR ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var as=document.querySelectorAll("abbr");var withTitle=0;var withText=0;for(var i=0;i<as.length;i++){if(as[i].hasAttribute("title"))withTitle++;if(as[i].textContent&&as[i].textContent.trim().length)withText++;}st.textContent="THIS PAGE CARRIES "+as.length+" ABBR ELEMENTS IN ALL \u2014 "+withTitle+" ABBR ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" ABBR ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE ABBR ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S ABBR ELEMENTS ONLY \u2014 NO READING OR EXPANDING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

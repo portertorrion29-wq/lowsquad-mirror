@@ -1,0 +1,17 @@
+<!-- COMPONENT: u-count — a plain count of the u elements actually on the page.
+     Banked Dec 18, 2026 (builder-capability-expansion-2h run, following i-count). Idea #1013 banked in the idea surge before building.
+     What: the script counts every u element actually on the page it runs on and prints
+     the classes counted from the page itself: total u elements (u), u elements carrying a title attribute, and u elements carrying text. It is a count of the PAGE's
+     u elements only — never a claim that anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE I ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="u-count" id="{{PREFIX}}box">
+  <p class="u-count-title">{{TITLE}}</p>
+  <p class="u-count-note">{{NOTE}}</p>
+  <p class="u-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE U ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("u");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" U ELEMENTS IN ALL \u2014 "+withTitle+" U ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" U ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE U ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S U ELEMENTS ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

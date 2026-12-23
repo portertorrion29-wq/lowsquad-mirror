@@ -1,0 +1,14 @@
+<!-- COMPONENT: main-count-receipt — a receipt strip counted only from the main-count instances actually present on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1616; built Dec 19, 2026 (builder-update-20min round, following main-count #1200).
+     What: scans THE PAGE IT RUNS ON for .main-count instances, lists each by box id, total for THIS page only. NEVER a house-wide total, never a claim anybody read a main element.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers); never print LIVE unverified. -->
+<div class="main-count-receipt" id="{{PREFIX}}box">
+  <p class="main-count-receipt-title">{{TITLE}}</p>
+  <p class="main-count-receipt-note">{{NOTE}}</p>
+  <ul class="main-count-receipt-list" id="{{PREFIX}}list"></ul>
+  <p class="main-count-receipt-status" id="{{PREFIX}}status" role="status">RECEIPT COUNTED FROM THE MAIN-COUNT INSTANCES ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;var ds=document.querySelectorAll(".main-count");for(var i=0;i<ds.length;i++){var li=document.createElement("li");li.textContent="MAIN-COUNT INSTANCE "+(ds[i].id||"(no id)")+" \u2014 COUNTED FROM THIS PAGE.";list.appendChild(li);}st.textContent="MAIN-COUNT INSTANCES ON THIS PAGE "+ds.length+" \u2014 COUNTED FROM THE INSTANCES THEMSELVES. THIS RECEIPT NEVER PRINTS A HOUSE-WIDE TOTAL AND NEVER CLAIMS ANYBODY READ ONE.";})();
+</script>

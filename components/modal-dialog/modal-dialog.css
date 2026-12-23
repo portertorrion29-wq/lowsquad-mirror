@@ -1,0 +1,14 @@
+/* modal-dialog — reference extract. Live rules are in shared style.css
+   (dated section Dec 18, 2026 — modal-dialog). Keep both in sync. */
+.modal-dialog{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.modal-dialog-open{background:#9AFF2B;color:#000;border:1px solid #9AFF2B;border-radius:999px;padding:8px 18px;font:inherit;font-weight:800;cursor:pointer}
+.modal-dialog-open:hover{background:#111;color:#9AFF2B}
+.modal-dialog-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal-dialog-backdrop[hidden]{display:none}
+.modal-dialog-panel{background:#111;border:2px solid #9AFF2B;border-radius:14px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:16px}
+.modal-dialog-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.modal-dialog-title{color:#fff;margin:0;font-size:1.15em}
+.modal-dialog-close{background:#111;color:#9AFF2B;border:1px solid #9AFF2B;border-radius:999px;padding:4px 12px;font:inherit;font-weight:800;cursor:pointer}
+.modal-dialog-close:hover{background:#9AFF2B;color:#000}
+.modal-dialog-body{color:#eee;line-height:1.55;margin-top:10px}
+.modal-dialog-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

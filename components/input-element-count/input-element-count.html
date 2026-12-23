@@ -1,0 +1,14 @@
+<!-- COMPONENT: input-element-count — a plain count of the input elements actually on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1432 before building; built Dec 19, 2026 (builder-update-20min round, following button-count-receipt #1428).
+     Distinct from input-count (#1060), which counts total / title / type; this rung counts total / carrying a type attribute / carrying a class.
+     What: the script counts every input element actually on the page it runs on and prints total / type / class, counted from the page itself. Never a claim anybody typed in or submitted one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (no phone numbers); COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; never print LIVE unverified. -->
+<div class="input-element-count" id="{{PREFIX}}box">
+  <p class="input-element-count-title">{{TITLE}}</p>
+  <p class="input-element-count-note">{{NOTE}}</p>
+  <p class="input-element-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE INPUT ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("input");var withType=0;var withClass=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("type"))withType++;if(ds[i].hasAttribute("class"))withClass++;}st.textContent="THIS PAGE CARRIES "+ds.length+" INPUT ELEMENTS IN ALL \u2014 "+withType+" INPUT ELEMENTS CARRYING A TYPE ATTRIBUTE AND "+withClass+" INPUT ELEMENTS CARRYING A CLASS \u2014 COUNTED FROM THE INPUT ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S INPUT ELEMENTS ONLY \u2014 NO TYPING IN OR SUBMITTING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

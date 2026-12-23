@@ -1,0 +1,10 @@
+/* copy-button — reference extract. Live rules are in shared style.css (dated section Dec 18, 2026 — copy-button). */
+.copy-button{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.copy-button-title{font-weight:800;color:#fff;margin:0 0 10px}
+.copy-button-rows{display:grid;gap:10px}
+.copy-button-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.copy-button-label{font-weight:700;color:#fff;flex-basis:100%}
+.copy-button-field{flex:1 1 220px;background:#111;color:#9AFF2B;border:1px solid #9AFF2B;border-radius:8px;padding:8px 10px;font:inherit}
+.copy-button-btn{background:#9AFF2B;color:#000;border:0;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer}
+.copy-button-btn:hover{background:#fff}
+.copy-button-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

@@ -1,0 +1,17 @@
+<!-- COMPONENT: script-count — a plain count of the script elements actually on the page.
+     Banked Dec 19, 2026 (builder-update-20min round) as Idea #1260 in the idea surge before building; built Dec 19, 2026 (builder-update-20min round, following noscript-count).
+     What: the script counts every script element actually on the page it runs on and prints
+     the classes counted from the page itself: total script elements (script), script elements carrying a src attribute, and script elements carrying text. It is a count of the PAGE's
+     script elements only — never a claim that anybody ran one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE SCRIPT ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="script-count" id="{{PREFIX}}box">
+  <p class="script-count-title">{{TITLE}}</p>
+  <p class="script-count-note">{{NOTE}}</p>
+  <p class="script-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE SCRIPT ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("script");var withSrc=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("src"))withSrc++;if(ds[i].textContent&&ds[i].textContent.trim().length>0)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" SCRIPT ELEMENTS IN ALL \u2014 "+withSrc+" SCRIPT ELEMENTS CARRYING A SRC ATTRIBUTE AND "+withText+" SCRIPT ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE SCRIPT ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S SCRIPT ELEMENTS ONLY \u2014 NO RUNNING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

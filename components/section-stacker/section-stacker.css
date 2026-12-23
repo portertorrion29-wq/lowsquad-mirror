@@ -1,0 +1,17 @@
+/* section-stacker — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — section-stacker). Keep both in sync. */
+.section-stacker{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.section-stacker-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.section-stacker-label{font-weight:700}
+.section-stacker-tools{display:flex;gap:8px;flex-wrap:wrap}
+.section-stacker-btn{background:#111;color:#fff;border:1px solid #9AFF2B;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.section-stacker-btn:hover:not(:disabled){background:#9AFF2B;color:#000}
+.section-stacker-btn:disabled{opacity:.45;cursor:default}
+.section-stacker-status{color:#ccc;font-size:.9em;line-height:1.5;margin:0 0 10px}
+.section-stacker-palettelabel{font-weight:700;color:#9AFF2B;margin:10px 0 6px}
+.section-stacker-palette{display:flex;gap:8px;flex-wrap:wrap}
+.section-stacker-block{border:1px solid #333;border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#111}
+.section-stacker-badge{display:inline-block;background:#9AFF2B;color:#000;font-weight:700;padding:2px 10px;border-radius:999px;font-size:.85em}
+.section-stacker-controls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.section-stacker-door{color:#9AFF2B;font-weight:700}
+.section-stacker-empty{color:#ccc;font-size:.9em;line-height:1.5}

@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#000000"><title>GO LIVE — LOW SQUAD — LOW SQUAD</title><link rel="stylesheet" href="style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5049020913329187" crossorigin="anonymous"></script><!-- MONETAG-SW-REG (Dec 20 2026): Monetag push service worker, zoneId 12529937, unparked by Torrion's word --><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script><style id="ai-bg-layer">body::before{content:"";position:fixed;inset:0;background:url("assets-backgrounds/bg-live-city-stage.webp") center/cover no-repeat;opacity:.16;z-index:-1;pointer-events:none}</style><!-- MICROSOFT CLARITY — project LOW SQUAD (zx6bs6e7vm), installed Dec 22, 2026 -->
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zx6bs6e7vm");</script>
+<link rel="stylesheet" href="app-install.css"><script src="app-install.js" defer></script></head><body>
+<div class="golive-top"><a class="golive-btn" href="golive.html">🔴 GO LIVE</a><a class="watch-btn" href="watch.html">▶ WATCH</a><span class="golive-note">LOW SQUAD — one press, everywhere</span></div><style>.golive-top{position:sticky;top:0;z-index:999;background:#000;border-bottom:2px solid #9AFF2B;padding:6px 10px;display:flex;gap:10px;align-items:center}.golive-btn{background:#e01b1b;color:#fff;font-weight:bold;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:14px}.watch-btn{background:#9AFF2B;color:#000;font-weight:bold;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:14px}.golive-note{color:#fff;font-size:12px;opacity:.85}</style>
+<nav class="sitenav"><a href="index.html" class="brand">LOW <span>SQUAD</span></a><a href="feed.html">🌊 THE RIVER</a><a href="live.html">🔴 LIVE</a><a href="chat.html">💬 CHAT</a><a href="watch.html">▶ WATCH</a><a href="golive.html">🎥 GO LIVE</a><a href="find.html">🔎 FIND</a><form class="nav-search" action="find.html" method="get"><input type="search" name="q" placeholder="Search the house…"><button type="submit">🔎</button></form></nav>
+<section class="card"><h1>🎥 GO LIVE — YOUR CAMERA, THE WHOLE HOUSE</h1>
+<p>Every door into the live is here. The big stage runs through <b>Rumble Studio</b> (one press = Rumble, Kick, YouTube, Facebook, Twitch and this website). The app doors put you live from your phone. And the house's own browser broadcaster is built below — it speaks straight to our own streaming server (MediaMTX) the moment the direct server door finishes connecting.</p>
+<p style="text-align:center"><a class="btn" href="https://studio.rumble.com" target="_blank" rel="noopener">🔴 RUMBLE STUDIO — THE BIG STAGE</a> <a class="btn" href="live.html">LIVE ROOMS</a> <a class="btn" href="watch.html">▶ WATCH LIVE</a></p></section>
+<section class="card"><h2>📡 THE HOUSE BROADCASTER — BROWSER TO OUR SERVER (WHIP)</h2>
+<video id="preview" autoplay muted playsinline style="width:100%;max-width:480px;height:60vh;object-fit:cover;background:#000;border-radius:10px"></video>
+<div style="padding:12px;text-align:center"><input id="roomName" placeholder="Your name / room" style="padding:10px;border-radius:8px;border:none;max-width:240px"> <button id="goLiveBtn" style="padding:10px 20px;background:#9AFF2B;color:#000;border:none;border-radius:8px;font-weight:bold;cursor:pointer">GO LIVE</button>
+<p id="liveStatus">Status: the direct server door is being connected — today, the big stage above carries every live to the whole house.</p></div>
+<script>
+var MTX_BASE = 'https://live.low-squad-website.com';
+document.getElementById('goLiveBtn').onclick = async () => {
+  const room = (document.getElementById('roomName').value.trim() || 'guest').replace(/[^a-zA-Z0-9_-]/g,'');
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    document.getElementById('preview').srcObject = stream;
+    const pc = new RTCPeerConnection();
+    stream.getTracks().forEach((t) => pc.addTrack(t, stream));
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    const res = await fetch(MTX_BASE + '/' + encodeURIComponent(room) + '/whip', { method: 'POST', headers: { 'Content-Type': 'application/sdp' }, body: pc.localDescription.sdp });
+    if (!res.ok) throw new Error('door not open yet');
+    await pc.setRemoteDescription({ type: 'answer', sdp: await res.text() });
+    document.getElementById('liveStatus').textContent = 'Status: YOU ARE LIVE on the house server.';
+  } catch (e) { document.getElementById('liveStatus').textContent = 'Status: the direct server door is still connecting — use RUMBLE STUDIO above, it carries you everywhere today.'; }
+};
+</script></section>
+<section class="card"><h2>📡 RTMP SERVICES — ONE PIPE, EVERY DOOR</h2>
+<p>The house runs on ONE RTMP pipe. One press in Rumble Studio fires the live a single time, and the house carries it everywhere from there — Rumble, Kick, Twitch, YouTube, Facebook, the Live Stage on this site, and LOW SQUAD RADIO. Nobody presses go twice. Nobody runs a second pipe.</p>
+<p>That pipe is a house service, and these are its public doors: the Live Stage catches every confirmed live, the Watch door is the same stage in a clean room, and the Radio is the house's own station, fed by the same house. Keys stay where they belong — with the platforms that issued them. They are never printed, posted or stored on this site.</p>
+<p><a class="btn" href="live.html">🔴 THE LIVE STAGE</a> <a class="btn dark" href="watch.html">▶ WATCH</a> <a class="btn" href="radio.html">📻 LOW SQUAD RADIO</a></p>
+<p><span class="room-status">ONE PIPE · FIRED ONCE IN RUMBLE STUDIO · CARRIED EVERYWHERE BY THE HOUSE</span></p>
+<p><span class="room-status house-live-line">INTRO CARD UP — NOT LIVE RIGHT NOW</span></p></section>
+<section class="card"><h2>🔗 CONNECTED DOORS</h2><p><a href="index.html">🏠 HOME</a> · <a href="feed.html">🌊 THE RIVER</a> · <a href="live.html">🔴 LIVE ROOMS</a> · <a href="https://linktr.ee/lowsquad">🌐 LINKTREE — EVERY DOOR</a></p></section>
+<script src="https://glanceia.com/widget.js" data-bot-id="6b26bcc6f617042953b18451" defer></script><div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
+<script src="live-banner.js" defer></script></body></html>

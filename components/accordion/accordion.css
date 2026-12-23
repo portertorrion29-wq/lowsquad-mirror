@@ -1,0 +1,12 @@
+/* accordion — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — accordion). Keep both in sync. */
+.accordion{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.accordion-label{font-weight:700;display:block;margin-bottom:8px}
+.accordion-row{border:1px solid #333;border-radius:8px;margin-bottom:8px;background:#111}
+.accordion-btn{width:100%;background:#111;color:#fff;border:0;border-radius:8px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer;text-align:left;display:flex;justify-content:space-between;gap:8px}
+.accordion-btn:hover{color:#9AFF2B}
+.accordion-btn[aria-expanded="true"]{color:#9AFF2B}
+.accordion-panel{padding:0 12px 12px;color:#ccc;line-height:1.5}
+.accordion-panel[hidden]{display:none}
+.accordion-door{color:#9AFF2B;font-weight:700}
+.accordion-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

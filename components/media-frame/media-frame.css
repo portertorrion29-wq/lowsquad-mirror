@@ -1,0 +1,11 @@
+/* media-frame — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — media-frame). Keep both in sync. */
+.media-frame{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.media-frame-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.media-frame-badge{background:#9AFF2B;color:#000;font-weight:700;padding:2px 10px;border-radius:999px;font-size:.85em}
+.media-frame-title{font-weight:700}
+.media-frame-box{position:relative;background:#000;border-radius:8px;overflow:hidden}
+.media-frame-player{width:100%;height:auto;display:block;background:#000}
+.media-frame-slate{padding:28px 16px;text-align:center}
+.media-frame-cap{line-height:1.5;margin:10px 0 4px}
+.media-frame-source{color:#ccc;font-size:.9em;line-height:1.5;margin:0}

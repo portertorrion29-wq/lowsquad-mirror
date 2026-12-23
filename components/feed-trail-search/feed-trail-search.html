@@ -1,0 +1,37 @@
+<!-- COMPONENT: feed-trail-search — search the marked trail by words.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2919).
+     What: SEARCH scans ONE named shell for cards carrying the ftmark-marked
+       class (set by FEED TRAIL MARK on the same page), reads the visitor's
+       own search words from the input, and writes ONLY the marked cards
+       whose heading contains every word (case-insensitive) into a read-only
+       box, counting matches from the shell itself. COPY copies with the
+       visitor's own clipboard and prints COPIED only after the write
+       resolves; fallback selects the text and says so. CLEAR empties the box
+       and the input. The shell itself is never reordered. A searched view of
+       marks already made only: no card removed, hidden, reordered in the
+       shell, or claimed viewed. Lives in the page only — saves nothing,
+       sends nothing, never prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} -->
+<div class="feed-trail-search" id="{{PREFIX}}box">
+  <img class="feed-trail-search-poster" src="assets/feed-trail-search-poster-2026-12-21.png" alt="FEED TRAIL SEARCH poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-search-title">{{TITLE}}</p>
+  <p class="feed-trail-search-note">{{NOTE}}</p>
+  <div class="feed-trail-search-row"><input type="text" class="feed-trail-search-input" id="{{PREFIX}}q" placeholder="Type words from a marked card heading" aria-label="Search words"><button type="button" class="feed-trail-search-btn" id="{{PREFIX}}go">SEARCH MY TRAIL</button><button type="button" class="feed-trail-search-btn" id="{{PREFIX}}copy">COPY MATCHES</button><button type="button" class="feed-trail-search-btn" id="{{PREFIX}}clear">CLEAR</button></div>
+  <textarea class="feed-trail-search-out" id="{{PREFIX}}out" readonly placeholder="Marked cards matching your words will appear here as plain text."></textarea>
+  <p class="feed-trail-search-status" id="{{PREFIX}}status" role="status">FEED TRAIL SEARCH HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var q=document.getElementById(P+"q");var go=document.getElementById(P+"go");var cp=document.getElementById(P+"copy");var cl=document.getElementById(P+"clear");var out=document.getElementById(P+"out");var st=document.getElementById(P+"status");if(!shell||!q||!go||!cp||!cl||!out||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function marked(){var cs=cards();var r=[];cs.forEach(function(el,i){if(el.classList.contains("ftmark-marked"))r.push({i:i,n:cs.length,t:heading(el)});});return r;}
+function words(){return (q.value||"").toLowerCase().split(/\s+/).filter(Boolean);}
+function matches(){var m=marked();var w=words();if(!w.length)return{m:m,hit:[]};var hit=m.filter(function(x){var t=x.t.toLowerCase();return w.every(function(word){return t.indexOf(word)>-1;});});return{m:m,hit:hit};}
+function paint(msg){var m=marked();var base="FEED TRAIL SEARCH READY — "+m.length+" MARKED CARD"+(m.length===1?"":"S")+" COUNTED FROM THE SHELL ITSELF. A SEARCHED VIEW OF MARKS ONLY — THE SHELL ITSELF IS NEVER REORDERED, NOTHING REMOVED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+function build(){var r=matches();var w=words();if(!r.m.length){out.value="";paint("NO MARKS YET — USE FEED TRAIL MARK ABOVE TO MARK CARDS FIRST, THEN SEARCH.");return;}if(!w.length){out.value="";paint("TYPE SEARCH WORDS FIRST — EVERY WORD MUST APPEAR IN A MARKED CARD HEADING.");return;}if(!r.hit.length){out.value="";paint("NO MARKED CARD HEADING MATCHES THOSE WORDS — TRY FEWER OR DIFFERENT WORDS.");return;}var lines=["LOW SQUAD — MY FEED TRAIL, SEARCHED FOR \""+w.join(" ")+"\" ("+r.hit.length+" of "+r.m.length+" marked)"];r.hit.forEach(function(x,j){lines.push((j+1)+". Card "+(x.i+1)+" of "+x.n+" — "+x.t);});lines.push("");lines.push("From THE FEED at low-squad-website.com — Watch, react, go live. Together.");out.value=lines.join("\n");paint("MATCHING TRAIL BUILT IN THE BOX. COPY IT OR CLEAR IT.");}
+go.addEventListener("click",build);
+q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();build();}});
+cp.addEventListener("click",function(){if(!out.value){paint("SEARCH YOUR TRAIL FIRST, THEN COPY IT.");return;}function done(){paint("COPIED — YOUR MATCHING TRAIL IS ON YOUR CLIPBOARD.");}function fallback(){out.focus();out.select();paint("CLIPBOARD UNAVAILABLE HERE — THE MATCHING TRAIL IS SELECTED, COPY IT MANUALLY.");}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(done,fallback);}else{fallback();}});
+cl.addEventListener("click",function(){out.value="";q.value="";paint("SEARCH CLEARED — YOUR MARKS ON THE CARDS STAY AS THEY ARE.");});
+paint();})();
+</script>

@@ -1,0 +1,36 @@
+<!-- COMPONENT: feed-trail-mark — walk the shell in order and mark the stops.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2859).
+     What: STEP FORWARD / STEP BACK walk the cards actually in ONE named shell
+       in their own order (wrapping at the ends), light the current card with
+       the lime ring in place, scroll respecting prefers-reduced-motion.
+       MARK THIS CARD adds the lit card's own heading + position to a
+       visit-only mark list inside the box (never twice — a repeat mark is
+       named, not duplicated) and dashes the card's outline. CLEAR MARKS
+       empties the list and lifts the dashes. RESET lifts the ring.
+       A guided walk + a list only: no card is hidden, deleted, reordered
+       or claimed viewed. Saves nothing, sends nothing, never prints LIVE
+       unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}}
+     Rules: ONE SHELL PER INSTANCE; MARK NEVER REMOVES A CARD. -->
+<div class="feed-trail-mark" id="{{PREFIX}}box">
+  <img class="feed-trail-mark-poster" src="assets/feed-trail-mark-poster-2026-12-21.png" alt="FEED TRAIL MARK poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-mark-title">{{TITLE}}</p>
+  <p class="feed-trail-mark-note">{{NOTE}}</p>
+  <div class="feed-trail-mark-row"><button type="button" class="feed-trail-mark-btn" id="{{PREFIX}}back">&#9664; STEP BACK</button><button type="button" class="feed-trail-mark-btn" id="{{PREFIX}}go">&#9654; STEP FORWARD — WALK + MARK</button><button type="button" class="feed-trail-mark-btn" id="{{PREFIX}}mark">&#128204; MARK THIS CARD</button><button type="button" class="feed-trail-mark-btn" id="{{PREFIX}}clear">CLEAR MARKS</button><button type="button" class="feed-trail-mark-btn" id="{{PREFIX}}reset">RESET WALK</button></div>
+  <ol class="feed-trail-mark-list" id="{{PREFIX}}list"></ol>
+  <p class="feed-trail-mark-status" id="{{PREFIX}}status" role="status">FEED TRAIL MARK HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var f=document.getElementById(P+"go");var bk=document.getElementById(P+"back");var mk=document.getElementById(P+"mark");var cl=document.getElementById(P+"clear");var r=document.getElementById(P+"reset");var st=document.getElementById(P+"status");var list=document.getElementById(P+"list");if(!shell||!f||!bk||!mk||!cl||!r||!st||!list)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+var steps=0,pos=-1,marks=[];
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function paint(msg){var cs=cards();var n=cs.length;var base=pos<0?("FEED TRAIL MARK READY — "+n+" CARDS IN THIS SHELL, COUNTED FROM THE SHELL ITSELF. NO VIEW IS CLAIMED; NOTHING IS SAVED OR SENT."):("FEED TRAIL MARK: CARD "+(pos+1)+" OF "+n+" IS LIT — “"+heading(cs[pos])+"” — "+steps+" STEP"+(steps===1?"":"S")+" THIS VISIT, "+marks.length+" MARK"+(marks.length===1?"":"S")+" ON THE LIST, COUNTED FROM THE BUTTONS THEMSELVES. A GUIDED WALK + A LIST ONLY — NOTHING REMOVED, REORDERED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED OR SENT.");st.textContent=msg?(base+" "+msg):base;}
+function light(i){var cs=cards();if(!cs.length)return;pos=((i%cs.length)+cs.length)%cs.length;cs.forEach(function(el){el.classList.remove("ftmark-lit");});cs[pos].classList.add("ftmark-lit");var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;cs[pos].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});paint();}
+f.addEventListener("click",function(){steps++;light(pos+1);});
+bk.addEventListener("click",function(){steps++;light(pos-1);});
+mk.addEventListener("click",function(){var cs=cards();if(pos<0||!cs.length){paint("STEP TO A CARD FIRST, THEN MARK IT.");return;}if(marks.indexOf(pos)>=0){paint("THAT CARD IS ALREADY ON THE MARK LIST — NEVER MARKED TWICE.");return;}marks.push(pos);cs[pos].classList.add("ftmark-marked");var li=document.createElement("li");li.textContent="Card "+(pos+1)+" of "+cs.length+" — "+heading(cs[pos]);list.appendChild(li);paint();});
+cl.addEventListener("click",function(){marks=[];cards().forEach(function(el){el.classList.remove("ftmark-marked");});list.innerHTML="";paint();});
+r.addEventListener("click",function(){cards().forEach(function(el){el.classList.remove("ftmark-lit");});pos=-1;paint();});
+paint();})();
+</script>

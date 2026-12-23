@@ -1,0 +1,39 @@
+<!-- COMPONENT: profile-card — a platform/crew profile card.
+     Banked Dec 17, 2026 (builder-capability-expansion-2h run #3).
+     What: one reusable card for any verified profile in the house — a platform
+     profile (Scoopz, TikTok, Instagram…) or a crew/member profile — carrying
+     display name, handle, role/platform badge, verified stats supplied BY THE
+     PAGE, the newest verified post door, and an honest status pill.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}       unique id prefix per instance, e.g. scoopz-
+       {{PLATFORM}}     platform name, e.g. SCOOPZ
+       {{DISPLAY_NAME}} e.g. LOW SQUAD
+       {{HANDLE}}       e.g. @dequanpee4dfa9
+       {{BADGE}}        role/platform badge line
+       {{STAT1}} {{STAT1_LABEL}} / {{STAT2}} {{STAT2_LABEL}} / {{STAT3}} {{STAT3_LABEL}}
+                        VERIFIED figures only, read off the profile's own public
+                        page in the same cycle the card ships. If a figure cannot
+                        be verified, omit that stat block — never invent one.
+       {{STATUS}}       honest state only, e.g. VERIFIED — DOOR BY DESIGN.
+                        NEVER "LIVE" unless a live is verified on the platform's
+                        public page in that same cycle.
+       {{NEWEST_LABEL}} title of the newest verified post
+       {{NEWEST_URL}}   its verified public URL
+       {{PROFILE_URL}}  the verified public profile URL
+       {{PROFILE_LABEL}} button label, e.g. OPEN THE SCOOPZ PROFILE
+     Rules: official doors only; no embed is faked where a platform offers none
+     (Scoopz = door by design); no phone numbers; brand system only.
+     Styles: .profile-card rules live in shared style.css (dated section
+     Dec 17, 2026 — profile-card); profile-card.css in this folder is the
+     reference extract. Extend style.css, never fork. -->
+<div class="card profile-card" id="{{PREFIX}}profile-card">
+  <div class="profile-card-head">
+    <span class="profile-card-badge">{{PLATFORM}}</span>
+    <span class="profile-card-status">{{STATUS}}</span>
+  </div>
+  <h3 class="profile-card-name">{{DISPLAY_NAME}}</h3>
+  <p class="profile-card-handle">{{HANDLE}} — {{BADGE}}</p>
+  <p class="stats profile-card-stats">{{STAT1}} <b>{{STAT1_LABEL}}</b> · {{STAT2}} <b>{{STAT2_LABEL}}</b> · {{STAT3}} <b>{{STAT3_LABEL}}</b></p>
+  <p class="profile-card-newest">NEWEST VERIFIED POST: <a href="{{NEWEST_URL}}">{{NEWEST_LABEL}}</a></p>
+  <p><a class="btn" href="{{PROFILE_URL}}">{{PROFILE_LABEL}}</a></p>
+</div>

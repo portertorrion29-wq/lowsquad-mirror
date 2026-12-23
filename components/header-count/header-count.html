@@ -1,0 +1,17 @@
+<!-- COMPONENT: header-count — a plain count of the header elements actually on the page.
+     Banked Dec 19, 2026 (Work Wave hourly) as Idea #1206 in the idea surge before building; built Dec 19, 2026 (builder-update-20min round, following main-count).
+     What: the script counts every header element actually on the page it runs on and prints
+     the classes counted from the page itself: total header elements (header), header elements carrying a title attribute, and header elements carrying text. It is a count of the PAGE's
+     header elements only — never a claim that anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE HEADER ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="header-count" id="{{PREFIX}}box">
+  <p class="header-count-title">{{TITLE}}</p>
+  <p class="header-count-note">{{NOTE}}</p>
+  <p class="header-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE HEADER ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("header");var withTitle=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].textContent&&ds[i].textContent.trim().length>0)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" HEADER ELEMENTS IN ALL — "+withTitle+" HEADER ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withText+" HEADER ELEMENTS CARRYING TEXT — COUNTED FROM THE HEADER ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S HEADER ELEMENTS ONLY — NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

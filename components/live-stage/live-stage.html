@@ -1,0 +1,58 @@
+<!-- COMPONENT: live-stage — the guarded live stage (see README.md in this folder)
+     Tokens: {{PREFIX}} (unique id prefix per instance), {{STAGE_TITLE}},
+     {{WATCH_LABEL}}, {{WATCH_URL}}.
+     GATE LAW: the gate object ships closed ({ confirmed:false, embedUrl:"" }) and the
+     printed state is the offline intro slate. Flip it ONLY after a live is verified on
+     the platform's public page, with the verified official embed URL. Never print LIVE
+     unverified. Styles: .stage-video / .stage-status / .intro-slate in shared style.css. -->
+<div class="card"><h2>{{STAGE_TITLE}}</h2>
+<p><span class="stage-status" id="{{PREFIX}}stage-status">NOT LIVE RIGHT NOW — THE INTRO IS PLAYING</span></p>
+<div id="{{PREFIX}}intro-stage">
+<video id="{{PREFIX}}intro-video" class="stage-video" src="streamyard-intro-video.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="LOW SQUAD intro — plays on the stage whenever LOW SQUAD is not live"></video>
+<div id="{{PREFIX}}intro-slate" class="intro-slate" hidden>
+<div class="logo">LOW <span>SQUAD</span></div>
+<p class="slate-topdog">🐶 TOP DOG — NIGHT OWL WALL</p>
+<p>NOT LIVE RIGHT NOW — THE INTRO IS HOLDING THIS STAGE.</p>
+<p>Night Owl Sessions — live nightly, 9 PM CT. The intro loops here until a live is confirmed.</p>
+</div>
+<p style="margin-top:10px">That's the LOW SQUAD intro rolling on the stage — it loops and holds here until a live is confirmed. When a real live is confirmed, the live player takes this stage over — and only then.</p>
+</div>
+<div id="{{PREFIX}}live-stage" hidden>
+<iframe id="{{PREFIX}}live-player" width="860" height="480" title="LOW SQUAD live player" allowfullscreen></iframe>
+</div>
+<script>
+// INTRO HOLD — if the clip errors, stalls empty, or ends, show the branded poster
+// slate (never a blank stage, never a stale LIVE claim) and keep trying to restart it.
+(function () {
+  var P = "{{PREFIX}}";
+  var v = document.getElementById(P + "intro-video");
+  var slate = document.getElementById(P + "intro-slate");
+  if (!v || !slate) return;
+  function showSlate() { slate.hidden = false; }
+  function hideSlate() { slate.hidden = true; }
+  v.addEventListener("error", showSlate, true);
+  v.addEventListener("stalled", function () { if (v.readyState < 2) showSlate(); });
+  v.addEventListener("ended", function () { try { v.currentTime = 0; v.play(); } catch (e) { showSlate(); } });
+  v.addEventListener("playing", hideSlate);
+  v.addEventListener("canplay", hideSlate);
+})();
+// LIVE GATE — the only door to the live player. Defaults to NOT live.
+// Flip ONLY after a live is verified on the platform's public page:
+//   GATE.confirmed = true; GATE.embedUrl = "<verified official embed URL>";
+var {{PREFIX_JS}}LIVE_GATE = { confirmed: false, embedUrl: "" };
+(function () {
+  var P = "{{PREFIX}}";
+  var G = {{PREFIX_JS}}LIVE_GATE;
+  if (G.confirmed && G.embedUrl) {
+    document.getElementById(P + "live-player").src = G.embedUrl;
+    document.getElementById(P + "intro-stage").hidden = true;
+    document.getElementById(P + "live-stage").hidden = false;
+    var s = document.getElementById(P + "stage-status");
+    s.textContent = "LIVE NOW — CONFIRMED";
+    s.classList.add("live");
+  }
+})();
+</script>
+<p style="margin-top:12px"><a class="btn" href="{{WATCH_URL}}">{{WATCH_LABEL}}</a> <a class="btn dark" href="live.html">THE MAIN STAGE</a></p></div>
+<!-- Filled example: components.html carries a working instance with PREFIX "demo-",
+     gate closed, watch door = Rumble (@Dequanpee). live.html is the original instance. -->

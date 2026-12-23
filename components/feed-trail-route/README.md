@@ -1,0 +1,11 @@
+# COMPONENT — feed-trail-route
+
+**What:** Follow-on to feed-trail-map — ROUTE scans the cards actually in ONE named shell for a `.ftstamp-badge` (stamped by FEED TRAIL STAMP), and walks the visitor through those stops one at a time in shell order: START ROUTE lights the first stop, NEXT STOP / PREV STOP move the light stop by stop, the walk wraps at both ends and says so, END ROUTE lifts the light. Each landed stop is lit in place with the lime ring (`ftroute-lit`) and scrolled into view, instant when the visitor prefers reduced motion. The status line counts STOP X OF Y from the shell itself and names the landed card by its own heading and badge. The shell itself is never reordered. A guided walk over stamps already made only: no card removed, hidden, reordered in the shell or claimed viewed. Banked Dec 21, 2026 (builder-update-20min round, Idea #2957) — a real live-feed capability follow-on to feed-trail-map (#2945), deliberately NOT another count/receipt recursion link.
+
+**Files:** `feed-trail-route.html` (tokenized snippet + route script) · `feed-trail-route.css` (reference extract — live rules in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** one shell per instance; route reads stamps, never makes them — mark first (FEED TRAIL MARK), stamp second (FEED TRAIL STAMP), map/route after; lives in the page only — saves nothing to storage, sends nothing off the page; never prints LIVE unverified; no phone numbers.
+
+**Used by:** feed.html — FEED instance (prefix `ftroute-`, shell `feedShell`, selector `section.feed-card2`) + components.html — LIBRARY instance (prefix `libftroute-`, shell `libftmark-shell`, selector `.feed-trail-mark-demo-card`, reusing the trail-mark demo shelf) — banked and used in the same run, Dec 21, 2026, with the FEED TRAIL ROUTE POSTER (Idea #2958) wired atop both instances.
+
+**Meter note:** no gap closes — feed-trail-route is a client-side pattern over cards already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: feed-trail-route follow-on the rotation names, or the next platform in the live-feed rotation after Scoopz.

@@ -1,0 +1,18 @@
+<!-- COMPONENT: section-count — a plain count of the sections actually on the page.
+     Banked Dec 18, 2026 (home-base-build-advance-daily, following heading-count). Queued-next named in the heading-count README.
+     What: the script counts every section element actually on the page it runs on and prints
+     the classes counted from the page itself: total sections, sections carrying an id,
+     sections carrying a class, and sections carrying a heading. It is a count of the PAGE's
+     sections only — never a claim that anybody read, opened, or visited one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE SECTIONS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="section-count" id="{{PREFIX}}box">
+  <p class="section-count-title">{{TITLE}}</p>
+  <p class="section-count-note">{{NOTE}}</p>
+  <p class="section-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE SECTIONS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var secs=document.querySelectorAll("section");var withId=0;var withClass=0;var withHeading=0;for(var i=0;i<secs.length;i++){if(secs[i].id)withId++;if(secs[i].className)withClass++;if(secs[i].querySelector("h1,h2,h3,h4,h5,h6"))withHeading++;}st.textContent="THIS PAGE CARRIES "+secs.length+" SECTIONS IN ALL \u2014 "+withId+" SECTIONS CARRYING AN ID, "+withClass+" SECTIONS CARRYING A CLASS AND "+withHeading+" SECTIONS CARRYING A HEADING \u2014 COUNTED FROM THE SECTIONS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S SECTIONS ONLY \u2014 NO READING, OPENING OR VISITING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

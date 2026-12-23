@@ -1,0 +1,19 @@
+<!-- COMPONENT: video-count — a plain count of the video and audio players actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #32, following image-count). Idea #802 banked in the idea surge before building.
+     What: the script counts every video and audio player (video / audio elements)
+     actually on the page it runs on, and prints the classes counted from the page
+     itself — total players, video players, audio players, and players carrying a
+     source. It is a count of the PAGE's players only — never a claim that anybody
+     played one, watched anything, or went anywhere.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE PLAYERS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="video-count" id="{{PREFIX}}box">
+  <p class="video-count-title">{{TITLE}}</p>
+  <p class="video-count-note">{{NOTE}}</p>
+  <p class="video-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE PLAYERS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var vids=document.querySelectorAll("video");var auds=document.querySelectorAll("audio");var total=vids.length+auds.length;var withSrc=0;function hasSrc(el){if((el.getAttribute("src")||"").trim())return true;var kids=el.querySelectorAll("source[src]");for(var j=0;j<kids.length;j++){if((kids[j].getAttribute("src")||"").trim())return true;}return false;}for(var i=0;i<vids.length;i++){if(hasSrc(vids[i]))withSrc++;}for(var k=0;k<auds.length;k++){if(hasSrc(auds[k]))withSrc++;}st.textContent="THIS PAGE CARRIES "+total+" PLAYERS IN ALL \u2014 "+vids.length+" VIDEO PLAYERS AND "+auds.length+" AUDIO PLAYERS, "+withSrc+" OF THEM CARRYING A SOURCE \u2014 COUNTED FROM THE PLAYERS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S PLAYERS ONLY \u2014 NO PLAYING OR WATCHING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

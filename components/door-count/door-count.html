@@ -1,0 +1,18 @@
+<!-- COMPONENT: door-count — a plain count of the house doors actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #29, following word-count).
+     What: the script counts the distinct house doors (links to real house pages —
+     relative .html hrefs) actually on the page it runs on and prints that plain
+     count. It is a count of the PAGE's doors only — never a claim that anybody
+     opened a door, visited a page, or went anywhere.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE DOORS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="door-count" id="{{PREFIX}}box">
+  <p class="door-count-title">{{TITLE}}</p>
+  <p class="door-count-note">{{NOTE}}</p>
+  <p class="door-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE HOUSE DOORS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var seen={};var n=0;var links=document.querySelectorAll("a[href]");for(var i=0;i<links.length;i++){var h=links[i].getAttribute("href")||"";h=h.split("#")[0].split("?")[0];if(!/\.html$/i.test(h))continue;if(/^(https?:)?\/\//i.test(h))continue;if(seen[h])continue;seen[h]=1;n++;}st.textContent="THIS PAGE STANDS "+n+" DISTINCT HOUSE DOORS \u2014 COUNTED FROM THE LINKS TO REAL HOUSE PAGES ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S DOORS ONLY \u2014 NO OPENING OR VISIT BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

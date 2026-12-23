@@ -1,0 +1,20 @@
+<!-- COMPONENT: feed-surface-board-receipt — a receipt for the FEED SURFACE BOARD.
+     Banked Dec 22, 2026 as Idea #3474; built Dec 22, 2026 (builder-update-20min, 16:01 MST).
+     What: re-counts the registry by each entry's own surface from feed-data.json itself (river 76 / cards 130 / world 27 of 233 at bank time; 71 play in place / 162 door only) and prints that as a receipt for the Feed Surface Board (Idea #3324). Counts are re-counted true on the page that loads it.
+     Honest limits printed in the part: registry facts only; page total only, never house-wide; never a play, view or live claim; never prints LIVE unverified; saves/sends nothing; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-surface-board-receipt" id="{{PREFIX}}box">
+  <img class="feed-surface-board-receipt-poster" src="assets/feed-surface-board-receipt-poster-2026-12-22.png" alt="FEED SURFACE BOARD RECEIPT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-surface-board-receipt-title">{{TITLE}}</p>
+  <p class="feed-surface-board-receipt-note">{{NOTE}}</p>
+  <p class="feed-surface-board-receipt-line" id="{{PREFIX}}line">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+  <p class="feed-surface-board-receipt-status" id="{{PREFIX}}status" role="status">FEED SURFACE BOARD RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var ln=document.getElementById(P+"line");var st=document.getElementById(P+"status");if(!ln||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};var play=0;
+entries.forEach(function(e){var s=e.surface||"NO SURFACE";by[s]=(by[s]||0)+1;if(e.embedSrc||e.src||e.tkId)play++;});
+var order=["river","cards","world"];var keys=Object.keys(by).sort(function(a,b){var ia=order.indexOf(a),ib=order.indexOf(b);if(ia>-1&&ib>-1)return ia-ib;if(ia>-1)return -1;if(ib>-1)return 1;return by[b]-by[a];});
+ln.textContent="RECEIPT \u2014 FEED SURFACE BOARD \u00b7 "+keys.map(function(k){return k.toUpperCase()+" "+by[k];}).join(" \u00b7 ")+" \u00b7 "+entries.length+" ENTRIES \u00b7 "+play+" PLAY IN PLACE \u00b7 "+(entries.length-play)+" DOOR ONLY";
+st.textContent="FEED SURFACE BOARD RECEIPT: THE SURFACE BOARD COUNTS ARE RE-COUNTED TRUE FROM THE REGISTRY THIS PAGE LOADS \u2014 GROUPED BY EACH ENTRY'S OWN SURFACE, PLAY SPLIT FROM THE ENTRIES' OWN FIELDS. PAGE TOTAL ONLY, NEVER HOUSE-WIDE. REGISTRY FACTS ONLY; NEVER A PLAY, VIEW OR LIVE CLAIM. SAVES NOTHING, SENDS NOTHING.";}).catch(function(){st.textContent="FEED SURFACE BOARD RECEIPT: THE REGISTRY DID NOT ANSWER \u2014 NO RECEIPT CLAIMED.";ln.textContent="RECEIPT HAS NOT RUN \u2014 THE REGISTRY DID NOT ANSWER.";});})();
+</script>

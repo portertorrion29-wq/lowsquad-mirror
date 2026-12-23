@@ -1,0 +1,19 @@
+<!-- COMPONENT: download-button — a one-tap download door for a file the page itself hosts.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #21, following print-button).
+     What: the button builds the file in the visitor's own browser from the page's own
+     true lines (a Blob from the {{FILETEXT}} carried in the snippet) and starts the
+     download through a temporary download link. No server, no invented file.
+     The status counts downloads started this visit from the taps themselves — a
+     download started is NOT a file kept or read, and the part never claims either.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{FILENAME}} {{FILETEXT}} {{FILELABEL}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     STARTED IS NEVER KEPT; NO STORAGE NO SEND; never print LIVE unverified. -->
+<div class="download-button" id="{{PREFIX}}box">
+  <p class="download-button-title">{{TITLE}}</p>
+  <p class="download-button-note">{{NOTE}}</p>
+  <button class="download-button-btn" type="button">DOWNLOAD {{FILELABEL}}</button>
+  <p class="download-button-status" id="{{PREFIX}}status" role="status">DOWNLOADS COUNTED FROM DOWNLOADS STARTED THIS VISIT.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;var started=0;var TEXT="{{FILETEXT}}";var NAME="{{FILENAME}}";function render(){st.textContent="DOWNLOADS STARTED "+started+" — COUNTED FROM TAPS THIS VISIT. A DOWNLOAD STARTED IS NOT A FILE KEPT OR READ — THIS PART NEVER CLAIMS EITHER.";}var btn=box.querySelector(".download-button-btn");if(btn){btn.addEventListener("click",function(){try{var blob=new Blob([TEXT],{type:"text/plain;charset=utf-8"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=NAME;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},2000);started++;}catch(e){st.textContent="DOWNLOAD DID NOT START — THE FILE LINES ARE PRINTED ON THIS PAGE ABOVE.";return;}render();});}render();})();
+</script>

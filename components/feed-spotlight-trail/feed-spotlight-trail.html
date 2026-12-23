@@ -1,0 +1,30 @@
+<!-- COMPONENT: feed-spotlight-trail — spotlight with a visit trail list.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2845).
+     What: one button over ONE named shell. TRAIL SPOTLIGHT picks a random card
+       from the cards actually in the shell (never the card already lit when the
+       shell holds more than one), lights it with the lime ring in place,
+       scrolls it into view respecting prefers-reduced-motion, and appends that
+       card's own heading text to a trail list inside this box for this visit
+       only. CLEAR TRAIL lifts the ring and empties the list. A highlight + a
+       list only: no card is hidden, deleted, reordered or claimed viewed.
+       Saves nothing, sends nothing, never prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}}
+     Rules: ONE SHELL PER INSTANCE; TRAIL NEVER REMOVES A CARD. -->
+<div class="feed-spotlight-trail" id="{{PREFIX}}box">
+  <img class="feed-spotlight-trail-poster" src="assets/feed-spotlight-trail-poster-2026-12-21.png" alt="FEED SPOTLIGHT TRAIL poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-spotlight-trail-title">{{TITLE}}</p>
+  <p class="feed-spotlight-trail-note">{{NOTE}}</p>
+  <div class="feed-spotlight-trail-row"><button type="button" class="feed-spotlight-trail-btn" id="{{PREFIX}}go">🔦 TRAIL SPOTLIGHT — LIGHT ONE + LOG IT</button><button type="button" class="feed-spotlight-trail-btn" id="{{PREFIX}}clear">CLEAR TRAIL</button></div>
+  <ol class="feed-spotlight-trail-list" id="{{PREFIX}}list"></ol>
+  <p class="feed-spotlight-trail-status" id="{{PREFIX}}status" role="status">FEED SPOTLIGHT TRAIL HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var b=document.getElementById(P+"go");var c=document.getElementById(P+"clear");var st=document.getElementById(P+"status");var list=document.getElementById(P+"list");if(!shell||!b||!c||!st||!list)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+var hits=0,last=-1;
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function paint(){var n=cards().length;st.textContent=last<0?("FEED SPOTLIGHT TRAIL READY — "+n+" CARDS IN THIS SHELL, COUNTED FROM THE SHELL ITSELF. NO VIEW IS CLAIMED; NOTHING IS SAVED OR SENT."):("FEED SPOTLIGHT TRAIL: "+hits+" SPOTLIGHT"+(hits===1?"":"S")+" THIS VISIT, COUNTED FROM THE BUTTON ITSELF — TRAIL HOLDS "+list.children.length+" NAME"+(list.children.length===1?"":"S")+". A HIGHLIGHT + A LIST ONLY — NOTHING REMOVED, REORDERED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED OR SENT.");}
+b.addEventListener("click",function(){var cs=cards();if(!cs.length)return;var i=Math.floor(Math.random()*cs.length);if(cs.length>1){while(i===last){i=Math.floor(Math.random()*cs.length);}}cs.forEach(function(el){el.classList.remove("fstrail-lit");});last=i;hits++;cs[i].classList.add("fstrail-lit");var li=document.createElement("li");li.textContent=heading(cs[i]);list.appendChild(li);var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;cs[i].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});paint();});
+c.addEventListener("click",function(){cards().forEach(function(el){el.classList.remove("fstrail-lit");});last=-1;list.innerHTML="";paint();});
+paint();})();
+</script>

@@ -1,0 +1,23 @@
+<!-- COMPONENT: feed-type-board — the registry grouped by the type each entry itself carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 10:01 MST) — Idea #3331, a real feed capability.
+     Why: queued feed-status-filter checked again — registry status still uniform, all 233 "verified", so it lands the first run the registry carries a second status.
+     What: reads feed-data.json once, groups by each entry's own type (door 161 / player 59 / native 12 / widget 1 of 233), per type true count, play-in-place vs door-only split (embedSrc/src/tkId rule), platform mix top 5, first 8 listed per type.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-surface-board (surface), feed-playability-board (per platform), feed-timeline (per date).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-type-board" id="{{PREFIX}}box">
+  <img class="feed-type-board-poster" src="assets/feed-type-board-poster-2026-12-22.png" alt="FEED TYPE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-type-board-title">{{TITLE}}</p>
+  <p class="feed-type-board-note">{{NOTE}}</p>
+  <div class="feed-type-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-type-board-status" id="{{PREFIX}}status" role="status">FEED TYPE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};
+entries.forEach(function(e){var t=e.type||"NO TYPE";if(!by[t]){by[t]={items:[],plats:{},play:0,door:0};}by[t].items.push(e);var pl=e.platform||"UNNAMED PLATFORM";by[t].plats[pl]=(by[t].plats[pl]||0)+1;if(e.embedSrc||e.src||e.tkId){by[t].play++;}else{by[t].door++;}});
+var types=Object.keys(by).sort(function(a,b){return by[b].items.length-by[a].items.length;});box.innerHTML="";
+types.forEach(function(t){var g=by[t];var sec=document.createElement("div");sec.className="feed-type-board-group";var h=document.createElement("p");h.className="feed-type-board-type";h.textContent=t.toUpperCase()+" \u2014 "+g.items.length+" ENTRIES \u2014 "+g.play+" PLAY IN PLACE / "+g.door+" DOOR ONLY";sec.appendChild(h);var mix=Object.keys(g.plats).sort(function(a,b){return g.plats[b]-g.plats[a];}).slice(0,5).map(function(k){return k+" "+g.plats[k];}).join(" \u00b7 ");var mp=document.createElement("p");mp.className="feed-type-board-mix";mp.textContent="PLATFORM MIX: "+mix;sec.appendChild(mp);var ul=document.createElement("ul");ul.className="feed-type-board-list";g.items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED")+" \u2014 "+(e.creator||"UNNAMED CREATOR");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+var tp=0,td=0;types.forEach(function(t){tp+=by[t].play;td+=by[t].door;});
+st.textContent="FEED TYPE BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+types.length+" TYPES ("+types.map(function(t){return t+" "+by[t].items.length;}).join(" / ")+") \u2014 "+tp+" PLAY IN PLACE / "+td+" DOOR ONLY \u2014 FIRST 8 LISTED PER TYPE, TRUE TOTALS IN EACH TYPE HEADING. GROUPED FROM EACH ENTRY'S OWN TYPE IN feed-data.json \u2014 REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";}).catch(function(){st.textContent="FEED TYPE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

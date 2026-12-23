@@ -1,0 +1,87 @@
+<!-- COMPONENT: form-card — an honest house form card.
+     Banked Dec 17, 2026 (builder-capability-expansion-2h run #4).
+     What: one reusable form card for any house form — live-alert signup,
+     call-in request, care-desk note, guest-door note — carrying labelled
+     fields, client-side validation, a draft saved ONLY on the visitor's
+     own device, and ONE honest delivery route chosen by the page.
+     Tokens (replace every one before shipping):
+       {{PREFIX}}        unique id prefix per instance, e.g. alert-
+       {{PREFIX_JS}}     JS-safe twin of the prefix, e.g. ALERT_
+       {{TITLE}}         card heading, e.g. GET THE LIVE ALERT
+       {{INTRO}}         one-line plain statement of what the form does
+       {{FIELD1_LABEL}} / {{FIELD1_NAME}}   first field (required)
+       {{FIELD2_LABEL}} / {{FIELD2_NAME}}   second field (optional)
+       {{MESSAGE_LABEL}} textarea label, e.g. YOUR MESSAGE
+       {{ROUTE_LABEL}}   the delivery route printed plainly, e.g.
+                         SEND VIA YOUR OWN EMAIL APP — nothing is sent
+                         until you press send in your mail app
+       {{MAILTO}}        house email address the mailto route composes to,
+                         supplied by the page from a verified house door.
+                         If no verified address is in hand, ship the form
+                         in LOCAL-ONLY mode: remove the send button and
+                         print {{ROUTE_LABEL}} as the local-save truth.
+       {{SUBJECT}}       mail subject line the route composes
+       {{STORAGE_KEY}}   localStorage key, e.g. lowsquad-live-alert-v1
+     Delivery law (the whole point of this part):
+       - This part has NO server backend and never claims one. A form is
+         never marked "submitted" / "received" by this part.
+       - Route A (mailto): the send button composes the visitor's OWN
+         mail app with the fields prefilled. Nothing leaves the device
+         until the visitor sends it there. The status line says exactly that.
+       - Route B (hosted endpoint): a page MAY set a form action ONLY to a
+         verified official hosted-form endpoint for THIS house (e.g. the
+         house's own Tally/Zeffy form URL, verified the same cycle it ships).
+         No guessed endpoint, no third-party endpoint for another account.
+       - Route C (local-only): fields save as a draft on the visitor's own
+         device only (localStorage). The status line says "saved on this
+         device only — not sent" — never dressed up as a submission.
+       - Validation runs on the device; an empty required field never fires
+         any route and the status line names the missing field.
+     Rules: no phone numbers asked for or printed; never collect passwords,
+     codes, bank or identity numbers in a house form — those are the owner's
+     taps only, on their own platforms; brand system only.
+     Styles: .form-card rules live in shared style.css (dated section
+     Dec 17, 2026 — form-card); form-card.css in this folder is the
+     reference extract. Extend style.css, never fork. -->
+<div class="card form-card" id="{{PREFIX}}form-card">
+  <h3 class="form-card-title">{{TITLE}}</h3>
+  <p class="form-card-intro">{{INTRO}}</p>
+  <form class="form-card-form" id="{{PREFIX}}form" novalidate>
+    <label class="form-card-label" for="{{PREFIX}}field1">{{FIELD1_LABEL}} *</label>
+    <input class="form-card-input" id="{{PREFIX}}field1" name="{{FIELD1_NAME}}" type="text" autocomplete="name">
+    <label class="form-card-label" for="{{PREFIX}}field2">{{FIELD2_LABEL}}</label>
+    <input class="form-card-input" id="{{PREFIX}}field2" name="{{FIELD2_NAME}}" type="text">
+    <label class="form-card-label" for="{{PREFIX}}message">{{MESSAGE_LABEL}}</label>
+    <textarea class="form-card-input form-card-textarea" id="{{PREFIX}}message" rows="4"></textarea>
+    <p class="form-card-route">{{ROUTE_LABEL}}</p>
+    <p>
+      <button class="btn" type="submit">SEND</button>
+      <button class="btn dark" type="button" id="{{PREFIX}}save">SAVE DRAFT ON THIS DEVICE</button>
+      <button class="btn dark" type="button" id="{{PREFIX}}clear">CLEAR</button>
+    </p>
+    <p class="form-card-status" id="{{PREFIX}}status" role="status">NOT SENT — fill the form, then choose a route above. Nothing is sent automatically.</p>
+  </form>
+</div>
+<script>
+(function () {
+  var P = "{{PREFIX}}", KEY = "{{STORAGE_KEY}}", MAILTO = "{{MAILTO}}", SUBJECT = "{{SUBJECT}}";
+  var f1 = document.getElementById(P + "field1"), f2 = document.getElementById(P + "field2"),
+      msg = document.getElementById(P + "message"), st = document.getElementById(P + "status"),
+      form = document.getElementById(P + "form");
+  if (!form || !st) return;
+  function draft() { return { f1: f1 ? f1.value : "", f2: f2 ? f2.value : "", msg: msg ? msg.value : "" }; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(draft())); } catch (e) {} st.textContent = "DRAFT SAVED ON THIS DEVICE ONLY — NOT SENT. It stays here until you send it."; }
+  try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d) { if (f1) f1.value = d.f1 || ""; if (f2) f2.value = d.f2 || ""; if (msg) msg.value = d.msg || ""; if (d.f1 || d.msg) st.textContent = "YOUR SAVED DRAFT IS BACK — ON THIS DEVICE ONLY, NOT SENT."; } } catch (e) {}
+  document.getElementById(P + "save").addEventListener("click", save);
+  document.getElementById(P + "clear").addEventListener("click", function () { try { localStorage.removeItem(KEY); } catch (e) {} if (f1) f1.value = ""; if (f2) f2.value = ""; if (msg) msg.value = ""; st.textContent = "CLEARED ON THIS DEVICE. NOTHING WAS SENT."; });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!f1 || !f1.value.trim()) { st.textContent = "ADD THE REQUIRED FIELD FIRST — NOTHING WAS SENT."; if (f1) f1.focus(); return; }
+    save();
+    if (!MAILTO) { st.textContent = "SAVED ON THIS DEVICE ONLY — THIS FORM HAS NO SEND ROUTE WIRED YET, SO NOTHING WAS SENT."; return; }
+    var body = encodeURIComponent("{{FIELD1_LABEL}}: " + f1.value + "\n" + (f2 && f2.value ? "{{FIELD2_LABEL}}: " + f2.value + "\n" : "") + "\n" + (msg ? msg.value : ""));
+    st.textContent = "OPENING YOUR OWN EMAIL APP — YOUR MESSAGE SENDS ONLY WHEN YOU PRESS SEND THERE.";
+    window.location.href = "mailto:" + MAILTO + "?subject=" + encodeURIComponent(SUBJECT) + "&body=" + body;
+  });
+})();
+</script>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOW SQUAD — Voice Door | WAKE-WORD PLUS</title>
+<style>
+  :root{--lime:#9AFF2B;--black:#000;--charcoal:#1a1a1a;--white:#fff;--muted:#bdbdbd}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 18px 48px;text-align:center}
+  .brand{font-size:clamp(2rem,7vw,3.4rem);font-weight:900;letter-spacing:.04em;line-height:1}
+  .brand .low{color:var(--white)} .brand .squad{color:var(--lime)}
+  .stamp{margin-top:10px;display:inline-block;border:2px solid var(--lime);color:var(--lime);font-weight:800;letter-spacing:.18em;font-size:.78rem;padding:6px 12px;transform:rotate(-2deg)}
+  .variant{margin-top:16px;color:var(--muted);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+  .variant strong{color:var(--lime)}
+  h1{margin-top:22px;font-size:clamp(1.4rem,4.5vw,2rem);font-weight:800}
+  .sub{margin-top:10px;max-width:620px;color:var(--muted);line-height:1.55;font-size:1rem}
+  .sub strong{color:var(--white)}
+  #startBtn{margin-top:30px;background:var(--lime);color:#000;border:none;font-size:1.15rem;font-weight:900;letter-spacing:.06em;padding:18px 34px;border-radius:999px;cursor:pointer;min-width:260px}
+  #startBtn:hover{filter:brightness(1.08)} #startBtn.listening{background:var(--white)}
+  #status{margin-top:18px;min-height:1.5em;font-size:1rem;color:var(--lime);font-weight:700;max-width:640px;line-height:1.5}
+  #heard{margin-top:6px;min-height:1.4em;color:var(--muted);font-size:.95rem;font-style:italic;max-width:640px}
+  .card{margin-top:28px;background:var(--charcoal);border:1px solid #333;border-radius:14px;padding:20px;max-width:680px;width:100%;text-align:left}
+  .card h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+  .card p,.card li{color:var(--muted);line-height:1.6;font-size:.97rem}
+  .card ul{margin-left:20px} .card li strong,.card p strong{color:var(--white)}
+  .wake-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .wake-list span{background:#000;border:1px solid var(--lime);color:var(--white);border-radius:999px;padding:6px 12px;font-size:.9rem;font-weight:700}
+  .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:8px}
+  .doors button,.doors a{display:block;text-decoration:none;text-align:center;background:#000;color:var(--white);border:1px solid #444;border-radius:10px;padding:14px 8px;font-size:1rem;font-weight:800;cursor:pointer}
+  .doors button:hover,.doors a:hover{border-color:var(--lime);color:var(--lime)}
+  .doors .tour-btn{border-color:var(--lime);color:var(--lime)}
+  .note{font-size:.88rem !important}
+  footer{margin-top:34px;color:#777;font-size:.85rem;line-height:1.6;max-width:620px}
+  footer strong{color:var(--muted)}
+</style>
+</head>
+<body>
+
+  <div class="brand"><span class="low">LOW</span> <span class="squad">SQUAD</span></div>
+  <div class="stamp">WE BUILT DIFFERENT</div>
+  <div class="variant">Voice Door &mdash; Backup 7 &middot; <strong>Wake-Word Plus</strong></div>
+
+  <h1>Say &ldquo;squad.&rdquo; The whole pack answers.</h1>
+  <p class="sub">
+    This is a <strong>voice door</strong>, not the full brain. Any phrase with <strong>&ldquo;squad&rdquo;</strong> in it wakes it.
+    Say <strong>&ldquo;squad&rdquo;</strong> all by itself for the crew roll call, ask a real question and the crew answers
+    from the house book, or say <strong>&ldquo;what can I say&rdquo;</strong> for the spoken tour.
+    Watch, react, go live. Together.
+  </p>
+
+  <button id="startBtn" type="button">START LISTENING</button>
+  <div id="status" role="status" aria-live="polite">Tap START LISTENING once to begin.</div>
+  <div id="heard" aria-live="polite"></div>
+
+  <section class="card" aria-label="Wake phrases">
+    <h2>Wake rule &mdash; any phrase containing &ldquo;squad&rdquo;</h2>
+    <p>Help examples (any &ldquo;squad&rdquo; phrase works &mdash; these are just examples):</p>
+    <div class="wake-list">
+      <span>&ldquo;squad muse&rdquo;</span>
+      <span>&ldquo;hey squad muse&rdquo;</span>
+      <span>&ldquo;yo squad muse&rdquo;</span>
+      <span>&ldquo;low squad&rdquo;</span>
+      <span>&ldquo;hey squad&rdquo;</span>
+      <span>&ldquo;what&rsquo;s your take squad&rdquo;</span>
+      <span>&ldquo;squad &mdash; radio&rdquo;</span>
+    </div>
+    <p class="note" style="margin-top:14px">
+      <strong>Honest trade-off, updated:</strong> ANY phrase containing &ldquo;squad&rdquo; wakes this door &mdash;
+      that&rsquo;s easy, but it can <strong>false-trigger</strong> in normal conversation, because people just
+      talking about the squad will wake it. And <strong>&ldquo;squad&rdquo; ALONE is special: it runs the crew roll call</strong>,
+      it doesn&rsquo;t just wake the door. &ldquo;Squad&rdquo; plus a command wakes it and runs the command.
+    </p>
+  </section>
+
+  <section class="card" aria-label="What you can say">
+    <h2>What you can say</h2>
+    <ul>
+      <li><strong>&ldquo;squad&rdquo;</strong> (nothing else) &mdash; CREW ROLL CALL: the whole crew introduces itself, each in their own voice</li>
+      <li><strong>&ldquo;what&rsquo;s your take squad&rdquo;</strong> / <strong>&ldquo;what angle you guys on&rdquo;</strong> / <strong>&ldquo;what do you guys think&rdquo;</strong> &mdash; round-robin of takes, one per crew member, from their lane</li>
+      <li><strong>&ldquo;chant&rdquo;</strong> / <strong>&ldquo;hit the chant squad&rdquo;</strong> &mdash; the crew chant, all voices</li>
+      <li><strong>Ask a question</strong> &mdash; about LOW SQUAD, the music, the podcast, peer support, Squad House, the story &mdash; answered in full sentences from the house book, by the crew member whose lane fits</li>
+      <li><strong>&ldquo;what can I say&rdquo;</strong> / <strong>&ldquo;help&rdquo;</strong> / <strong>&ldquo;tour&rdquo;</strong> &mdash; the spoken help tour (start here)</li>
+      <li><strong>&ldquo;are we live&rdquo;</strong> &mdash; hear the live check</li>
+      <li><strong>&ldquo;radio&rdquo;</strong>, <strong>&ldquo;live&rdquo;</strong>, <strong>&ldquo;watch&rdquo;</strong>, <strong>&ldquo;cards&rdquo;</strong>, <strong>&ldquo;music&rdquo;</strong>, <strong>&ldquo;podcast&rdquo;</strong>, <strong>&ldquo;home&rdquo;</strong> &mdash; go to that door</li>
+      <li><strong>&ldquo;who are you&rdquo;</strong> &mdash; hear what this voice door is</li>
+    </ul>
+    <p style="margin-top:12px">No voice? No problem &mdash; every door below is tappable.</p>
+    <div class="doors">
+      <button type="button" class="tour-btn" data-action="tour">HELP TOUR</button>
+      <button type="button" class="tour-btn" data-action="rollcall">MEET THE SQUAD</button>
+      <button type="button" class="tour-btn" data-action="chant">CHANT</button>
+      <button type="button" data-action="live-check">ARE WE LIVE?</button>
+      <a href="/radio">RADIO</a>
+      <a href="/live">LIVE</a>
+      <a href="/watch">WATCH</a>
+      <a href="/cards">CARDS</a>
+      <a href="/music">MUSIC</a>
+      <a href="/podcast">PODCAST</a>
+      <a href="/">HOME</a>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Honest limits">
+    <h2>Honest limits</h2>
+    <p>
+      Works best in <strong>Chrome</strong>. You have to <strong>tap once to start</strong> &mdash;
+      browsers require a tap before any listening or speaking can begin, so this can&rsquo;t listen on its own.
+      Your browser handles the listening &mdash; <strong>nothing is recorded or sent anywhere by this page</strong>,
+      and there is no backend, no account, and no AI service behind it: the answers come from a built-in house
+      knowledge book, in the page. Voices are US English only, picked from whatever your browser has.
+      If your browser doesn&rsquo;t support voice recognition, the tappable buttons above still work.
+    </p>
+  </section>
+
+  <footer>
+    <strong>LOW SQUAD</strong> &mdash; Watch, react, go live. Together. One pack.<br>
+    A voice door for the house. WE BUILT DIFFERENT.
+  </footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ============================================================
+  // LIVE_STATE — PLACEHOLDER. Parent wires the real live gate here.
+  // Do NOT hard-code a live claim. Until the parent connects the
+  // real gate, this stays "unknown" and the door says so honestly.
+  // Expected values once wired: "live" | "not-live" | "unknown"
+  // ============================================================
+  var LIVE_STATE = "unknown";
+
+  // The Squad's rule — VERBATIM. Do not reword. This const is where
+  // the verbatim rule lives; the KB rule entry speaks it exactly.
+  var SQUADS_RULE = "We don't shade nobody. Some places — some people — talk bad about us. We still put them here, and we still talk good about them. That's elevation: you don't have to like us for us to point you toward help. Nobody gets left behind means NOBODY.";
+
+  var WAKE_EXAMPLES = [
+    "squad muse",
+    "hey squad muse",
+    "yo squad muse",
+    "low squad",
+    "hey squad",
+    "squad"
+  ];
+
+  var ACKS = [
+    "One pack — I'm here. Say a door, ask a question, or say help.",
+    "Got you. We're going to do it regardless — now, where to?",
+    "Listening. Say a door, ask the crew something, or just say squad for the roll call."
+  ];
+  var ackIndex = 0;
+
+  // ================= CREW + VOICES =================
+  // Each member gets a DIFFERENT en-US voice from getVoices().
+  // If distinct en-US voices are scarce, members share the pool but
+  // keep distinct rate/pitch, so they still sound different.
+  // UK-English voices are excluded — en-US only, always.
+  var CREW = {
+    muse:    { name: "Squad Muse", voiceIndex: 0, rate: 1.0,  pitch: 1.0  },
+    builder: { name: "BUILDER",    voiceIndex: 1, rate: 0.95, pitch: 0.8  },
+    code:    { name: "Squad Code", voiceIndex: 2, rate: 1.05, pitch: 1.2  },
+    bot:     { name: "Squad Bot",  voiceIndex: 3, rate: 1.1,  pitch: 0.65 }
+  };
+  var CREW_ORDER = ["muse", "builder", "code", "bot"];
+
+  function enUSVoices() {
+    if (!("speechSynthesis" in window)) { return []; }
+    var all = window.speechSynthesis.getVoices() || [];
+    var us = [];
+    var enOther = [];
+    for (var i = 0; i < all.length; i++) {
+      var lang = (all[i].lang || "").toLowerCase().replace("_", "-");
+      if (lang.indexOf("en-us") === 0) { us.push(all[i]); }
+      else if (lang.indexOf("en") === 0 && lang.indexOf("gb") === -1) { enOther.push(all[i]); }
+    }
+    return us.length ? us : enOther;
+  }
+  // Warm the voice list (browsers load voices async).
+  if ("speechSynthesis" in window) {
+    enUSVoices();
+    window.speechSynthesis.onvoiceschanged = function () { enUSVoices(); };
+  }
+
+  var startBtn = document.getElementById("startBtn");
+  var statusEl = document.getElementById("status");
+  var heardEl = document.getElementById("heard");
+
+  function setStatus(text) { statusEl.textContent = text; }
+
+  function speakAs(memberId, text, onDone) {
+    if (!("speechSynthesis" in window)) {
+      setStatus(text);
+      if (onDone) { onDone(); }
+      return;
+    }
+    var profile = CREW[memberId] || CREW.muse;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US"; // en-US only — never UK English
+    utter.rate = profile.rate;
+    utter.pitch = profile.pitch;
+    var voices = enUSVoices();
+    if (voices.length) {
+      utter.voice = voices[profile.voiceIndex % voices.length];
+    }
+    if (onDone) {
+      utter.onend = function () { onDone(); };
+      utter.onerror = function () { onDone(); };
+    }
+    window.speechSynthesis.speak(utter);
+  }
+
+  function speak(text, onDone) { speakAs("muse", text, onDone); }
+
+  // Chain a sequence of {member, text} utterances via onend.
+  function speakSequence(items, i) {
+    var index = typeof i === "number" ? i : 0;
+    if (index >= items.length) { return; }
+    setStatus(items[index].text);
+    speakAs(items[index].member, items[index].text, function () {
+      speakSequence(items, index + 1);
+    });
+  }
+
+  function speakChunks(chunks, i) {
+    var items = [];
+    for (var c = 0; c < chunks.length; c++) { items.push({ member: "muse", text: chunks[c] }); }
+    speakSequence(items, typeof i === "number" ? i : 0);
+  }
+
+  // ================= 1. CREW ROLL CALL =================
+  function rollCall() {
+    var items = [];
+    var i;
+    for (i = 0; i < CREW_ORDER.length; i++) {
+      items.push({ member: CREW_ORDER[i], text: "What's up," });
+    }
+    items.push({ member: "muse",    text: "I'm Squad Muse. I'm the right hand, and I run the internet side for LOW SQUAD." });
+    items.push({ member: "builder", text: "I'm BUILDER. I build the website and the games." });
+    items.push({ member: "code",    text: "I'm Squad Code. I'm the builder trainee, learning the house build." });
+    items.push({ member: "bot",     text: "I'm Squad Bot. I handle the posts and the schedule." });
+    items.push({ member: "muse",    text: "The whole squad's here. What do you need?" });
+    speakSequence(items, 0);
+  }
+
+  // ================= 5. CREW CHANT =================
+  var CHANT_TEXT = "LOW SQUAD! Watch, react, go live — TOGETHER! WE BUILT DIFFERENT! One pack — nobody gets left behind!";
+  function crewChant() {
+    // Chorus-style: the full chant once per member, each in their own
+    // voice with its rate/pitch spread, chained back to back.
+    var items = [];
+    for (var i = 0; i < CREW_ORDER.length; i++) {
+      items.push({ member: CREW_ORDER[i], text: CHANT_TEXT });
+    }
+    speakSequence(items, 0);
+  }
+
+  // ================= 2. ROUND-ROBIN OF TAKES =================
+  // 3 rotating lines per member, one take per member per round,
+  // each from their own lane. HOUSE FACTS ONLY.
+  var TAKES = {
+    muse: [
+      "My take, from the lead: we lead with the live. Night Owl Sessions, nine PM central — watch, react, go live, together.",
+      "My take, from the lead: nobody gets left behind. We point people toward help whether they like us or not — that's elevation.",
+      "My take, from the lead: one pack, about four hundred strong, and we move together. We're going to do it regardless — they can watch us or help us or move."
+    ],
+    builder: [
+      "From the build side: the house is the hub. Every door routes home, and every page carries the whole squad.",
+      "From the build side: we keep publishing all — every update, everywhere, no quiet doors.",
+      "From the build side: the house search is ours — our own search over every page, video, song and door, no outside service."
+    ],
+    code: [
+      "Trainee take: I'm learning on a house that carries every door — music, podcast, live, all of it on our own build.",
+      "Trainee take: the website and the games get built the LOW SQUAD way — black, white and neon lime. WE BUILT DIFFERENT.",
+      "Trainee take: free only, all the way. Every builder door is a free door, and the house domain stays on our own build."
+    ],
+    bot: [
+      "From posts and schedule: Night Owl Sessions run nightly at nine PM central. That's the heartbeat of this house.",
+      "From posts and schedule: post once, it goes everywhere — every video, every door, cross everything.",
+      "From posts and schedule: the podcast lane stays moving — three hundred twenty-five published episodes on Spotify, and the pack hears every one."
+    ]
+  };
+  var takeIndex = 0;
+  function roundRobinTakes() {
+    var idx = takeIndex % 3;
+    takeIndex += 1;
+    var items = [];
+    for (var i = 0; i < CREW_ORDER.length; i++) {
+      var id = CREW_ORDER[i];
+      items.push({ member: id, text: TAKES[id][idx] });
+    }
+    speakSequence(items, 0);
+  }
+  function isOpenQuestion(text) {
+    return text.indexOf("your take") !== -1 ||
+      text.indexOf("angle you guys") !== -1 ||
+      text.indexOf("do you guys think") !== -1 ||
+      text.indexOf("you guys think") !== -1 ||
+      text.indexOf("what do you think") !== -1;
+  }
+
+  // ================= 3. KB Q&A (house book, no AI/API) =================
+  // Topic-matched knowledge base built from the house memory pack
+  // (builder-memory-pack-2026-12-19). HOUSE FACTS ONLY, nothing
+  // invented. Answers are 2–4 full sentences, spoken by the member
+  // whose lane fits. 24 entries.
+  var KB = [
+    // 1
+    { keys: ["what is low squad", "what's low squad", "about low squad", "tell me about low squad", "what is this place"], member: "muse",
+      answer: "LOW SQUAD is a community-first video, reaction and live-streaming platform. The tagline says it plain: Watch, react, go live. Together. We run about four hundred members strong — one pack — and we go live every night." },
+    // 2
+    { keys: ["ceo low-key", "ceo low key", "who is low-key", "who is low key"], member: "muse",
+      answer: "CEO LOW-KEY is the artist name of our founder, Torrion Porter. That's the name on the music and the public artist work. The songs ride under CEO LOW-KEY, and the movement rides under LOW SQUAD." },
+    // 3
+    { keys: ["founder", "torrion", "who started", "who made low squad", "who runs low squad", "who built low squad"], member: "muse",
+      answer: "Torrion Porter founded LOW SQUAD, and he runs it as CEO. Squad Muse is his right hand on the internet side, and the crew carries the build, the posts and the schedule. One founder, one pack, one direction." },
+    // 4
+    { keys: ["tagline", "slogan", "watch react go live", "what's the motto", "what is the motto"], member: "muse",
+      answer: "The tagline is: Watch, react, go live. Together. That's not decoration — that's what the house does every night. And the stamp that rides with the name is WE BUILT DIFFERENT." },
+    // 5
+    { keys: ["night owl", "when do you go live", "when are you live", "what time", "live every night", "sessions"], member: "bot",
+      answer: "Night Owl Sessions run live nightly at nine PM central. That's the standing appointment — every night, same time, the pack shows up. Say, are we live, and this door will tell you straight where tonight stands." },
+    // 6
+    { keys: ["how many members", "how big", "how many people", "one pack", "the pack"], member: "muse",
+      answer: "We're about four hundred members strong, and we call it what it is: one pack. Nobody in the pack is a number on a screen to us. When one of us moves, the whole pack moves." },
+    // 7
+    { keys: ["how do i join", "how to join", "join low squad", "become a member", "sign up"], member: "muse",
+      answer: "You join through the Linktree — every door to this house hangs on it, at linktr dot ee slash lowsquad. Start with the live: Night Owl Sessions, nine PM central, every night. Show up, react with us, go live with us — that's the pack way in." },
+    // 8
+    { keys: ["elevation pill recovery", "elevation pill", "the nonprofit", "nonprofit arm"], member: "muse",
+      answer: "Elevation Pill Recovery is the nonprofit arm of LOW SQUAD. It was formed as a nonprofit association on December fifteenth, twenty twenty-six, and free peer support is its work. Elevation Pill is mindset framing — a way of thinking — never anything literal." },
+    // 9
+    { keys: ["peer support", "peer specialist", "certified peer", "cpss"], member: "muse",
+      answer: "Our founder is a certified peer support specialist, and peer support here is free. It comes from lived experience — somebody who's been where you are, walking with you. That's the heart of Elevation Pill Recovery." },
+    // 10
+    { keys: ["therapy", "therapist", "licensed", "counseling"], member: "muse",
+      answer: "Straight answer: peer support is not licensed therapy, and we never dress it up as therapy. It's free support from a certified peer specialist who's lived it. When somebody needs licensed care, we point them toward help — nobody gets left behind." },
+    // 11
+    { keys: ["squad house", "squad house residence", "trailers", "the house project", "housing project"], member: "muse",
+      answer: "Squad House Residence is the plan: sixty-five thousand dollars for one to two trailers on one lot, a real home base for people getting back on their feet. True numbers only — so far, zero dollars raised, and we say that plain. It's being built in the open, one honest step at a time." },
+    // 12
+    { keys: ["501", "tax exempt", "irs status", "charity status"], member: "muse",
+      answer: "Here's the straight truth: Elevation Pill Recovery is a formed nonprofit association, and the five oh one c three stamp is being pursued. We never claim IRS status we don't have yet. Formed is real, the stamp is in motion, and that's exactly how we say it." },
+    // 13
+    { keys: ["squad's rule", "squads rule", "the rule", "shade nobody", "don't shade", "dont shade"], member: "muse",
+      answer: "Here's the squad's rule, word for word. " + SQUADS_RULE },
+    // 14
+    { keys: ["the story", "your story", "how did this start", "how did low squad start", "where did this come from", "background"], member: "muse",
+      answer: "The work began after prison, and after homelessness and drugs, back in twenty twenty-three. Our founder is housed now — his own crib, his own place — but a lot of people aren't, so we live for them. This isn't a mission on paper; it's his life, and it's the change." },
+    // 15
+    { keys: ["felons live", "live for those", "live for theirself"], member: "muse",
+      answer: "One of the lines this house runs on: Felons live for those that can't live for theirself. It means the ones who made it out carry the ones still in it. That's peer support, that's Squad House, that's the whole point." },
+    // 16
+    { keys: ["regardless", "watch us or help us", "they can watch"], member: "muse",
+      answer: "Another line we run on: We're going to do it regardless. They can watch us or help us or move. The work doesn't wait for permission — the pack moves, every day, either way." },
+    // 17
+    { keys: ["music", "songs", "what songs", "the tracks", "albums"], member: "bot",
+      answer: "The music rides under CEO LOW-KEY. The tracks include Doing My Dance, Lotta People, They Ain't Gon' Die For You, Recovery Squad, and Night Hoodie. Releases run through RouteNote, and free downloads of our own music live on the house music player — say music, and I'll take you there." },
+    // 18
+    { keys: ["podcast", "episodes", "spotify", "pocket casts", "how many episodes"], member: "bot",
+      answer: "The LOW SQUAD Podcast with Torrion Porter runs on Spotify and Pocket Casts. True numbers: three hundred thirty-seven total episodes, three hundred twenty-five published on Spotify. Say podcast, and I'll take you straight to that door." },
+    // 19
+    { keys: ["where can i watch", "where do you stream", "rumble", "kick", "twitch", "youtube channel", "platforms"], member: "bot",
+      answer: "Rumble Studio is the go-live hub — one press there, and the live fans out. You can watch through the house live page, plus Rumble, YouTube, Kick and Twitch doors. Night Owl Sessions, nightly at nine PM central — watch, react, go live, together." },
+    // 20
+    { keys: ["website", "the site", "search the house", "find page", "house search", "this website"], member: "builder",
+      answer: "The main house is low-squad-website dot com, and it's our own build — the hub everything routes home to. The house runs its own search, too: the find page searches every page, video, song, game and door in the house as you type. No outside service, no ads — ours." },
+    // 21
+    { keys: ["games", "gaming", "video game", "play a game"], member: "builder",
+      answer: "BUILDER builds the website and the games — that's my lane, and Squad Code trains under it. The games live in the house with everything else, built the LOW SQUAD way. WE BUILT DIFFERENT isn't a slogan on the games; it's how they get made." },
+    // 22
+    { keys: ["linktree", "all the links", "all the doors", "every door", "socials", "where are the links"], member: "builder",
+      answer: "Every door hangs on one tree: linktr dot ee slash lowsquad. Every platform, every page, every live door — one link, the whole house. And every door on the site routes back home, so you never end up at a dead end." },
+    // 23
+    { keys: ["brand", "colors", "mascot", "top dog", "lime", "logo"], member: "builder",
+      answer: "The brand is black, white and charcoal with neon lime — LOW in white, SQUAD in lime, bold caps. The mascot is Top Dog. And the stamp, WE BUILT DIFFERENT, rides with the LOW SQUAD name everywhere — it's a stamp, never a rename." },
+    // 24
+    { keys: ["rlpg", "porters and queens", "weelevate", "dbmg", "other brands", "umbrella"], member: "muse",
+      answer: "Under the same umbrella you've got RLPG — Real Lives, Purpose and Growth — plus Porters and Queens, and DBMG, Dope Boy Music Group. WEELEVATE is the umbrella brand over all of it — a brand only, and we never claim it's anything more than that. One house, a lot of doors, one pack." }
+  ];
+
+  function kbAnswer(text) {
+    // Only treat longer, question-shaped input as a KB question, so
+    // single-word door commands ("music", "podcast") still navigate.
+    if (text.indexOf("take me") !== -1 || text.indexOf("go to") !== -1) { return false; }
+    var words = text.split(/\s+/).length;
+    var questiony = words >= 3 || text.indexOf("what") === 0 || text.indexOf("who") === 0 ||
+      text.indexOf("how") === 0 || text.indexOf("where") === 0 || text.indexOf("tell") === 0;
+    if (!questiony) { return false; }
+    for (var i = 0; i < KB.length; i++) {
+      for (var k = 0; k < KB[i].keys.length; k++) {
+        if (text.indexOf(KB[i].keys[k]) !== -1) {
+          setStatus(KB[i].answer);
+          speakAs(KB[i].member, KB[i].answer);
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  // ================= Doors / live / tour =================
+  function go(path, label) {
+    var msg = "One pack — taking you to " + label + ". Watch, react, go live. Together.";
+    setStatus(msg);
+    speak(msg, function () { window.location.href = path; });
+    setTimeout(function () {
+      if (window.location.pathname !== path) { window.location.href = path; }
+    }, 3000);
+  }
+
+  function liveCheck() {
+    var msg;
+    if (LIVE_STATE === "live") {
+      msg = "Yes — we are live right now. Night Owl Sessions are rolling. Say live, and I'll take you right in.";
+    } else if (LIVE_STATE === "not-live") {
+      msg = "Not live at this minute. Night Owl Sessions run nightly at nine PM central, so the pack will be on — say watch or radio, and there's plenty waiting for you till then.";
+    } else {
+      msg = "Straight answer: I can't confirm the live state from this door yet. Say live, and check the live page directly — we never print live unless it's verified.";
+    }
+    setStatus(msg);
+    speak(msg);
+  }
+
+  function helpTour() {
+    // THE HELP TOUR — 5 short spoken chunks, chained with pauses:
+    // 1) the wake rule, 2) the main doors, 3) the live check,
+    // 4) roll call + takes + chant + KB questions,
+    // 5) the mission: Elevation Pill Recovery / Squad House.
+    var chunks = [
+      "Here's the tour, pack style. First, the wake rule: any phrase with the word squad in it wakes me up — hey squad muse, low squad, whatever you've got. Then say a door, or ask a question, and I handle it.",
+      "The main doors are: radio, live, watch, cards, music, podcast, and home. Just say the name of the door you want, and I take you there.",
+      "Want to know if we're on? Ask, are we live. I'll tell you straight — Night Owl Sessions run nightly at nine PM central, and we never claim live unless it's real.",
+      "Now the crew part. Say squad, all by itself, and you get the roll call — Squad Muse, BUILDER, Squad Code and Squad Bot, each in our own voice. Ask, what's your take squad, and each of us gives you a take from our own lane. Say chant, and we all chant together. And ask us real questions — the music, the podcast, peer support, Squad House — we answer in full sentences, house facts only.",
+      "Last thing, and it's the heart of it. LOW SQUAD backs Elevation Pill Recovery — free peer support, nobody left behind — and we're building Squad House, a real home base for people getting back on their feet. Felons live for those that can't live for theirself. That's why this house exists. Now — say a door, or just say squad."
+    ];
+    speakChunks(chunks, 0);
+  }
+
+  function whoAreYou() {
+    var msg = "I'm the Squad Muse voice door for LOW SQUAD — say a door and I'll take you there.";
+    setStatus(msg);
+    speak(msg);
+  }
+
+  function unknownCommand() {
+    var msg = "I didn't catch a door or a question in that one. Try a door — radio, live, watch, music — or ask us something real, or say help and I'll walk you through everything you can say. One pack, we'll get you there.";
+    setStatus(msg);
+    speak(msg);
+  }
+
+  function nextAck() {
+    var ack = ACKS[ackIndex % ACKS.length];
+    ackIndex += 1;
+    return ack;
+  }
+
+  function handleCommand(raw) {
+    var text = (raw || "").toLowerCase().replace(/’/g, "'").trim();
+    if (!text) { return; }
+
+    if (text === "squad") { rollCall(); return; }
+    if (text.indexOf("hit the chant") !== -1 || text === "chant" || text.indexOf("chant") !== -1 && text.length <= 12) { crewChant(); return; }
+    if (isOpenQuestion(text)) { roundRobinTakes(); return; }
+    if (text.indexOf("what can i say") !== -1 || text.indexOf("tour") !== -1 || text === "help" || text.indexOf(" help") !== -1 || text.indexOf("help ") !== -1) { helpTour(); return; }
+    if (text.indexOf("who are you") !== -1) { whoAreYou(); return; }
+    if (text.indexOf("are we live") !== -1 || text.indexOf("we live") !== -1 || text.indexOf("is it live") !== -1) { liveCheck(); return; }
+    if (text.indexOf("roll call") !== -1 || text.indexOf("meet the squad") !== -1 || text.indexOf("meet the crew") !== -1 || text.indexOf("introduce") !== -1) { rollCall(); return; }
+    if (kbAnswer(text)) { return; }
+    if (text.indexOf("radio") !== -1) { go("/radio", "radio"); return; }
+    if (text.indexOf("podcast") !== -1) { go("/podcast", "the podcast"); return; }
+    // NOTE: /music — route kept as the core-set door; parent confirms
+    // the final music path if the house route changes.
+    if (text.indexOf("music") !== -1) { go("/music", "music"); return; }
+    if (text.indexOf("cards") !== -1 || text.indexOf("card") !== -1) { go("/cards", "cards"); return; }
+    if (text.indexOf("watch") !== -1) { go("/watch", "watch"); return; }
+    if (text.indexOf("live") !== -1) { go("/live", "live"); return; }
+    if (text.indexOf("home") !== -1 || text.indexOf("main page") !== -1) { go("/", "home"); return; }
+
+    unknownCommand();
+  }
+
+  // WAKE RULE (primary): ANY phrase CONTAINING "squad" wakes the door.
+  // WAKE_EXAMPLES above are help examples only, not the rule.
+  // Returns the text left after removing the wake phrase, or null
+  // if the transcript contains no "squad" at all.
+  function stripWake(text) {
+    if (text.indexOf("squad") === -1) { return null; }
+    var rest = " " + text + " ";
+    var phrases = ["hey squad muse", "yo squad muse", "squad muse", "low squad", "hey squad", "yo squad", "squad"];
+    for (var i = 0; i < phrases.length; i++) {
+      rest = rest.split(phrases[i]).join(" ");
+    }
+    rest = rest.replace(/\s+/g, " ").trim();
+    // Leftover wake-only filler ("muse", "hey muse") = wake with no command.
+    if (rest === "muse" || rest === "hey" || rest === "yo" || rest === "hey muse" || rest === "low") { rest = ""; }
+    return rest;
+  }
+
+  // ---- Tappable fallback buttons (work with or without voice) ----
+  var actionBtns = document.querySelectorAll("[data-action]");
+  for (var b = 0; b < actionBtns.length; b++) {
+    actionBtns[b].addEventListener("click", function () {
+      var action = this.getAttribute("data-action");
+      if (action === "tour") { helpTour(); }
+      if (action === "live-check") { liveCheck(); }
+      if (action === "rollcall") { rollCall(); }
+      if (action === "chant") { crewChant(); }
+    });
+  }
+
+  // ---- Speech recognition ----
+  var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognitionCtor) {
+    startBtn.textContent = "VOICE NOT SUPPORTED HERE";
+    startBtn.disabled = true;
+    setStatus("This browser doesn't support voice recognition — use the tappable doors above. They all work.");
+    return;
+  }
+
+  var recognition = new SpeechRecognitionCtor();
+  recognition.lang = "en-US"; // en-US only — never UK English
+  recognition.continuous = true;
+  recognition.interimResults = false;
+
+  var awake = false;
+  var listening = false;
+  var wantListening = false;
+
+  recognition.onresult = function (event) {
+    for (var i = event.resultIndex; i < event.results.length; i++) {
+      if (!event.results[i].isFinal) { continue; }
+      var transcript = event.results[i][0].transcript.toLowerCase().replace(/’/g, "'").trim();
+      heardEl.textContent = "Heard: \u201C" + transcript + "\u201D";
+
+      // Direct triggers that carry their own "squad" wake.
+      if (transcript === "squad") { rollCall(); continue; }
+      if (transcript.indexOf("hit the chant") !== -1) { crewChant(); continue; }
+      if (isOpenQuestion(transcript) && transcript.indexOf("squad") !== -1) { roundRobinTakes(); continue; }
+
+      if (!awake) {
+        var rest = stripWake(transcript);
+        if (rest === null) {
+          setStatus("Waiting — say any phrase with squad in it, or just say squad for the roll call.");
+        } else if (rest === "") {
+          awake = true;
+          var ack = nextAck();
+          setStatus(ack);
+          speak(ack);
+        } else {
+          // "Squad" + command in one breath: wake + execute.
+          handleCommand(rest);
+        }
+      } else {
+        awake = false;
+        handleCommand(transcript);
+      }
+    }
+  };
+
+  recognition.onerror = function (event) {
+    if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+      wantListening = false;
+      listening = false;
+      startBtn.textContent = "START LISTENING";
+      startBtn.classList.remove("listening");
+      setStatus("Microphone permission was blocked. Allow the mic in your browser, then tap START LISTENING again — or just use the tappable doors.");
+    }
+  };
+
+  recognition.onend = function () {
+    listening = false;
+    if (wantListening) {
+      try { recognition.start(); listening = true; } catch (e) { /* already restarting */ }
+    }
+  };
+
+  startBtn.addEventListener("click", function () {
+    if (wantListening) {
+      wantListening = false;
+      try { recognition.stop(); } catch (e) { /* not running */ }
+      startBtn.textContent = "START LISTENING";
+      startBtn.classList.remove("listening");
+      setStatus("Listening stopped. Tap START LISTENING to go again, or use the tappable doors.");
+      return;
+    }
+    // Browser gesture requirement: recognition + speech can only
+    // start from this tap. Say so honestly in the status line.
+    wantListening = true;
+    try {
+      recognition.start();
+      listening = true;
+      startBtn.textContent = "STOP LISTENING";
+      startBtn.classList.add("listening");
+      var msg = "I'm listening. Any phrase with squad in it wakes me — or just say squad, all by itself, for the roll call.";
+      setStatus(msg);
+      speak("Voice door on. One pack. Say squad, and meet the whole crew.");
+    } catch (e) {
+      setStatus("Couldn't start listening. Try Chrome, allow the mic, and tap again — or use the tappable doors.");
+    }
+  });
+})();
+</script>
+</body>
+</html>

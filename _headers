@@ -1,0 +1,81 @@
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# SYNDICATION EMBEDS (Dec 20, 2026) — these doors are BUILT to be framed by
+# partner sites: that is the whole point of the embed package. Pages merges
+# matching _headers rules (it does not override), so the wildcard XFO above
+# still rides along — the operative opening is CSP frame-ancestors *, which
+# modern browsers (Chrome/Edge/Firefox) honor OVER X-Frame-Options. Both the
+# .html and clean-URL forms of each endpoint are listed: Pages matches rules
+# against the request path, and clean URLs do not match .html rules.
+# Every page NOT listed here keeps plain SAMEORIGIN with no CSP opening.
+/feed-embed.html
+  Content-Security-Policy: frame-ancestors *
+
+/feed-embed
+  Content-Security-Policy: frame-ancestors *
+
+/embed-live.html
+  Content-Security-Policy: frame-ancestors *
+
+/embed-live
+  Content-Security-Policy: frame-ancestors *
+
+/embed-swipe.html
+  Content-Security-Policy: frame-ancestors *
+
+/embed-swipe
+  Content-Security-Policy: frame-ancestors *
+
+/embed-tv.html
+  Content-Security-Policy: frame-ancestors *
+
+/embed-tv
+  Content-Security-Policy: frame-ancestors *
+
+/embed-radio.html
+  Content-Security-Policy: frame-ancestors *
+
+/embed-radio
+  Content-Security-Policy: frame-ancestors *
+
+/voice
+  Content-Security-Policy: frame-ancestors *
+
+/voice.html
+  Content-Security-Policy: frame-ancestors *
+
+/radio-embed.html
+  Content-Security-Policy: frame-ancestors *
+
+/radio-embed
+  Content-Security-Policy: frame-ancestors *
+
+/podcast-embed.html
+  Content-Security-Policy: frame-ancestors *
+
+/podcast-embed
+  Content-Security-Policy: frame-ancestors *
+
+/tv-embed.html
+  Content-Security-Policy: frame-ancestors *
+
+/tv-embed
+  Content-Security-Policy: frame-ancestors *
+
+/tip-embed.html
+  Content-Security-Policy: frame-ancestors *
+
+/tip-embed
+  Content-Security-Policy: frame-ancestors *
+
+/chat-embed.html
+  Content-Security-Policy: frame-ancestors *
+
+/chat-embed
+  Content-Security-Policy: frame-ancestors *

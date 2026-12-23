@@ -1,0 +1,24 @@
+<!-- COMPONENT: feed-tunnel-board — the registry's outbound links classed by where they tunnel.
+     Banked Dec 22, 2026 (builder-update-20min round, 13:41 MST) — Idea #3428, a real live-feed capability under the TUNNEL doctrine.
+     What: reads feed-data.json once, collects every entry's own outbound links (buttons + sourceUrl — 519 links at bank time) and classes each link HOME (relative .html page or low-squad-website.com — 177 links), LINKTREE HUB (linktr.ee — 1 link) or EXTERNAL (any other host — 341 links); 18 entries carry no outbound link. Per class: link count, entries carrying at least one such link, top external hosts for EXTERNAL, first 8 entries listed. An entry can carry more than one class and is counted in each it carries — never forced into one box.
+     Honest limits printed in the part: registry facts only; a link count is never upgraded into a click, reach, audience, view or live claim; never prints LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-source-board (sourceUrl host only), feed-door-status-board, feed-platform-doors.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-tunnel-board" id="{{PREFIX}}box">
+  <img class="feed-tunnel-board-poster" src="assets/feed-tunnel-board-poster-2026-12-22.png" alt="FEED TUNNEL BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-tunnel-board-title">{{TITLE}}</p>
+  <p class="feed-tunnel-board-note">{{NOTE}}</p>
+  <div class="feed-tunnel-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-tunnel-board-status" id="{{PREFIX}}status" role="status">FEED TUNNEL BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];
+function cls(h){if(h.indexOf("http")!==0)return "HOME";var host="";try{host=new URL(h).hostname.toLowerCase();}catch(e){return "EXTERNAL";}if(host.indexOf("linktr.ee")>=0)return "LINKTREE";if(host.indexOf("low-squad-website.com")>=0)return "HOME";return "EXTERNAL";}
+var G={"HOME":{links:0,items:[],hosts:{}},"LINKTREE":{links:0,items:[],hosts:{}},"EXTERNAL":{links:0,items:[],hosts:{}},"NONE":{links:0,items:[],hosts:{}}};
+entries.forEach(function(e){var hrefs=[];(e.buttons||[]).forEach(function(b){if(b&&b.href)hrefs.push(b.href);});if(e.sourceUrl)hrefs.push(e.sourceUrl);if(!hrefs.length){G.NONE.items.push(e);return;}var seen={};hrefs.forEach(function(h){var c=cls(h);G[c].links++;if(!seen[c]){seen[c]=1;G[c].items.push(e);}if(c==="EXTERNAL"){try{var hh=new URL(h).hostname.toLowerCase();G.EXTERNAL.hosts[hh]=(G.EXTERNAL.hosts[hh]||0)+1;}catch(x){}}});});
+var LABEL={"HOME":"TUNNEL HOME \u2014 HOUSE PAGES + low-squad-website.com","LINKTREE":"LINKTREE HUB \u2014 linktr.ee","EXTERNAL":"EXTERNAL DOORS \u2014 OUT TO THE PLATFORMS","NONE":"NO OUTBOUND LINK \u2014 PLAYS OR STANDS IN PLACE"};
+var order=["HOME","LINKTREE","EXTERNAL","NONE"];box.innerHTML="";var tot=0;
+order.forEach(function(k){var g=G[k];tot+=g.links;var sec=document.createElement("div");sec.className="feed-tunnel-board-group";var hd=document.createElement("p");hd.className="feed-tunnel-board-kind";hd.textContent=(k==="NONE")?(LABEL[k]+" \u2014 "+g.items.length+" ENTRIES"):(LABEL[k]+" \u2014 "+g.links+" LINKS ACROSS "+g.items.length+" ENTRIES");sec.appendChild(hd);if(k==="EXTERNAL"){var hm=Object.keys(g.hosts).sort(function(a,b){return g.hosts[b]-g.hosts[a];}).slice(0,8).map(function(x){return x+" "+g.hosts[x];}).join(" \u00b7 ");var hp=document.createElement("p");hp.className="feed-tunnel-board-mix";hp.textContent="TOP EXTERNAL HOSTS: "+hm;sec.appendChild(hp);}var ul=document.createElement("ul");ul.className="feed-tunnel-board-list";g.items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.title||e.id||"UNTITLED")+" \u2014 "+(e.platform||"UNNAMED PLATFORM");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED TUNNEL BOARD: "+entries.length+" REGISTRY ENTRIES \u2014 "+tot+" OUTBOUND LINKS COUNTED FROM EACH ENTRY'S OWN BUTTONS + SOURCE URL \u2014 HOME "+G.HOME.links+" LINKS / "+G.HOME.items.length+" ENTRIES \u00b7 LINKTREE "+G.LINKTREE.links+" / "+G.LINKTREE.items.length+" \u00b7 EXTERNAL "+G.EXTERNAL.links+" / "+G.EXTERNAL.items.length+" \u00b7 NO OUTBOUND LINK "+G.NONE.items.length+" ENTRIES. AN ENTRY CAN CARRY MORE THAN ONE CLASS AND IS COUNTED IN EACH IT CARRIES. REGISTRY FACTS ONLY \u2014 NEVER A CLICK, REACH, AUDIENCE, VIEW OR LIVE CLAIM, NEVER LIVE UNVERIFIED.";}).catch(function(){st.textContent="FEED TUNNEL BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

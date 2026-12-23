@@ -1,0 +1,11 @@
+/* feed-motion-toggle — reference extract. Live rules live in shared style.css as one dated section. */
+.feed-motion-toggle{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-motion-toggle-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-motion-toggle-note{color:#eee;line-height:1.6;margin:0}
+.feed-motion-toggle-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.feed-motion-toggle-btn{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:8px;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}
+.feed-motion-toggle-btn:hover,.feed-motion-toggle-btn[aria-pressed="true"]{background:#9AFF2B;color:#000}
+.feed-motion-toggle-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+.fmotion-calm *,.fmotion-calm *::before,.fmotion-calm *::after{animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important}
+.feed-motion-demo{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.feed-motion-demo-card{border:1px solid #333;border-radius:10px;padding:10px;background:#111}

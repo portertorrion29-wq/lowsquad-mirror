@@ -1,0 +1,13 @@
+<!-- COMPONENT: ul-count — a plain count of the ul (unordered list) elements actually on the page.
+     Banked Dec 19, 2026 in the idea surge as Idea #1452 before building; built Dec 19, 2026 (builder-capability-expansion-2h run, following li-count #1443).
+     What: the script counts every ul element actually on the page it runs on and prints total / carrying a class / carrying text, counted from the page itself. Never a claim anybody read one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (no phone numbers); COUNTED FROM THE PAGE ITSELF ONLY; SAVES/SENDS NOTHING; never print LIVE unverified. -->
+<div class="ul-count" id="{{PREFIX}}box">
+  <p class="ul-count-title">{{TITLE}}</p>
+  <p class="ul-count-note">{{NOTE}}</p>
+  <p class="ul-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE UL ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("ul");var withClass=0;var withText=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("class"))withClass++;if(ds[i].textContent&&ds[i].textContent.trim().length>0)withText++;}st.textContent="THIS PAGE CARRIES "+ds.length+" UL ELEMENTS IN ALL \u2014 "+withClass+" UL ELEMENTS CARRYING A CLASS AND "+withText+" UL ELEMENTS CARRYING TEXT \u2014 COUNTED FROM THE UL ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S UL ELEMENTS ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

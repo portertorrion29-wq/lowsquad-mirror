@@ -1,0 +1,8 @@
+/* share-card — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — share-card). Keep both in sync. */
+.share-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.share-card-label{display:block;font-weight:700;margin-bottom:8px}
+.share-card-row{display:flex;flex-wrap:wrap;gap:8px}
+.share-card-btn{background:#111;color:#fff;border:1px solid #9AFF2B;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.share-card-btn:hover{background:#9AFF2B;color:#000}
+.share-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

@@ -1,0 +1,36 @@
+<!-- COMPONENT: feed-trail-jump — jump from marked card to marked card.
+     Built Dec 21, 2026 (builder-capability-expansion-2h run, Idea #2921).
+     What: JUMP scans ONE named shell for cards carrying the ftmark-marked
+       class (set by FEED TRAIL MARK on the same page) and walks the visitor
+       through those marks in shell order: NEXT MARK / PREV MARK scroll the
+       next or previous marked card into view (smooth scroll, instant when
+       the visitor prefers reduced motion), FIRST MARK returns to the first
+       mark, and the walk wraps at both ends and says so. The status line
+       counts MARK X OF Y from the shell itself and names the card landed
+       on by its own heading. Navigation only: no card is hidden, deleted,
+       reordered or claimed viewed — landing on a card is a scroll, not a
+       view claim. Lives in the page only — saves nothing to storage,
+       sends nothing off the page, never prints LIVE unverified, no phone
+       numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}}
+     Rules: ONE SHELL PER INSTANCE; JUMP READS MARKS, NEVER MAKES THEM. -->
+<div class="feed-trail-jump" id="{{PREFIX}}box">
+  <img class="feed-trail-jump-poster" src="assets/feed-trail-jump-poster-2026-12-21.png" alt="FEED TRAIL JUMP poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-jump-title">{{TITLE}}</p>
+  <p class="feed-trail-jump-note">{{NOTE}}</p>
+  <div class="feed-trail-jump-row"><button type="button" class="feed-trail-jump-btn" id="{{PREFIX}}prev">⬆ PREV MARK</button><button type="button" class="feed-trail-jump-btn" id="{{PREFIX}}next">NEXT MARK ⬇</button><button type="button" class="feed-trail-jump-btn" id="{{PREFIX}}first">FIRST MARK</button></div>
+  <p class="feed-trail-jump-status" id="{{PREFIX}}status" role="status">FEED TRAIL JUMP HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var pv=document.getElementById(P+"prev");var nx=document.getElementById(P+"next");var fs=document.getElementById(P+"first");var st=document.getElementById(P+"status");if(!shell||!pv||!nx||!fs||!st)return;
+var pos=-1;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function markedEls(){return cards().filter(function(el){return el.classList.contains("ftmark-marked");});}
+function paint(msg){var m=markedEls();var base="FEED TRAIL JUMP READY — "+m.length+" MARKED CARD"+(m.length===1?"":"S")+" COUNTED FROM THE SHELL ITSELF. NAVIGATION ONLY — THE SHELL ITSELF IS NEVER REORDERED, NOTHING REMOVED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+function go(idx,wrap){var m=markedEls();if(!m.length){paint("NO MARKS YET — USE FEED TRAIL MARK ABOVE TO MARK CARDS FIRST, THEN JUMP.");return;}pos=idx;var el=m[pos];var smooth=true;try{smooth=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}if(el.scrollIntoView){el.scrollIntoView({behavior:smooth?"smooth":"auto",block:"center"});}paint("MARK "+(pos+1)+" OF "+m.length+" — "+heading(el)+(wrap?(" — "+wrap):""));}
+nx.addEventListener("click",function(){var m=markedEls();if(!m.length){paint("NO MARKS YET — USE FEED TRAIL MARK ABOVE TO MARK CARDS FIRST, THEN JUMP.");return;}if(pos<0){go(0,"");}else if(pos>=m.length-1){go(0,"WRAPPED TO THE FIRST MARK.");}else{go(pos+1,"");}});
+pv.addEventListener("click",function(){var m=markedEls();if(!m.length){paint("NO MARKS YET — USE FEED TRAIL MARK ABOVE TO MARK CARDS FIRST, THEN JUMP.");return;}if(pos<0){go(m.length-1,"");}else if(pos<=0){go(m.length-1,"WRAPPED TO THE LAST MARK.");}else{go(pos-1,"");}});
+fs.addEventListener("click",function(){go(0,"");});
+paint();})();
+</script>

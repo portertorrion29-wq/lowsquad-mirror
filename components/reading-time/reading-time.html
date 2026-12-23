@@ -1,0 +1,18 @@
+<!-- COMPONENT: reading-time — an honest minutes estimate counted from the words actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #27, following reading-progress).
+     What: the script counts the words in the page's own visible text and prints an
+     estimate in minutes at the printed rate ({{RATE}} words per minute, rate printed
+     on the card). It is an estimate of the PAGE — its length — never a claim that
+     anybody read it, spent that time on it, or finished anything.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{RATE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE WORDS ACTUALLY ON THE PAGE; RATE PRINTED ON THE CARD;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="reading-time" id="{{PREFIX}}box">
+  <p class="reading-time-title">{{TITLE}}</p>
+  <p class="reading-time-note">{{NOTE}}</p>
+  <p class="reading-time-status" id="{{PREFIX}}status" role="status">ESTIMATE COUNTED ONLY FROM THE WORDS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var RATE={{RATE}};var st=document.getElementById(P+"status");if(!st)return;var box=document.getElementById(P+"box");function count(){var t=(document.body&&document.body.innerText)||"";var words=t.split(/\s+/).filter(function(w){return w.length>0;}).length;return words;}var n=count();var mins=Math.max(1,Math.ceil(n/RATE));st.textContent="THIS PAGE HOLDS ABOUT "+n+" WORDS \u2014 AT THE PRINTED RATE OF "+RATE+" WORDS PER MINUTE, THAT IS AN ESTIMATE OF ABOUT "+mins+" MINUTE"+(mins===1?"":"S")+" TO READ THIS PAGE. IT IS AN ESTIMATE OF THE PAGE ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

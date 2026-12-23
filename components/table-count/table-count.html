@@ -1,0 +1,18 @@
+<!-- COMPONENT: table-count — a plain count of the tables actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following list-count). Idea #854 banked in the idea surge before building.
+     What: the script counts every table element actually on the page it runs on and prints
+     the classes counted from the page itself: total tables (table), table rows (tr),
+     header cells (th), and data cells (td). It is a count of the PAGE's
+     tables only — never a claim that anybody read, opened, or visited one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE TABLES ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="table-count" id="{{PREFIX}}box">
+  <p class="table-count-title">{{TITLE}}</p>
+  <p class="table-count-note">{{NOTE}}</p>
+  <p class="table-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE TABLES ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var tables=document.querySelectorAll("table");var rows=document.querySelectorAll("tr");var ths=document.querySelectorAll("th");var tds=document.querySelectorAll("td");st.textContent="THIS PAGE CARRIES "+tables.length+" TABLES IN ALL \u2014 "+rows.length+" TABLE ROWS, "+ths.length+" HEADER CELLS AND "+tds.length+" DATA CELLS \u2014 COUNTED FROM THE TABLES ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S TABLES ONLY \u2014 NO READING, OPENING OR VISITING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

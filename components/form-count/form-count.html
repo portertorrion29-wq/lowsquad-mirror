@@ -1,0 +1,20 @@
+<!-- COMPONENT: form-count — a plain count of the forms and form fields actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #34, following embed-count). Idea #819 banked in the idea surge before building.
+     What: the script counts every form element (form) actually on the page it runs on,
+     and every form field on that page (input / select / textarea / button elements),
+     and prints the classes counted from the page itself — total forms, total fields,
+     input fields, select fields, textarea fields, and button elements. It is a count
+     of the PAGE's forms only — never a claim that anybody filled, submitted, or sent
+     anything, and it never reads or collects any field value.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE FORMS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="form-count" id="{{PREFIX}}box">
+  <p class="form-count-title">{{TITLE}}</p>
+  <p class="form-count-note">{{NOTE}}</p>
+  <p class="form-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE FORMS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var forms=document.querySelectorAll("form");var inputs=document.querySelectorAll("input");var selects=document.querySelectorAll("select");var areas=document.querySelectorAll("textarea");var btns=document.querySelectorAll("button");var total=inputs.length+selects.length+areas.length+btns.length;st.textContent="THIS PAGE CARRIES "+forms.length+" FORMS AND "+total+" FORM FIELDS IN ALL \u2014 "+inputs.length+" INPUT FIELDS, "+selects.length+" SELECT FIELDS, "+areas.length+" TEXTAREA FIELDS AND "+btns.length+" BUTTON ELEMENTS \u2014 COUNTED FROM THE FORMS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S FORMS ONLY \u2014 NO FILLING, SUBMITTING OR SENDING BY ANYBODY IS CLAIMED, NO FIELD VALUE IS READ, AND NOTHING IS SAVED OR SENT.";})();
+</script>

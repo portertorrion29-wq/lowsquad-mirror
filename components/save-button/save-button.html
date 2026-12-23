@@ -1,0 +1,23 @@
+<!-- COMPONENT: save-button — a one-tap on-device save door for a page's own note.
+     Banked Dec 18, 2026 (builder-update-20min round, capability run #22, following download-button).
+     What: the visitor edits the note field (prefilled with the page's own true lines),
+     taps SAVE, and the note is written to localStorage on THEIR OWN device under the
+     instance key, then read back — the status counts a save ONLY when the read-back
+     matches what was written. A save counted is a save verified on that device; it is
+     NEVER a note received by the house, and the part never claims the house holds it.
+     CLEAR removes the saved note from that device only — removal is on-device only.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DEFAULTNOTE}} {{KEY}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY AFTER READ-BACK; SAVES ON THE VISITOR'S DEVICE ONLY, SENDS NOTHING;
+     never print LIVE unverified. -->
+<div class="save-button" id="{{PREFIX}}box">
+  <p class="save-button-title">{{TITLE}}</p>
+  <p class="save-button-note">{{NOTE}}</p>
+  <textarea class="save-button-field" id="{{PREFIX}}field" rows="4">{{DEFAULTNOTE}}</textarea>
+  <button class="save-button-btn" type="button">SAVE THIS NOTE ON MY DEVICE</button>
+  <button class="save-button-clear" type="button">CLEAR MY SAVED NOTE</button>
+  <p class="save-button-status" id="{{PREFIX}}status" role="status">SAVES COUNTED ONLY FROM SAVES VERIFIED ON YOUR OWN DEVICE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var KEY="{{KEY}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");var field=document.getElementById(P+"field");if(!box||!st||!field)return;var saved=0;try{var prior=localStorage.getItem(KEY);if(prior){field.value=prior;}}catch(e){}function render(msg){st.textContent=msg||("SAVES VERIFIED ON YOUR DEVICE "+saved+" \u2014 COUNTED ONLY AFTER READ-BACK. A SAVE HERE LIVES ON YOUR DEVICE ONLY \u2014 THE HOUSE NEVER RECEIVES IT.");}var btn=box.querySelector(".save-button-btn");if(btn){btn.addEventListener("click",function(){try{localStorage.setItem(KEY,field.value);if(localStorage.getItem(KEY)===field.value){saved++;render();}else{st.textContent="SAVE DID NOT LAND \u2014 YOUR BROWSER DID NOT KEEP IT. THE NOTE IS STILL IN THE FIELD ABOVE.";}}catch(e){st.textContent="SAVE DID NOT LAND \u2014 YOUR BROWSER BLOCKED ON-DEVICE SAVING. THE NOTE IS STILL IN THE FIELD ABOVE.";}});}var clr=box.querySelector(".save-button-clear");if(clr){clr.addEventListener("click",function(){try{localStorage.removeItem(KEY);}catch(e){}render("SAVED NOTE CLEARED FROM YOUR DEVICE ONLY. NOTHING WAS SENT ANYWHERE.");});}render();})();
+</script>

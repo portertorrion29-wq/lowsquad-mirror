@@ -1,0 +1,19 @@
+<!-- COMPONENT: heading-count — a plain count of the headings actually on the page.
+     Banked Dec 18, 2026 (builder-capability-expansion-2h run #36, following button-count). Idea #841 banked in the idea surge before building.
+     What: the script counts every heading element (h1 / h2 / h3 / h4 / h5 / h6) actually
+     on the page it runs on and prints the classes counted from the page itself:
+     total headings, H1 headings, H2 headings, H3 headings, H4 headings, H5 headings
+     and H6 headings. It is a count of the PAGE's headings only — never a claim that
+     anybody read, followed, or understood anything.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE HEADINGS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="heading-count" id="{{PREFIX}}box">
+  <p class="heading-count-title">{{TITLE}}</p>
+  <p class="heading-count-note">{{NOTE}}</p>
+  <p class="heading-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE HEADINGS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var h1=document.querySelectorAll("h1");var h2=document.querySelectorAll("h2");var h3=document.querySelectorAll("h3");var h4=document.querySelectorAll("h4");var h5=document.querySelectorAll("h5");var h6=document.querySelectorAll("h6");var total=h1.length+h2.length+h3.length+h4.length+h5.length+h6.length;st.textContent="THIS PAGE CARRIES "+total+" HEADINGS IN ALL \u2014 "+h1.length+" H1, "+h2.length+" H2, "+h3.length+" H3, "+h4.length+" H4, "+h5.length+" H5 AND "+h6.length+" H6 HEADINGS \u2014 COUNTED FROM THE HEADINGS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S HEADINGS ONLY \u2014 NO READING, FOLLOWING OR UNDERSTANDING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

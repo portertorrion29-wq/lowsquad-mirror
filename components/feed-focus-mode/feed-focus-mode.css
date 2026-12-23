@@ -1,0 +1,13 @@
+/* feed-focus-mode — reference extract. Live rules live in shared style.css as one dated section. */
+.feed-focus-mode{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-focus-mode-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-focus-mode-note{color:#eee;line-height:1.6;margin:0}
+.feed-focus-mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.feed-focus-mode-btn{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:8px;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}
+.feed-focus-mode-btn:hover,.feed-focus-mode-btn[aria-pressed="true"]{background:#9AFF2B;color:#000}
+.feed-focus-mode-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+.feed-focus-dim{opacity:.32;transition:opacity .3s ease}
+.feed-focus-hot{opacity:1;box-shadow:0 0 0 2px #9AFF2B,0 0 22px rgba(154,255,43,.35)}
+@media (prefers-reduced-motion: reduce){.feed-focus-dim,.feed-focus-hot{transition:none}}
+.feed-focus-demo{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.feed-focus-demo-card{border:1px solid #333;border-radius:10px;padding:10px;background:#111}

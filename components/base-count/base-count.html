@@ -1,0 +1,17 @@
+<!-- COMPONENT: base-count — a plain count of the base elements actually on the page.
+     Banked Dec 19, 2026 (builder-capability-expansion-2h run) as Idea #1300 in the idea surge before building; built Dec 19, 2026 (builder-update-20min round, following title-count).
+     What: the script counts every base element actually on the page it runs on and prints
+     the classes counted from the page itself: total base elements (base), base elements carrying a title attribute, and base elements carrying an href attribute. It is a count of the PAGE's
+     base elements only — never a claim that anybody used one.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE BASE ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="base-count" id="{{PREFIX}}box">
+  <p class="base-count-title">{{TITLE}}</p>
+  <p class="base-count-note">{{NOTE}}</p>
+  <p class="base-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE BASE ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("base");var withTitle=0;var withHref=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("href"))withHref++;}st.textContent="THIS PAGE CARRIES "+ds.length+" BASE ELEMENTS IN ALL \u2014 "+withTitle+" BASE ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withHref+" BASE ELEMENTS CARRYING AN HREF ATTRIBUTE \u2014 COUNTED FROM THE BASE ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S BASE ELEMENTS ONLY \u2014 NO USING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

@@ -1,0 +1,33 @@
+<!-- COMPONENT: feed-up-next — what plays next in the river, one tap away.
+     Built Dec 21, 2026 (builder-capability-expansion-2h run).
+     What: a rail over ONE named shell on the page it runs on. It tracks the card the
+       visitor is on (IntersectionObserver over the same shell), then lists the next
+       {{COUNT}} cards after it — badge + caption read from each card itself — as
+       buttons that glide the river straight to that card. At the last card it says so
+       plainly and offers the FIRST CARD door instead of wrapping silently. New cards
+       the feed engine adds are picked up by a MutationObserver. Reduced-motion
+       visitors get instant jumps. Saves nothing, sends nothing, never prints LIVE
+       unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} {{COUNT}}
+     Rules: ONE SHELL PER INSTANCE; TITLES READ FROM THE CARDS THEMSELVES. -->
+<div class="feed-up-next" id="{{PREFIX}}box">
+  <p class="feed-up-next-title">{{TITLE}}</p>
+  <p class="feed-up-next-note">{{NOTE}}</p>
+  <div class="feed-up-next-list" id="{{PREFIX}}list"></div>
+  <p class="feed-up-next-status" id="{{PREFIX}}status" role="status">FEED UP-NEXT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var N={{COUNT}};var shell=document.getElementById(T);var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!shell||!list||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function labelOf(c,i){var b=c.querySelector(".feed-badge");var cap=c.querySelector(".feed-cap,h3,h2,p");var x="";if(b)x=(b.textContent||"").replace(/\s+/g," ").trim();var y=cap?(cap.textContent||"").replace(/\s+/g," ").trim():"";if(y&&y!==x)x=(x?x+" — ":"")+y;if(!x)x="CARD "+(i+1);return x.slice(0,90);}
+var cur=0;
+function go(i){var cs=cards();if(!cs.length)return;cur=Math.max(0,Math.min(cs.length-1,i));var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;cs[cur].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});paint();}
+function paint(){var cs=cards();list.innerHTML="";if(!cs.length){st.textContent="FEED UP-NEXT: NO CARDS IN THIS SHELL YET.";return;}
+var ahead=[];for(var i=cur+1;i<cs.length&&ahead.length<N;i++)ahead.push(i);
+ahead.forEach(function(i){var btn=document.createElement("button");btn.type="button";btn.className="feed-up-next-btn";btn.textContent="NEXT "+(i-cur)+" — "+labelOf(cs[i],i);btn.addEventListener("click",function(){go(i);});list.appendChild(btn);});
+if(!ahead.length){var first=document.createElement("button");first.type="button";first.className="feed-up-next-btn";first.textContent="YOU ARE AT THE LAST CARD — BACK TO THE FIRST CARD";first.addEventListener("click",function(){go(0);});list.appendChild(first);}
+st.textContent="FEED UP-NEXT: ON CARD "+(cur+1)+" OF "+cs.length+" — "+(ahead.length?("SHOWING THE NEXT "+ahead.length+" CARD"+(ahead.length===1?"":"S")):"AT THE END OF THIS SHELL")+" — COUNTED AND READ FROM THE CARDS THEMSELVES. NO VIEW IS CLAIMED; NOTHING IS SAVED OR SENT.";}
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var i=cards().indexOf(en.target);if(i>=0&&i!==cur){cur=i;paint();}}});},{root:shell,threshold:0.6});cards().forEach(function(c){io.observe(c);});
+if(window.MutationObserver){new MutationObserver(function(){cards().forEach(function(c){io.observe(c);});paint();}).observe(shell,{childList:true,subtree:true});}}
+paint();})();
+</script>

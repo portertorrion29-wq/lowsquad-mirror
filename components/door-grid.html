@@ -1,0 +1,13 @@
+<!-- COMPONENT: DOOR GRID — the FIND-style door card grid.
+     The whole card is the link. Used by find.html (with data-search so the
+     house search can filter it) and by lane pages (tags.html).
+     data-search rule: lowercase keywords + the pitch + the filename, so a
+     visitor's words find the door. Keep the pitch to one honest line. -->
+<div class="find-grid">
+<a class="find-card" href="{{HREF}}" data-search="{{SEARCH_WORDS}} {{PITCH_LOWER}} {{HREF}}"><h3>{{TITLE}}</h3><p>{{PITCH}}</p></a>
+</div>
+
+<!-- VARIANT: TAG CHIP (tags.html) — a button that jumps to its lane card.
+     Chips ride .tag-chip from style.css; data-lane must match the lane
+     card's <h2> text exactly as the page script compares it. -->
+<button type="button" class="tag-chip" data-lane="{{LANE_NAME}}">{{TAG}}</button>

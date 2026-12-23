@@ -1,0 +1,13 @@
+# COMPONENT — feed-sort-order
+
+**What:** Re-order the whole registry in place by a mode the visitor picks — AS SHIPPED (the registry's own order), NEWEST VERIFIED / OLDEST VERIFIED (each entry's own `verified` date; at bank time 2026-12-18 ×1 / 2026-12-17 ×179 / 2026-12-16 ×53 of 233), TITLE A–Z and CREATOR A–Z (each entry's own title / creator line). Ties keep the shipped order (stable sort). First 25 list in place; the status line prints the true total. Banked Dec 22, 2026 (builder-capability-expansion-2h run, 07:34 MST) — a real feed capability, deliberately NOT another count/receipt recursion link.
+
+**Why not feed-status-filter:** that name stays queued, but the registry's `status` field is still uniform — all 233 entries carry `status: "verified"`, so a status filter would ship one chip and filter nothing. It lands the first run the registry carries a second status; this run ships the sort, a real re-ordering of the data.
+
+**Files:** `feed-sort-order.html` (tokenized snippet + sort script) · `feed-sort-order.css` (reference extract — live `.feed-sort-order*` rules sit in shared `style.css` as one dated section).
+
+**Honest limits (printed in the part itself):** a sort re-orders the registry only — never a claim about the platform itself or that a remote player answered just now; never prints LIVE unverified; saves nothing, sends nothing off-origin, carries no phone numbers. Distinct from every feed filter (platform / rail / creator / type / surface / play-mode / hashtag / verified-date) on purpose: those narrow the river; this one re-orders the whole river without dropping a single entry — nothing dropped is the house law, and a sort is the one river operation that provably drops nothing.
+
+**Used by:** feed.html — FEED SORT ORDER instance (prefix `fsort-`, data `feed-data.json`) + components.html — LIBRARY SORT ORDER instance (prefix `libsort-`, data `feed-data.json`) — banked and used in the same run, Dec 22, 2026, with the FEED SORT ORDER POSTER wired atop both instances. This run's live-feed capability gain: the river can now be walked newest-first, oldest-first, or alphabetically by title or creator, from inside the feed page itself.
+
+**Meter note:** no gap closes — feed-sort-order is a client-side sort pattern over the registry already in the build. Remaining meter unchanged: (1) live-domain native serving, (2b) server-side publish-from-the-board, (3b) server-side form inbox, (4b) DBMG-side built-in CDN. Queued-next: feed-status-filter the first run the registry carries a second status, or the next platform in the live-feed rotation after Scoopz.

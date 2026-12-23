@@ -1,0 +1,23 @@
+<!-- COMPONENT: feed-embed-title-board — the registry grouped by the embedTitle each entry itself carries.
+     Banked Dec 22, 2026 (builder-update-20min round, 18:41 MST) — Idea #3548, a real feed capability.
+     Why: queued pass-46 receipt (Idea #3524) retired in its favor — the code receipt chain stopped at pass 18 and was retired at 09:01 MST; embedTitle is a real registry field never boarded before.
+     What: reads feed-data.json once, groups by each entry's own embedTitle (52 carry one / 181 carry none of 233 at bank time; 49 distinct titles, top LOW SQUAD on YouTube 4), per title true count, play-in-place vs door-only split (embedSrc/src/tkId rule), platform mix top 5, first 8 listed per title; entries with no embedTitle grouped honestly as NO EMBED TITLE ON THE ENTRY, never invented.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Distinct from feed-type-board (type), feed-source-board (sourceUrl host), feed-embed-allow-board (embedAllow).
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-embed-title-board" id="{{PREFIX}}box">
+  <img class="feed-embed-title-board-poster" src="assets/feed-embed-title-board-poster-2026-12-22.png" alt="FEED EMBED-TITLE BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-embed-title-board-title">{{TITLE}}</p>
+  <p class="feed-embed-title-board-note">{{NOTE}}</p>
+  <div class="feed-embed-title-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-embed-title-board-status" id="{{PREFIX}}status" role="status">FEED EMBED-TITLE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};
+entries.forEach(function(e){var t=e.embedTitle||"NO EMBED TITLE ON THE ENTRY";if(!by[t]){by[t]={items:[],plats:{},play:0,door:0};}by[t].items.push(e);var pl=e.platform||"UNNAMED PLATFORM";by[t].plats[pl]=(by[t].plats[pl]||0)+1;if(e.embedSrc||e.src||e.tkId){by[t].play++;}else{by[t].door++;}});
+var keys=Object.keys(by).sort(function(a,b){return by[b].items.length-by[a].items.length;});box.innerHTML="";
+keys.forEach(function(t){var g=by[t];var sec=document.createElement("div");sec.className="feed-embed-title-board-group";var h=document.createElement("p");h.className="feed-embed-title-board-kind";h.textContent=t+" \u2014 "+g.items.length+" ENTRIES \u2014 "+g.play+" PLAY IN PLACE / "+g.door+" DOOR ONLY";sec.appendChild(h);var mix=Object.keys(g.plats).sort(function(a,b){return g.plats[b]-g.plats[a];}).slice(0,5).map(function(k){return k+" "+g.plats[k];}).join(" \u00b7 ");var mp=document.createElement("p");mp.className="feed-embed-title-board-mix";mp.textContent="PLATFORM MIX: "+mix;sec.appendChild(mp);var ul=document.createElement("ul");ul.className="feed-embed-title-board-list";g.items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED")+" \u2014 "+(e.creator||"UNNAMED CREATOR");ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+var withN=entries.filter(function(e){return !!e.embedTitle;}).length;var tp=0,td=0;keys.forEach(function(t){tp+=by[t].play;td+=by[t].door;});
+st.textContent="FEED EMBED-TITLE BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+keys.length+" EMBED-TITLE GROUPS \u2014 "+withN+" CARRY AN EMBED TITLE / "+(entries.length-withN)+" CARRY NONE (PRINTED AS NONE, NEVER INVENTED) \u2014 "+tp+" PLAY IN PLACE / "+td+" DOOR ONLY \u2014 FIRST 8 LISTED PER TITLE, TRUE TOTALS IN EACH TITLE HEADING. GROUPED FROM EACH ENTRY'S OWN embedTitle IN feed-data.json \u2014 REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED EMBED-TITLE BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

@@ -1,0 +1,20 @@
+<!-- COMPONENT: feed-type-board-receipt — a receipt for the FEED TYPE BOARD.
+     Banked Dec 22, 2026 as Idea #3473; built Dec 22, 2026 (builder-update-20min, 15:41 MST).
+     What: re-counts the registry by each entry's own type from feed-data.json itself (door 161 / player 59 / native 12 / widget 1 of 233 at bank time) and prints that as a receipt for the Feed Type Board (Idea #3331). Counts are re-counted true on the page that loads it.
+     Honest limits printed in the part: registry facts only; never a play, view or live claim; never prints LIVE unverified; saves/sends nothing; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-type-board-receipt" id="{{PREFIX}}box">
+  <img class="feed-type-board-receipt-poster" src="assets/feed-type-board-receipt-poster-2026-12-22.png" alt="FEED TYPE BOARD RECEIPT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-type-board-receipt-title">{{TITLE}}</p>
+  <p class="feed-type-board-receipt-note">{{NOTE}}</p>
+  <p class="feed-type-board-receipt-line" id="{{PREFIX}}line">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+  <p class="feed-type-board-receipt-status" id="{{PREFIX}}status" role="status">FEED TYPE BOARD RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var ln=document.getElementById(P+"line");var st=document.getElementById(P+"status");if(!ln||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var by={};
+entries.forEach(function(e){var t=e.type||"NO TYPE";by[t]=(by[t]||0)+1;});
+var types=Object.keys(by).sort(function(a,b){return by[b]-by[a];});
+ln.textContent="RECEIPT \u2014 FEED TYPE BOARD \u00b7 "+types.map(function(t){return t.toUpperCase()+" "+by[t];}).join(" \u00b7 ")+" \u00b7 "+entries.length+" ENTRIES";
+st.textContent="FEED TYPE BOARD RECEIPT: THE TYPE BOARD COUNTS ARE RE-COUNTED TRUE FROM THE REGISTRY THIS PAGE LOADS \u2014 GROUPED BY EACH ENTRY'S OWN TYPE. REGISTRY FACTS ONLY; NEVER A PLAY, VIEW OR LIVE CLAIM. SAVES NOTHING, SENDS NOTHING.";}).catch(function(){st.textContent="FEED TYPE BOARD RECEIPT: THE REGISTRY DID NOT ANSWER \u2014 NO RECEIPT CLAIMED.";ln.textContent="RECEIPT HAS NOT RUN \u2014 THE REGISTRY DID NOT ANSWER.";});})();
+</script>

@@ -1,0 +1,24 @@
+<!-- COMPONENT: feed-card-share — tokenized snippet. Replace {{PREFIX}} (unique per instance), {{SHELL_ID}}, {{CARD_SELECTOR}}.
+     Rules: ONE SHELL PER INSTANCE; DOOR URL + TITLE READ FROM EACH CARD ITSELF; OFFICIAL SHARE INTENTS ONLY; COPY PRINTS COPIED ONLY AFTER THE CLIPBOARD WRITE RESOLVES; SAVES NOTHING, SENDS NOTHING, NEVER PRINTS LIVE UNVERIFIED. -->
+<div class="feed-card-share" id="{{PREFIX}}box">
+  <p class="feed-card-share-title">{{TITLE}}</p>
+  <p class="feed-card-share-note">Every card in this shell carries its own share row — built from that card's own verified door, on the platforms' official share routes only. The house never posts for you: the share opens in your own account. Copy prints COPIED only after your device confirms the copy.</p>
+  <p class="feed-card-share-status" id="{{PREFIX}}status" role="status">FEED CARD SHARE HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{SHELL_ID}}";var S="{{CARD_SELECTOR}}";var st=document.getElementById(P+"status");var shell=document.getElementById(T);if(!st||!shell)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function doorOf(c){var as=c.querySelectorAll("a[href]");for(var i=0;i<as.length;i++){var h=as[i].getAttribute("href")||"";if(/^https?:\/\//i.test(h))return as[i].href;}return "";}
+function titleOf(c){var t=c.querySelector(".feed-badge,h1,h2,h3");var x=t?(t.textContent||""):"";x=x.replace(/\s+/g," ").trim();if(!x)x="LOW SQUAD";return x.slice(0,90);}
+var done=0;
+cards().forEach(function(c){var url=doorOf(c);if(!url)return;if(c.querySelector(".feed-card-share-row"))return;var title=titleOf(c);var row=document.createElement("div");row.className="feed-card-share-row";
+var enc=encodeURIComponent(url);var txt=encodeURIComponent(title+" — LOW SQUAD");
+function link(href,label){var a=document.createElement("a");a.className="feed-card-share-link";a.href=href;a.target="_blank";a.rel="noopener";a.textContent=label;return a;}
+row.appendChild(link("https://twitter.com/intent/tweet?url="+enc+"&text="+txt,"SHARE ON X"));
+row.appendChild(link("https://www.facebook.com/sharer/sharer.php?u="+enc,"SHARE ON FACEBOOK"));
+row.appendChild(link("https://wa.me/?text="+encodeURIComponent(title+" — LOW SQUAD "+url),"WHATSAPP"));
+var btn=document.createElement("button");btn.type="button";btn.className="feed-card-share-copy";btn.textContent="COPY THIS CARD'S DOOR";
+btn.addEventListener("click",function(){function ok(){btn.textContent="COPIED — THIS CARD'S DOOR IS YOURS TO POST";}function fail(){btn.textContent="COPY BY HAND: "+url;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,fail);}else{fail();}});
+row.appendChild(btn);c.appendChild(row);done++;});
+var cs=cards();st.textContent="FEED CARD SHARE: "+done+" OF "+cs.length+" CARDS IN THIS SHELL CARRY A SHARE ROW — COUNTED FROM THE CARDS THEMSELVES. NO SHARE OR VIEW IS CLAIMED; NOTHING IS SAVED OR SENT BY THE HOUSE.";})();
+</script>

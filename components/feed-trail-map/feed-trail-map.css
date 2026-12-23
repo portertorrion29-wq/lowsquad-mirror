@@ -1,0 +1,13 @@
+/* feed-trail-map — reference extract. Live rules live in shared style.css as one dated section. */
+.feed-trail-map{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-trail-map-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-trail-map-note{color:#eee;line-height:1.6;margin:0}
+.feed-trail-map-poster{width:100%;height:auto;border-radius:8px;margin:0 0 10px}
+.feed-trail-map-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.feed-trail-map-btn{background:#1a1d1b;border:1px solid #9AFF2B;border-radius:8px;color:#fff;padding:8px 12px;font-weight:700;cursor:pointer}
+.feed-trail-map-btn:hover{background:#9AFF2B;color:#000}
+.feed-trail-map-nodes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.feed-trail-map-node{background:#111;border:2px solid #9AFF2B;border-radius:999px;color:#fff;padding:7px 11px;font-weight:700;cursor:pointer}
+.feed-trail-map-node:hover{background:#9AFF2B;color:#000}
+.ftmap-lit{outline:3px solid #9AFF2B;outline-offset:3px}
+.feed-trail-map-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

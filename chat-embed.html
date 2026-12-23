@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LOW SQUAD — THE CHAT WALL (Embed)</title><meta name="theme-color" content="#000000"><style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#000;font-family:Arial,Helvetica,sans-serif}
+.lx{max-width:860px;margin:0 auto;padding:10px}
+.lx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #9AFF2B;padding-bottom:8px;margin-bottom:10px}
+.lx-logo{font-size:22px;font-weight:bold;letter-spacing:1px;color:#fff}.lx-logo span{color:#9AFF2B}
+.lx-status{color:#9AFF2B;font-weight:bold;font-size:11px;letter-spacing:1px;text-align:right;border:1px solid #9AFF2B;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lx-h{color:#fff;font-size:17px;margin:14px 0 6px;letter-spacing:.5px}.lx-h span{color:#9AFF2B}
+.chat-frame{width:100%;height:480px;border:2px solid #9AFF2B;border-radius:12px;background:#000;display:block}
+.chat-frame.twitch{height:380px}
+.chat-video{width:100%;aspect-ratio:16/9;border:2px solid #9AFF2B;border-radius:12px;background:#000;display:block}
+.lx-note{color:#ddd;font-size:13px;line-height:1.45;margin:10px 0 0}
+.lx-chant{color:#9AFF2B;font-weight:bold;font-size:13px;letter-spacing:.5px;margin:10px 0 0;text-align:center}
+.lx-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+.lx-btn{background:#9AFF2B;color:#000;font-weight:bold;padding:8px 16px;border-radius:20px;text-decoration:none;font-size:13px}
+.lx-btn.dark{background:#111;color:#9AFF2B;border:2px solid #9AFF2B}
+.lx-credit{color:#888;font-size:11px;letter-spacing:1px}
+</style><style id="ai-bg-layer">body::before{content:"";position:fixed;inset:0;background:url("assets-backgrounds/bg-night-city.webp") center/cover no-repeat;opacity:.16;z-index:-1;pointer-events:none}</style><!-- MICROSOFT CLARITY — project LOW SQUAD (zx6bs6e7vm), installed Dec 22, 2026 -->
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zx6bs6e7vm");</script>
+</head><body>
+<div class="lx">
+<div class="lx-head"><div class="lx-logo">LOW <span>SQUAD</span></div><span class="lx-status chat-status" id="chat-status">CHAT OPEN — THE CEO IS LIVE</span></div>
+<p class="lx-note" style="margin-top:0">💬 <b style="color:#fff">THE CHAT WALL — TALK TO EVERYBODY.</b> The house's live chats, framed: the YouTube live chat and the Twitch chat run in place; every other room's chat is one tap away. LOW SQUAD — Watch, react, go live. Together.</p>
+<h2 class="lx-h">▶️ YOUTUBE LIVE CHAT — <span>THE MAIN CHAT</span></h2>
+<div id="chat-offline" hidden>
+<video class="chat-video" poster="topdog-og.jpg" src="streamyard-intro-video.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="LOW SQUAD intro — holds the chat wall whenever LOW SQUAD is not live"></video>
+<p class="lx-note"><b style="color:#fff">CHAT OPENS WHEN THE CEO GOES LIVE.</b> Night Owl Sessions — live nightly, 9 PM CT. The intro holds the wall until then.</p>
+</div>
+<div id="chat-live">
+<iframe id="yt-live-chat" class="chat-frame" src="about:blank" title="LOW SQUAD — YouTube live chat" loading="lazy" allowfullscreen></iframe>
+</div>
+<script>
+// CHAT GATE — the YouTube live chat keys off the SAME verified state as the stage.
+// The house watcher (auto-stage v3.3) rewrites LOW_SQUAD_CHAT in the same commit as
+// every stage flip: confirmed + the live's own video id while the flagship YouTube
+// live is verified; confirmed:false the moment it ends. No verified live, no chat.
+var LOW_SQUAD_CHAT = { confirmed: false, videoId: "" };
+(function () {
+  var f = document.getElementById("yt-live-chat");
+  var on = document.getElementById("chat-live");
+  var off = document.getElementById("chat-offline");
+  if (!f || !on || !off) return;
+  if (LOW_SQUAD_CHAT.confirmed && LOW_SQUAD_CHAT.videoId) {
+    f.src = "https://www.youtube.com/live_chat?v=" + LOW_SQUAD_CHAT.videoId + "&embed_domain=www.low-squad-website.com";
+    on.hidden = false; off.hidden = true;
+  } else {
+    f.removeAttribute("src");
+    on.hidden = true; off.hidden = false;
+  }
+})();
+</script>
+<h2 class="lx-h">💜 TWITCH CHAT — <span>LOWHANCHO</span></h2>
+<iframe class="chat-frame twitch" src="https://www.twitch.tv/embed/lowhancho/chat?parent=www.low-squad-website.com&amp;parent=low-squad-website.com&amp;darkpopout" title="LOW SQUAD — Twitch chat (lowhancho)" loading="lazy"></iframe>
+<p class="lx-chant">LOW SQUAD! Watch, react, go live — TOGETHER! WE BUILT DIFFERENT! One pack — nobody gets left behind!</p>
+<div class="lx-foot"><a class="lx-btn" href="https://www.low-squad-website.com/chat" target="_top" rel="noopener">💬 THE FULL CHAT WALL AT HOME</a><a class="lx-btn dark" href="https://rumble.com/user/Dequanpee" target="_blank" rel="noopener">🎬 RUMBLE CHAT</a><a class="lx-btn dark" href="https://kick.com/Torrion29" target="_blank" rel="noopener">🟢 KICK CHAT</a><span class="lx-credit">THE CHAT WALL by LOW SQUAD · WE BUILT DIFFERENT</span></div>
+</div>
+</body></html>

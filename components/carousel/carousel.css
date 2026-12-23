@@ -1,0 +1,12 @@
+/* carousel — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — carousel). Keep both in sync. */
+.carousel{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.carousel-label{font-weight:700;display:block;margin-bottom:8px}
+.carousel-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.carousel-card{flex:0 0 78%;max-width:320px;scroll-snap-align:start;border:1px solid #333;border-radius:8px;background:#111;padding:12px;color:#ccc;line-height:1.5}
+.carousel-card h3{color:#fff;margin:0 0 6px}
+.carousel-door{color:#9AFF2B;font-weight:700}
+.carousel-nav{display:flex;gap:8px;margin-top:8px}
+.carousel-btn{background:#111;color:#fff;border:1px solid #9AFF2B;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.carousel-btn:hover{color:#9AFF2B}
+.carousel-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

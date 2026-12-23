@@ -1,0 +1,10 @@
+/* feed-shelf-filter — reference extract. Live rules live in shared style.css as one dated section (Dec 21, 2026). */
+.feed-shelf-filter{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px 0}
+.feed-shelf-filter-title{font-weight:800;color:#fff;margin:0 0 10px}
+.feed-shelf-filter-note{color:#eee;line-height:1.6;margin:0}
+.feed-shelf-filter-poster{width:100%;height:auto;border-radius:8px;margin:10px 0}
+.feed-shelf-filter-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.feed-shelf-filter-chip{background:#141716;color:#fff;border:1px solid #9AFF2B;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
+.feed-shelf-filter-chip-on{background:#9AFF2B;color:#000}
+.feed-shelf-filter-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+.feed-shelf-filter-tags{color:#9AFF2B;font-weight:700;margin:10px 0 0}

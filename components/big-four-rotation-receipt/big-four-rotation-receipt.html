@@ -1,0 +1,20 @@
+<!-- COMPONENT: big-four-rotation-receipt — a receipt for the Big Four rotation order as banked Dec 22, 2026.
+     Banked Dec 22, 2026 as Idea #3519; built Dec 22, 2026 (builder-update-20min, 17:41 MST).
+     What: rotation order printed exactly as banked — YouTube first, then Kick, then platform to platform, Rumble grouped as the fourth card with the other three. Counts the Big Four platforms from feed-data.json itself (Rumble 1 / YouTube 45 / Twitch 3 / Kick 2 = 51 of 233 at build pass).
+     Honest limits printed in the part: rotation order + registry counts only; never a view, play or live claim; never prints LIVE unverified; saves/sends nothing; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="big-four-rotation-receipt" id="{{PREFIX}}box">
+  <img class="big-four-rotation-receipt-poster" src="assets/big-four-rotation-receipt-poster-2026-12-22.png" alt="BIG FOUR ROTATION RECEIPT poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="big-four-rotation-receipt-title">{{TITLE}}</p>
+  <p class="big-four-rotation-receipt-note">{{NOTE}}</p>
+  <p class="big-four-rotation-receipt-line" id="{{PREFIX}}line">RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+  <p class="big-four-rotation-receipt-status" id="{{PREFIX}}status" role="status">BIG FOUR ROTATION RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var ln=document.getElementById(P+"line");var st=document.getElementById(P+"status");if(!ln||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var c={"rumble":0,"youtube":0,"twitch":0,"kick":0};
+entries.forEach(function(e){var p=(e.platform||"").toLowerCase();if(c.hasOwnProperty(p))c[p]++;});
+var tot=c.rumble+c.youtube+c.twitch+c.kick;
+ln.textContent="RECEIPT \u2014 BIG FOUR ROTATION (DEC 22) \u00b7 1 YOUTUBE \u00b7 2 KICK \u00b7 3 PLATFORM TO PLATFORM \u00b7 RUMBLE GROUPED AS FOURTH \u00b7 REGISTRY: RUMBLE "+c.rumble+" / YOUTUBE "+c.youtube+" / TWITCH "+c.twitch+" / KICK "+c.kick+" = "+tot+" OF "+entries.length+" ENTRIES";
+st.textContent="BIG FOUR ROTATION RECEIPT: ROTATION ORDER PRINTED AS BANKED DEC 22 \u2014 YOUTUBE FIRST, THEN KICK, THEN PLATFORM TO PLATFORM, RUMBLE GROUPED AS THE FOURTH CARD. REGISTRY COUNTS ONLY \u2014 NO VIEW, PLAY OR LIVE CLAIM; NEVER LIVE UNVERIFIED. SAVES NOTHING, SENDS NOTHING. #TunnelEverything #TunnelVision #BigFour #LOWSQUAD #OnePack";}).catch(function(){st.textContent="BIG FOUR ROTATION RECEIPT: THE REGISTRY DID NOT ANSWER \u2014 NO RECEIPT CLAIMED.";ln.textContent="RECEIPT HAS NOT RUN \u2014 THE REGISTRY DID NOT ANSWER.";});})();
+</script>

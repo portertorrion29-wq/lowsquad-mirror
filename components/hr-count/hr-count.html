@@ -1,0 +1,17 @@
+<!-- COMPONENT: hr-count — a plain count of the hr elements actually on the page.
+     Banked Dec 18, 2026 (builder-update-20min round, following br-count). Idea #1054 banked in the idea surge before building.
+     What: the script counts every hr element actually on the page it runs on and prints
+     the classes counted from the page itself: total hr elements (hr), hr elements carrying a title attribute, and hr elements carrying a class. It is a count of the PAGE's
+     hr elements only — never a claim that anybody read one. A hr element is a void thematic-break marker and carries no text, so no text class is counted.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: TRUE LINES ONLY (verified house copy, no phone numbers);
+     COUNTED ONLY FROM THE HR ELEMENTS ACTUALLY ON THE PAGE;
+     SAVES NOTHING, SENDS NOTHING; never print LIVE unverified. -->
+<div class="hr-count" id="{{PREFIX}}box">
+  <p class="hr-count-title">{{TITLE}}</p>
+  <p class="hr-count-note">{{NOTE}}</p>
+  <p class="hr-count-status" id="{{PREFIX}}status" role="status">COUNTED ONLY FROM THE HR ELEMENTS ACTUALLY ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var st=document.getElementById(P+"status");if(!st)return;var ds=document.querySelectorAll("hr");var withTitle=0;var withClass=0;for(var i=0;i<ds.length;i++){if(ds[i].hasAttribute("title"))withTitle++;if(ds[i].hasAttribute("class"))withClass++;}st.textContent="THIS PAGE CARRIES "+ds.length+" HR ELEMENTS IN ALL \u2014 "+withTitle+" HR ELEMENTS CARRYING A TITLE ATTRIBUTE AND "+withClass+" HR ELEMENTS CARRYING A CLASS \u2014 COUNTED FROM THE HR ELEMENTS ACTUALLY ON THIS PAGE. IT IS A COUNT OF THIS PAGE'S HR ELEMENTS ONLY \u2014 NO READING BY ANYBODY IS CLAIMED, AND NOTHING IS SAVED OR SENT.";})();
+</script>

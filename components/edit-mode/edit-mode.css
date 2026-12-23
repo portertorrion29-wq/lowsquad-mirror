@@ -1,0 +1,14 @@
+/* edit-mode — reference extract. Live rules are in shared style.css
+   (dated section Dec 17, 2026 — edit-mode). Keep both in sync. */
+.edit-mode{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
+.edit-mode-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.edit-mode-label{font-weight:700}
+.edit-mode-tools{display:flex;gap:8px;flex-wrap:wrap}
+.edit-mode-btn{background:#111;color:#fff;border:1px solid #9AFF2B;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.edit-mode-btn:hover{background:#9AFF2B;color:#000}
+.edit-mode-status{color:#ccc;font-size:.9em;line-height:1.5;margin:0 0 10px}
+.edit-mode-section{border:1px solid #333;border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#111}
+.edit-mode-section.editing{border-color:#9AFF2B}
+.edit-mode-section [contenteditable="true"]{outline:1px dashed #9AFF2B;outline-offset:2px}
+.edit-mode-controls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.edit-mode-hiddenline{color:#ccc;font-size:.9em;line-height:1.5}

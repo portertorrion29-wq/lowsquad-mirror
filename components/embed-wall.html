@@ -1,0 +1,15 @@
+<!-- COMPONENT: EMBED WALL — a grid wall of official embeds with door fallbacks.
+     Usage: one .card holds the wall; each cell is either a verified official
+     embed (the platform's own embed markup, ID checked on the public page) or,
+     when a platform offers no embed or the embed fails QA, a DOOR cell — a
+     branded link card to the real door. Never ship a broken/blank cell.
+     CSS: rides .find-grid / .find-card from style.css for the door cells;
+     embed cells keep the platform iframe inside a .find-card shell. -->
+<div class="card"><h2>{{WALL_HEADING}}</h2>
+<p>{{WALL_COPY}}</p>
+<div class="find-grid">
+<a class="find-card" href="{{DOOR_HREF}}"><h3>{{DOOR_TITLE}}</h3><p>{{DOOR_PITCH}}</p></a>
+<!-- embed cell pattern (replace with the platform's official embed markup):
+<div class="find-card"><h3>{{EMBED_TITLE}}</h3>{{OFFICIAL_EMBED_MARKUP}}<p>{{EMBED_CAPTION}}</p></div>
+-->
+</div></div>

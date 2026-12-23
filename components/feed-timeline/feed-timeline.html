@@ -1,0 +1,37 @@
+<!-- COMPONENT: feed-timeline — the registry as a grouped chronological timeline.
+     Banked Dec 22, 2026 (builder-capability-expansion-2h run, 09:34 MST) — a real feed capability, NOT another count/receipt recursion link.
+     Why this one: queued feed-status-filter checked again first — registry status still uniform, all 233 entries "verified",
+       so a status filter would ship one chip and filter nothing; it lands the first run the registry carries a second status.
+     What: reads feed-data.json (same origin) once, groups entries by each entry's own verified date, newest date first.
+       Each date section prints its true entry count and its platform mix (counted from that date's entries), and lists
+       the first 8 entries of that date in shipped order; the status line prints true totals for all dates.
+     Honest limits, printed in the part itself: registry facts only — never claims a remote player answered just now,
+       never prints LIVE unverified; saves nothing, sends nothing off-origin.
+       Distinct from feed-verified-filter (chips that narrow to one date), feed-sort-order (flat re-ordered list) and
+       feed-freshness (newest/oldest stamp only): this one renders the whole registry as dated sections with their mix.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-timeline" id="{{PREFIX}}box">
+  <img class="feed-timeline-poster" src="assets/feed-timeline-poster-2026-12-22.png" alt="FEED TIMELINE poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-timeline-title">{{TITLE}}</p>
+  <p class="feed-timeline-note">{{NOTE}}</p>
+  <div class="feed-timeline-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-timeline-status" id="{{PREFIX}}status" role="status">FEED TIMELINE HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];
+var byDate={};var order=[];
+entries.forEach(function(e){var d=e.verified||"NO DATE";if(!byDate[d]){byDate[d]={items:[],plats:{}};order.push(d);}byDate[d].items.push(e);var pl=e.platform||"UNNAMED PLATFORM";byDate[d].plats[pl]=(byDate[d].plats[pl]||0)+1;});
+var dates=Object.keys(byDate).sort().reverse();box.innerHTML="";
+dates.forEach(function(d){var g=byDate[d];var sec=document.createElement("div");sec.className="feed-timeline-group";
+var h=document.createElement("p");h.className="feed-timeline-date";h.textContent=d+" \u2014 "+g.items.length+" VERIFIED ENTRIES";sec.appendChild(h);
+var mix=Object.keys(g.plats).sort(function(a,b){return g.plats[b]-g.plats[a];}).slice(0,5).map(function(k){return k+" "+g.plats[k];}).join(" \u00b7 ");
+var mp=document.createElement("p");mp.className="feed-timeline-mix";mp.textContent="PLATFORM MIX: "+mix;sec.appendChild(mp);
+var ul=document.createElement("ul");ul.className="feed-timeline-list";
+g.items.slice(0,8).forEach(function(e){var li=document.createElement("li");li.textContent=(e.platform||"UNNAMED PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED")+" \u2014 "+(e.creator||"UNNAMED CREATOR");ul.appendChild(li);});
+sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED TIMELINE: "+entries.length+" REGISTRY ENTRIES ACROSS "+dates.length+" VERIFIED DATES ("+dates.join(" / ")+") \u2014 FIRST 8 LISTED PER DATE, TRUE TOTALS IN EACH DATE HEADING. GROUPED FROM EACH ENTRY'S OWN VERIFIED DATE IN feed-data.json \u2014 REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED.";
+}).catch(function(){st.textContent="FEED TIMELINE: THE REGISTRY DID NOT ANSWER \u2014 NO TIMELINE CLAIMED, THE RIVER STANDS AS LOADED.";});
+})();
+</script>

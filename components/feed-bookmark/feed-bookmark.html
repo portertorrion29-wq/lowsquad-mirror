@@ -1,0 +1,43 @@
+<!-- COMPONENT: feed-bookmark — save one river card to your own shelf, on your device only.
+     Banked as Idea #2553 Dec 21, 2026; built Dec 21, 2026 (builder-update-20min round).
+     What: reads the house feed registry (feed-data.json, same origin, cache-bypassed) and lists
+       its entries in registry order. The visitor taps SAVE TO MY SHELF on any listed entry;
+       the entry id + title are kept ONLY in the visitor's own browser storage
+       (key lowsquad-feed-bookmarks-v1) and count only after a matching read-back. The shelf
+       below lists only what THIS device saved, counted from the shelf itself. REMOVE takes a
+       card off the shelf; CLEAR MY SHELF empties it. Update, never delete — the registry entry
+       itself is untouched.
+     Honest limits, printed in the part itself: device-only shelf — a new device or cleared
+       storage starts with an empty shelf; the shelf count is counted from the shelf itself,
+       never a viewing, reading, or popularity claim; registry facts only, never a
+       remote-player-alive claim; never prints LIVE unverified; sends nothing anywhere;
+       no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}}
+     Rules: READS ONLY THE HOUSE REGISTRY FILE; TRUE LINES ONLY. -->
+<div class="feed-bookmark" id="{{PREFIX}}box">
+  <p class="feed-bookmark-title">{{TITLE}}</p>
+  <p class="feed-bookmark-note">{{NOTE}}</p>
+  <ul class="feed-bookmark-list" id="{{PREFIX}}list"></ul>
+  <p class="feed-bookmark-shelf-title">MY SHELF ON THIS DEVICE</p>
+  <ul class="feed-bookmark-shelf" id="{{PREFIX}}shelf"></ul>
+  <p class="feed-bookmark-actions"><button type="button" class="feed-bookmark-btn" id="{{PREFIX}}clear">CLEAR MY SHELF ON THIS DEVICE</button></p>
+  <p class="feed-bookmark-status" id="{{PREFIX}}status" role="status">FEED BOOKMARK HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var KEY="lowsquad-feed-bookmarks-v1";var list=document.getElementById(P+"list");var shelf=document.getElementById(P+"shelf");var st=document.getElementById(P+"status");var clr=document.getElementById(P+"clear");if(!list||!shelf||!st)return;
+function readShelf(){try{var raw=window.localStorage.getItem(KEY);if(!raw)return[];var b=JSON.parse(raw);if(!b||!b.length)return[];var out=[];for(var i=0;i<b.length;i++){if(b[i]&&b[i].id)out.push({id:b[i].id,title:b[i].title||b[i].id});}return out;}catch(e){return[];}}
+function writeShelf(items){try{window.localStorage.setItem(KEY,JSON.stringify(items));var back=readShelf();if(back.length!==items.length)return false;for(var i=0;i<items.length;i++){if(back[i].id!==items[i].id)return false;}return true;}catch(e){return false;}}
+function hasId(items,id){for(var i=0;i<items.length;i++){if(items[i].id===id)return true;}return false;}
+function paintShelf(){var items=readShelf();shelf.innerHTML="";if(!items.length){var li=document.createElement("li");li.textContent="YOUR SHELF IS EMPTY ON THIS DEVICE — SAVE A CARD ABOVE AND IT WAITS FOR YOU HERE.";shelf.appendChild(li);return;}
+for(var i=0;i<items.length;i++){(function(it,idx){var li=document.createElement("li");li.textContent=(idx+1)+". "+it.title+" ";var b=document.createElement("button");b.type="button";b.className="feed-bookmark-btn";b.textContent="REMOVE";b.addEventListener("click",function(){var cur=readShelf();var next=[];for(var k=0;k<cur.length;k++){if(cur[k].id!==it.id)next.push(cur[k]);}st.textContent=writeShelf(next)?"FEED BOOKMARK: REMOVED FROM YOUR SHELF ON THIS DEVICE ONLY — CONFIRMED BY READ-BACK. THE REGISTRY ENTRY ITSELF IS UNTOUCHED.":"FEED BOOKMARK: THIS BROWSER WOULD NOT UPDATE THE SHELF — NOTHING CLAIMED.";paintShelf();paintList();});li.appendChild(b);shelf.appendChild(li);})(items[i],i);}}
+var ENTRIES=[];
+function paintList(){list.innerHTML="";var items=readShelf();var show=Math.min(ENTRIES.length,8);
+for(var j=0;j<show;j++){(function(e,idx){var li=document.createElement("li");li.textContent=(idx+1)+". "+(e.title||e.id||"UNNAMED")+" ("+(e.platform||"HOUSE")+", VERIFIED "+(e.verified||"NOT STATED")+") ";var b=document.createElement("button");b.type="button";b.className="feed-bookmark-btn";var saved=hasId(items,e.id);b.textContent=saved?"ON MY SHELF":"SAVE TO MY SHELF";b.addEventListener("click",function(){var cur=readShelf();if(hasId(cur,e.id)){st.textContent="FEED BOOKMARK: THAT CARD IS ALREADY ON YOUR SHELF ON THIS DEVICE — COUNTED ONCE, NEVER TWICE.";return;}cur.push({id:e.id,title:e.title||e.id});st.textContent=writeShelf(cur)?"FEED BOOKMARK: SAVED TO YOUR SHELF ON THIS DEVICE ONLY — CONFIRMED BY READ-BACK. THE HOUSE NEVER RECEIVES IT.":"FEED BOOKMARK: THIS BROWSER WOULD NOT SAVE TO THE SHELF — NOTHING CLAIMED.";paintShelf();paintList();});li.appendChild(b);list.appendChild(li);})(ENTRIES[j],j);}
+if(ENTRIES.length>show){var more=document.createElement("li");more.textContent="\u2026AND "+(ENTRIES.length-show)+" MORE VERIFIED ENTRIES IN THE RIVER BELOW — SAVE FROM THE FIRST "+show+" HERE.";list.appendChild(more);}}
+fetch(D+(D.indexOf("?")<0?"?":"&")+"bookmark="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){
+ENTRIES=(d&&d.entries)?d.entries:[];paintList();paintShelf();
+st.textContent="FEED BOOKMARK: "+ENTRIES.length+" VERIFIED ENTRIES COUNTED FROM feed-data.json ITSELF; YOUR SHELF HOLDS "+readShelf().length+" CARD"+(readShelf().length===1?"":"S")+" ON THIS DEVICE ONLY — NEVER LIVE UNVERIFIED.";
+}).catch(function(){st.textContent="FEED BOOKMARK: THE REGISTRY DID NOT ANSWER — NO SHELF READ OR CLAIMED ON THIS LOAD.";});
+if(clr)clr.addEventListener("click",function(){st.textContent=writeShelf([])?"FEED BOOKMARK: SHELF CLEARED ON THIS DEVICE. NOTHING WAS EVER SENT TO THE HOUSE.":"FEED BOOKMARK: THIS BROWSER WOULD NOT CLEAR THE SHELF.";paintShelf();paintList();});
+})();
+</script>

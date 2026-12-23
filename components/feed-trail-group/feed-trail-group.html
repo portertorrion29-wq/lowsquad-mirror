@@ -1,0 +1,38 @@
+<!-- COMPONENT: feed-trail-group — group the marked trail by platform.
+     Built Dec 21, 2026 (builder-update-20min round, Idea #2905).
+     What: GROUP scans ONE named shell for cards carrying the ftmark-marked
+       class (set by FEED TRAIL MARK on the same page), reads each marked
+       card's own platform — its data-platform attribute, else a platform
+       label element inside the card, else the honest group PLATFORM NOT
+       LABELED ON THE CARD — and writes ONLY a plain-text grouped list into
+       a read-only box: groups ordered by count (most first, then A-Z),
+       cards in shell order inside each group. COPY copies with the
+       visitor's own clipboard and prints COPIED only after the write
+       resolves; fallback selects the text and says so. CLEAR empties the
+       box. The shell itself is never reordered. A grouped view of marks
+       already made only: no card hidden, deleted, reordered in the shell,
+       or claimed viewed. Lives in the page only — saves nothing, sends
+       nothing, never prints LIVE unverified, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{TARGET}} {{SELECTOR}} -->
+<div class="feed-trail-group" id="{{PREFIX}}box">
+  <img class="feed-trail-group-poster" src="assets/feed-trail-group-poster-2026-12-21.png" alt="FEED TRAIL GROUP poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-trail-group-title">{{TITLE}}</p>
+  <p class="feed-trail-group-note">{{NOTE}}</p>
+  <div class="feed-trail-group-row"><button type="button" class="feed-trail-group-btn" id="{{PREFIX}}go">GROUP BY PLATFORM</button><button type="button" class="feed-trail-group-btn" id="{{PREFIX}}copy">COPY GROUPED</button><button type="button" class="feed-trail-group-btn" id="{{PREFIX}}clear">CLEAR</button></div>
+  <textarea class="feed-trail-group-out" id="{{PREFIX}}out" readonly placeholder="Your marked trail, grouped by platform, will appear here as plain text."></textarea>
+  <p class="feed-trail-group-status" id="{{PREFIX}}status" role="status">FEED TRAIL GROUP HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var T="{{TARGET}}";var S="{{SELECTOR}}";var shell=document.getElementById(T);var go=document.getElementById(P+"go");var cp=document.getElementById(P+"copy");var cl=document.getElementById(P+"clear");var out=document.getElementById(P+"out");var st=document.getElementById(P+"status");if(!shell||!go||!cp||!cl||!out||!st)return;
+function cards(){return Array.prototype.slice.call(shell.querySelectorAll(S));}
+function heading(el){var h=el.querySelector("h1,h2,h3,h4,.feed-card2-title,strong");var t=h?(h.textContent||"").trim():(el.textContent||"").trim();return t?t.slice(0,90):"Untitled card";}
+function platform(el){var p=el.getAttribute("data-platform");if(p&&p.trim())return p.trim().toUpperCase();var lab=el.querySelector("[data-platform-label],.feed-card2-platform,.feed-card2-badge,.vt-badge");if(lab){var t=(lab.textContent||"").trim();if(t)return t.slice(0,40).toUpperCase();}return "PLATFORM NOT LABELED ON THE CARD";}
+function marked(){var cs=cards();var r=[];cs.forEach(function(el,i){if(el.classList.contains("ftmark-marked"))r.push({i:i,n:cs.length,t:heading(el),p:platform(el)});});return r;}
+function groups(){var m=marked();var g={},order=[];m.forEach(function(x){if(!g[x.p]){g[x.p]=[];order.push(x.p);}g[x.p].push(x);});order.sort(function(a,b){return g[b].length-g[a].length||(a<b?-1:a>b?1:0);});return{m:m,g:g,order:order};}
+function paint(msg){var r=groups();var base="FEED TRAIL GROUP READY — "+r.m.length+" MARKED CARD"+(r.m.length===1?"":"S")+" IN "+r.order.length+" PLATFORM GROUP"+(r.order.length===1?"":"S")+", COUNTED FROM THE SHELL ITSELF. A GROUPED VIEW OF MARKS ONLY — THE SHELL ITSELF IS NEVER REORDERED, NOTHING REMOVED, HIDDEN OR CLAIMED VIEWED. NOTHING IS SAVED TO STORAGE OR SENT.";st.textContent=msg?(base+" "+msg):base;}
+function build(){var r=groups();if(!r.m.length){out.value="";paint("NO MARKS YET — USE FEED TRAIL MARK ABOVE TO MARK CARDS FIRST, THEN GROUP.");return;}var lines=["LOW SQUAD — MY FEED TRAIL, GROUPED BY PLATFORM ("+r.m.length+" marked cards, "+r.order.length+" groups)"];r.order.forEach(function(name){lines.push("");lines.push("== "+name+" — "+r.g[name].length+" marked ==");r.g[name].forEach(function(x,j){lines.push((j+1)+". Card "+(x.i+1)+" of "+x.n+" — "+x.t);});});lines.push("");lines.push("From THE FEED at low-squad-website.com — Watch, react, go live. Together.");out.value=lines.join("\n");paint("GROUPED TRAIL BUILT IN THE BOX. COPY IT OR CLEAR IT.");}
+go.addEventListener("click",build);
+cp.addEventListener("click",function(){if(!out.value){paint("GROUP YOUR TRAIL FIRST, THEN COPY IT.");return;}function done(){paint("COPIED — YOUR GROUPED TRAIL IS ON YOUR CLIPBOARD.");}function fallback(){out.focus();out.select();paint("CLIPBOARD UNAVAILABLE HERE — THE GROUPED TRAIL IS SELECTED, COPY IT MANUALLY.");}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(done,fallback);}else{fallback();}});
+cl.addEventListener("click",function(){out.value="";paint("GROUPED TRAIL CLEARED — YOUR MARKS ON THE CARDS STAY AS THEY ARE.");});
+paint();})();
+</script>

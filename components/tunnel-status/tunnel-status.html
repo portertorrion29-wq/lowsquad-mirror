@@ -1,0 +1,26 @@
+<!-- COMPONENT: tunnel-status — honest state strip for THE TUNNEL page.
+     Banked as Idea #2399 Dec 20, 2026; built Dec 20, 2026 (builder-update-20min round, 23:48 MST).
+     What: counts and lists ONLY the tunnel-state rows actually present on its own page
+       (elements with class tunnel-state), grouped by their data-state value:
+       authorized / up-on-box / blocked-on-box / not-claimed.
+     Honest limits, printed in the part itself: page-only total, never a house-wide claim,
+       never prints a public radio/chat URL that does not play publicly, never prints LIVE unverified.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}}
+     Rules: READS ONLY ITS OWN PAGE; SAVES/SENDS NOTHING; TRUE LINES ONLY (no phone numbers). -->
+<div class="tunnel-status" id="{{PREFIX}}box">
+  <p class="tunnel-status-title">{{TITLE}}</p>
+  <p class="tunnel-status-note">{{NOTE}}</p>
+  <ul class="tunnel-status-list" id="{{PREFIX}}list"></ul>
+  <p class="tunnel-status-status" id="{{PREFIX}}status" role="status">TUNNEL STATUS HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var list=document.getElementById(P+"list");var st=document.getElementById(P+"status");if(!list||!st)return;
+var rows=document.querySelectorAll(".tunnel-state");var counts={};var ids=[];
+for(var i=0;i<rows.length;i++){var s=rows[i].getAttribute("data-state")||"unspecified";counts[s]=(counts[s]||0)+1;ids.push((rows[i].id||"(no id)")+" = "+s);}
+function line(t){var li=document.createElement("li");li.textContent=t;list.appendChild(li);}
+line("TUNNEL STATES ON THIS PAGE: "+rows.length+" — COUNTED FROM THIS PAGE ITSELF.");
+for(var k in counts){line(k.toUpperCase()+": "+counts[k]);}
+line("ROWS: "+(ids.length?ids.join(" · "):"NONE"));
+st.textContent="TUNNEL STATUS: "+rows.length+" STATES LISTED ON THIS PAGE ONLY — NEVER A HOUSE-WIDE CLAIM, NEVER A PUBLIC RADIO/CHAT URL THAT DOES NOT PLAY PUBLICLY, NEVER LIVE UNVERIFIED.";
+})();
+</script>
