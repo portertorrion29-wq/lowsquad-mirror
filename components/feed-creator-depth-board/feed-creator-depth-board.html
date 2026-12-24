@@ -1,0 +1,20 @@
+<!-- COMPONENT: feed-creator-depth-board — creators grouped by how many registry entries they carry, counted from feed-data.json.
+     Banked Dec 23, 2026 — Idea #3788 (builder-update-20min round 17:01 MST); poster Idea #3789.
+     What: reads feed-data.json once, groups entries by creator, and bands creators by depth: 10+ ENTRIES / 5-9 ENTRIES / 2-4 ENTRIES / 1 ENTRY. At bank time: 241 entries, 211 creators — LOW SQUAD \u2014 house library 19 (the only 10+ creator); THE FUNNY RAIL 6 (5-9); 3 creators on 2-4; 206 creators on exactly 1 entry. Per band: true creator count + first 8 creator names with their counts. A creator count is a registry fact only \u2014 never a LIVE, view, reach or follower claim.
+     Honest limits printed in the part: registry facts only, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} -->
+<div class="feed-creator-depth-board" id="{{PREFIX}}box">
+  <img class="feed-creator-depth-board-poster" src="assets/feed-creator-depth-board-poster-2026-12-23.png" alt="FEED CREATOR-DEPTH BOARD poster \u2014 LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="feed-creator-depth-board-title">{{TITLE}}</p>
+  <p class="feed-creator-depth-board-note">{{NOTE}}</p>
+  <div class="feed-creator-depth-board-groups" id="{{PREFIX}}groups"></div>
+  <p class="feed-creator-depth-board-status" id="{{PREFIX}}status" role="status">FEED CREATOR-DEPTH BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var box=document.getElementById(P+"groups");var st=document.getElementById(P+"status");if(!box||!st)return;
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(dd){var entries=(dd&&dd.entries)?dd.entries:[];var byC={};entries.forEach(function(e){var c=e.creator||"CREATOR NOT LABELED";if(!byC[c])byC[c]=0;byC[c]++;});
+function band(n){return n>=10?"10+ ENTRIES":n>=5?"5-9 ENTRIES":n>=2?"2-4 ENTRIES":"1 ENTRY";}
+var order=["10+ ENTRIES","5-9 ENTRIES","2-4 ENTRIES","1 ENTRY"];var bands={};Object.keys(byC).forEach(function(c){var b=band(byC[c]);if(!bands[b])bands[b]=[];bands[b].push([c,byC[c]]);});box.innerHTML="";
+order.forEach(function(b){if(!bands[b])return;var list=bands[b].sort(function(a,z){return z[1]-a[1]||a[0].localeCompare(z[0]);});var sec=document.createElement("div");sec.className="feed-creator-depth-board-group";var h=document.createElement("p");h.className="feed-creator-depth-board-kind";h.textContent=b+" \u2014 "+list.length+" CREATORS";sec.appendChild(h);var ul=document.createElement("ul");ul.className="feed-creator-depth-board-list";list.slice(0,8).forEach(function(pair){var li=document.createElement("li");li.textContent=pair[0]+" \u2014 "+pair[1];ul.appendChild(li);});sec.appendChild(ul);box.appendChild(sec);});
+st.textContent="FEED CREATOR-DEPTH BOARD: "+entries.length+" REGISTRY ENTRIES ACROSS "+Object.keys(byC).length+" CREATORS, COUNTED FROM EACH ENTRY'S OWN creator IN feed-data.json \u2014 A CREATOR COUNT IS A REGISTRY FACT ONLY, NEVER A LIVE, VIEW, REACH OR FOLLOWER CLAIM. REGISTRY FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";}).catch(function(){st.textContent="FEED CREATOR-DEPTH BOARD: THE REGISTRY DID NOT ANSWER \u2014 NO BOARD CLAIMED, THE RIVER STANDS AS LOADED.";});})();
+</script>

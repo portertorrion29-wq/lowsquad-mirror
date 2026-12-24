@@ -407,4 +407,25 @@ body{padding-bottom:64px}
 <a href="truckers.html"><span class="tb-ico">🚛</span>TRUCKERS</a>
 <a href="partner-doors.html"><span class="tb-ico">🚪</span>DOORS</a>
 </nav>
+<!-- COMPONENT: games-alpha-kit-board — the three public-alpha games listed by alpha-kit element, counted from the games record itself.
+     Banked Dec 23, 2026 — Idea #3779 (builder-update-20min round 17:21 MST); poster Idea #3795.
+     What: renders the banked record counted Dec 23, 2026 from games.html + elevation-city.html: kit elements are FULLSCREEN / REPORT BUG / VERSION + PATCH NOTES / PROGRESS SAVES. Elevation City shows 4 of 4 (all four on elevation-city.html). Elevation Duty shows 4 of 4 (all four in its games.html sections, v0.6 'Cover Is Life'). Elevation: After Dark shows 0 of 4 on the record — its games.html section prints public alpha + grown adults only and no kit element, so none is claimed. Total: 8 of 12 element slots shown on the record.
+     Honest limits printed in the part: record facts only, no element claimed present that the record does not show, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: galphakit- GAMES ALPHA-KIT BOARD — EVERY GAME, EVERY KIT ELEMENT, PRINTED TRUE The three public-alpha games counted against the standing alpha kit — fullscreen, Report Bug, version + patch notes, progress saves — from the games record itself: Elevation City 4 of 4, Elevation Duty 4 of 4, Elevation: After Dark 0 of 4 printed on the record, so none is claimed for it. 8 of 12 slots shown. No element claimed present that the record does not show. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #LOWSQUAD #OnePack -->
+<div class="games-alpha-kit-board" id="galphakit-box">
+  <img class="games-alpha-kit-board-poster" src="assets/games-alpha-kit-board-poster-2026-12-23.png" alt="GAMES ALPHA-KIT BOARD poster — LOW SQUAD, WE BUILT DIFFERENT" width="1200" height="630" loading="lazy">
+  <p class="games-alpha-kit-board-title">GAMES ALPHA-KIT BOARD — EVERY GAME, EVERY KIT ELEMENT, PRINTED TRUE</p>
+  <p class="games-alpha-kit-board-note">The three public-alpha games counted against the standing alpha kit — fullscreen, Report Bug, version + patch notes, progress saves — from the games record itself: Elevation City 4 of 4, Elevation Duty 4 of 4, Elevation: After Dark 0 of 4 printed on the record, so none is claimed for it. 8 of 12 slots shown. No element claimed present that the record does not show. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #LOWSQUAD #OnePack</p>
+  <div class="games-alpha-kit-board-games" id="galphakit-games"></div>
+  <p class="games-alpha-kit-board-status" id="galphakit-status" role="status">GAMES ALPHA-KIT BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="galphakit-";var box=document.getElementById(P+"games");var st=document.getElementById(P+"status");if(!box||!st)return;
+var KIT=["FULLSCREEN","REPORT BUG","VERSION + PATCH NOTES","PROGRESS SAVES"];
+var GAMES=[{name:"ELEVATION CITY",kit:[1,1,1,1],where:"elevation-city.html carries all four"},{name:"ELEVATION DUTY",kit:[1,1,1,1],where:"games.html Duty sections carry all four — v0.6 'COVER IS LIFE'"},{name:"ELEVATION: AFTER DARK",kit:[0,0,0,0],where:"games.html After Dark section prints public alpha + grown adults only — no kit element on the record"}];
+var total=0,slots=0;box.innerHTML="";
+GAMES.forEach(function(g){var n=g.kit.reduce(function(a,b){return a+b;},0);total+=n;slots+=KIT.length;var sec=document.createElement("div");sec.className="games-alpha-kit-board-game";var h=document.createElement("p");h.className="games-alpha-kit-board-kind";h.textContent=g.name+" \u2014 "+n+" OF "+KIT.length+" KIT ELEMENTS ON THE RECORD";sec.appendChild(h);var ul=document.createElement("ul");ul.className="games-alpha-kit-board-list";KIT.forEach(function(k,i){var li=document.createElement("li");li.textContent=k+" \u2014 "+(g.kit[i]?"ON THE RECORD":"NOT PRINTED ON THE RECORD");ul.appendChild(li);});sec.appendChild(ul);var w=document.createElement("p");w.className="games-alpha-kit-board-note";w.textContent="Counted from: "+g.where+".";sec.appendChild(w);box.appendChild(sec);});
+st.textContent="GAMES ALPHA-KIT BOARD: "+total+" OF "+slots+" ALPHA-KIT ELEMENT SLOTS SHOWN ACROSS "+GAMES.length+" PUBLIC-ALPHA GAMES, COUNTED FROM THE GAMES RECORD ITSELF (games.html + elevation-city.html, Dec 23, 2026) \u2014 NO ELEMENT CLAIMED PRESENT THAT THE RECORD DOES NOT SHOW; AFTER DARK'S KIT IS NOT PRINTED ON THE RECORD AND IS NOT CLAIMED. RECORD FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";})();
+</script>
+
 </body></html>

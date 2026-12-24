@@ -27,7 +27,7 @@ a.btn.plum{background:#7b2d8b;color:#fff;border:1px solid #c9a227}
 <div class="wrap">
 <section class="diaj-hero">
 <h1>👑 DIAJ <span class="gold">HOUSE</span></h1>
-<div class="house-playing-tile" style="max-width:760px;margin:14px auto"><a href="feed.html" style="display:block;position:relative"><video autoplay muted loop playsinline preload="metadata" poster="topdog-og.jpg" src="feed/night-owl-radio.mp4" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #9AFF2B;border-radius:12px" aria-label="House video playing — tap into the feed"></video><span style="position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:.82rem;padding:4px 12px;border-radius:999px">▶ THE HOUSE IS PLAYING — TAP INTO THE FEED</span></a></div>
+<div class="house-playing-tile" style="max-width:760px;margin:14px auto"><a href="feed.html" style="display:block;position:relative"><video autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster.jpg" src="feed/night-owl-radio.mp4" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #9AFF2B;border-radius:12px" aria-label="House video playing — tap into the feed"></video><span style="position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:.82rem;padding:4px 12px;border-radius:999px">▶ THE HOUSE IS PLAYING — TAP INTO THE FEED</span></a></div>
 <p class="dj-tag">"Your presence. Your style."</p>
 <p class="dj-credit">DIAJ HOUSE — THE REASON THIS BRAND WAS BUILT.</p>
 <p>DIAJ House is the fashion brand of Torrion's wife — fashion, beauty and lifestyle, run out of Salt Lake City, Utah, as a family mission alongside LOW SQUAD. This page is HER window inside the house: her colors, her videos, her gallery, and the straight door to her own site.</p>
@@ -136,4 +136,24 @@ a.btn.plum{background:#7b2d8b;color:#fff;border:1px solid #c9a227}
 </section>
 <!-- /CONNECTED DOORS MESH -->
 <div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
-<script src="live-banner.js" defer></script></body></html>
+<script src="live-banner.js" defer></script><!-- COMPONENT: diaj-crossover-door-board — DIAJ House crossover doors counted from the diaj.html record only.
+     Banked Dec 23, 2026 — Idea #3780 (builder-update-20min round 17:41 MST); poster Idea #3808.
+     What: renders the record counted Dec 23, 2026 from diaj.html itself: 5 anchors to https://diajhouse.com (ENTER HER LIVE WINDOW / HER LIVE WINDOW / SHOP AT DIAJ HOUSE / SHOP THE REAL THING / HER LIVE WINDOW footer door) + 2 anchors to https://www.instagram.com/diajhouse = 7 crossover door anchors across 2 destinations, across the page's 8 windows (DIAJ HOUSE hero / HER OWN WINDOW / THE STORY / HER VIDEOS / THE DIAJ GALLERY / DIAJ ON INSTAGRAM / LIVE TOGETHER / EVERY DOOR CONNECTED).
+     Honest limits printed in the part: record facts only, no door claimed live that the record does not verify (doors counted as printed on diaj.html, not re-fetched as live this pass), DIAJ purple/gold stays on diaj.html only — this board renders in the house lime system everywhere else, one family-mission line, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: dcrossover- DIAJ CROSSOVER DOOR BOARD — HER DOORS, COUNTED FROM HER OWN PAGE DIAJ House doors counted from this page's own record: 5 doors straight to diajhouse.com and 2 to her Instagram @diajhouse — 7 crossover doors across 2 destinations, across this page's 8 windows. DIAJ House is a family mission alongside LOW SQUAD — she's the reason this brand was built. Her purple and gold stay on this page only. No door claimed live that the record does not verify. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #LOWSQUAD #OnePack -->
+<div class="diaj-crossover-door-board" id="dcrossover-box">
+  <img class="diaj-crossover-door-board-poster" src="assets/diaj-crossover-door-board-poster-2026-12-23.png" alt="DIAJ CROSSOVER DOOR BOARD poster — DIAJ House x LOW SQUAD, she's the reason this brand was built" width="1200" height="630" loading="lazy">
+  <p class="diaj-crossover-door-board-title">DIAJ CROSSOVER DOOR BOARD — HER DOORS, COUNTED FROM HER OWN PAGE</p>
+  <p class="diaj-crossover-door-board-note">DIAJ House doors counted from this page's own record: 5 doors straight to diajhouse.com and 2 to her Instagram @diajhouse — 7 crossover doors across 2 destinations, across this page's 8 windows. DIAJ House is a family mission alongside LOW SQUAD — she's the reason this brand was built. Her purple and gold stay on this page only. No door claimed live that the record does not verify. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #LOWSQUAD #OnePack</p>
+  <div class="diaj-crossover-door-board-doors" id="dcrossover-doors"></div>
+  <p class="diaj-crossover-door-board-status" id="dcrossover-status" role="status">DIAJ CROSSOVER DOOR BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="dcrossover-";var box=document.getElementById(P+"doors");var st=document.getElementById(P+"status");if(!box||!st)return;
+var DOORS=[{dest:"DIAJHOUSE.COM — HER OWN SITE",n:5,doors:"ENTER HER LIVE WINDOW · HER LIVE WINDOW · SHOP AT DIAJ HOUSE · SHOP THE REAL THING · HER LIVE WINDOW (EVERY DOOR)"},{dest:"INSTAGRAM — @diajhouse",n:2,doors:"DIAJ ON INSTAGRAM section door · EVERY DOOR Instagram door"}];
+var total=0;box.innerHTML="";
+DOORS.forEach(function(g){total+=g.n;var sec=document.createElement("div");sec.className="diaj-crossover-door-board-door";var h=document.createElement("p");h.className="diaj-crossover-door-board-kind";h.textContent=g.dest+" \u2014 "+g.n+" DOOR ANCHORS ON THE RECORD";sec.appendChild(h);var w=document.createElement("p");w.className="diaj-crossover-door-board-note";w.textContent="Doors as printed on diaj.html: "+g.doors+".";sec.appendChild(w);box.appendChild(sec);});
+st.textContent="DIAJ CROSSOVER DOOR BOARD: "+total+" CROSSOVER DOOR ANCHORS ACROSS "+DOORS.length+" DESTINATIONS, COUNTED FROM THE DIAJ.HTML RECORD ITSELF (Dec 23, 2026), ACROSS HER PAGE'S 8 WINDOWS \u2014 DIAJ HOUSE IS A FAMILY MISSION ALONGSIDE LOW SQUAD: SHE'S THE REASON THIS BRAND WAS BUILT. NO DOOR CLAIMED LIVE THAT THE RECORD DOES NOT VERIFY; DIAJ PURPLE/GOLD STAYS ON DIAJ.HTML ONLY. RECORD FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";})();
+</script>
+
+</body></html>

@@ -6,8 +6,10 @@
 .bc-logo{font-size:22px;font-weight:bold;letter-spacing:1px;color:#fff}.bc-logo span{color:#9AFF2B}
 .bc-pill{color:#000;background:#9AFF2B;font-weight:bold;font-size:11px;letter-spacing:1px;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .bc-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:2px solid #9AFF2B;border-radius:12px;overflow:hidden}
-#bc-slate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bc-state{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.78);color:#9AFF2B;font-weight:bold;font-size:12px;letter-spacing:1px;border:1px solid #9AFF2B;border-radius:999px;padding:5px 12px;pointer-events:none}
+#bc-slate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:bcPush 9s ease-in-out infinite alternate}
+@keyframes bcPush{from{transform:scale(1)}to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#bc-slate{animation:none}}
+.bc-state{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.78);color:#9AFF2B;font-weight:bold;font-size:12px;letter-spacing:1px;border:1px solid #9AFF2B;border-radius:999px;padding:5px 12px;pointer-events:none}
 .bc-note{color:#ddd;font-size:13px;line-height:1.5;margin:10px 0 0}
 .bc-note b{color:#9AFF2B}
 .bc-doors{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -19,9 +21,56 @@
 <div class="bc">
 <div class="bc-head"><div class="bc-logo">LOW <span>SQUAD</span> BROADCAST</div><div class="bc-pill">📡 CH 1 · 24/7</div></div>
 <div class="bc-frame">
-<video id="bc-slate" poster="topdog-og.jpg" src="assets-intro-cards/card-wsa.mp4" autoplay muted loop playsinline controls preload="auto" aria-label="LOW SQUAD intro — playing while the broadcast tower route opens"></video>
+<video id="bc-slate" poster="assets/ceo-face-poster.jpg" src="assets-intro-cards/card-wsa.mp4" autoplay muted loop playsinline controls preload="auto" aria-label="LOW SQUAD intro — playing while the broadcast tower route opens"></video>
 <div class="bc-state">NOT LIVE RIGHT NOW — THE INTRO IS PLAYING</div>
 </div>
+<!-- STAGE-SIDE MUSIC PLAYER (Dec 23, 2026 — Torrion's order): viewers watching the live on platforms that strip his music can hear BOTH here — the stream up top, the songs in this dock. House law: starts PAUSED, sound only when the visitor presses play. -->
+<div class="stage-music-dock" id="stage-music-dock">
+<style>
+.stage-music-dock{max-width:860px;margin:14px auto;background:#000;border:3px solid #9AFF2B;border-radius:12px;padding:14px 16px;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.stage-music-dock h2{margin:0 0 4px;font-size:20px;letter-spacing:.5px;color:#fff}
+.stage-music-dock h2 span{color:#9AFF2B}
+.stage-music-dock .smd-line{margin:0 0 10px;color:#ddd;font-size:14px;line-height:1.5}
+.stage-music-dock .smd-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage-music-dock .smd-bigplay{background:#9AFF2B;color:#000;border:0;border-radius:999px;font-weight:900;font-size:17px;letter-spacing:.5px;padding:12px 26px;cursor:pointer;font-family:inherit}
+.stage-music-dock .smd-bigplay:hover{background:#fff}
+.stage-music-dock .smd-now{color:#9AFF2B;font-weight:bold;font-size:14px}
+.stage-music-dock audio{width:100%;margin-top:10px}
+.stage-music-dock .smd-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stage-music-dock .smd-track{background:#111;color:#fff;border:2px solid #9AFF2B;border-radius:20px;padding:7px 13px;font-weight:bold;font-size:13px;cursor:pointer;font-family:inherit}
+.stage-music-dock .smd-track:hover{background:#9AFF2B;color:#000}
+.stage-music-dock .smd-track.on{background:#9AFF2B;color:#000}
+</style>
+<h2>🎵 HEAR THE MUSIC TOO — <span>CEO LOW-KEY</span></h2>
+<p class="smd-line">The stream is up top. The songs are right here — press play and hear both.</p>
+<div class="smd-row"><button type="button" class="smd-bigplay" id="smd-bigplay" aria-label="Play the music">▶ PLAY THE MUSIC</button><span class="smd-now" id="smd-now">Now playing: Doing My Dance</span></div>
+<audio id="smd-audio" src="songs/doing-my-dance.mp3" preload="none" controls></audio>
+<div class="smd-list" role="group" aria-label="CEO LOW-KEY tracks">
+<button type="button" class="smd-track" data-src="songs/doing-my-dance.mp3">1. Doing My Dance</button>
+<button type="button" class="smd-track" data-src="songs/lotta-people.mp3">2. Lotta People</button>
+<button type="button" class="smd-track" data-src="songs/they-aint-gon-die-for-you.mp3">3. They Ain't Gon' Die For You</button>
+<button type="button" class="smd-track" data-src="songs/recovery-squad-full.mp3">4. Recovery Squad</button>
+<button type="button" class="smd-track" data-src="songs/night-hoodie.mp3">5. Night Hoodie</button>
+<button type="button" class="smd-track" data-src="songs/low-squad-remix-vol1.mp3">6. LOW SQUAD Remix Vol. 1</button>
+<button type="button" class="smd-track" data-src="songs/singles-mix.mp3">7. Singles Mix</button>
+<button type="button" class="smd-track" data-src="songs/dont-wanna-grow-up.mp3">8. Don't Wanna Grow Up</button>
+</div>
+</div>
+<script>
+(function(){
+  var audio=document.getElementById("smd-audio"),big=document.getElementById("smd-bigplay"),now=document.getElementById("smd-now");
+  var tracks=[].slice.call(document.querySelectorAll("#stage-music-dock .smd-track"));
+  if(!audio||!big||!tracks.length)return;
+  function mark(){tracks.forEach(function(b){b.classList.toggle("on",audio.getAttribute("src")===b.getAttribute("data-src"));});}
+  function label(){var b=tracks.filter(function(x){return x.getAttribute("data-src")===audio.getAttribute("src");})[0];if(b)now.textContent="Now playing: "+b.textContent.replace(/^\d+\.\s*/,"");}
+  function sync(){big.textContent=audio.paused?"▶ PLAY THE MUSIC":"⏸ PAUSE";label();mark();}
+  big.addEventListener("click",function(){if(audio.paused){audio.play();}else{audio.pause();}});
+  tracks.forEach(function(b){b.addEventListener("click",function(){audio.src=b.getAttribute("data-src");audio.play();sync();});});
+  audio.addEventListener("play",sync);audio.addEventListener("pause",sync);
+  audio.addEventListener("ended",function(){var i=tracks.findIndex(function(x){return x.getAttribute("data-src")===audio.getAttribute("src");});var n=tracks[(i+1)%tracks.length];audio.src=n.getAttribute("data-src");audio.play();sync();});
+  sync();
+})();
+</script>
 <p class="bc-note" id="bc-note"><b>CH 1 — LOW SQUAD BROADCAST.</b> NOT LIVE RIGHT NOW — THE INTRO IS PLAYING. Our own 24/7 channel is built and broadcasting the house library in rotation from our own server; this window takes the live 24/7 feed the moment the public tower route opens. Until then the intro holds the channel — and when LOW SQUAD goes live, the live takes the channel. Sound starts muted by house law — tap the speaker in the player for sound.</p>
 <div class="bc-doors">
 <a class="bc-door" href="tv.html">📺 THE TV GUIDE</a>
@@ -38,5 +87,10 @@
 // sitting black while its fallback raced). When the tower route opens, the broadcast
 // lane restores the live HLS player here. The intro video above is plain HTML5:
 // autoplay, muted, looping — no script needed for it to play.
+// Fourth eyes check (Dec 23, 2026): this page iframed into the guides rendered
+// black/empty there and its state pill sat below the iframe fold — the pill now
+// rides the TOP of the frame, and the guide windows (index.html, tv.html) carry
+// the intro video directly instead of iframing this page. This page remains the
+// full-page CH 1 door.
 </script>
 </body></html>

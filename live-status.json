@@ -1,0 +1,43 @@
+{
+ "version": "3.6.2",
+ "at": "2026-12-24 00:53:45",
+ "mode": "idle",
+ "cycle_seconds": 60,
+ "holder": null,
+ "sticky": null,
+ "platforms": {
+  "rumble": {
+   "state": "unknown",
+   "signals": {
+    "direct": "unknown",
+    "mirror": "cached"
+   }
+  },
+  "youtube": {
+   "state": "offline",
+   "strength": "dual",
+   "signals": {
+    "channel_page": "offline",
+    "handle_page": "offline"
+   }
+  },
+  "kick": {
+   "state": "offline",
+   "strength": "dual",
+   "signals": {
+    "api_livestream": "offline",
+    "api_channel": "offline"
+   }
+  },
+  "twitch": {
+   "state": "offline",
+   "strength": "dual",
+   "signals": {
+    "decapi": "offline",
+    "page": "unknown",
+    "preview": "offline"
+   }
+  }
+ },
+ "why": "Nobody live \u2014 no platform confirmed live this cycle."
+}

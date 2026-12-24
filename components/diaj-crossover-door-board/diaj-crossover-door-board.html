@@ -1,0 +1,19 @@
+<!-- COMPONENT: diaj-crossover-door-board — DIAJ House crossover doors counted from the diaj.html record only.
+     Banked Dec 23, 2026 — Idea #3780 (builder-update-20min round 17:41 MST); poster Idea #3808.
+     What: renders the record counted Dec 23, 2026 from diaj.html itself: 5 anchors to https://diajhouse.com (ENTER HER LIVE WINDOW / HER LIVE WINDOW / SHOP AT DIAJ HOUSE / SHOP THE REAL THING / HER LIVE WINDOW footer door) + 2 anchors to https://www.instagram.com/diajhouse = 7 crossover door anchors across 2 destinations, across the page's 8 windows (DIAJ HOUSE hero / HER OWN WINDOW / THE STORY / HER VIDEOS / THE DIAJ GALLERY / DIAJ ON INSTAGRAM / LIVE TOGETHER / EVERY DOOR CONNECTED).
+     Honest limits printed in the part: record facts only, no door claimed live that the record does not verify (doors counted as printed on diaj.html, not re-fetched as live this pass), DIAJ purple/gold stays on diaj.html only — this board renders in the house lime system everywhere else, one family-mission line, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} -->
+<div class="diaj-crossover-door-board" id="{{PREFIX}}box">
+  <img class="diaj-crossover-door-board-poster" src="assets/diaj-crossover-door-board-poster-2026-12-23.png" alt="DIAJ CROSSOVER DOOR BOARD poster — DIAJ House x LOW SQUAD, she's the reason this brand was built" width="1200" height="630" loading="lazy">
+  <p class="diaj-crossover-door-board-title">{{TITLE}}</p>
+  <p class="diaj-crossover-door-board-note">{{NOTE}}</p>
+  <div class="diaj-crossover-door-board-doors" id="{{PREFIX}}doors"></div>
+  <p class="diaj-crossover-door-board-status" id="{{PREFIX}}status" role="status">DIAJ CROSSOVER DOOR BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"doors");var st=document.getElementById(P+"status");if(!box||!st)return;
+var DOORS=[{dest:"DIAJHOUSE.COM — HER OWN SITE",n:5,doors:"ENTER HER LIVE WINDOW · HER LIVE WINDOW · SHOP AT DIAJ HOUSE · SHOP THE REAL THING · HER LIVE WINDOW (EVERY DOOR)"},{dest:"INSTAGRAM — @diajhouse",n:2,doors:"DIAJ ON INSTAGRAM section door · EVERY DOOR Instagram door"}];
+var total=0;box.innerHTML="";
+DOORS.forEach(function(g){total+=g.n;var sec=document.createElement("div");sec.className="diaj-crossover-door-board-door";var h=document.createElement("p");h.className="diaj-crossover-door-board-kind";h.textContent=g.dest+" \u2014 "+g.n+" DOOR ANCHORS ON THE RECORD";sec.appendChild(h);var w=document.createElement("p");w.className="diaj-crossover-door-board-note";w.textContent="Doors as printed on diaj.html: "+g.doors+".";sec.appendChild(w);box.appendChild(sec);});
+st.textContent="DIAJ CROSSOVER DOOR BOARD: "+total+" CROSSOVER DOOR ANCHORS ACROSS "+DOORS.length+" DESTINATIONS, COUNTED FROM THE DIAJ.HTML RECORD ITSELF (Dec 23, 2026), ACROSS HER PAGE'S 8 WINDOWS \u2014 DIAJ HOUSE IS A FAMILY MISSION ALONGSIDE LOW SQUAD: SHE'S THE REASON THIS BRAND WAS BUILT. NO DOOR CLAIMED LIVE THAT THE RECORD DOES NOT VERIFY; DIAJ PURPLE/GOLD STAYS ON DIAJ.HTML ONLY. RECORD FACTS ONLY, NEVER LIVE UNVERIFIED. #TunnelEverything #TunnelVision";})();
+</script>

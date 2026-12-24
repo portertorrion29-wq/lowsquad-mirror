@@ -4051,3 +4051,39 @@ body.page-bg .room-card { background:rgba(13,13,13,.93); }
 .feed-platform-by-type-board-kind{font-weight:800;color:#9AFF2B;margin:6px 0}
 .feed-platform-by-type-board-list{color:#eee;line-height:1.6;margin:8px 0 0;padding-left:24px}
 .feed-platform-by-type-board-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+
+/* feed-creator-depth-board — Dec 23, 2026 (builder-update-20min, 17:01 MST) */
+.feed-creator-depth-board{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-creator-depth-board-poster{width:100%;height:auto;border-radius:8px;display:block}
+.feed-creator-depth-board-title{font-weight:800;color:#fff;margin:10px 0}
+.feed-creator-depth-board-note{color:#eee;line-height:1.6;margin:0}
+.feed-creator-depth-board-group{border-top:1px solid #2a2f2a;margin-top:12px;padding-top:8px}
+.feed-creator-depth-board-kind{font-weight:800;color:#9AFF2B;margin:6px 0}
+.feed-creator-depth-board-list{color:#eee;line-height:1.6;margin:8px 0 0;padding-left:24px}
+.feed-creator-depth-board-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+/* games-alpha-kit-board — Dec 23, 2026 (builder-update-20min, 17:21 MST) */
+.games-alpha-kit-board{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.games-alpha-kit-board-poster{width:100%;height:auto;border-radius:8px;display:block}
+.games-alpha-kit-board-title{font-weight:800;color:#fff;margin:10px 0}
+.games-alpha-kit-board-note{color:#eee;line-height:1.6;margin:0}
+.games-alpha-kit-board-game{border-top:1px solid #2a2f2a;margin-top:12px;padding-top:8px}
+.games-alpha-kit-board-kind{font-weight:800;color:#9AFF2B;margin:6px 0}
+.games-alpha-kit-board-list{color:#eee;line-height:1.6;margin:8px 0 0;padding-left:24px}
+.games-alpha-kit-board-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+/* feed-field-coverage-board — Dec 23, 2026 (builder-capability-expansion-2h, 17:34 MST) */
+.feed-field-coverage-board{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-field-coverage-board-poster{width:100%;height:auto;border-radius:8px;display:block}
+.feed-field-coverage-board-title{font-weight:800;color:#fff;margin:10px 0}
+.feed-field-coverage-board-note{color:#eee;line-height:1.6;margin:0}
+.feed-field-coverage-board-group{border-top:1px solid #2a2f2a;margin-top:12px;padding-top:8px}
+.feed-field-coverage-board-kind{font-weight:800;color:#9AFF2B;margin:6px 0}
+.feed-field-coverage-board-list{color:#eee;line-height:1.6;margin:8px 0 0;padding-left:24px}
+.feed-field-coverage-board-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+/* diaj-crossover-door-board — Dec 23, 2026 (builder-update-20min, 17:41 MST) */
+.diaj-crossover-door-board{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.diaj-crossover-door-board-poster{width:100%;height:auto;border-radius:8px;display:block}
+.diaj-crossover-door-board-title{font-weight:800;color:#fff;margin:10px 0}
+.diaj-crossover-door-board-note{color:#eee;line-height:1.6;margin:0}
+.diaj-crossover-door-board-door{border-top:1px solid #2a2f2a;margin-top:12px;padding-top:8px}
+.diaj-crossover-door-board-kind{font-weight:800;color:#9AFF2B;margin:6px 0}
+.diaj-crossover-door-board-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

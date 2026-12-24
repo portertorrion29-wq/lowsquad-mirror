@@ -1,0 +1,9 @@
+/* games-alpha-kit-board — reference extract. Live rules in shared style.css (Dec 23, 2026 — games-alpha-kit-board). */
+.games-alpha-kit-board{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.games-alpha-kit-board-poster{width:100%;height:auto;border-radius:8px;display:block}
+.games-alpha-kit-board-title{font-weight:800;color:#fff;margin:10px 0}
+.games-alpha-kit-board-note{color:#eee;line-height:1.6;margin:0}
+.games-alpha-kit-board-game{border-top:1px solid #2a2f2a;margin-top:12px;padding-top:8px}
+.games-alpha-kit-board-kind{font-weight:800;color:#9AFF2B;margin:6px 0}
+.games-alpha-kit-board-list{color:#eee;line-height:1.6;margin:8px 0 0;padding-left:24px}
+.games-alpha-kit-board-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
