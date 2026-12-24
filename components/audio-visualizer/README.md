@@ -1,0 +1,1 @@
+LIVE FREQUENCY ENGINE: mic-driven spectrum visualizer. Mounted on: live.html (above the stage-side music dock) and music.html (above THE PLAYER card). Source: ~/workspace/expansion-mirrors/audio-visualizer.html

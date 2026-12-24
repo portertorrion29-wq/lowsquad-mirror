@@ -1,0 +1,1 @@
+ASK SQUAD AI guide widget: floating launcher + chat box with house answers and voice input. Mounted on: index.html and live.html (fixed overlay, before </body>). Source: ~/workspace/expansion-mirrors/squad-guide-widget.html

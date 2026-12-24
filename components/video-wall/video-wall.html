@@ -1,14 +1,14 @@
 <!-- COMPONENT: video-wall — the playing-tile grid (banked Dec 20, 2026, builder-capability-expansion-2h run, 21:34 MST)
      The visual-first wall from the Dec 20 PLAYING-PLAYERS REBUILD: the video IS the invitation.
-     Tiles PLAY in place (autoplay muted loop playsinline, poster assets/ceo-face-poster.jpg, preload="metadata").
+     Tiles PLAY in place (autoplay muted loop playsinline, poster assets/ceo-face-poster-v2.jpg, preload="metadata").
      Styles ALREADY live in shared style.css (.vwall/.vtile section, Dec 20, 2026) — this part adds NO new CSS.
      Replace every {{TOKEN}}. Tile hrefs are real house doors QA-verified inside the build.
      HONEST STATES ONLY: a tile never prints LIVE unless the live is verified — recordings say
      PLAYING NOW / HOUSE CLIP / INTRO PLAYING; a platform tile that is not live carries its intro slate.
      Own files + official platform players only. No ripped media, no guessed IDs, no phone numbers. -->
 <div class="card" style="border-width:3px"><h2>{{WALL_HEADING}}</h2><p>{{WALL_INTRO}}</p><div class="vwall">
-<a class="vtile" href="{{DOOR_1}}"><span class="vt-badge">{{BADGE_1}}</span><video src="{{FILE_1}}" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{{LABEL_1}}"></video><span class="vt-label">{{LABEL_1}}<small>{{SUB_1}}</small></span></a>
-<a class="vtile" href="{{DOOR_2}}"><span class="vt-badge">{{BADGE_2}}</span><video src="{{FILE_2}}" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{{LABEL_2}}"></video><span class="vt-label">{{LABEL_2}}<small>{{SUB_2}}</small></span></a>
+<a class="vtile" href="{{DOOR_1}}"><span class="vt-badge">{{BADGE_1}}</span><video src="{{FILE_1}}" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{{LABEL_1}}"></video><span class="vt-label">{{LABEL_1}}<small>{{SUB_1}}</small></span></a>
+<a class="vtile" href="{{DOOR_2}}"><span class="vt-badge">{{BADGE_2}}</span><video src="{{FILE_2}}" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{{LABEL_2}}"></video><span class="vt-label">{{LABEL_2}}<small>{{SUB_2}}</small></span></a>
 <!-- PLATFORM PLAYER TILE (optional): swap the <video> for the platform's OFFICIAL player iframe, same .vtile shell:
 <a class="vtile" href="{{DOOR}}"><span class="vt-badge">{{BADGE}}</span><iframe src="{{OFFICIAL_PLAYER_URL}}" title="{{LABEL}}" loading="lazy" allowfullscreen></iframe><span class="vt-label">{{LABEL}}<small>{{SUB}}</small></span></a> -->
 </div><p style="text-align:center"><a class="btn" href="{{MAIN_DOOR}}">{{MAIN_DOOR_LABEL}}</a></p></div>

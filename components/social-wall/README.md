@@ -1,0 +1,1 @@
+Social Wall (Supabase-wired live wall: posts, comments, reactions, RSVPs, magic-link login; true numbers only — counts are real DB rows). Mounted on: index.html below the instant search section (components/instant-search), above the BIG FOUR / river. Source: ~/workspace/expansion-mirrors/social-wall.html

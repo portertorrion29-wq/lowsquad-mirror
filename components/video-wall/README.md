@@ -7,7 +7,7 @@
 **Usage:**
 1. Paste the snippet where the wall belongs, replace every `{{TOKEN}}`.
 2. Every tile's `src` is a house file that actually lives in the build (QA verifies each file exists, like any other link) or a platform's OFFICIAL player URL with a verified ID. Own files + official players only — no ripped media, no guessed IDs.
-3. Tiles carry `autoplay muted loop playsinline preload="metadata"` and `poster="assets/ceo-face-poster.jpg"` — the exact rebuild pattern. Whole tile is the door (`<a class="vtile">`).
+3. Tiles carry `autoplay muted loop playsinline preload="metadata"` and `poster="assets/ceo-face-poster-v2.jpg"` — the exact rebuild pattern. Whole tile is the door (`<a class="vtile">`).
 4. HONEST STATES ONLY: a tile never prints LIVE unverified. Recordings say PLAYING NOW / HOUSE CLIP; a platform that is not live carries its intro slate labeled INTRO PLAYING. The guarded live-stage gate still owns every real LIVE claim.
 5. The part saves nothing, sends nothing, stores nothing, and carries no phone numbers.
 

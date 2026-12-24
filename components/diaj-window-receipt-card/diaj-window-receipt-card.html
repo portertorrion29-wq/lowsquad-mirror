@@ -1,0 +1,24 @@
+<!-- COMPONENT: diaj-window-receipt-card — DIAJ window receipt, counted from diaj.html itself.
+     Banked Dec 23, 2026 — Idea #3832 (Work Wave 30-Min); built builder-update-20min Dec 23, 2026 19:21 MST; poster Idea #3843.
+     Receipt counted only from the DIAJ window pieces actually in this box (page-local), each check true from this round's pass:
+     diaj.html carries the purple/gold hero inside her window only; 5 anchors to diajhouse.com on the page and diajhouse.com resolved HTTP 200 this pass;
+     6 videos + 14 gallery images inside the window; this receipt renders in house black/#9AFF2B outside the window. Saves/sends nothing; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} -->
+<div class="diaj-window-receipt-card" id="{{PREFIX}}box">
+  <img class="diaj-window-receipt-card-poster" src="assets/diaj-window-receipt-poster-2026-12-23.png" alt="DIAJ WINDOW RECEIPT poster" width="1200" height="630" loading="lazy">
+  <p class="diaj-window-receipt-card-title">{{TITLE}}</p>
+  <ul class="diaj-window-receipt-card-rows">
+    <li data-check="window-colors">WINDOW COLORS — PASS: purple and gold live inside her window on diaj.html only.</li>
+    <li data-check="door">DOOR — PASS: 5 doors on diaj.html point to diajhouse.com, and diajhouse.com resolved HTTP 200 this pass.</li>
+    <li data-check="videos">VIDEOS — PASS: 6 videos play inside her window on diaj.html.</li>
+    <li data-check="gallery">GALLERY — PASS: 14 gallery images sit inside her window on diaj.html.</li>
+    <li data-check="outside-window">OUTSIDE THE WINDOW — PASS: this receipt renders in house black and #9AFF2B, never DIAJ purple/gold.</li>
+  </ul>
+  <p class="diaj-window-receipt-card-note">{{NOTE}}</p>
+  <p class="diaj-window-receipt-card-status" id="{{PREFIX}}status" role="status">DIAJ WINDOW RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;
+var rows=box.querySelectorAll("[data-check]");var names=[];rows.forEach(function(r){names.push(r.getAttribute("data-check"));});
+st.textContent="DIAJ WINDOW RECEIPT: "+rows.length+" CHECKS PRINTED ON THIS PAGE ("+names.join(" / ")+") \u2014 COUNTED FROM THIS BOX ONLY, EACH TRUE FROM THE DIAJ.HTML RECORD AND THIS PASS. DIAJ HOUSE IS A FAMILY MISSION ALONGSIDE LOW SQUAD: SHE'S THE REASON THIS BRAND WAS BUILT. SAVES NOTHING, SENDS NOTHING. #TunnelEverything #TunnelVision";})();
+</script>

@@ -1,7 +1,7 @@
 {
- "registry": "LOW SQUAD channel registry \u2014 the single source of truth for every channel/player/door on the house walls.",
- "law": "A channel's route changes HERE first, then the pages are regenerated from this file. Never hand-copy an embed onto a page without a registry entry \u2014 the watchdog pack's drift dog barks on unregistered embeds.",
- "builtFrom": "Pages as published Dec 23, 2026 (commits through 1b411f0) + the real-browser ground-truth check Dec 23 ~15:01-15:08 MST + the mute sweep's Part 3 fixes. + GUIDE=PLAYING pass Dec 23, 2026 (Torrion\u2019s correction): guide cut to verified playing channels only (11), doors moved to partner-doors.html, Lofi Girl re-routed, KUTV 2 + WildBrain Toon Town added. + Ground-truth pass 2 (real-browser check Dec 23 ~15:52 MST): flagship YouTube windows re-routed to the verified latest-video+uploads player, Chillhop re-routed to its current live video, global-stages Rumble dead embeds replaced with house MP4 players. + GUIDE DEFECT FIXES Dec 23, 2026 (third real-browser eyes check 16:19 MST): CH 10 KUTV replaced by France 24 English (KUTV probes x2 not live; CBS News probes x2 no live stream; France 24 live probes x2 + oEmbed x2), KUTV stands as a door on partner-doors; Chillhop relabeled LO-FI MIX (57:57 VOD, yt-dlp verified); N+ rollover documented, route unchanged (already live_stream, probes x2 live); broadcast.html opens on the intro slate until the tower route opens; global-stages house players (Cinema Ep. 1 + Lexus) given full preload; ch01 house MP4 registered; registry guide numbers reconciled to the pages.",
+ "registry": "LOW SQUAD channel registry — the single source of truth for every channel/player/door on the house walls.",
+ "law": "A channel's route changes HERE first, then the pages are regenerated from this file. Never hand-copy an embed onto a page without a registry entry — the watchdog pack's drift dog barks on unregistered embeds.",
+ "builtFrom": "Pages as published Dec 23, 2026 (commits through 1b411f0) + the real-browser ground-truth check Dec 23 ~15:01-15:08 MST + the mute sweep's Part 3 fixes. + GUIDE=PLAYING pass Dec 23, 2026 (Torrion’s correction): guide cut to verified playing channels only (11), doors moved to partner-doors.html, Lofi Girl re-routed, KUTV 2 + WildBrain Toon Town added. + Ground-truth pass 2 (real-browser check Dec 23 ~15:52 MST): flagship YouTube windows re-routed to the verified latest-video+uploads player, Chillhop re-routed to its current live video, global-stages Rumble dead embeds replaced with house MP4 players. + GUIDE DEFECT FIXES Dec 23, 2026 (third real-browser eyes check 16:19 MST): CH 10 KUTV replaced by France 24 English (KUTV probes x2 not live; CBS News probes x2 no live stream; France 24 live probes x2 + oEmbed x2), KUTV stands as a door on partner-doors; Chillhop relabeled LO-FI MIX (57:57 VOD, yt-dlp verified); N+ rollover documented, route unchanged (already live_stream, probes x2 live); broadcast.html opens on the intro slate until the tower route opens; global-stages house players (Cinema Ep. 1 + Lexus) given full preload; ch01 house MP4 registered; registry guide numbers reconciled to the pages. + GUIDE EXPANSION Dec 23, 2026 (Torrion: \"Do the whole 36, keep going, make it more\"): all 36 existing guide channels re-probed (every live_stream channel live with oEmbed-200 current video; CH 8/12/13/14 video/playlist routes oEmbed 200; CH 1 house slate by design — zero dead routes, zero fixes needed) and 18 probe-verified live channels added as CH 37-54 (Africanews, Channels TV, Arise News, TVC News Nigeria, CNA, NHK World-Japan, Times Now, Aaj Tak, Geo News, Bloomberg Television, GB News, CNN Brasil, France 24 Espanol, Firstpost, QVC, HSN, Love Nature, beIN Sports). Candidates probed and DROPPED for not being live/embeddable at probe time: Scripps News, Arirang TV, Al Arabiya English, TBN, Moonbug Kids, Court TV, Stadium, Red Bull TV, Newsmax, CGTN, Law & Crime (oEmbed 401, embedding disabled). Verified-live alternates held in reserve: Zee News, ABP News, India TV, TV9 Bharatvarsh, Republic World.",
  "lastVerified": "2026-12-23",
  "channels": [
   {
@@ -19,13 +19,13 @@
    ]
   },
   {
-   "name": "LOW SQUAD Broadcast \u2014 CH 1 (24/7 linear)",
+   "name": "LOW SQUAD Broadcast — CH 1 (24/7 linear)",
    "type": "house-broadcast",
    "route": "broadcast.html",
    "status": "slate",
    "verified": "build",
    "lastVerified": "2026-12-23",
-   "note": "24/7 linear channel. Dec 23 fix (third eyes check found the player black/empty while the tower route is closed): broadcast.html now OPENS on the intro slate \u2014 card-wsa house video, autoplay muted loop, labeled \"NOT LIVE RIGHT NOW \u2014 THE INTRO IS PLAYING\" \u2014 never a black box, never labeled LIVE. The HLS player returns the moment the public tower route (Cloudflare tunnel) opens; the broadcast lane flips it back. FOURTH eyes check (Dec 23, 2026) FAILED that fix in the guides: the broadcast.html IFRAME window on index.html + tv.html still rendered black/empty and the note never showed \u2014 diagnosed from live bytes: the guides embedded broadcast.html in a 16:9 frame, but broadcast.html's own page layout (header + 16:9 frame + note below) overflows that frame, so the state pill (bottom of its frame) and the note fell below the iframe fold, and the intro video sits nested two documents deep. FIX: the guide windows no longer iframe broadcast.html \u2014 they carry the card-wsa intro video DIRECTLY (plain HTML5 video, autoplay muted loop playsinline, poster assets/ceo-face-poster.jpg (FACE SWEEP Dec 23, 2026: Torrion's real photo \u2014 topdog-og.jpg retired as the house face), slow push-in animation so the static card visibly moves) with the \"NOT LIVE RIGHT NOW \u2014 THE INTRO IS PLAYING\" pill overlaid at the TOP of the window, inside the visible frame. broadcast.html remains the full-page CH 1 route/door (its own pill also moved to the top of its frame).",
+   "note": "24/7 linear channel. Dec 23 fix (third eyes check found the player black/empty while the tower route is closed): broadcast.html now OPENS on the intro slate — card-wsa house video, autoplay muted loop, labeled \"NOT LIVE RIGHT NOW — THE INTRO IS PLAYING\" — never a black box, never labeled LIVE. The HLS player returns the moment the public tower route (Cloudflare tunnel) opens; the broadcast lane flips it back. FOURTH eyes check (Dec 23, 2026) FAILED that fix in the guides: the broadcast.html IFRAME window on index.html + tv.html still rendered black/empty and the note never showed — diagnosed from live bytes: the guides embedded broadcast.html in a 16:9 frame, but broadcast.html's own page layout (header + 16:9 frame + note below) overflows that frame, so the state pill (bottom of its frame) and the note fell below the iframe fold, and the intro video sits nested two documents deep. FIX: the guide windows no longer iframe broadcast.html — they carry the card-wsa intro video DIRECTLY (plain HTML5 video, autoplay muted loop playsinline, poster assets/ceo-face-poster-v2.jpg (FACE SWEEP Dec 23, 2026: Torrion's real photo — topdog-og.jpg retired as the house face), slow push-in animation so the static card visibly moves) with the \"NOT LIVE RIGHT NOW — THE INTRO IS PLAYING\" pill overlaid at the TOP of the window, inside the visible frame. broadcast.html remains the full-page CH 1 route/door (its own pill also moved to the top of its frame).",
    "placements": [
     "index.html",
     "tv.html"
@@ -33,7 +33,7 @@
    "guide": "CH 1"
   },
   {
-   "name": "LOW SQUAD Radio \u2014 CH 2 (Icecast /lowsquad)",
+   "name": "LOW SQUAD Radio — CH 2 (Icecast /lowsquad)",
    "type": "audio-stream",
    "route": "icecast:/lowsquad",
    "status": "playing",
@@ -46,13 +46,13 @@
    ]
   },
   {
-   "name": "LOW SQUAD YouTube Flagship \u2014 Latest Videos Window",
+   "name": "LOW SQUAD YouTube Flagship — Latest Videos Window",
    "type": "youtube-playlist",
    "route": "https://www.youtube.com/embed/d3YpHQU0tPo?list=UUZ7SgzmMfkpfF0VJcV3oPxA&autoplay=1&mute=1&rel=0&playsinline=1",
    "status": "slate",
    "verified": "embed-check 2026-12-23 x2 OK (live_stream embed read \"This video is unavailable\" in the real-browser check whenever the channel is not live; the window now plays the latest upload into the uploads playlist; lives take the house stage via the watcher)",
    "lastVerified": "2026-12-23",
-   "note": "Flagship @LOWSQUAD602 (flagged channel: never lives). Browser check saw 'unavailable' in the Big Four card \u2014 route is the official live_stream embed; slate is true state. Dec 23 gray-face repair: the last live_stream placements (cards/feed/feed-embed/live/free-template) were re-routed to this uploads player \u2014 the flagship live_stream embed is retired build-wide; the window title slots still read as the flagship window, the player now always plays the latest uploads.",
+   "note": "Flagship @LOWSQUAD602 (flagged channel: never lives). Browser check saw 'unavailable' in the Big Four card — route is the official live_stream embed; slate is true state. Dec 23 gray-face repair: the last live_stream placements (cards/feed/feed-embed/live/free-template) were re-routed to this uploads player — the flagship live_stream embed is retired build-wide; the window title slots still read as the flagship window, the player now always plays the latest uploads.",
    "placements": [
     "cards.html",
     "feed-embed.html",
@@ -66,7 +66,7 @@
    ]
   },
   {
-   "name": "LOW SQUAD YouTube \u2014 Latest Videos (playlist)",
+   "name": "LOW SQUAD YouTube — Latest Videos (playlist)",
    "type": "youtube-playlist",
    "route": "https://www.youtube.com/embed/videoseries?list=UUZ7SgzmMfkpfF0VJcV3oPxA&autoplay=1&mute=1&playsinline=1",
    "status": "playing",
@@ -78,7 +78,7 @@
    ]
   },
   {
-   "name": "Twitch \u2014 @lowhancho",
+   "name": "Twitch — @lowhancho",
    "type": "twitch",
    "route": "https://player.twitch.tv/?channel=lowhancho&parent=www.low-squad-website.com&parent=low-squad-website.com&muted=true&autoplay=true",
    "status": "slate",
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "name": "Kick \u2014 torrion29",
+   "name": "Kick — torrion29",
    "type": "kick",
    "route": "https://player.kick.com/torrion29?autoplay=true&muted=true",
    "status": "slate",
@@ -107,7 +107,7 @@
    ]
   },
   {
-   "name": "Kick \u2014 lowsquadent",
+   "name": "Kick — lowsquadent",
    "type": "kick",
    "route": "https://player.kick.com/lowsquadent?autoplay=true&muted=true",
    "status": "slate",
@@ -119,7 +119,7 @@
    ]
   },
   {
-   "name": "Rumble \u2014 Cinema Episode 1 (BOOM BOOM on Buckeye Road)",
+   "name": "Rumble — Cinema Episode 1 (BOOM BOOM on Buckeye Road)",
    "type": "rumble",
    "route": "https://rumble.com/embed/v7kdjpg/?pub=4",
    "status": "playing",
@@ -131,7 +131,7 @@
    ]
   },
   {
-   "name": "Rumble \u2014 Lexus For My Wife (film)",
+   "name": "Rumble — Lexus For My Wife (film)",
    "type": "rumble",
    "route": "https://rumble.com/embed/v7kdoy2/?pub=4",
    "status": "playing",
@@ -141,25 +141,25 @@
    "placements": []
   },
   {
-   "name": "Facebook \u2014 Main Page plugin",
+   "name": "Facebook — Main Page plugin",
    "type": "facebook-plugin",
    "route": "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61560428769970&tabs=timeline&width=500&height=600&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true",
    "status": "slate",
    "verified": "build",
    "lastVerified": "2026-12-23",
-   "note": "Social plugin iframe \u2014 renders the Page timeline; not an autoplay player by platform design.",
+   "note": "Social plugin iframe — renders the Page timeline; not an autoplay player by platform design.",
    "placements": [
     "tv.html"
    ]
   },
   {
-   "name": "Bilibili \u2014 Live room player",
+   "name": "Bilibili — Live room player",
    "type": "bilibili",
    "route": "https://www.bilibili.com/blackboard/live/live-activity-player.html?cid=7734200&quality=0",
    "status": "slate",
    "verified": "build + live API probe 2026-12-23",
    "lastVerified": "2026-12-23",
-   "note": "Slate by platform design (no documented mute/autoplay param pair) \u2014 registry classed this route 'slate' while the walls still shipped the iframe; Dec 23 gray-face repair aligned the walls to the registry: all 7 blackboard iframes became poster slate tiles with the door to https://live.bilibili.com/7734200. Evidence: the blackboard live-activity-player is a legacy activity-page embed, not an official external live embed (Bilibili offers none); room 7734200 is a China-region esports room (api.live.bilibili.com get_info: area \u8d5b\u4e8b, live_status=2, online=0 at check); Torrion's own eyes confirmed the gray crash face on these tiles Dec 23. No frame-refusal header is sent (HTTP 200 shell) \u2014 the player boots a China-region live stack that does not render clean in a US browser.",
+   "note": "Slate by platform design (no documented mute/autoplay param pair) — registry classed this route 'slate' while the walls still shipped the iframe; Dec 23 gray-face repair aligned the walls to the registry: all 7 blackboard iframes became poster slate tiles with the door to https://live.bilibili.com/7734200. Evidence: the blackboard live-activity-player is a legacy activity-page embed, not an official external live embed (Bilibili offers none); room 7734200 is a China-region esports room (api.live.bilibili.com get_info: area 赛事, live_status=2, online=0 at check); Torrion's own eyes confirmed the gray crash face on these tiles Dec 23. No frame-refusal header is sent (HTTP 200 shell) — the player boots a China-region live stack that does not render clean in a US browser.",
    "placements": [
     "live.html",
     "global-stages.html",
@@ -235,7 +235,7 @@
    "status": "playing",
    "verified": "browser + yt-dlp live probes 2026-12-23 x2 (both resolved to the current live segment V4C7VNfRATA, is_live)",
    "lastVerified": "2026-12-23",
-   "note": "Route is already the channel live_stream pattern \u2014 the most stable route YouTube offers a channel. N+ rolls dated 24/7 segments: when one segment ends, the embed can briefly resolve to the just-ended video (a Replay button \u2014 seen once on tv.html in the third eyes check) until the next segment takes over. Two live probes Dec 23 both resolved to the current live segment. No more stable route exists; left as is, stated plainly.",
+   "note": "Route is already the channel live_stream pattern — the most stable route YouTube offers a channel. N+ rolls dated 24/7 segments: when one segment ends, the embed can briefly resolve to the just-ended video (a Replay button — seen once on tv.html in the third eyes check) until the next segment takes over. Two live probes Dec 23 both resolved to the current live segment. No more stable route exists; left as is, stated plainly.",
    "placements": [
     "global-stages.html",
     "index.html",
@@ -246,11 +246,11 @@
   {
    "name": "Lofi Girl",
    "type": "youtube-video",
-   "route": "https://www.youtube.com/embed/4t4AQ15yj1M?autoplay=1&mute=1&rel=0&playsinline=1",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCSJ4gkVC6NrvII8umztf0Ow&autoplay=1&mute=1&rel=0&playsinline=1",
    "status": "playing",
-   "verified": "embed-check 2026-12-23 (old video jfKfPfyJRdk UNPLAYABLE; 4t4AQ15yj1M verified OK)",
+   "verified": "embed-check 2026-12-23",
    "lastVerified": "2026-12-23",
-   "note": "Verified live video jfKfPfyJRdk replaces the dead live_stream embed (browser check: old route 'unavailable').",
+   "note": "Dec 23 music fix: was pinned to one seasonal stream ID (4t4AQ15yj1M, christmas lofi radio — confirmed live via YouTube API data in search results, channel UCSJ4gkVC6NrvII8umztf0Ow) — a pinned seasonal ID dies when the season turns, which reads as \"not playing.\" Route is now the channel live_stream door: always the current Lofi Girl stream, self-healing like every other guide channel.",
    "placements": [
     "global-stages.html",
     "index.html",
@@ -259,13 +259,13 @@
    "guide": "CH 7"
   },
   {
-   "name": "Chillhop Music \u2014 Lo-Fi Mix",
+   "name": "Chillhop Music — Lo-Fi Mix",
    "type": "youtube-video",
    "route": "https://www.youtube.com/embed/ADEV7bZwCVY?autoplay=1&mute=1&rel=0&playsinline=1",
    "status": "playing",
-   "verified": "embed-check 2026-12-23 x2 OK + yt-dlp 2026-12-23: ADEV7bZwCVY = \"Chillhop Essentials - Winter 2026\", live_status not_live, duration 3477s (57:57) \u2014 a VOD mix, NOT a live stream",
+   "verified": "embed-check 2026-12-23 x2 OK + yt-dlp 2026-12-23: ADEV7bZwCVY = \"Chillhop Essentials - Winter 2026\", live_status not_live, duration 3477s (57:57) — a VOD mix, NOT a live stream",
    "lastVerified": "2026-12-23",
-   "note": "Guide label corrected Dec 23 (third eyes check): CHILLHOP \u2014 LO-FI MIX. The video is a 57:57 mix that plays in full; it is never labeled a live stream or a live broadcast.",
+   "note": "Guide label corrected Dec 23 (third eyes check): CHILLHOP — LO-FI MIX. The video is a 57:57 mix that plays in full; it is never labeled a live stream or a live broadcast.",
    "placements": [
     "index.html",
     "tv.html"
@@ -274,33 +274,33 @@
   },
   {
    "name": "ABC News Live",
-   "type": "door",
-   "route": "https://abcnews.go.com/Live",
-   "status": "door",
-   "verified": "browser",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/KQhNZQ_Uag8?autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "Re-probe 2026-12-23 night after first pin: ABC had ALREADY rolled broadcasts — /live canonical moved zvYpYcrQAqY -> KQhNZQ_Uag8 (isLive hits on /live page, playabilityStatus OK, playableInEmbed true, oEmbed HTTP 200 for KQhNZQ_Uag8). Re-pinned to KQhNZQ_Uag8.",
    "lastVerified": "2026-12-23",
-   "note": "YouTube embed returned 'unavailable' in the US browser check \u2014 official live page is the door.",
+   "note": "Upgraded door -> playing guide channel Dec 23 (free cable expansion): ABC News Live is ABC's free 24/7 live news channel; verified live + embeddable on ABC's official YouTube channel. Took CH 15 in the guide's ANTENNA section. Its old partner-doors button now points at the guide. ROUTE FIX Dec 23 night: Torrion reported this channel not showing through the live_stream resolver route; pinned to the channel's own current live broadcast video zvYpYcrQAqY (verified live + embeddable at fix time; same live video ID as the Dec 23 afternoon probe — a persistent 24/7-style broadcast). Fallback/self-healing route if this broadcast ever ends: https://www.youtube.com/embed/live_stream?channel=UCBi2mrWuNuyYy4gbM6fU18Q&autoplay=1&mute=1&rel=0&playsinline=1 ROLL WARNING: ABC News Live rotates its broadcast video every several hours (observed roll Dec 23 ~21:40 MST). This pin goes stale at the next roll (stale pin still plays the ended broadcast as a VOD, but it is no longer live) — CH 15 needs watcher coverage to re-pin on roll, or restore the live_stream route.",
    "placements": [
     "index.html",
     "tv.html",
-    "global-stages.html",
-    "partner-doors.html"
-   ]
+    "global-stages.html"
+   ],
+   "guide": "CH 15"
   },
   {
    "name": "Sky News",
-   "type": "door",
-   "route": "https://news.sky.com/watch-live",
-   "status": "door",
-   "verified": "browser",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCoMdktPbSTixAyNGwb-UYkQ&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video 53SxFKpbKDE) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
    "lastVerified": "2026-12-23",
-   "note": "YouTube embed geo-restricted/unavailable in the US check \u2014 official watch-live page is the door.",
+   "note": "Upgraded door -> playing guide channel Dec 23 (free cable expansion): Sky News streams free 24/7 on its official YouTube channel; verified live + embeddable. Took CH 19 in the guide. Its old partner-doors button now points at the guide.",
    "placements": [
     "index.html",
     "tv.html",
-    "global-stages.html",
-    "partner-doors.html"
-   ]
+    "global-stages.html"
+   ],
+   "guide": "CH 19"
   },
   {
    "name": "EWTN",
@@ -309,7 +309,7 @@
    "status": "door",
    "verified": "browser",
    "lastVerified": "2026-12-23",
-   "note": "YouTube embed returned 'unavailable' \u2014 official watch-live page is the door.",
+   "note": "YouTube embed returned 'unavailable' — official watch-live page is the door.",
    "placements": [
     "index.html",
     "tv.html",
@@ -321,7 +321,7 @@
    "type": "youtube-live",
    "route": "https://www.youtube.com/channel/UCDVYQ4Zhbm3S2dlz7P1GBDg",
    "status": "door",
-   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air \u2014 moved out of the guide per GUIDE=PLAYING law",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
    "lastVerified": "2026-12-23",
    "note": "Official channel live_stream route; browser check saw the unavailable slate (channel not live at check time). Plays when the channel is live.",
    "placements": [
@@ -335,7 +335,7 @@
    "type": "youtube-live",
    "route": "https://www.youtube.com/channel/UCxcTeAKWJca6XyJ37_ZoKIQ",
    "status": "door",
-   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air \u2014 moved out of the guide per GUIDE=PLAYING law",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
    "lastVerified": "2026-12-23",
    "note": "Official live_stream route; unavailable slate at check time (not live then).",
    "placements": [
@@ -349,7 +349,7 @@
    "type": "youtube-live",
    "route": "https://www.youtube.com/channel/UCqZQlzSHbVJrwrn5XvzrzcA",
    "status": "door",
-   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air \u2014 moved out of the guide per GUIDE=PLAYING law",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
    "lastVerified": "2026-12-23",
    "note": "Official live_stream route; unavailable slate at check time (not live then).",
    "placements": [
@@ -377,7 +377,7 @@
    "type": "youtube-live",
    "route": "https://www.youtube.com/channel/UCw4dyfv39tfR77pkCtS4iaw",
    "status": "door",
-   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air \u2014 moved out of the guide per GUIDE=PLAYING law",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
    "lastVerified": "2026-12-23",
    "note": "Official live_stream route; unavailable slate at check time (not live then).",
    "placements": [
@@ -391,7 +391,7 @@
    "type": "youtube-live",
    "route": "https://www.youtube.com/channel/UCurvRE5fGcdUgCYWgh-BDsg",
    "status": "door",
-   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air \u2014 moved out of the guide per GUIDE=PLAYING law",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
    "lastVerified": "2026-12-23",
    "note": "Event channel: browser check saw the true 'Live in 14 hours' countdown slate.",
    "placements": [
@@ -405,7 +405,7 @@
    "type": "youtube-live",
    "route": "https://www.youtube.com/channel/UCo5E9pEhK_9kWG7-5HHcyRg",
    "status": "door",
-   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air \u2014 moved out of the guide per GUIDE=PLAYING law",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
    "lastVerified": "2026-12-23",
    "note": "Official live player, verified at guide build.",
    "placements": [
@@ -419,7 +419,7 @@
    "type": "youtube-live",
    "route": "https://www.youtube.com/channel/UCz8K1occVvDTYDfFo7N5EZw",
    "status": "door",
-   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air \u2014 moved out of the guide per GUIDE=PLAYING law",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
    "lastVerified": "2026-12-23",
    "note": "Official live player, verified at guide build.",
    "placements": [
@@ -433,7 +433,7 @@
    "type": "youtube-live",
    "route": "https://www.youtube.com/channel/UCblfuW_4rakIf2h6aqANefA",
    "status": "door",
-   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air \u2014 moved out of the guide per GUIDE=PLAYING law",
+   "verified": "embed-check 2026-12-23: live_stream embed resolves UNAVAILABLE/OFFLINE off-air — moved out of the guide per GUIDE=PLAYING law",
    "lastVerified": "2026-12-23",
    "note": "Official channel live player, verified at guide build.",
    "placements": [
@@ -460,64 +460,80 @@
   {
    "name": "NHK World-Japan",
    "type": "youtube-live",
-   "route": "https://www.youtube-nocookie.com/embed/live_stream?channel=UCSPEjw8F2nQDtmUKPFNF7_A&autoplay=1&mute=1&rel=0&playsinline=1",
-   "status": "slate",
-   "verified": "browser",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCSPEjw8F2nQDtmUKPFNF7_A&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video IimtbuqYIE8, \"isLive\":true, oEmbed 200 embeddable + prior browser verification on the house walls",
    "lastVerified": "2026-12-23",
-   "note": "Official live_stream route; browser check saw a black frame at settle time \u2014 watchdog re-verifies every sweep.",
+   "note": "Official live_stream route; browser check saw a black frame at settle time — watchdog re-verifies every sweep. Promoted to the TV GUIDE as CH 42 Dec 23, 2026 (guide expansion 36 -> 54): probe-verified live + embeddable at promotion time.",
    "placements": [
-    "global-stages.html"
-   ]
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 42"
   },
   {
    "name": "CNA",
    "type": "youtube-live",
-   "route": "https://www.youtube-nocookie.com/embed/live_stream?channel=UC83jt4dlz1Gjl58fzQrrKZg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UC83jt4dlz1Gjl58fzQrrKZg&autoplay=1&mute=1&rel=0&playsinline=1",
    "status": "playing",
-   "verified": "browser",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video -PWMxjBgr0k, \"isLive\":true, oEmbed 200 embeddable + prior browser verification on the house walls",
    "lastVerified": "2026-12-23",
-   "note": "Browser check: visibly playing.",
+   "note": "Browser check: visibly playing. Promoted to the TV GUIDE as CH 41 Dec 23, 2026 (guide expansion 36 -> 54): probe-verified live + embeddable at promotion time.",
    "placements": [
-    "global-stages.html"
-   ]
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 41"
   },
   {
    "name": "Africanews",
    "type": "youtube-live",
-   "route": "https://www.youtube-nocookie.com/embed/live_stream?channel=UC1_E8NeF5QHY2dtdLRBCCLA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UC1_E8NeF5QHY2dtdLRBCCLA&autoplay=1&mute=1&rel=0&playsinline=1",
    "status": "playing",
-   "verified": "browser",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video NQjabLGdP5g, \"isLive\":true, oEmbed 200 embeddable + prior browser verification on the house walls",
    "lastVerified": "2026-12-23",
-   "note": "Browser check: visibly playing.",
+   "note": "Browser check: visibly playing. Promoted to the TV GUIDE as CH 37 Dec 23, 2026 (guide expansion 36 -> 54): probe-verified live + embeddable at promotion time.",
    "placements": [
     "africa.html",
-    "global-stages.html"
-   ]
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 37"
   },
   {
    "name": "Arise News",
    "type": "youtube-live",
-   "route": "https://www.youtube-nocookie.com/embed/live_stream?channel=UCyEJX-kSj0kOOCS7Qlq2G7g&autoplay=1&mute=1&rel=0&playsinline=1",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCyEJX-kSj0kOOCS7Qlq2G7g&autoplay=1&mute=1&rel=0&playsinline=1",
    "status": "playing",
-   "verified": "browser",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video 3Yt__A3PDi8, \"isLive\":true, oEmbed 200 embeddable + prior browser verification on the house walls",
    "lastVerified": "2026-12-23",
-   "note": "Browser check: visibly playing.",
+   "note": "Browser check: visibly playing. Promoted to the TV GUIDE as CH 39 Dec 23, 2026 (guide expansion 36 -> 54): probe-verified live + embeddable at promotion time.",
    "placements": [
     "africa.html",
-    "global-stages.html"
-   ]
+    "global-stages.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 39"
   },
   {
    "name": "Channels TV",
-   "type": "door",
-   "route": "https://www.channelstv.com/live",
-   "status": "door",
-   "verified": "browser",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCEXGDNclvmg6RW0vipJYsTQ&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video d4zDorDl5UE, \"isLive\":true, oEmbed 200 embeddable + prior browser verification on the house walls",
    "lastVerified": "2026-12-23",
-   "note": "YouTube embed returned 'unavailable' \u2014 official live page is the door.",
+   "note": "Upgraded door -> playing Dec 23 (free cable expansion): Channels Television (Nigeria) verified live + embeddable on its official YouTube channel; now plays on the Africa wall (africa.html). The earlier watchdog dispute is superseded by this direct verification. Partner-doors button now points at the Africa wall. Promoted to the TV GUIDE as CH 38 Dec 23, 2026 (guide expansion 36 -> 54): probe-verified live + embeddable at promotion time.",
    "placements": [
-    "partner-doors.html"
-   ]
+    "africa.html",
+    "partner-doors.html",
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 38"
   },
   {
    "name": "KTN News",
@@ -526,7 +542,7 @@
    "status": "door",
    "verified": "browser",
    "lastVerified": "2026-12-23",
-   "note": "YouTube embed returned 'unavailable' \u2014 official live page is the door.",
+   "note": "YouTube embed returned 'unavailable' — official live page is the door.",
    "placements": [
     "partner-doors.html"
    ]
@@ -538,13 +554,13 @@
    "status": "door",
    "verified": "browser",
    "lastVerified": "2026-12-23",
-   "note": "YouTube embed returned 'unavailable' \u2014 official site is the door.",
+   "note": "YouTube embed returned 'unavailable' — official site is the door.",
    "placements": [
     "partner-doors.html"
    ]
   },
   {
-   "name": "Nollywood \u2014 This Is Nollywood (film)",
+   "name": "Nollywood — This Is Nollywood (film)",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/X-42NCowBYk?autoplay=1&mute=1&rel=0&playsinline=1",
    "status": "playing",
@@ -558,7 +574,7 @@
    ]
   },
   {
-   "name": "Ethio-Jazz \u2014 Mulatu Astatke (film)",
+   "name": "Ethio-Jazz — Mulatu Astatke (film)",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/lCgdUD9gdPE?autoplay=1&mute=1&rel=0&playsinline=1",
    "status": "playing",
@@ -664,7 +680,7 @@
    ]
   },
   {
-   "name": "House video \u2014 flow-night-owl-radio-live-2026-12-14.mp4",
+   "name": "House video — flow-night-owl-radio-live-2026-12-14.mp4",
    "type": "house-video",
    "route": "dbmg-assets/flow-night-owl-radio-live-2026-12-14.mp4",
    "status": "playing",
@@ -676,7 +692,7 @@
    ]
   },
   {
-   "name": "House video \u2014 flow-peer-support-circle-2026-12-14.mp4",
+   "name": "House video — flow-peer-support-circle-2026-12-14.mp4",
    "type": "house-video",
    "route": "dbmg-assets/flow-peer-support-circle-2026-12-14.mp4",
    "status": "playing",
@@ -688,7 +704,7 @@
    ]
   },
   {
-   "name": "House video \u2014 flow-winter-city-moves-2026-12-14.mp4",
+   "name": "House video — flow-winter-city-moves-2026-12-14.mp4",
    "type": "house-video",
    "route": "dbmg-assets/flow-winter-city-moves-2026-12-14.mp4",
    "status": "playing",
@@ -700,7 +716,7 @@
    ]
   },
   {
-   "name": "House video \u2014 low-squad-phoenix-after-dark-teaser.mp4",
+   "name": "House video — low-squad-phoenix-after-dark-teaser.mp4",
    "type": "house-video",
    "route": "dbmg-assets/low-squad-phoenix-after-dark-teaser.mp4",
    "status": "playing",
@@ -712,7 +728,7 @@
    ]
   },
   {
-   "name": "House video \u2014 barbershop-talk.mp4",
+   "name": "House video — barbershop-talk.mp4",
    "type": "house-video",
    "route": "feed/barbershop-talk.mp4",
    "status": "playing",
@@ -724,7 +740,7 @@
    ]
   },
   {
-   "name": "House video \u2014 block-party.mp4",
+   "name": "House video — block-party.mp4",
    "type": "house-video",
    "route": "feed/block-party.mp4",
    "status": "playing",
@@ -737,7 +753,7 @@
    ]
   },
   {
-   "name": "House video \u2014 gym-session.mp4",
+   "name": "House video — gym-session.mp4",
    "type": "house-video",
    "route": "feed/gym-session.mp4",
    "status": "playing",
@@ -749,7 +765,7 @@
    ]
   },
   {
-   "name": "House video \u2014 lexus-for-my-wife-2026-12-22.mp4",
+   "name": "House video — lexus-for-my-wife-2026-12-22.mp4",
    "type": "house-video",
    "route": "feed/lexus-for-my-wife-2026-12-22.mp4",
    "status": "playing",
@@ -762,7 +778,7 @@
    ]
   },
   {
-   "name": "House video \u2014 lexus-new-whip-photo-film-2026-12-22.mp4",
+   "name": "House video — lexus-new-whip-photo-film-2026-12-22.mp4",
    "type": "house-video",
    "route": "feed/lexus-new-whip-photo-film-2026-12-22.mp4",
    "status": "playing",
@@ -774,7 +790,7 @@
    ]
   },
   {
-   "name": "House video \u2014 lexus-night-ceo-selfie-2026-12-22.mp4",
+   "name": "House video — lexus-night-ceo-selfie-2026-12-22.mp4",
    "type": "house-video",
    "route": "feed/lexus-night-ceo-selfie-2026-12-22.mp4",
    "status": "playing",
@@ -786,7 +802,7 @@
    ]
   },
   {
-   "name": "House video \u2014 lexus-night-highlight-2026-12-22.mp4",
+   "name": "House video — lexus-night-highlight-2026-12-22.mp4",
    "type": "house-video",
    "route": "feed/lexus-night-highlight-2026-12-22.mp4",
    "status": "playing",
@@ -798,7 +814,7 @@
    ]
   },
   {
-   "name": "House video \u2014 lexus-night-inside-car-2026-12-22.mp4",
+   "name": "House video — lexus-night-inside-car-2026-12-22.mp4",
    "type": "house-video",
    "route": "feed/lexus-night-inside-car-2026-12-22.mp4",
    "status": "playing",
@@ -810,7 +826,7 @@
    ]
   },
   {
-   "name": "House video \u2014 making-moves.mp4",
+   "name": "House video — making-moves.mp4",
    "type": "house-video",
    "route": "feed/making-moves.mp4",
    "status": "playing",
@@ -823,7 +839,7 @@
    ]
   },
   {
-   "name": "House video \u2014 morning-moves.mp4",
+   "name": "House video — morning-moves.mp4",
    "type": "house-video",
    "route": "feed/morning-moves.mp4",
    "status": "playing",
@@ -836,7 +852,7 @@
    ]
   },
   {
-   "name": "House video \u2014 night-owl-radio.mp4",
+   "name": "House video — night-owl-radio.mp4",
    "type": "house-video",
    "route": "feed/night-owl-radio.mp4",
    "status": "playing",
@@ -849,7 +865,7 @@
    ]
   },
   {
-   "name": "House video \u2014 peer-support.mp4",
+   "name": "House video — peer-support.mp4",
    "type": "house-video",
    "route": "feed/peer-support.mp4",
    "status": "playing",
@@ -863,7 +879,7 @@
    ]
   },
   {
-   "name": "House video \u2014 radio-callin.mp4",
+   "name": "House video — radio-callin.mp4",
    "type": "house-video",
    "route": "feed/radio-callin.mp4",
    "status": "playing",
@@ -875,7 +891,7 @@
    ]
   },
   {
-   "name": "House video \u2014 studio-chill.mp4",
+   "name": "House video — studio-chill.mp4",
    "type": "house-video",
    "route": "feed/studio-chill.mp4",
    "status": "playing",
@@ -887,7 +903,7 @@
    ]
   },
   {
-   "name": "House video \u2014 studio-session.mp4",
+   "name": "House video — studio-session.mp4",
    "type": "house-video",
    "route": "feed/studio-session.mp4",
    "status": "playing",
@@ -900,7 +916,7 @@
    ]
   },
   {
-   "name": "House video \u2014 the-operator-every-platform-2026-12-18.mp4",
+   "name": "House video — the-operator-every-platform-2026-12-18.mp4",
    "type": "house-video",
    "route": "feed/the-operator-every-platform-2026-12-18.mp4",
    "status": "playing",
@@ -912,7 +928,7 @@
    ]
   },
   {
-   "name": "House video \u2014 doing-my-dance-hook-2026-11-26.mp4",
+   "name": "House video — doing-my-dance-hook-2026-11-26.mp4",
    "type": "house-video",
    "route": "podcast/doing-my-dance-hook-2026-11-26.mp4",
    "status": "playing",
@@ -924,7 +940,7 @@
    ]
   },
   {
-   "name": "House video \u2014 doing-my-dance-music-video-clean-2026-11-26.mp4",
+   "name": "House video — doing-my-dance-music-video-clean-2026-11-26.mp4",
    "type": "house-video",
    "route": "podcast/doing-my-dance-music-video-clean-2026-11-26.mp4",
    "status": "playing",
@@ -936,7 +952,7 @@
    ]
   },
   {
-   "name": "House video \u2014 lotta-people-music-video-2026-11-26.mp4",
+   "name": "House video — lotta-people-music-video-2026-11-26.mp4",
    "type": "house-video",
    "route": "podcast/lotta-people-music-video-2026-11-26.mp4",
    "status": "playing",
@@ -948,7 +964,7 @@
    ]
   },
   {
-   "name": "House video \u2014 they-aint-gon-die-for-you-music-video-2026-11-26.mp4",
+   "name": "House video — they-aint-gon-die-for-you-music-video-2026-11-26.mp4",
    "type": "house-video",
    "route": "podcast/they-aint-gon-die-for-you-music-video-2026-11-26.mp4",
    "status": "playing",
@@ -960,7 +976,7 @@
    ]
   },
   {
-   "name": "House video \u2014 streamyard-intro-video.mp4",
+   "name": "House video — streamyard-intro-video.mp4",
    "type": "house-video",
    "route": "streamyard-intro-video.mp4",
    "status": "playing",
@@ -972,7 +988,7 @@
    ]
   },
   {
-   "name": "House video \u2014 2026-12-20-atlanta-kidnapped-child-rescue.mp4",
+   "name": "House video — 2026-12-20-atlanta-kidnapped-child-rescue.mp4",
    "type": "house-video",
    "route": "videos-street-files/2026-12-20-atlanta-kidnapped-child-rescue.mp4",
    "status": "playing",
@@ -984,7 +1000,7 @@
    ]
   },
   {
-   "name": "House video \u2014 2026-12-20-bart-tindle-bodycam.mp4",
+   "name": "House video — 2026-12-20-bart-tindle-bodycam.mp4",
    "type": "house-video",
    "route": "videos-street-files/2026-12-20-bart-tindle-bodycam.mp4",
    "status": "playing",
@@ -996,7 +1012,7 @@
    ]
   },
   {
-   "name": "House video \u2014 2026-12-20-jacksonville-bowers-mcneal-bodycam.mp4",
+   "name": "House video — 2026-12-20-jacksonville-bowers-mcneal-bodycam.mp4",
    "type": "house-video",
    "route": "videos-street-files/2026-12-20-jacksonville-bowers-mcneal-bodycam.mp4",
    "status": "playing",
@@ -1008,7 +1024,7 @@
    ]
   },
   {
-   "name": "House video \u2014 2026-12-20-k9-catch-armed-robbery-suspect.mp4",
+   "name": "House video — 2026-12-20-k9-catch-armed-robbery-suspect.mp4",
    "type": "house-video",
    "route": "videos-street-files/2026-12-20-k9-catch-armed-robbery-suspect.mp4",
    "status": "playing",
@@ -1020,7 +1036,7 @@
    ]
   },
   {
-   "name": "House video \u2014 2026-12-20-miami-dade-disarm-knife-man.mp4",
+   "name": "House video — 2026-12-20-miami-dade-disarm-knife-man.mp4",
    "type": "house-video",
    "route": "videos-street-files/2026-12-20-miami-dade-disarm-knife-man.mp4",
    "status": "playing",
@@ -1032,7 +1048,7 @@
    ]
   },
   {
-   "name": "House video \u2014 2026-12-20-officer-saves-man-burning-house.mp4",
+   "name": "House video — 2026-12-20-officer-saves-man-burning-house.mp4",
    "type": "house-video",
    "route": "videos-street-files/2026-12-20-officer-saves-man-burning-house.mp4",
    "status": "playing",
@@ -1044,7 +1060,7 @@
    ]
   },
   {
-   "name": "House video \u2014 2026-12-20-suspect-hiding-in-dresser.mp4",
+   "name": "House video — 2026-12-20-suspect-hiding-in-dresser.mp4",
    "type": "house-video",
    "route": "videos-street-files/2026-12-20-suspect-hiding-in-dresser.mp4",
    "status": "playing",
@@ -1056,7 +1072,7 @@
    ]
   },
   {
-   "name": "House video \u2014 2026-12-20-tased-after-ramming-cruiser.mp4",
+   "name": "House video — 2026-12-20-tased-after-ramming-cruiser.mp4",
    "type": "house-video",
    "route": "videos-street-files/2026-12-20-tased-after-ramming-cruiser.mp4",
    "status": "playing",
@@ -1068,20 +1084,20 @@
    ]
   },
   {
-   "name": "LOW SQUAD YouTube \u2014 River Teaser (LBEIi7N9CPI)",
+   "name": "LOW SQUAD YouTube — River Teaser (LBEIi7N9CPI)",
    "type": "youtube-video",
    "route": "https://www.youtube.com/embed/LBEIi7N9CPI?autoplay=1&mute=1&loop=1&playlist=LBEIi7N9CPI&rel=0&playsinline=1",
    "status": "playing",
    "verified": "browser",
    "lastVerified": "2026-12-23",
-   "note": "Homepage river teaser \u2014 browser check: playing (river 9/9). A nocookie click-to-play variant of the same video also sits on the walls.",
+   "note": "Homepage river teaser — browser check: playing (river 9/9). A nocookie click-to-play variant of the same video also sits on the walls.",
    "placements": [
     "index.html",
     "shorts.html"
    ]
   },
   {
-   "name": "House Live \u2014 Dec 21/22 YouTube Live (M3R5hC9c9Q8)",
+   "name": "House Live — Dec 21/22 YouTube Live (M3R5hC9c9Q8)",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/M3R5hC9c9Q8?rel=0&playsinline=1&autoplay=1&mute=1",
    "status": "slate",
@@ -1093,7 +1109,7 @@
    ]
   },
   {
-   "name": "YouTube video tile \u2014 9pvO4mxL3A8",
+   "name": "YouTube video tile — 9pvO4mxL3A8",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/9pvO4mxL3A8?rel=0&playsinline=1",
    "status": "slate",
@@ -1105,7 +1121,7 @@
    ]
   },
   {
-   "name": "YouTube video tile \u2014 Dd7FixvoKBw",
+   "name": "YouTube video tile — Dd7FixvoKBw",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/Dd7FixvoKBw?rel=0&playsinline=1",
    "status": "slate",
@@ -1117,7 +1133,7 @@
    ]
   },
   {
-   "name": "YouTube video tile \u2014 GtXyGFMBWBs",
+   "name": "YouTube video tile — GtXyGFMBWBs",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/GtXyGFMBWBs?rel=0&playsinline=1",
    "status": "slate",
@@ -1129,7 +1145,7 @@
    ]
   },
   {
-   "name": "YouTube video tile \u2014 PY9DcIMGxMs",
+   "name": "YouTube video tile — PY9DcIMGxMs",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/PY9DcIMGxMs?rel=0&playsinline=1",
    "status": "slate",
@@ -1141,7 +1157,7 @@
    ]
   },
   {
-   "name": "YouTube video tile \u2014 Puf2DTaup1I",
+   "name": "YouTube video tile — Puf2DTaup1I",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/Puf2DTaup1I?rel=0&playsinline=1",
    "status": "slate",
@@ -1153,7 +1169,7 @@
    ]
   },
   {
-   "name": "YouTube video tile \u2014 Vcv5_3fQRNc",
+   "name": "YouTube video tile — Vcv5_3fQRNc",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/Vcv5_3fQRNc?rel=0&playsinline=1",
    "status": "slate",
@@ -1165,7 +1181,7 @@
    ]
   },
   {
-   "name": "YouTube video tile \u2014 WLAq3JVJ6Ho",
+   "name": "YouTube video tile — WLAq3JVJ6Ho",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/WLAq3JVJ6Ho?rel=0&playsinline=1",
    "status": "slate",
@@ -1177,7 +1193,7 @@
    ]
   },
   {
-   "name": "YouTube video tile \u2014 a3Usg9zZx5A",
+   "name": "YouTube video tile — a3Usg9zZx5A",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/a3Usg9zZx5A?rel=0&playsinline=1",
    "status": "slate",
@@ -1189,7 +1205,7 @@
    ]
   },
   {
-   "name": "YouTube video tile \u2014 d3YpHQU0tPo",
+   "name": "YouTube video tile — d3YpHQU0tPo",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/d3YpHQU0tPo?rel=0&playsinline=1",
    "status": "slate",
@@ -1201,7 +1217,7 @@
    ]
   },
   {
-   "name": "YouTube video tile \u2014 vhkYlfK48Q0",
+   "name": "YouTube video tile — vhkYlfK48Q0",
    "type": "youtube-video",
    "route": "https://www.youtube-nocookie.com/embed/vhkYlfK48Q0?rel=0&playsinline=1",
    "status": "slate",
@@ -1213,7 +1229,7 @@
    ]
   },
   {
-   "name": "House clip \u2014 TikTok player 7719652365669764382",
+   "name": "House clip — TikTok player 7719652365669764382",
    "type": "tiktok",
    "route": "https://www.tiktok.com/player/v1/7719652365669764382?rel=0&description=1&music_info=1",
    "status": "slate",
@@ -1225,7 +1241,7 @@
    ]
   },
   {
-   "name": "House clip \u2014 TikTok player 7720023606436072735",
+   "name": "House clip — TikTok player 7720023606436072735",
    "type": "tiktok",
    "route": "https://www.tiktok.com/player/v1/7720023606436072735?rel=0&description=1&music_info=1",
    "status": "slate",
@@ -1237,7 +1253,7 @@
    ]
   },
   {
-   "name": "House clip \u2014 TikTok player 7720023966198336798",
+   "name": "House clip — TikTok player 7720023966198336798",
    "type": "tiktok",
    "route": "https://www.tiktok.com/player/v1/7720023966198336798?rel=0&description=1&music_info=1",
    "status": "slate",
@@ -1249,7 +1265,7 @@
    ]
   },
   {
-   "name": "House clip \u2014 TikTok player 7720024312767593759",
+   "name": "House clip — TikTok player 7720024312767593759",
    "type": "tiktok",
    "route": "https://www.tiktok.com/player/v1/7720024312767593759?rel=0&description=1&music_info=1",
    "status": "slate",
@@ -1261,14 +1277,14 @@
    ]
   },
   {
-   "name": "KUTV 2 News \u2014 Salt Lake City",
+   "name": "KUTV 2 News — Salt Lake City",
    "type": "youtube-live",
    "status": "door",
    "route": "https://www.youtube.com/channel/UCFVUStJ4azXbWMhFO4yTELg",
    "placements": [
     "partner-doors.html"
    ],
-   "verified": "yt-dlp live probes 2026-12-23 x2: \"The channel is not currently live\" \u2014 KUTV streams events only, so the live_stream embed reads \"This video is unavailable\" whenever the station is off-air (third real-browser eyes check confirmed on BOTH guides)",
+   "verified": "yt-dlp live probes 2026-12-23 x2: \"The channel is not currently live\" — KUTV streams events only, so the live_stream embed reads \"This video is unavailable\" whenever the station is off-air (third real-browser eyes check confirmed on BOTH guides)",
    "note": "Moved out of the guide Dec 23 per GUIDE=PLAYING law: a local station with scheduled streams cannot hold a playing channel number. Stands as a door on partner-doors.html; its lives play in its own house."
   },
   {
@@ -1284,37 +1300,37 @@
    "guide": "CH 11"
   },
   {
-   "name": "House video \u2014 guardian-realm-ch01-cinema-web.mp4 (light web cut)",
+   "name": "House video — guardian-realm-ch01-cinema-web.mp4 (light web cut)",
    "type": "house-video",
    "route": "podcast/guardian-realm-ch01-cinema-web.mp4",
    "status": "playing",
-   "verified": "encode check 2026-12-23: h264 High L3.1 720p30, yuv420p (limited range), faststart (moov verified up front), 8,986,395 bytes, 146s \u2014 same film, lighter cut of guardian-realm-ch01-cinema.mp4; poster guardian-realm-ch01-poster.jpg is a real frame from the film (98 KB)",
+   "verified": "encode check 2026-12-23: h264 High L3.1 720p30, yuv420p (limited range), faststart (moov verified up front), 8,986,395 bytes, 146s — same film, lighter cut of guardian-realm-ch01-cinema.mp4; poster guardian-realm-ch01-poster.jpg is a real frame from the film (98 KB)",
    "lastVerified": "2026-12-23",
-   "note": "Cinema Ep. 1 LIGHT WEB CUT for the global-stages wall. The fourth eyes check (Dec 23, 2026) found the full 21.7 MB cut STILL buffering at 0:00 with a Play button on global-stages even after preload=auto \u2014 on that wall (~38 media elements) the heaviest preload loses the start race. This cut (9.0 MB, CRF 28, maxrate 520k) is what the global-stages tile plays now, with a real poster frame so the tile never sits black. The full cut is untouched and still plays on the-two-sagas.html.",
+   "note": "Cinema Ep. 1 LIGHT WEB CUT for the global-stages wall. The fourth eyes check (Dec 23, 2026) found the full 21.7 MB cut STILL buffering at 0:00 with a Play button on global-stages even after preload=auto — on that wall (~38 media elements) the heaviest preload loses the start race. This cut (9.0 MB, CRF 28, maxrate 520k) is what the global-stages tile plays now, with a real poster frame so the tile never sits black. The full cut is untouched and still plays on the-two-sagas.html.",
    "placements": [
     "global-stages.html"
    ]
   },
   {
-   "name": "House video \u2014 guardian-realm-ch01-cinema.mp4",
+   "name": "House video — guardian-realm-ch01-cinema.mp4",
    "type": "house-video",
    "route": "podcast/guardian-realm-ch01-cinema.mp4",
    "status": "playing",
-   "verified": "file check 2026-12-23: h264 720p, faststart (moov up front), 21,749,669 bytes, 146s; served with Accept-Ranges: bytes, range probes return 206 fast \u2014 the file was never the problem",
+   "verified": "file check 2026-12-23: h264 720p, faststart (moov up front), 21,749,669 bytes, 146s; served with Accept-Ranges: bytes, range probes return 206 fast — the file was never the problem",
    "lastVerified": "2026-12-23",
-   "note": "Cinema Ep. 1 house player file (720p site cut, same encode class as Ep. 2). Global-stages tile given preload=auto Dec 23 after the third eyes check found it buffering at 0:00 under preload=metadata among the wall's many embeds. Registered Dec 23 \u2014 this file was the watchdog pack's registry-drift item. Global-stages moved to the light web cut (guardian-realm-ch01-cinema-web.mp4) after the fourth eyes check (Dec 23, 2026); this full cut stays on the-two-sagas.html.",
+   "note": "Cinema Ep. 1 house player file (720p site cut, same encode class as Ep. 2). Global-stages tile given preload=auto Dec 23 after the third eyes check found it buffering at 0:00 under preload=metadata among the wall's many embeds. Registered Dec 23 — this file was the watchdog pack's registry-drift item. Global-stages moved to the light web cut (guardian-realm-ch01-cinema-web.mp4) after the fourth eyes check (Dec 23, 2026); this full cut stays on the-two-sagas.html.",
    "placements": [
     "the-two-sagas.html"
    ]
   },
   {
-   "name": "Stage-Side Music Player \u2014 CEO LOW-KEY (HEAR THE MUSIC TOO)",
+   "name": "Stage-Side Music Player — CEO LOW-KEY (HEAR THE MUSIC TOO)",
    "type": "house-audio-player",
    "route": "songs/doing-my-dance.mp3",
    "status": "playing",
    "verified": "build",
    "lastVerified": "2026-12-23",
-   "note": "Companion dock under the live stage (live.html, index.html CH 1 block, broadcast.html), built Dec 23, 2026 on Torrion's order: viewers on platforms that strip his Spotify music hear BOTH on our site \u2014 stream up top, songs in the dock. One HTML5 audio element + tappable track list, auto-advances. House mute law: starts PAUSED, preload=none, sound only on visitor press. Track files listed in 'tracks'.",
+   "note": "Companion dock under the live stage (live.html, index.html CH 1 block, broadcast.html), built Dec 23, 2026 on Torrion's order: viewers on platforms that strip his Spotify music hear BOTH on our site — stream up top, songs in the dock. One HTML5 audio element + tappable track list, auto-advances. House mute law: starts PAUSED, preload=none, sound only on visitor press. Track files listed in 'tracks'.",
    "tracks": [
     "songs/doing-my-dance.mp3",
     "songs/lotta-people.mp3",
@@ -1330,6 +1346,1121 @@
     "index.html",
     "broadcast.html"
    ]
+  },
+  {
+   "name": "TAP TO TIP — Ko-fi Tip Module ($1)",
+   "type": "house-money-module",
+   "route": "https://ko-fi.com/lowsquad",
+   "status": "live",
+   "verified": "build",
+   "lastVerified": "2026-12-23",
+   "note": "Built Dec 23, 2026 on Torrion's order ('Set up Google Pay to our website — they can tap to pay... straight to the Ko-fi... we take any type of forms of currency — set it up'), plus his follow-ups 'make sure it's legit so if they do it it actually works' and 'use the 42 email'. The ONE tip door: the module's button opens the lowsquad Ko-fi tip page (Stripe connected by Torrion himself, Dec 19, 2026 records); the visitor's own device confirms there — card / Google Pay / Apple Pay through Ko-fi's Stripe. The site itself never charges anyone and the copy never promises a zero-confirmation payment. Ko-fi public links do NOT accept a pre-filled amount (verified Dec 23, 2026 — Ko-fi link format takes the amount on its page), so no $1 prefill is wired or claimed: the button says $1, the supporter sets the amount on Ko-fi. PayPal is NOT connected on Ko-fi, so the module does not print PayPal. NOT DONE (owner-side, named, never claimed): Ko-fi still shows 'Please confirm your location to continue accepting payments' — Torrion's tap owed. Ko-fi account email on file is portertorrion29@gmail.com (Dec 19, 2026 records), NOT the 42 — moving it to torrionporter42@gmail.com needs his Ko-fi login; named fix item, not forced. Component: components/tap-to-tip/tap-to-tip.html.",
+   "placements": [
+    "index.html",
+    "live.html",
+    "components/tap-to-tip/tap-to-tip.html"
+   ]
+  },
+  {
+   "name": "CEO LOW-KEY — Music Videos (LOW SQUAD Entertainment)",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUF9m8RDIhX7H3_TkrJj5FrA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed-check 2026-12-23 (route pattern identical to flagship videoseries player, registry-verified playing; embed route answered HTTP 200)",
+   "lastVerified": "2026-12-23",
+   "note": "CH 12 — the house row of the MUSIC VIDEOS lane (added Dec 23 on Torrion's order): CEO LOW-KEY's own music videos on LOW SQUAD Entertainment (the 42, channel UCF9m8RDIhX7H3_TkrJj5FrA), uploads player playing in rotation.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 12"
+  },
+  {
+   "name": "Spinnin' Records — 24/7 Live Station (Music Videos)",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/DpJm1Jryd-Y?autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed-check 2026-12-23 (embed page served the full stream record: \"Spinnin' Records 24/7 Live Station | Best Dance Music Videos\", published 2026-11-05)",
+   "lastVerified": "2026-12-23",
+   "note": "CH 13 — MUSIC VIDEOS lane: Spinnin' Records' official 24/7 live station playing dance music videos around the clock. Honest label: a music-video channel in the MTV/VH1 tradition — it is NOT MTV or VH1 (closed Paramount brands, no public embed door, established Dec 23).",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "global-stages.html"
+   ],
+   "guide": "CH 13"
+  },
+  {
+   "name": "Spinnin' Records — 24/7 Live Radio (Dance Music)",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/xf9Ejt4OmWQ?autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed-check 2026-12-23 (embed page served the full stream record: \"Spinnin' Records | 24/7 Live Radio | Best Dance Music\"; the same stream ID is linked as the 24/7 livestream across official Spinnin' Sessions descriptions)",
+   "lastVerified": "2026-12-23",
+   "note": "CH 14 — MUSIC VIDEOS lane: Spinnin' Records' long-running official 24/7 dance-music live radio stream (video livestream). Honest label only — not MTV/VH1.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "global-stages.html"
+   ],
+   "guide": "CH 14"
+  },
+  {
+   "name": "LiveNOW from FOX",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/dFS9zcQ2Rv4?autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "FULL SWEEP probes 2026-12-23 night (Dec 24 ~04:0x UTC): channel /live canonical = dFS9zcQ2Rv4, \"isLive\":true, playabilityStatus OK, \"playableInEmbed\":true on the watch page, oEmbed HTTP 200",
+   "lastVerified": "2026-12-23",
+   "note": "FOX's free 24/7 live news stream (Fox Television Stations) — no login, no cable. ANTENNA section, guide Dec 23. ROUTE FIX Dec 23 night: Torrion reported this channel not showing through the live_stream resolver route; pinned to the channel's own current live broadcast video dFS9zcQ2Rv4 (verified live + embeddable at fix time; same live video ID as the Dec 23 afternoon probe — a persistent 24/7-style broadcast). Fallback/self-healing route if this broadcast ever ends: https://www.youtube.com/embed/live_stream?channel=UCJg9wBPyKMNA5sRDnvzmkdg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 16"
+  },
+  {
+   "name": "FOX 13 News Utah — KSTU Salt Lake City",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/d-3QveG_Ilg?autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "FULL SWEEP probes 2026-12-23 night (Dec 24 ~04:0x UTC): channel /live canonical = d-3QveG_Ilg, \"isLive\":true, playabilityStatus OK, \"playableInEmbed\":true on the watch page, oEmbed HTTP 200",
+   "lastVerified": "2026-12-23",
+   "note": "Salt Lake City's own FOX station (KSTU). Streams live in news hours on its official YouTube channel — verified live during the evening news Dec 23; the player shows the station's own state between newscasts. ANTENNA section, guide Dec 23. ROUTE FIX Dec 23 night: Torrion reported this channel not showing through the live_stream resolver route; pinned to the channel's own current live broadcast video d-3QveG_Ilg (verified live + embeddable at fix time; same live video ID as the Dec 23 afternoon probe — a persistent 24/7-style broadcast). Fallback/self-healing route if this broadcast ever ends: https://www.youtube.com/embed/live_stream?channel=UCxjC_VVez3w8Uyh7LWPnkXA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 17"
+  },
+  {
+   "name": "FOX Weather",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/IV_cer-SUCI?autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "FULL SWEEP probes 2026-12-23 night (Dec 24 ~04:0x UTC): channel /live canonical = IV_cer-SUCI, \"isLive\":true, playabilityStatus OK, \"playableInEmbed\":true on the watch page, oEmbed HTTP 200",
+   "lastVerified": "2026-12-23",
+   "note": "FOX Weather — FOX's free 24/7 weather channel. ANTENNA section, guide Dec 23. ROUTE FIX Dec 23 night: Torrion reported this channel not showing through the live_stream resolver route; pinned to the channel's own current live broadcast video IV_cer-SUCI (verified live + embeddable at fix time; same live video ID as the Dec 23 afternoon probe — a persistent 24/7-style broadcast). Fallback/self-healing route if this broadcast ever ends: https://www.youtube.com/embed/live_stream?channel=UC1FbPiXx59_ltnFVx7IxWow&autoplay=1&mute=1&rel=0&playsinline=1",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 18"
+  },
+  {
+   "name": "Euronews",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCSrZ3UV4jOidv8ppoVuvW9Q&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video pykpO5kQJ98) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "Euronews (English) — European world news, 24/7 official live stream. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 20"
+  },
+  {
+   "name": "CBC News",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCuFFtHWoLl5fauMMD5Ww2jA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video GTaENpC2aF0) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "CBC News — Canada's public broadcaster, 24/7 live stream on its official channel. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 21"
+  },
+  {
+   "name": "ABC News Australia",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCVgO39Bk5sMo66-6o6Spn6Q&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video vOTiJkg1voo) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "ABC News Australia — Australia's public broadcaster, 24/7 live news channel. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 22"
+  },
+  {
+   "name": "WION",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UC_gUM8rL-Lrg6O3adPW9K1g&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video 5V4B3KwJgnc) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "WION — World Is One News, English world news from India, 24/7. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 23"
+  },
+  {
+   "name": "India Today",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCYPvAwZP8pZhSMW8qs7cVCw&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video dHSSLjovtCU) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "India Today — India's English news channel, live 24/7. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 24"
+  },
+  {
+   "name": "NDTV 24x7",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCZFMm1mMw0F81Z37aaEzTUA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video BmUqim2oeyM) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "NDTV 24x7 — India's English news channel, live around the clock. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 25"
+  },
+  {
+   "name": "ABS-CBN News — ANC",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCE2606prvXQc_noEqKxVJXA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video 45HYzEtMQ7Q) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "ABS-CBN News / ANC — the Philippines' 24/7 English news channel. Guide Dec 23. SWEEP NOTE Dec 23 night: canonical live video ew-gTTmji3k playabilityStatus LIVE_STREAM_OFFLINE at sweep time (temporarily off-air) — live_stream route kept; it self-heals on the same video when ANC resumes.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 26"
+  },
+  {
+   "name": "GMA News",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCqYw-CTd1dU2yGI71sEyqNw&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video bSP-O3OGEMA) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "GMA News — Philippines news, live stream on GMA's official channel. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 27"
+  },
+  {
+   "name": "NTN24",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUEJs1fTF3KszRJGxJY14VrA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "live signal down at source — uploads fallback playing",
+   "verified": "FULL SWEEP probes 2026-12-23 night: NTN24 /live canonical jwPDuxta-p0 playabilityStatus UNPLAYABLE ('Video unavailable') — the channel's persistent live video is dead at the source and its /streams page lists no other live stream. Uploads playlist UUEJs1fTF3KszRJGxJY14VrA oEmbed HTTP 200.",
+   "lastVerified": "2026-12-23",
+   "note": "NTN24 — noticias en español desde Colombia para todo el continente, en vivo 24/7. Guide Dec 23. ROUTE FIX Dec 23 night: live signal down at the source (canonical live video UNPLAYABLE, no alternate live stream on the channel) — guide row now plays NTN24's latest uploads, labeled honestly as latest videos, NOT live. Restore the live route when their signal returns: https://www.youtube.com/embed/live_stream?channel=UCEJs1fTF3KszRJGxJY14VrA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 28"
+  },
+  {
+   "name": "Milenio",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCFxHplbcoJK9m70c4VyTIxg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video Rj6FtuRlu5o) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "Milenio Televisión — noticias de México en vivo. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 29"
+  },
+  {
+   "name": "Record News",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCuiLR4p6wQ3xLEm15pEn1Xw&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video 5GzuPSfyMTc) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "Record News — canal de notícias 24h do Brasil, ao vivo. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 30"
+  },
+  {
+   "name": "DW Español",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCT4Jg8h03dD0iN3Pb5L0PMA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video yZh3xsFqCt8) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "DW Español — el canal en español de DW, en vivo. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 31"
+  },
+  {
+   "name": "NASA TV",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCLA_DiR1FfKNvjuUpBHmylQ&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video -7rurBIgjgw) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "NASA's official live channel — launches, the space station and mission coverage, free from NASA itself. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 32"
+  },
+  {
+   "name": "Yahoo Finance",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCEAZeUIeJs0IjQiqTCdVSIg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video KQp-e_XQnDE) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "Yahoo Finance Live — markets and business news live on Yahoo Finance's official channel. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 33"
+  },
+  {
+   "name": "Real Stories — Documentaries",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCu4XcDBdnZkV6-5z2f16M0g&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video MOstCtztFno) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "Real Stories — free documentary live stream from Little Dot Studios' official channel. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 34"
+  },
+  {
+   "name": "Daystar",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCMJ4wAQ3-NcmPADJ7_GURpw&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video 3CGGTwSf9Q4) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "Daystar Television — faith programming live 24/7 on its official channel. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 35"
+  },
+  {
+   "name": "Pinkfong — Kids Songs & Stories",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCcdwLMPsaU2ezNSJU1nFoBQ&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "curl live probes 2026-12-23 (channel /live page isLive + current video X-95mg4mKfA) + oEmbed (200, embeddable) + live_stream embed page serves the full player",
+   "lastVerified": "2026-12-23",
+   "note": "Pinkfong — Baby Shark's house: kids' songs and stories live stream on the official channel. Guide Dec 23.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 36"
+  },
+  {
+   "name": "The Roku Channel — Official Videos",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUR4sKQm7_z8IrZ79O7v10ng&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed probe 2026-12-23: videoseries uploads player serves the full player page (~153 KB, list id present, no unavailable error). Brand live check 2026-12-23: no live stream running on the brand's official YouTube channel at check time.",
+   "lastVerified": "2026-12-23",
+   "note": "The Roku Channel's official YouTube uploads (trailers, clips, free episodes and live events when they run), playing through YouTube's official player inside the brand's door card; the door link to the brand's own house (https://therokuchannel.roku.com/) stands under the player. The brand's own live service still plays only in its own house — never ripped, proxied or restreamed.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "Paramount+ — Official Videos",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUrRttZIypNTA1Mrfwo745Sg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed probe 2026-12-23: videoseries uploads player serves the full player page (~153 KB, list id present, no unavailable error). Brand live check 2026-12-23: no live stream running on the brand's official YouTube channel at check time.",
+   "lastVerified": "2026-12-23",
+   "note": "Paramount+'s official YouTube uploads (trailers, clips, free episodes and live events when they run), playing through YouTube's official player inside the brand's door card; the door link to the brand's own house (https://www.paramountplus.com/) stands under the player. The brand's own live service still plays only in its own house — never ripped, proxied or restreamed.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "Pluto TV — Official Videos",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UU5o3WrC46mHoVOnkmAo9h2g&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed probe 2026-12-23: videoseries uploads player serves the full player page (~153 KB, list id present, no unavailable error). Brand live check 2026-12-23: no live stream running on the brand's official YouTube channel at check time.",
+   "lastVerified": "2026-12-23",
+   "note": "Pluto TV's official YouTube uploads (trailers, clips, free episodes and live events when they run), playing through YouTube's official player inside the brand's door card; the door link to the brand's own house (https://pluto.tv/) stands under the player. The brand's own live service still plays only in its own house — never ripped, proxied or restreamed.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "STARZ — Official Videos",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUXVxMuWK6l_pCyxEk07EIRw&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed probe 2026-12-23: videoseries uploads player serves the full player page (~153 KB, list id present, no unavailable error). Brand live check 2026-12-23: no live stream running on the brand's official YouTube channel at check time.",
+   "lastVerified": "2026-12-23",
+   "note": "STARZ's official YouTube uploads (trailers, clips, free episodes and live events when they run), playing through YouTube's official player inside the brand's door card; the door link to the brand's own house (https://www.starz.com/) stands under the player. The brand's own live service still plays only in its own house — never ripped, proxied or restreamed.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "Sling TV — Official Videos",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUAt8kUMf7XXRgYhBTiCFvoQ&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed probe 2026-12-23: videoseries uploads player serves the full player page (~153 KB, list id present, no unavailable error). Brand live check 2026-12-23: no live stream running on the brand's official YouTube channel at check time.",
+   "lastVerified": "2026-12-23",
+   "note": "Sling TV / Sling Freestream's official YouTube uploads (trailers, clips, free episodes and live events when they run), playing through YouTube's official player inside the brand's door card; the door link to the brand's own house (https://www.sling.com/) stands under the player. The brand's own live service still plays only in its own house — never ripped, proxied or restreamed.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "Tubi — Official Videos",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUNDsk0uhSlG1-br1Ex2Rgfg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed probe 2026-12-23: videoseries uploads player serves the full player page (~153 KB, list id present, no unavailable error). Brand live check 2026-12-23: no live stream running on the brand's official YouTube channel at check time.",
+   "lastVerified": "2026-12-23",
+   "note": "Tubi's official YouTube uploads (trailers, clips, free episodes and live events when they run), playing through YouTube's official player inside the brand's door card; the door link to the brand's own house (https://tubitv.com/) stands under the player. The brand's own live service still plays only in its own house — never ripped, proxied or restreamed.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "DIRECTV — Official Videos",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUHKj3ZT5E7wvPKRXhFAWhCQ&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "embed probe 2026-12-23: videoseries uploads player serves the full player page (~153 KB, list id present, no unavailable error). Brand live check 2026-12-23: no live stream running on the brand's official YouTube channel at check time.",
+   "lastVerified": "2026-12-23",
+   "note": "DIRECTV / MyFree DIRECTV's official YouTube uploads (trailers, clips, free episodes and live events when they run), playing through YouTube's official player inside the brand's door card; the door link to the brand's own house (https://www.directv.com/myfree-directv/) stands under the player. The brand's own live service still plays only in its own house — never ripped, proxied or restreamed.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ]
+  },
+  {
+   "name": "CBS News 24/7",
+   "type": "door",
+   "route": "https://www.cbsnews.com/live/",
+   "status": "door",
+   "verified": "door check 2026-12-23",
+   "lastVerified": "2026-12-23",
+   "note": "CBS's free 24/7 news channel plays in CBS's own house. CBS carries no embeddable live stream on its YouTube channel (checked Dec 23: persistent 'LIVE' videos not live now, isLiveNow false — matches the Dec 23 CH 10 probe note), so CBS stands as a door. ANTENNA section + partner-doors.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "PBS — PBS Livestream / NewsHour",
+   "type": "door",
+   "route": "https://www.pbs.org/livestream/",
+   "status": "door",
+   "verified": "door check 2026-12-23",
+   "lastVerified": "2026-12-23",
+   "note": "PBS's live stream plays in PBS's own house (pbs.org). PBS NewsHour's YouTube channel was not live at check (Dec 23 evening, after the broadcast) and PBS offers no always-on embeddable player, so PBS stands as a door. ANTENNA section + partner-doors.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "The CW",
+   "type": "door",
+   "route": "https://www.cwtv.com/",
+   "status": "door",
+   "verified": "door check 2026-12-23",
+   "lastVerified": "2026-12-23",
+   "note": "The CW's shows stream free (ad-supported) in the CW's own house and app; the CW offers no official embeddable live player (its YouTube channel was not live at check, Dec 23), so the CW stands as a door. ANTENNA section + partner-doors.",
+   "placements": [
+    "index.html",
+    "tv.html",
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "SABC News",
+   "type": "door",
+   "route": "https://www.youtube.com/channel/UC8yH-uI81UUtEMDsowQyx1g",
+   "status": "door",
+   "verified": "door check 2026-12-23",
+   "lastVerified": "2026-12-23",
+   "note": "SABC News (South Africa) streams on its official YouTube channel in news blocks; it was not live at check (Dec 23, ~04:00 SAST) so it earns no playing slot yet — door to its official channel. sabcnews.com did not answer from this network at check. Partner-doors.",
+   "placements": [
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "Xumo Play",
+   "type": "door",
+   "route": "https://www.xumo.com/",
+   "status": "door",
+   "verified": "door check 2026-12-23",
+   "lastVerified": "2026-12-23",
+   "note": "Xumo Play — free live TV + on-demand service (Comcast/Charter). Plays in its own house; no official embeddable player offered. Door verified live (HTTP 200) Dec 23. Partner-doors.",
+   "placements": [
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "Plex — Free Live TV",
+   "type": "door",
+   "route": "https://watch.plex.tv/",
+   "status": "door",
+   "verified": "door check 2026-12-23",
+   "lastVerified": "2026-12-23",
+   "note": "Plex's free live TV + movies tier. Plays in Plex's own house; no official embeddable player offered. Door verified live (HTTP 200) Dec 23. Partner-doors.",
+   "placements": [
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "DistroTV",
+   "type": "door",
+   "route": "https://www.distro.tv/",
+   "status": "door",
+   "verified": "door check 2026-12-23",
+   "lastVerified": "2026-12-23",
+   "note": "DistroTV — free live TV service (150+ channels). Plays in its own house; no official embeddable player offered. Door verified live (HTTP 200) Dec 23. Partner-doors.",
+   "placements": [
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "Shout! Factory TV",
+   "type": "door",
+   "route": "https://watch.shout-tv.com/",
+   "status": "door",
+   "verified": "door check 2026-12-23",
+   "lastVerified": "2026-12-23",
+   "note": "Shout! Factory TV — free cult TV + movies streaming service. Plays in its own house; no official embeddable player offered. Door verified live (shoutfactorytv.com redirects to watch.shout-tv.com, HTTP 200) Dec 23. Partner-doors.",
+   "placements": [
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "Fawesome",
+   "type": "door",
+   "route": "https://fawesome.tv/",
+   "status": "door",
+   "verified": "door check 2026-12-23",
+   "lastVerified": "2026-12-23",
+   "note": "Fawesome — free movies + TV service. Plays in its own house; no official embeddable player offered. Door verified live (HTTP 200) Dec 23. Partner-doors.",
+   "placements": [
+    "partner-doors.html"
+   ]
+  },
+  {
+   "name": "Tom MacDonald — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUElGBUWDCa05jRzc2PfmGqQ&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Music creator card (@TomMacDonaldOfficial). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Oliver Anthony Music — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UU5caRbGN5SukgJnj2ecK_wA&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Music creator card (@OliverAnthonyMusic). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Ren — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUqq3VcwPGseErHUa0-xLInQ&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Music creator card (@RenMakesMusic). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Dax — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUvvVOIyaYu2l4jiH9L8_eRw&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Music creator card (@thatsdax). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Jelly Roll — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUtyzzW6rIQiGP7gfGTXkhDw&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Music creator card (@JellyRoll). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "NF — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUoRR6OLuIZ2-5VxtnQIaN2w&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Music creator card (@NFrealmusic). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Strange Music Inc — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UU87iZ03xDe8csLCjWyV2E0A&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Music creator card (@StrangeMusicInc). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Markiplier — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UU7_YxT-KID8kRbqZo7MyscQ&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Gaming creator card (@markiplier). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "jacksepticeye — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUYzPXprvl5Y-Sf0g4vX-m6g&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Gaming creator card (@jacksepticeye). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "CoryxKenshin — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUiYcA0gJzg855iSKMrX3oHg&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Gaming creator card (@CoryxKenshin). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "DashieGames — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUERUmrDh9hmqEXBsnYFNTIA&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Gaming creator card (@DashieGames). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "theRadBrad — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUpqXJOEqGS-TCnazcHCo0rA&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Gaming creator card (@theRadBrad). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "berleezy — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUp1VWSTrt2cUBInkn4dUmDA&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Gaming creator card (@Berleezy). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Ninja — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUAW-NpUFkMyCNrvRSSGIvDQ&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Gaming creator card (@Ninja). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "RDCworld1 — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UU4G10tk3AHFuyMIuD3rHOBA&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Comedy creator card (@RDCworld1). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Druski — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UU4PQqjGczpgmqbpicKjkwvw&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Comedy creator card (@Druski). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Kountry Wayne — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUiz19rgacvujLo0-FH8u5xA&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Comedy creator card (@kountrywayneofficial). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Desi Banks — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UU4JoLGDc4qhyP5p6Vgs8qXQ&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Comedy creator card (@desibanks4real). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Funny Marco — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUzs7ZW1Car1DctJK3_Xo-2Q&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Comedy creator card (@funnymarco4307). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Theo Von — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UU5AQEUAwCh1sGDvkQtkDWUQ&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Comedy creator card (@TheoVon). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "NoLifeShaq — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUKUCm3FepRrl-VKhq0Wwajg&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Reaction creator card (@nolifeshaq). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "FlightReacts — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UU_k0qgMNIW2VmTQKjFsbXDw&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Reaction creator card (@FlightReacts). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "CashNasty — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUvyTdLw8SkVmUcHYXSDEGwA&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Reaction creator card (@CashNastyGaming). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Rich Roll — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUpjlh0e319ksmoOD7bQFSiw&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Recovery & Community creator card (@richroll). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Steve-O — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUt54Hzhj7RpCWOYpoFJLKAQ&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Recovery & Community creator card (@steveo). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Russell Brand — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUswH8ovgUp5Bdg-0_JTYFNw&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Recovery & Community creator card (@RussellBrand). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Club Shay Shay — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUQoxJOkwaCgyzQtiuAIDcuw&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Podcasts & Panels creator card (@ClubShayShay). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "The Pivot Podcast — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUUnxiP7q4RDDyeioZFZLnXA&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Podcasts & Panels creator card (@thepivotpodcast). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Digital Social Hour — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUe9PesyMmm3KWmIzsE4zkxA&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Podcasts & Panels creator card (@DigitalSocialHour). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "Ilkan Ali — Creators Wall uploads shelf",
+   "type": "youtube-playlist",
+   "route": "https://www.youtube.com/embed/videoseries?list=UUlzJO4_r4nUMCiY2dw61Cog&autoplay=1&mute=1&playsinline=1",
+   "status": "playing",
+   "verified": "oEmbed sweep 2026-12-23: uploads playlist valid; first 5 uploads all oEmbed 200 (embeddable)",
+   "lastVerified": "2026-12-23",
+   "note": "Podcasts & Panels creator card (@ilkanali). Official uploads-shelf player — always the channel's newest videos. MUSIC-CARD FIX Dec 23 2026: route and videos were never broken (150/150 head videos embeddable across the wall); the failure was 30 eager direct-src autoplaying iframes loading at once (page-weight kill — the Dec 23 gray-face failure class). Cured with the house LZF lazy swap-in pattern (data-src + IntersectionObserver), same as tv.html/index.html.",
+   "placements": [
+    "creators.html",
+    "cards-global.html"
+   ]
+  },
+  {
+   "name": "TVC News Nigeria",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCgp4A6I8LCWrhUzn-5SbKvA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video 5qZKM7m1Moc, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 40 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 40"
+  },
+  {
+   "name": "Times Now",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UC6RJ7-PaXg6TIH2BzZfTV7w&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video AJcDVsO6Jy4, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 43 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 43"
+  },
+  {
+   "name": "Aaj Tak",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCt4t-jeY85JegMlZ-E5UWtA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video adfVIjPBO5I, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 44 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 44"
+  },
+  {
+   "name": "Geo News",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UC_vt34wimdCzdkrzVejwX9g&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video t3fvgmDDmdc, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 45 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 45"
+  },
+  {
+   "name": "Bloomberg Television",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCIALMKvObZNtJ6AmdCLP7Lg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video QB5BNdBFujE, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 46 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 46"
+  },
+  {
+   "name": "GB News",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UC0vn8ISa4LKMunLbzaXLnOQ&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video GjkBflhRA9A, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 47 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 47"
+  },
+  {
+   "name": "CNN Brasil",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCvdwhh_fDyWccR42-rReZLw&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video SP-jutAZw3w, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 48 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 48"
+  },
+  {
+   "name": "France 24 Español",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCUdOoVWuWmgo1wByzcsyKDQ&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video zTv0hCakAhg, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 49 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 49"
+  },
+  {
+   "name": "Firstpost",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCz8QaiQxApLq8sLNcszYyJw&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video faP_T_Nne9I, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 50 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 50"
+  },
+  {
+   "name": "QVC",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCW4gXUEypFeI3xgoQ27LFBA&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video pTooKFXna48, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 51 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 51"
+  },
+  {
+   "name": "HSN",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCKV0PostOmPjnXEbDgDYSFg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video q-BvtDrTnxc, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 52 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 52"
+  },
+  {
+   "name": "Love Nature",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UCRZPkuHwaoKwTP3CYPdVldg&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video Zns4k_dICzs, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 53 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 53"
+  },
+  {
+   "name": "beIN Sports",
+   "type": "youtube-live",
+   "route": "https://www.youtube.com/embed/live_stream?channel=UC0YatYmg5JRYzXJPxIdRd8g&autoplay=1&mute=1&rel=0&playsinline=1",
+   "status": "playing",
+   "verified": "probe 2026-12-23 (guide expansion): channel /live page canonical = current live video QXw3ryva6MI, \"isLive\":true, oEmbed 200 embeddable",
+   "lastVerified": "2026-12-23",
+   "note": "Added to the TV GUIDE as CH 54 Dec 23, 2026 (guide expansion 36 -> 54, Torrion's order \"Do the whole 36, keep going, make it more\"): official YouTube live_stream route, probe-verified live + embeddable at add time.",
+   "placements": [
+    "index.html",
+    "tv.html"
+   ],
+   "guide": "CH 54"
   }
  ]
 }

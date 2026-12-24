@@ -1,0 +1,26 @@
+<!-- COMPONENT: feed-fallback-swap — a player that fails swaps itself for its verified door, so the river never shows a dead card.
+     Banked Dec 23, 2026 (builder-capability-expansion-2h run, 21:34 MST) — the Dec 16 feed law made code: dead embeds swapped to verified backups.
+     What: reads feed-data.json, takes the first {{LIMIT}} player entries that carry BOTH an embedSrc and a verified sourceUrl.
+       Each card loads its official embed in a muted iframe; if the iframe has not fired load within 9 seconds, or fires error,
+       the player area is replaced in place by a door card linking the entry's own sourceUrl (its verified backup door) and the
+       status line counts swaps honestly. A TEST SWAP button forces the swap on the first card so the mechanism is provable on demand.
+     Honest limits: a load event is wiring only, never a LIVE or playability claim; a swapped card says PLAYER DID NOT ANSWER — OPEN THE VERIFIED DOOR;
+       never prints LIVE unverified; saves nothing, sends nothing off-origin except the visitor's own tap on a door.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} {{DATA}} {{LIMIT}}
+     Rules: OFFICIAL EMBEDS + VERIFIED DOORS ONLY; TRUE LINES ONLY (no phone numbers). -->
+<div class="feed-fallback-swap" id="{{PREFIX}}box">
+  <p class="feed-fallback-swap-title">{{TITLE}}</p>
+  <p class="feed-fallback-swap-note">{{NOTE}}</p>
+  <p><button type="button" class="feed-fallback-swap-btn" id="{{PREFIX}}test">TEST SWAP — FIRST CARD</button></p>
+  <div id="{{PREFIX}}cards"></div>
+  <p class="feed-fallback-swap-status" id="{{PREFIX}}status" role="status">FEED FALLBACK SWAP HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var D="{{DATA}}";var LIM={{LIMIT}};var wrap=document.getElementById(P+"cards");var st=document.getElementById(P+"status");var btn=document.getElementById(P+"test");if(!wrap||!st)return;
+var swapped=0,total=0;
+function status(){st.textContent="FEED FALLBACK SWAP: "+total+" GUARDED PLAYER CARDS ON THIS PAGE \u2014 "+swapped+" SWAPPED TO THEIR VERIFIED DOOR. A SWAP MEANS THE PLAYER DID NOT ANSWER IN TIME \u2014 THE DOOR IS THE VERIFIED BACKUP, NEVER A DEAD CARD. NEVER LIVE UNVERIFIED.";}
+function swap(card,e,reason){if(card.dataset.swapped)return;card.dataset.swapped="1";swapped++;var area=card.querySelector(".feed-fallback-swap-player");if(area){area.innerHTML="";var a=document.createElement("a");a.className="feed-fallback-swap-door";a.href=e.sourceUrl;a.target="_blank";a.rel="noopener";a.textContent="PLAYER DID NOT ANSWER ("+reason+") \u2014 OPEN THE VERIFIED DOOR: "+(e.doorTitle||e.title||e.platform||"OPEN");area.appendChild(a);}status();}
+function cardFor(e){var card=document.createElement("div");card.className="feed-fallback-swap-card";var h=document.createElement("p");h.className="feed-fallback-swap-card-title";h.textContent=(e.platform||"PLATFORM")+" \u2014 "+(e.title||e.id||"UNTITLED");card.appendChild(h);var area=document.createElement("div");area.className="feed-fallback-swap-player";var f=document.createElement("iframe");f.src=e.embedSrc;f.title=e.embedTitle||e.title||"player";f.setAttribute("allow",e.embedAllow||"autoplay; encrypted-media; picture-in-picture");f.setAttribute("allowfullscreen","");f.loading="lazy";var loaded=false;f.addEventListener("load",function(){loaded=true;});f.addEventListener("error",function(){swap(card,e,"ERROR");});area.appendChild(f);card.appendChild(area);setTimeout(function(){if(!loaded)swap(card,e,"NO ANSWER IN 9S");},9000);card._swap=function(){swap(card,e,"TEST");};return card;}
+fetch(D,{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){var es=((d&&d.entries)||[]).filter(function(e){return e.type==="player"&&e.embedSrc&&e.sourceUrl;}).slice(0,LIM);total=es.length;es.forEach(function(e){wrap.appendChild(cardFor(e));});if(btn)btn.addEventListener("click",function(){var first=wrap.querySelector(".feed-fallback-swap-card");if(first&&first._swap)first._swap();});status();}).catch(function(){st.textContent="FEED FALLBACK SWAP: THE REGISTRY DID NOT ANSWER \u2014 NO SWAP CLAIMED, THE RIVER STANDS AS LOADED.";});
+})();
+</script>

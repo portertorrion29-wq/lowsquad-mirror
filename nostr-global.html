@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOW SQUAD | GLOBAL LIVE NETWORK</title>
+  <!-- House version, Dec 23 2026: primary feed iframe corrected to the real feed-embed
+       (paste used the dead no-hyphen domain); merged feed pointed at OUR channel
+       UCF9m8RDIhX7H3_TkrJj5FrA (paste carried a stranger's channel); relay + item
+       rendering fully escaped. Nostr mesh: public relays, #lowsquad tag, fresh
+       visitor key per session — the un-bannable layer. -->
+  <script src="https://unpkg.com/nostr-tools/lib/nostr.bundle.js"></script>
+  <style>
+    :root { --neon: #9AFF2B; --bg: #000; --card: #0c0c0c; --border: #222; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding-bottom: 40px; }
+    .global-banner { background: #080808; border-bottom: 2px solid var(--neon); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 999; }
+    .status-pill { color: var(--neon); font-weight: 900; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 12px var(--neon); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px 14px; }
+    .section-title { color: var(--neon); font-size: 1.1rem; font-weight: 900; letter-spacing: 0.5px; margin: 26px 0 10px; text-transform: uppercase; }
+    .broadcast-box { background: var(--card); border: 1px solid var(--neon); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .broadcast-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .broadcast-row input { flex: 1; min-width: 160px; background: #000; border: 1px solid #333; color: #fff; padding: 11px 14px; border-radius: 8px; font-size: 0.92rem; }
+    .broadcast-row button { background: var(--neon); color: #000; border: none; padding: 11px 20px; border-radius: 8px; font-weight: 900; cursor: pointer; text-transform: uppercase; }
+    .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .stream-panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; height: 460px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .post-card { background: #131313; border-left: 3px solid var(--neon); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; line-height: 1.4; word-break: break-word; }
+    .post-meta { color: var(--neon); font-size: 0.75rem; font-weight: 800; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+
+  <div class="global-banner">
+    <div class="status-pill"><span class="dot"></span> LOW SQUAD // GLOBAL MESH LIVE</div>
+    <div id="relay-status" style="font-size:0.8rem; color:#bbb;">Connecting to US &amp; Europe relays...</div>
+  </div>
+
+  <div class="container">
+
+    <div class="section-title">01 // LOW SQUAD | THE PRIMARY FEED</div>
+    <iframe
+      src="https://www.low-squad-website.com/feed-embed.html"
+      width="100%"
+      height="680"
+      style="border: 2px solid #9AFF2B; border-radius: 12px; background: #000;"
+      loading="lazy"
+      title="LOW SQUAD | THE FEED">
+    </iframe>
+
+    <div class="section-title">02 // GLOBAL BROADCAST — POST TO ALL COUNTRIES LIVE</div>
+    <div class="broadcast-box">
+      <div class="broadcast-row">
+        <input type="text" id="globalHandle" placeholder="@Handle • City/Country" style="max-width:240px;" />
+        <input type="text" id="globalMsg" placeholder="Broadcast a live update, link, or shoutout to the global feed..." onkeydown="if(event.key==='Enter') broadcastGlobal()" />
+        <button onclick="broadcastGlobal()">BROADCAST LIVE 🌍</button>
+      </div>
+    </div>
+
+    <div class="split-grid">
+      <div>
+        <div class="section-title" style="margin-top:0;">🌍 LIVE GLOBAL RELAY FEED (#LOWSQUAD)</div>
+        <div class="stream-panel" id="globalRelayFeed">
+          <div class="post-card">
+            <div class="post-meta">SYSTEM • GLOBAL RELAY MESH</div>
+            Connected to public relays (nos.lol, damus.io, snort.social). Any message broadcast here or tagged #LowSquad anywhere in the world appears live!
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title" style="margin-top:0;">📡 ALL PLATFORMS AUTO-FEED</div>
+        <div class="stream-panel" id="allPlatformsFeed">
+          <div class="post-card">
+            <div class="post-meta">SYNCING EXTERNAL FEEDS...</div>
+            Loading latest drops from connected social &amp; video channels...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function escHtml(s) { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+
+    // --- PART A: GLOBAL NOSTR RELAY MESH ---
+    const RELAYS = ["wss://nos.lol", "wss://relay.damus.io", "wss://relay.snort.social"];
+    const TAG = "lowsquad";
+    const seenIds = new Set();
+    const sk = window.NostrTools.generateSecretKey();
+    const pk = window.NostrTools.getPublicKey(sk);
+
+    const sockets = [];
+    let connectedCount = 0;
+
+    RELAYS.forEach(url => {
+      const ws = new WebSocket(url);
+      ws.onopen = () => {
+        connectedCount++;
+        document.getElementById("relay-status").textContent = "🟢 " + connectedCount + "/" + RELAYS.length + " Global Relays Active (" + Intl.DateTimeFormat().resolvedOptions().timeZone + ")";
+        ws.send(JSON.stringify(["REQ", "ls-global", { "#t": [TAG], kinds: [1], limit: 25 }]));
+      };
+      ws.onmessage = (event) => {
+        const msg = JSON.parse(event.data);
+        if (msg[0] === "EVENT" && msg[2] && !seenIds.has(msg[2].id)) {
+          seenIds.add(msg[2].id);
+          renderGlobalEvent(msg[2]);
+        }
+      };
+      sockets.push(ws);
+    });
+
+    function renderGlobalEvent(ev) {
+      const feed = document.getElementById("globalRelayFeed");
+      const time = new Date(ev.created_at * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const card = document.createElement("div");
+      card.className = "post-card";
+      card.innerHTML = '<div class="post-meta">GLOBAL NODE (' + escHtml(ev.pubkey.slice(0, 8)) + '...) • ' + time + '</div><div>' + escHtml(ev.content) + '</div>';
+      feed.prepend(card);
+    }
+
+    function broadcastGlobal() {
+      const handle = document.getElementById("globalHandle").value.trim() || "@SquadMember";
+      const text = document.getElementById("globalMsg").value.trim();
+      if (!text) return;
+      const fullContent = handle + ": " + text + " #LowSquad";
+      const eventTemplate = { kind: 1, created_at: Math.floor(Date.now() / 1000), tags: [["t", TAG]], content: fullContent };
+      const signedEvent = window.NostrTools.finalizeEvent(eventTemplate, sk);
+      sockets.forEach(ws => { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(["EVENT", signedEvent])); });
+      document.getElementById("globalMsg").value = "";
+    }
+
+    // --- PART B: MULTI-PLATFORM AUTO-FEED MERGER ---
+    const EXTERNAL_FEEDS = [
+      "https://www.youtube.com/feeds/videos.xml?channel_id=UCF9m8RDIhX7H3_TkrJj5FrA",
+      "https://low-squad-website.com/podcast.xml"
+    ];
+
+    async function loadAllPlatforms() {
+      const container = document.getElementById("allPlatformsFeed");
+      let mergedItems = [];
+      for (const feedUrl of EXTERNAL_FEEDS) {
+        try {
+          const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feedUrl));
+          const data = await res.json();
+          if (data.items) {
+            data.items.forEach(item => {
+              mergedItems.push({ source: data.feed.title || "LOW SQUAD CHANNEL", title: item.title, link: item.link, date: new Date(item.pubDate) });
+            });
+          }
+        } catch (e) {}
+      }
+      if (mergedItems.length > 0) {
+        mergedItems.sort((a, b) => b.date - a.date);
+        container.innerHTML = "";
+        mergedItems.slice(0, 12).forEach(item => {
+          const card = document.createElement("div");
+          card.className = "post-card";
+          card.innerHTML = '<div class="post-meta">' + escHtml((item.source || "").toUpperCase()) + ' • ' + item.date.toLocaleDateString() + '</div>' +
+            '<div style="margin-bottom:6px; font-weight:700;">' + escHtml(item.title) + '</div>' +
+            '<a href="' + escHtml(item.link) + '" target="_blank" rel="noopener" style="color:#9AFF2B; font-size:0.8rem; font-weight:900; text-decoration:none;">OPEN DROP ↗</a>';
+          container.appendChild(card);
+        });
+      }
+    }
+
+    loadAllPlatforms();
+  </script>
+
+</body>
+</html>

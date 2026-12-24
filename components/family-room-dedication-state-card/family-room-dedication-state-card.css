@@ -1,0 +1,7 @@
+/* family-room-dedication-state-card — reference extract. Live rules in shared style.css (Dec 23, 2026 — family-room-dedication-state-card). */
+.family-room-dedication-state-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.family-room-dedication-state-card-poster{width:100%;height:auto;border-radius:8px;display:block}
+.family-room-dedication-state-card-title{font-weight:800;color:#fff;margin:10px 0}
+.family-room-dedication-state-card-rows{color:#eee;line-height:1.6;margin:10px 0;padding-left:20px}
+.family-room-dedication-state-card-note{color:#eee;line-height:1.6;margin:0}
+.family-room-dedication-state-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

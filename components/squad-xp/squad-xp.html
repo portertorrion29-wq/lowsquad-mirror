@@ -1,0 +1,58 @@
+<!-- LOW SQUAD VIP SQUAD XP — house build, Dec 23 2026.
+     Daily check-in streaks + XP on the visitor's own device (localStorage).
+     5 check-ins unlock the VIP room door. Honest by design: it tracks THIS
+     visitor's own streak on THIS device — no invented member counts. -->
+<div style="background:#050505; border:2px solid #9AFF2B; border-radius:14px; padding:18px; max-width:960px; margin:24px auto; font-family:sans-serif; color:#fff;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+    <h3 style="color:#9AFF2B; margin:0; font-weight:900;">LOW SQUAD // VIP SQUAD XP</h3>
+    <span id="xpRank" style="color:#000; background:#9AFF2B; font-weight:900; font-size:0.75rem; padding:4px 10px; border-radius:999px;">ROOKIE</span>
+  </div>
+  <div style="display:flex; gap:18px; flex-wrap:wrap; margin-bottom:14px;">
+    <div><div style="color:#888; font-size:0.72rem; font-weight:800;">YOUR XP</div><div id="xpPoints" style="font-size:1.6rem; font-weight:900; color:#9AFF2B;">0</div></div>
+    <div><div style="color:#888; font-size:0.72rem; font-weight:800;">CHECK-IN STREAK</div><div id="xpStreak" style="font-size:1.6rem; font-weight:900;">0 🔥</div></div>
+    <div><div style="color:#888; font-size:0.72rem; font-weight:800;">TOTAL CHECK-INS</div><div id="xpTotal" style="font-size:1.6rem; font-weight:900;">0</div></div>
+  </div>
+  <div style="background:#111; border-radius:999px; height:12px; overflow:hidden; margin-bottom:14px;">
+    <div id="xpBar" style="background:#9AFF2B; height:100%; width:0%; transition:width 0.4s;"></div>
+  </div>
+  <button id="xpCheckinBtn" onclick="xpCheckIn()" style="background:#9AFF2B; color:#000; border:none; padding:10px 22px; border-radius:8px; font-weight:900; cursor:pointer;">CHECK IN TODAY (+20 XP)</button>
+  <span id="xpMsg" style="color:#aaa; font-size:0.85rem; margin-left:10px;">Check in every day to build your streak.</span>
+
+  <div id="xpVipRoom" style="display:none; margin-top:16px; background:linear-gradient(90deg,#0f1a05,#0d0d0d); border:1px solid #9AFF2B; border-radius:12px; padding:14px 18px;">
+    <div style="color:#9AFF2B; font-weight:900; margin-bottom:4px;">🔓 VIP ROOM UNLOCKED</div>
+    <p style="color:#ccc; font-size:0.88rem; margin:0 0 10px 0;">Five check-ins deep — you're family. Step into the global room and the front row of Night Owl Sessions.</p>
+    <a href="https://meet.jit.si/LOWSQUADGLOBALROOM" target="_blank" rel="noopener" style="color:#000; background:#9AFF2B; font-weight:900; text-decoration:none; padding:8px 16px; border-radius:8px; font-size:0.85rem;">ENTER THE VIP ROOM ↗</a>
+    <a href="https://low-squad-website.com/live.html" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:900; text-decoration:none; padding:8px 16px; font-size:0.85rem;">FRONT ROW — WATCH LIVE ↗</a>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const KEY = "lowsquad_xp_v1";
+    let s = { xp: 0, streak: 0, total: 0, last: "" };
+    try { s = Object.assign(s, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+    const today = new Date().toDateString();
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+
+    function rank(xp) { return xp >= 500 ? "TOP DOG" : xp >= 250 ? "HEAVY HITTER" : xp >= 100 ? "SQUAD MEMBER" : xp >= 40 ? "RISING" : "ROOKIE"; }
+    function render() {
+      document.getElementById("xpPoints").textContent = s.xp;
+      document.getElementById("xpStreak").textContent = s.streak + " 🔥";
+      document.getElementById("xpTotal").textContent = s.total;
+      document.getElementById("xpRank").textContent = rank(s.xp);
+      document.getElementById("xpBar").style.width = Math.min(100, (s.total % 5) * 20 || (s.total ? 100 : 0)) + "%";
+      document.getElementById("xpVipRoom").style.display = s.total >= 5 ? "block" : "none";
+      const btn = document.getElementById("xpCheckinBtn");
+      if (s.last === today) { btn.disabled = true; btn.textContent = "✓ CHECKED IN TODAY"; btn.style.opacity = "0.6"; document.getElementById("xpMsg").textContent = "Streak alive. Come back tomorrow for the next one."; }
+    }
+    window.xpCheckIn = function () {
+      if (s.last === today) return;
+      s.streak = (s.last === yesterday) ? s.streak + 1 : 1;
+      s.total += 1; s.xp += 20; s.last = today;
+      try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+      document.getElementById("xpMsg").textContent = "+20 XP banked. Streak: " + s.streak + " day" + (s.streak > 1 ? "s" : "") + ".";
+      render();
+    };
+    render();
+  })();
+</script>

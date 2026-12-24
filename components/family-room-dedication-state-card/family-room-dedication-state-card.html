@@ -1,0 +1,25 @@
+<!-- COMPONENT: family-room-dedication-state-card — Family Room dedication state.
+     Banked Dec 23, 2026 — Idea #3834 (Work Wave 30-Min); built builder-update-20min Dec 23, 2026 20:01 MST; poster Idea #3860.
+     State from the verified record only: the FOR DAD & DUWAYNE room (family-dedication.html) was ordered Dec 17, 2026 and is built;
+     Dad's name, words and photos are still Torrion's to give and are never invented; Duwayne is marked FOREVER PRESENT on the
+     roll call printed on that page (Rashad / Duwayne / Dominic / Rvel / Torrion). The receipt counts only the state rows actually
+     in this box (page-local). Saves/sends nothing; no phone numbers; no face image used.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} -->
+<div class="family-room-dedication-state-card" id="{{PREFIX}}box">
+  <img class="family-room-dedication-state-card-poster" src="assets/family-room-dedication-state-poster-2026-12-23.png" alt="FOR DAD AND DUWAYNE — FAMILY ROOM DEDICATION STATE poster" width="1200" height="630" loading="lazy">
+  <p class="family-room-dedication-state-card-title">{{TITLE}}</p>
+  <ul class="family-room-dedication-state-card-rows">
+    <li data-state="room-built">ROOM — BUILT: the FOR DAD &amp; DUWAYNE family dedication room stands in the house (family-dedication.html), ordered by Torrion Dec 17, 2026.</li>
+    <li data-state="dad-owed">DAD — HIS TO GIVE: Dad's name, his words and family photos are still Torrion's to give. Nothing about him is invented on this card or in that room.</li>
+    <li data-state="duwayne">DUWAYNE — FOREVER PRESENT: Torrion's brother Duwayne, who passed last year, is marked FOREVER PRESENT on the room's roll call.</li>
+    <li data-state="roll-call">ROLL CALL — AS PRINTED IN THE ROOM: Rashad / Duwayne / Dominic / Rvel / Torrion — CEO LOW-KEY.</li>
+    <li data-state="photos-frame">PHOTOS — FRAME WAITING: the room's photo frame waits for real family photos sent by the CEO himself; no photo is claimed or printed by this card.</li>
+  </ul>
+  <p class="family-room-dedication-state-card-note">{{NOTE}}</p>
+  <p class="family-room-dedication-state-card-status" id="{{PREFIX}}status" role="status">FAMILY ROOM STATE HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;
+var rows=box.querySelectorAll("[data-state]");var names=[];rows.forEach(function(r){names.push(r.getAttribute("data-state"));});
+st.textContent="FAMILY ROOM STATE: "+rows.length+" STATE ROWS PRINTED ON THIS PAGE ("+names.join(" / ")+") \u2014 COUNTED FROM THIS BOX ONLY, STATE FROM THE VERIFIED RECORD ONLY. SAVES NOTHING, SENDS NOTHING. #TunnelEverything #TunnelVision";})();
+</script>

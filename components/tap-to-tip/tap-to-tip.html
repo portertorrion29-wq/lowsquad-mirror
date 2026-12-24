@@ -1,0 +1,51 @@
+<!-- COMPONENT: tap-to-tip — the house tip door.
+     Banked Dec 23, 2026 (Torrion's order: "Set up Google Pay to our website
+     as well they can tap to pay... straight to the Ko-fi... automatically
+     accepts a dollar when they tap... We take any type of forms of
+     currency — set it up.").
+     What: a big black + #9AFF2B card carrying Torrion's real-photo poster
+     and ONE button to the house's ONE tip door — Ko-fi
+     (https://ko-fi.com/lowsquad, Stripe connected). The tap opens Ko-fi;
+     the visitor's own device confirms the payment there (card, Google Pay,
+     Apple Pay via Ko-fi's Stripe). This page NEVER charges anyone and the
+     copy never promises a zero-confirmation payment.
+     TRUTHES BAKED IN (verified Dec 23, 2026):
+       - Ko-fi public links do NOT accept a pre-filled amount — the button
+         says $1, the supporter sets the amount on Ko-fi. Never wire or
+         claim a $1 prefill.
+       - PayPal is NOT connected on Ko-fi — never print PayPal on this
+         module until house records say it is connected.
+       - Ko-fi is the ONE tip door (law) — never point this module at a
+         custom Stripe checkout or a second tip door.
+     Tokens: none — the snippet ships exactly as written for root-level
+     pages (asset path assets/ceo-face-poster-v2.jpg). If a builder round
+     plants it on a page in a subfolder, fix the img path for that page.
+     Rules:
+       - NEVER prints LIVE, never covers or displaces the stage.
+       - No phone numbers, true copy only, $0 build cost.
+     Styles: scoped inline <style> under .tap-to-tip (same self-contained
+     pattern as the stage-side music dock). -->
+<div class="tap-to-tip" id="tap-to-tip">
+<style>
+.tap-to-tip{max-width:860px;margin:14px auto;background:#000;border:3px solid #9AFF2B;border-radius:12px;padding:16px;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.tap-to-tip .ttt-flex{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.tap-to-tip img.ttt-face{width:120px;height:120px;object-fit:cover;border-radius:12px;border:2px solid #9AFF2B;flex:0 0 auto;background:#000}
+.tap-to-tip h2{margin:0 0 4px;font-size:24px;letter-spacing:.5px;color:#fff}
+.tap-to-tip h2 span{color:#9AFF2B}
+.tap-to-tip .ttt-line{margin:0 0 8px;color:#9AFF2B;font-weight:900;font-size:17px}
+.tap-to-tip .ttt-body{margin:0 0 12px;color:#ddd;font-size:14px;line-height:1.55;max-width:560px}
+.tap-to-tip .ttt-btn{display:inline-block;background:#9AFF2B;color:#000;font-weight:900;font-size:19px;letter-spacing:.5px;padding:14px 30px;border-radius:999px;text-decoration:none}
+.tap-to-tip .ttt-btn:hover{background:#fff}
+.tap-to-tip .ttt-note{margin:10px 0 0;color:#999;font-size:12px;line-height:1.5}
+</style>
+<div class="ttt-flex">
+<img class="ttt-face" src="assets/ceo-face-poster-v2.jpg" alt="CEO LOW-KEY — Torrion Porter, founder of LOW SQUAD">
+<div>
+<h2>💚 TAP TO TIP — <span>$1</span></h2>
+<p class="ttt-line">One tap. Straight to the squad.</p>
+<p class="ttt-body">We take every form of currency — cards, Google Pay, Apple Pay. The button opens Ko-fi, the ONE tip door of this house; your phone confirms the payment with your fingerprint, face, or card, and the tip lands through Stripe to the squad. Start with a dollar — feeling it, set any amount right there on Ko-fi.</p>
+<a class="ttt-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TAP TO TIP — $1 ON KO-FI</a>
+<p class="ttt-note">This page never charges you. Ko-fi takes the payment and you confirm it on your own device — Ko-fi → Stripe → the house.</p>
+</div>
+</div>
+</div>

@@ -5,13 +5,13 @@
 <meta property="og:title" content="LOW SQUAD — MUSIC (CEO LOW-KEY)">
 <meta property="og:description" content="LOW SQUAD Music — CEO LOW-KEY: songs, beats, liners and the house player. Free to listen, nothing to sign up for.">
 <meta property="og:url" content="https://www.low-squad-website.com/music">
-<meta property="og:image" content="https://www.low-squad-website.com/assets/ceo-face-poster.jpg">
+<meta property="og:image" content="https://www.low-squad-website.com/assets/ceo-face-poster-v2.jpg">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LOW SQUAD — MUSIC (CEO LOW-KEY)">
 <meta name="twitter:description" content="LOW SQUAD Music — CEO LOW-KEY: songs, beats, liners and the house player. Free to listen, nothing to sign up for.">
-<meta name="twitter:image" content="https://www.low-squad-website.com/assets/ceo-face-poster.jpg"><link rel="stylesheet" href="style.css"><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="LOW SQUAD"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5049020913329187" crossorigin="anonymous"></script><!-- MONETAG-SW-REG (Dec 20 2026): Monetag push service worker, zoneId 12529937, unparked by Torrion's word --><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script><style id="ai-bg-layer">body::before{content:"";position:fixed;inset:0;background:url("assets-backgrounds/bg-night-city.webp") center/cover no-repeat;opacity:.16;z-index:-1;pointer-events:none}</style><!-- MICROSOFT CLARITY — project LOW SQUAD (zx6bs6e7vm), installed Dec 22, 2026 -->
+<meta name="twitter:image" content="https://www.low-squad-website.com/assets/ceo-face-poster-v2.jpg"><link rel="stylesheet" href="style.css"><meta name="theme-color" content="#000000"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="LOW SQUAD"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5049020913329187" crossorigin="anonymous"></script><!-- MONETAG-SW-REG (Dec 20 2026): Monetag push service worker, zoneId 12529937, unparked by Torrion's word --><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script><style id="ai-bg-layer">body::before{content:"";position:fixed;inset:0;background:url("assets-backgrounds/bg-night-city.webp") center/cover no-repeat;opacity:.16;z-index:-1;pointer-events:none}</style><!-- MICROSOFT CLARITY — project LOW SQUAD (zx6bs6e7vm), installed Dec 22, 2026 -->
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zx6bs6e7vm");</script>
 <link rel="stylesheet" href="app-install.css"><script src="app-install.js" defer></script></head><body>
 <div class="golive-top"><a class="golive-btn" href="golive.html">🔴 GO LIVE</a><a class="watch-btn" href="watch.html">▶ WATCH</a><span class="golive-note">LOW SQUAD — one press, everywhere</span></div><style>.golive-top{position:sticky;top:0;z-index:999;background:#000;border-bottom:2px solid #9AFF2B;padding:6px 10px;display:flex;gap:10px;align-items:center}.golive-btn{background:#e01b1b;color:#fff;font-weight:bold;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:14px}.watch-btn{background:#9AFF2B;color:#000;font-weight:bold;padding:6px 14px;border-radius:20px;text-decoration:none;font-size:14px}.golive-note{color:#fff;font-size:12px;opacity:.85}</style>
@@ -21,6 +21,53 @@
 <h1>🎵 <span>MUSIC</span> — CEO LOW-KEY</h1>
 <p class="tag">CEO LOW-KEY's own shelf — the singles, the show, and the doors, all in one place at home base.</p>
 
+<!-- LIVE FREQUENCY ENGINE (components/audio-visualizer) — mounted Dec 23 2026: mic-driven spectrum, above THE PLAYER. -->
+<!-- LOW SQUAD LIVE AUDIO SPECTRUM VISUALIZER — house copy, Dec 23 2026.
+     Mic-driven frequency bars in house lime. As pasted; no changes needed. -->
+<div style="background:#050505; border:2px solid #9AFF2B; border-radius:14px; padding:16px; max-width:960px; margin:20px auto; text-align:center; font-family:sans-serif;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+    <span style="color:#9AFF2B; font-weight:900; font-size:0.85rem; letter-spacing:1px;">LOW SQUAD // LIVE FREQUENCY ENGINE</span>
+    <button onclick="startVisualizer()" style="background:#9AFF2B; color:#000; border:none; padding:6px 14px; border-radius:999px; font-weight:900; cursor:pointer; font-size:0.78rem;">⚡ ACTIVATE VISUALIZER</button>
+  </div>
+  <canvas id="lsAudioCanvas" width="900" height="120" style="width:100%; height:110px; background:#000; border-radius:8px; display:block;"></canvas>
+</div>
+
+<script>
+  async function startVisualizer() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      audioCtx.createMediaStreamSource(stream).connect(analyser);
+
+      const canvas = document.getElementById("lsAudioCanvas");
+      const ctx = canvas.getContext("2d");
+      const data = new Uint8Array(analyser.frequencyBinCount);
+
+      function render() {
+        requestAnimationFrame(render);
+        analyser.getByteFrequencyData(data);
+        ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const barW = (canvas.width / data.length) * 1.4;
+        let x = 0;
+        for (let i = 0; i < data.length; i++) {
+          const barH = (data[i] / 255) * canvas.height;
+          ctx.fillStyle = "#9AFF2B";
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = "#9AFF2B";
+          ctx.fillRect(x, canvas.height - barH, barW - 3, barH);
+          x += barW;
+        }
+      }
+      render();
+    } catch (e) {
+      alert("Allow microphone access so the visualizer can react to the beat!");
+    }
+  }
+</script>
 <div class="card" id="the-player" style="border:3px solid #9AFF2B">
 <h2>🎧 THE PLAYER — PLAY IT HERE. DOWNLOAD OURS.</h2>
 <p>Our own Audiomack, built into the house. <b>CEO LOW-KEY's whole shelf plays right here</b> — tap a track and it plays on our page, and every LOW SQUAD track is <b>free to download</b>. The world's music plays here too, through the artists' own official players and doors below — every genre. Downloads are for LOW SQUAD's own music; that's our property to give.</p>

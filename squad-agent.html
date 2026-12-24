@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOW SQUAD // AUTONOMOUS AI AGENT</title>
+  <!-- House version, Dec 23 2026: user text (goals, memories, mesh posts, replies)
+       rendered escaped / via textContent — the paste injected raw HTML in four
+       places. Everything else as supplied: local goals + memory vault, two-way
+       voice, approval gate, Nostr agent mesh (#lowsquadagent), optional n8n brain. -->
+  <script src="https://unpkg.com/nostr-tools/lib/nostr.bundle.js"></script>
+  <style>
+    :root { --neon: #9AFF2B; --bg: #000; --card: #0c0c0c; --border: #222; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: #080808; border-bottom: 2px solid var(--neon); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand { color: var(--neon); font-weight: 900; font-size: 1.15rem; letter-spacing: 1px; }
+    .status { font-size: 0.78rem; color: #aaa; display: flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); }
+    .grid { flex: 1; display: grid; grid-template-columns: 290px 1fr 300px; gap: 14px; padding: 14px; max-width: 1400px; width: 100%; margin: 0 auto; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .panel h3 { color: var(--neon); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; }
+    .avatar-box { background: #050505; border: 1px solid #1f1f1f; border-radius: 12px; padding: 16px; text-align: center; }
+    .orb { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; background: radial-gradient(circle, var(--neon) 0%, #1d3b00 70%, #000 100%); box-shadow: 0 0 24px rgba(154,255,43,0.4); transition: transform 0.2s, box-shadow 0.2s; }
+    .orb.speaking { transform: scale(1.16); box-shadow: 0 0 40px var(--neon); }
+    .goal-item { background: #131313; border-left: 3px solid var(--neon); padding: 10px; border-radius: 8px; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .goal-item.done { opacity: 0.45; text-decoration: line-through; }
+    .chat-log { flex: 1; min-height: 360px; max-height: 62vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+    .msg { padding: 11px 14px; border-radius: 12px; font-size: 0.9rem; line-height: 1.45; max-width: 88%; }
+    .msg.agent { background: #141414; border-left: 3px solid var(--neon); align-self: flex-start; }
+    .msg.user { background: var(--neon); color: #000; font-weight: 700; align-self: flex-end; }
+    .approval-card { background: #0f1c04; border: 1px solid var(--neon); border-radius: 10px; padding: 12px; margin-top: 6px; }
+    .btn { background: var(--neon); color: #000; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 900; cursor: pointer; font-size: 0.82rem; }
+    .btn-dark { background: #181818; color: var(--neon); border: 1px solid #333; padding: 8px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.8rem; }
+    .input-row { display: flex; gap: 8px; }
+    .input-row input { flex: 1; background: #000; border: 1px solid #333; color: #fff; padding: 12px; border-radius: 10px; font-size: 0.92rem; }
+    .memory-pill { background: #121212; border: 1px solid #262626; padding: 8px 10px; border-radius: 8px; font-size: 0.8rem; color: #ccc; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">LOW SQUAD // AUTONOMOUS AGENT</div>
+    <div class="status"><span class="dot"></span> SELF-OWNED • VOICE + GOALS + AGENT MESH ACTIVE</div>
+  </header>
+
+  <div class="grid">
+    <aside class="panel">
+      <div class="avatar-box">
+        <div class="orb" id="agentOrb"></div>
+        <div style="font-weight:900; color:var(--neon); font-size:0.95rem;">SQUAD CORE v1.0</div>
+        <div style="font-size:0.75rem; color:#888; margin-top:2px;">Voice &amp; Autonomous Task Engine</div>
+        <div style="margin-top:10px; display:flex; justify-content:center; gap:6px;">
+          <button class="btn-dark" onclick="startVoice()">🎤 Speak</button>
+          <button class="btn-dark" id="ttsToggle" onclick="toggleTTS()">🔊 Voice: ON</button>
+        </div>
+      </div>
+
+      <h3>🎯 Active Goals &amp; Action Plan</h3>
+      <div id="goalsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <div class="input-row">
+        <input type="text" id="newGoalInput" placeholder="Add a goal..." onkeydown="if(event.key==='Enter') addGoal()" />
+        <button class="btn" onclick="addGoal()">+</button>
+      </div>
+    </aside>
+
+    <main class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <h3>⚡ Command Console</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-dark" onclick="quickPrompt('Build me a 3-step release plan for my new track')">Plan Release</button>
+          <button class="btn-dark" onclick="quickPrompt('Schedule Night Owl Session &amp; alert the squad')">Schedule Live</button>
+          <button class="btn-dark" onclick="quickPrompt('Broadcast collab invite to Squad Agent Network')">Agent Collab</button>
+        </div>
+      </div>
+
+      <div class="chat-log" id="chatLog">
+        <div class="msg agent">
+          <strong>LOW SQUAD Agent online.</strong> I run under your control — I remember your goals on your own device, build multi-step plans with your approval, talk hands-free, and link to the global Squad Mesh. What are we building today?
+        </div>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="userInput" placeholder="Tell your agent what to plan, remember, schedule, or broadcast..." onkeydown="if(event.key==='Enter') handleCommand()" />
+        <button class="btn" onclick="handleCommand()">EXECUTE</button>
+      </div>
+    </main>
+
+    <aside class="panel">
+      <h3>🧠 Agent Memory Vault</h3>
+      <p style="font-size:0.78rem; color:#888;">Stored locally on your device. Tell me <em>"Remember that..."</em> or <em>"Forget everything"</em>.</p>
+      <div id="memoryList" style="display:flex; flex-direction:column; gap:6px; max-height:190px; overflow-y:auto;"></div>
+
+      <h3 style="margin-top:8px;">🌐 Squad Agent Network</h3>
+      <p style="font-size:0.78rem; color:#888;">Live decentralized agent-to-agent coordination across global relays.</p>
+      <div id="agentMeshFeed" style="display:flex; flex-direction:column; gap:6px; max-height:200px; overflow-y:auto; font-size:0.8rem;">
+        <div class="memory-pill">🟢 Listening on global Nostr relays for Squad Agents...</div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // House brain webhook (n8n) — set the real URL when the brain goes public.
+    const N8N_AGENT_WEBHOOK = "";
+
+    let ttsEnabled = true;
+    let goals = JSON.parse(localStorage.getItem("ls_agent_goals") || '["Tune into Night Owl Sessions at 9 PM CT","Drop new track link in the Squad Feed"]');
+    let memories = JSON.parse(localStorage.getItem("ls_agent_memories") || '["Brand Colors: #9AFF2B Neon Lime on #000000 Black","Mission: Nobody Gets Left Behind"]');
+
+    function escHtml(s) { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+
+    // Nostr Global Agent-to-Agent Mesh
+    const RELAYS = ["wss://nos.lol", "wss://relay.damus.io"];
+    const sk = window.NostrTools.generateSecretKey();
+    const sockets = [];
+    RELAYS.forEach(url => {
+      const ws = new WebSocket(url);
+      ws.onopen = () => ws.send(JSON.stringify(["REQ", "ls-agents", { "#t": ["lowsquadagent"], kinds: [1], limit: 10 }]));
+      ws.onmessage = (e) => {
+        const msg = JSON.parse(e.data);
+        if (msg[0] === "EVENT" && msg[2]) {
+          const box = document.getElementById("agentMeshFeed");
+          const pill = document.createElement("div");
+          pill.className = "memory-pill";
+          const label = document.createElement("strong");
+          label.style.color = "#9AFF2B";
+          label.textContent = "Agent Node: ";
+          pill.appendChild(label);
+          pill.appendChild(document.createTextNode(msg[2].content || ""));
+          box.prepend(pill);
+        }
+      };
+      sockets.push(ws);
+    });
+
+    function saveState() {
+      localStorage.setItem("ls_agent_goals", JSON.stringify(goals));
+      localStorage.setItem("ls_agent_memories", JSON.stringify(memories));
+      renderLists();
+    }
+
+    function renderLists() {
+      const gList = document.getElementById("goalsList");
+      gList.innerHTML = "";
+      goals.forEach((g, idx) => {
+        const div = document.createElement("div");
+        div.className = "goal-item";
+        const span = document.createElement("span");
+        span.textContent = g;
+        const btn = document.createElement("button");
+        btn.className = "btn-dark";
+        btn.textContent = "✓";
+        btn.onclick = () => removeGoal(idx);
+        div.appendChild(span);
+        div.appendChild(btn);
+        gList.appendChild(div);
+      });
+
+      const mList = document.getElementById("memoryList");
+      mList.innerHTML = "";
+      memories.forEach(m => {
+        const div = document.createElement("div");
+        div.className = "memory-pill";
+        div.textContent = "• " + m;
+        mList.appendChild(div);
+      });
+    }
+
+    function addGoal(customText) {
+      const input = document.getElementById("newGoalInput");
+      const val = customText || input.value.trim();
+      if (!val) return;
+      goals.unshift(val);
+      if (!customText) input.value = "";
+      saveState();
+    }
+
+    function removeGoal(idx) { goals.splice(idx, 1); saveState(); }
+
+    function toggleTTS() {
+      ttsEnabled = !ttsEnabled;
+      document.getElementById("ttsToggle").textContent = ttsEnabled ? "🔊 Voice: ON" : "🔇 Voice: OFF";
+    }
+
+    function speakText(text) {
+      if (!ttsEnabled || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text.replace(/<[^>]*>/g, ""));
+      const orb = document.getElementById("agentOrb");
+      utter.onstart = () => orb.classList.add("speaking");
+      utter.onend = () => orb.classList.remove("speaking");
+      window.speechSynthesis.speak(utter);
+    }
+
+    function startVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return alert("Voice recognition works in Chrome, Edge, and Safari.");
+      const rec = new SR();
+      rec.onresult = (e) => {
+        document.getElementById("userInput").value = e.results[0][0].transcript;
+        handleCommand();
+      };
+      rec.start();
+    }
+
+    function quickPrompt(text) {
+      document.getElementById("userInput").value = text;
+      handleCommand();
+    }
+
+    function appendMsg(html, type) {
+      const log = document.getElementById("chatLog");
+      const div = document.createElement("div");
+      div.className = "msg " + type;
+      div.innerHTML = html;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function executeApprovedAction(actionType, payload, btn) {
+      btn.textContent = "✓ EXECUTED";
+      btn.disabled = true;
+      btn.style.background = "#fff";
+      if (actionType === "BROADCAST_AGENT") {
+        const ev = window.NostrTools.finalizeEvent({
+          kind: 1,
+          created_at: Math.floor(Date.now() / 1000),
+          tags: [["t", "lowsquadagent"]],
+          content: payload + " #LowSquadAgent"
+        }, sk);
+        sockets.forEach(ws => { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(["EVENT", ev])); });
+      }
+      speakText("Action approved and executed.");
+    }
+
+    async function handleCommand() {
+      const input = document.getElementById("userInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      appendMsg(escHtml(text), "user");
+
+      const lower = text.toLowerCase();
+
+      if (lower.startsWith("remember")) {
+        const fact = text.replace(/^remember( that)?/i, "").trim();
+        memories.unshift(fact);
+        saveState();
+        const reply = 'Locked into your local Memory Vault: <strong>"' + escHtml(fact) + '"</strong>.';
+        appendMsg(reply, "agent");
+        return speakText(reply);
+      }
+      if (lower.includes("forget everything")) {
+        memories = [];
+        saveState();
+        const reply = "Memory Vault wiped clean. You are in full control.";
+        appendMsg(reply, "agent");
+        return speakText(reply);
+      }
+
+      if (lower.includes("plan") || lower.includes("goal") || lower.includes("release")) {
+        addGoal("Step 1: Upload master audio & cover art to LOW SQUAD drop form");
+        addGoal("Step 2: Cut 3 vertical 20-second teaser clips with #9AFF2B watermark");
+        addGoal("Step 3: Pull up live on Night Owl Sessions (9 PM CT) for crowd reaction");
+        const reply = `I broke that down into a <strong>3-step action plan</strong> and loaded it into your Goals panel on the left. Want me to broadcast a collab alert to the Squad Agent Network?
+          <div class="approval-card">
+            <div style="font-size:0.78rem; color:#9AFF2B; font-weight:800; margin-bottom:6px;">APPROVAL REQUIRED // AGENT NETWORK BROADCAST</div>
+            <button class="btn" onclick="executeApprovedAction('BROADCAST_AGENT', 'New release plan active — looking for features &amp; beat feedback!', this)">APPROVE &amp; BROADCAST</button>
+          </div>`;
+        appendMsg(reply, "agent");
+        return speakText("I built a 3-step action plan and added it to your goals.");
+      }
+
+      if (lower.includes("collab") || lower.includes("network") || lower.includes("broadcast")) {
+        const reply = `Ready to ping other active Squad Agents across the global mesh. Confirm below before I send:
+          <div class="approval-card">
+            <div style="font-size:0.78rem; color:#9AFF2B; font-weight:800; margin-bottom:6px;">APPROVAL REQUIRED // EXTERNAL AGENT PING</div>
+            <button class="btn" onclick="executeApprovedAction('BROADCAST_AGENT', '${escHtml(text).replace(/'/g, "")}', this)">APPROVE &amp; SEND</button>
+          </div>`;
+        appendMsg(reply, "agent");
+        return speakText("Ready to send to the Squad Agent Network. Tap approve when ready.");
+      }
+
+      if (N8N_AGENT_WEBHOOK) {
+        try {
+          const res = await fetch(N8N_AGENT_WEBHOOK, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chatInput: text, memories, goals })
+          });
+          const data = await res.json();
+          const reply = data.output || "Task completed.";
+          appendMsg(escHtml(reply), "agent");
+          return speakText(reply);
+        } catch (e) {}
+      }
+
+      addGoal("Follow up: " + text);
+      const fallback = 'Added <strong>"' + escHtml(text) + '"</strong> to your active task queue. When the house n8n brain goes public, this page plugs into it and executes across Gmail, Calendar, and the Facebook Page — with the approval gate staying on screen.';
+      appendMsg(fallback, "agent");
+      speakText("Added to your active task queue.");
+    }
+
+    renderLists();
+  </script>
+
+</body>
+</html>

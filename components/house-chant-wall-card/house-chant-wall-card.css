@@ -1,0 +1,7 @@
+/* house-chant-wall-card — reference extract. Live rules in shared style.css (Dec 23, 2026 — house-chant-wall-card). */
+.house-chant-wall-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.house-chant-wall-card-poster{width:100%;height:auto;border-radius:8px;display:block}
+.house-chant-wall-card-title{font-weight:800;color:#fff;margin:10px 0}
+.house-chant-wall-card-chant{font-weight:800;color:#9AFF2B;line-height:1.6;margin:10px 0}
+.house-chant-wall-card-note{color:#eee;line-height:1.6;margin:0}
+.house-chant-wall-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

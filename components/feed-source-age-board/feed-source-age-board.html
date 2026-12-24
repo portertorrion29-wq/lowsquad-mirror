@@ -1,0 +1,19 @@
+<!-- COMPONENT: feed-source-age-board — feed entries grouped by verified-date age bands counted from feed-data.json itself.
+     Banked Dec 23, 2026 — Idea #3782 (builder-update-20min round 18:21 MST); poster Idea #3820.
+     What: renders the record counted Dec 23, 2026 from feed-data.json itself (241 entries): TODAY Dec 23 = 1 / YESTERDAY Dec 22 = 7 / 2-3 DAYS Dec 20-21 = 0 / 4-7 DAYS Dec 16-19 = 233 (Dec 17 x179, Dec 16 x53, Dec 18 x1) / 8-14 DAYS = 0 / OLDER OR NO DATE = 0; newest verified date 2026-12-23, oldest 2026-12-16.
+     Honest limits printed in the part: registry facts only, an age band is a verified-date fact only and never a view/reach/live claim, empty bands printed as 0 not hidden, never LIVE unverified, saves/sends nothing, no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} -->
+<div class="feed-source-age-board" id="{{PREFIX}}box">
+  <img class="feed-source-age-board-poster" src="assets/feed-source-age-board-poster-2026-12-23.png" alt="FEED SOURCE-AGE BOARD poster — 241 feed entries by verified-date age, newest Dec 23 oldest Dec 16 2026" width="1200" height="630" loading="lazy">
+  <p class="feed-source-age-board-title">{{TITLE}}</p>
+  <p class="feed-source-age-board-note">{{NOTE}}</p>
+  <div class="feed-source-age-board-bands" id="{{PREFIX}}bands"></div>
+  <p class="feed-source-age-board-status" id="{{PREFIX}}status" role="status">FEED SOURCE-AGE BOARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"bands");var st=document.getElementById(P+"status");if(!box||!st)return;
+var BANDS=[{band:"TODAY — DEC 23, 2026",n:1,detail:"1 entry verified today."},{band:"YESTERDAY — DEC 22, 2026",n:7,detail:"7 entries verified yesterday."},{band:"2-3 DAYS — DEC 20-21, 2026",n:0,detail:"0 entries in this band — printed, not hidden."},{band:"4-7 DAYS — DEC 16-19, 2026",n:233,detail:"Dec 17 x179, Dec 16 x53, Dec 18 x1."},{band:"8-14 DAYS — DEC 9-15, 2026",n:0,detail:"0 entries in this band — printed, not hidden."},{band:"OLDER OR NO DATE",n:0,detail:"0 entries older or undated — printed, not hidden."}];
+var total=0;box.innerHTML="";
+BANDS.forEach(function(g){total+=g.n;var sec=document.createElement("div");sec.className="feed-source-age-board-band";var h=document.createElement("p");h.className="feed-source-age-board-kind";h.textContent=g.band+" \u2014 "+g.n+" ENTRIES ON THE REGISTRY";sec.appendChild(h);var w=document.createElement("p");w.className="feed-source-age-board-note";w.textContent=g.detail;sec.appendChild(w);box.appendChild(sec);});
+st.textContent="FEED SOURCE-AGE BOARD: "+total+" ENTRIES COUNTED FROM FEED-DATA.JSON ITSELF (Dec 23, 2026) \u2014 NEWEST VERIFIED DATE 2026-12-23, OLDEST 2026-12-16. REGISTRY FACTS ONLY, NEVER A VIEW, REACH OR LIVE CLAIM. EMPTY BANDS PRINTED AS 0, NOT HIDDEN. #TunnelEverything #TunnelVision";})();
+</script>

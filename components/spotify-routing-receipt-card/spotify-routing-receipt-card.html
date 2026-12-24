@@ -1,0 +1,23 @@
+<!-- COMPONENT: spotify-routing-receipt-card — Dec 22 routing law receipt.
+     Banked Dec 23, 2026 — Idea #3830 (Work Wave Hourly); built builder-update-20min Dec 23, 2026 19:01 MST; poster Idea #3837.
+     Receipt counted only from the routing-rule rows actually in this box (page-local). True states from the house record only:
+     new show LOW SQUAD Podcast under the 42 (show 4GZAhuYLv8QeDcfXKBlwFL, dashboard 64 eps Dec 22 record, 3 removed by automatic review, appeal filed);
+     old show 334 episodes, backup only, nothing new, never deleted. Saves/sends nothing; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} -->
+<div class="spotify-routing-receipt-card" id="{{PREFIX}}box">
+  <img class="spotify-routing-receipt-card-poster" src="assets/spotify-routing-receipt-poster-2026-12-23.png" alt="SPOTIFY NEW-SHOW ROUTING RECEIPT poster" width="1200" height="630" loading="lazy">
+  <p class="spotify-routing-receipt-card-title">{{TITLE}}</p>
+  <ul class="spotify-routing-receipt-card-rows">
+    <li data-rule="destination">DESTINATION — NEW SHOW: LOW SQUAD Podcast, under the 42.</li>
+    <li data-rule="old-show">OLD SHOW — BACKUP ONLY: 334 episodes on record, nothing new routed there, never deleted.</li>
+    <li data-rule="format">FORMAT — TALKING-ONLY: no animation on Spotify uploads.</li>
+    <li data-rule="duplicates">DUPLICATES — NONE ROUTED: scheduled/queued uploads check against the show record first.</li>
+  </ul>
+  <p class="spotify-routing-receipt-card-note">{{NOTE}}</p>
+  <p class="spotify-routing-receipt-card-status" id="{{PREFIX}}status" role="status">SPOTIFY ROUTING RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;
+var rows=box.querySelectorAll("[data-rule]");var names=[];rows.forEach(function(r){names.push(r.getAttribute("data-rule"));});
+st.textContent="SPOTIFY ROUTING RECEIPT: "+rows.length+" ROUTING RULES PRINTED ON THIS PAGE ("+names.join(" / ")+") \u2014 COUNTED FROM THIS BOX ONLY, NEVER A HOUSE-WIDE UPLOAD COUNT. NEW SHOW IS THE ONLY DESTINATION; OLD SHOW BACKUP ONLY. SAVES NOTHING, SENDS NOTHING. #TunnelEverything #TunnelVision";})();
+</script>

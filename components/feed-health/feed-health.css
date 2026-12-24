@@ -1,6 +1,7 @@
-/* feed-health — reference extract. Live rules are in shared style.css (dated section Dec 20, 2026 — feed-health). */
-.feed-health{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e}
-.feed-health-title{font-weight:800;color:#fff;margin:0 0 10px}
+/* feed-health v2 — reference extract. Live rules in shared style.css (Dec 23, 2026 — feed-health v2). */
+.feed-health{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-health-poster{width:100%;height:auto;border-radius:8px;display:block}
+.feed-health-title{font-weight:800;color:#fff;margin:10px 0}
 .feed-health-note{color:#eee;line-height:1.6;margin:0}
-.feed-health-list{color:#eee;line-height:1.6;margin:10px 0 0;padding-left:20px}
+.feed-health-list{color:#eee;line-height:1.6;margin:8px 0 0;padding-left:24px}
 .feed-health-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

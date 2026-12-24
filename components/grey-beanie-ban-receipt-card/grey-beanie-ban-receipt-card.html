@@ -1,0 +1,26 @@
+<!-- COMPONENT: grey-beanie-ban-receipt-card — Grey beanie ban receipt, printed true from this pass's sweep.
+     Banked Dec 23, 2026 — Idea #3838 (Work Wave 30-Min); built builder-update-20min Dec 23, 2026 21:01 MST; poster Idea #3883.
+     The banned picture: Torrion banned the grey-beanie picture Dec 23, 2026; assets/ceo-face-poster-v2.jpg IS that picture
+     (verified Dec 23 ~18:57 MST). This pass swept all 236 root pages of the staging build: 176 pages still reference the
+     banned asset (375 references), 60 pages carry none. The card prints FAIL plain — no pass claimed, no asset swapped,
+     nothing deleted. The receipt counts only the rows actually in this box (page-local). Saves/sends nothing; no phone
+     numbers; poster is text-only brand art — no face image, banned asset NOT used.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} -->
+<div class="grey-beanie-ban-receipt-card" id="{{PREFIX}}box">
+  <img class="grey-beanie-ban-receipt-card-poster" src="assets/grey-beanie-ban-receipt-poster-2026-12-23.png" alt="GREY BEANIE BAN RECEIPT poster" width="1200" height="630" loading="lazy">
+  <p class="grey-beanie-ban-receipt-card-title">{{TITLE}}</p>
+  <ul class="grey-beanie-ban-receipt-card-rows">
+    <li data-state="ban">BAN ORDER — DEC 23, 2026: Torrion disapproved the grey-beanie picture in plain words (&ldquo;Don&rsquo;t post that picture with the grey beanie I disapprove&rdquo;) and banned it everywhere. The website asset assets/ceo-face-poster-v2.jpg IS that picture (verified Dec 23, ~18:57 MST) — never post it, never use it.</li>
+    <li data-state="sweep">SWEEP SCOPE — THIS PASS ONLY: all 236 root pages of this staging build (home-base-build) were swept this round for the banned asset name ceo-face-poster-v2.jpg. No page outside that set is claimed swept by this card.</li>
+    <li data-state="fail">RESULT — FAIL, NOT CLEAN: 176 of the 236 swept pages still reference the banned asset — 375 references in total, most as video poster attributes, a few as og / twitter meta. This receipt prints the fail plain; it does not call the house clean.</li>
+    <li data-state="clean">CLEAN SET — 60 PAGES: the other 60 swept pages carry zero references to the banned asset this pass. Those 60 are the only pages this receipt calls clean, and only for this pass.</li>
+    <li data-state="owed">REPLACEMENT OWED — NOTHING SWAPPED HERE: poster assets still owe a rebuild from an approved real photo on record (the black-durag reference). This card swaps no asset, deletes nothing (never-delete law), and claims no fix — the sweep fix stays queued work, named here in the open.</li>
+  </ul>
+  <p class="grey-beanie-ban-receipt-card-note">{{NOTE}}</p>
+  <p class="grey-beanie-ban-receipt-card-status" id="{{PREFIX}}status" role="status">GREY BEANIE BAN RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;
+var rows=box.querySelectorAll("[data-state]");var names=[];rows.forEach(function(r){names.push(r.getAttribute("data-state"));});
+st.textContent="GREY BEANIE BAN RECEIPT: "+rows.length+" RECEIPT ROWS PRINTED ON THIS PAGE ("+names.join(" / ")+") \u2014 COUNTED FROM THIS BOX ONLY, SWEEP FROM THIS PASS ONLY. SAVES NOTHING, SENDS NOTHING. #TunnelEverything #TunnelVision";})();
+</script>

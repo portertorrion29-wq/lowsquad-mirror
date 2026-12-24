@@ -1,0 +1,41 @@
+<!-- LOW SQUAD NIGHT OWL COUNTDOWN — house component, Dec 23 2026.
+     Counts down to the next Night Owl Sessions, 9:00 PM CT (America/Chicago),
+     computed live in the visitor's browser. No fake numbers. -->
+<div style="background:#0a0a0a; border:2px solid #9AFF2B; border-radius:14px; padding:20px; max-width:960px; margin:24px auto; font-family:sans-serif; color:#fff; text-align:center;">
+  <div style="color:#9AFF2B; font-size:0.78rem; font-weight:900; letter-spacing:1px; margin-bottom:6px;">EVERY NIGHT • 9:00 PM CT • GLOBAL STREAM</div>
+  <h3 style="color:#fff; margin:0 0 4px 0; font-weight:900;">NIGHT OWL SESSIONS</h3>
+  <div id="owlState" style="color:#aaa; font-size:0.9rem; margin-bottom:10px;">Counting down to tonight's session…</div>
+  <div id="owlTimer" style="color:#9AFF2B; font-size:2.2rem; font-weight:900; letter-spacing:2px; font-variant-numeric:tabular-nums;">--:--:--</div>
+  <a href="https://low-squad-website.com/live.html" target="_blank" rel="noopener" style="display:inline-block; margin-top:12px; background:#9AFF2B; color:#000; font-weight:900; text-decoration:none; padding:10px 22px; border-radius:8px;">WATCH LIVE →</a>
+</div>
+
+<script>
+  (function () {
+    const stateEl = document.getElementById("owlState");
+    const timerEl = document.getElementById("owlTimer");
+    function nextSession() {
+      // Next 9:00 PM in America/Chicago, as a real Date in local terms via Intl parts.
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(now);
+      const p = {}; parts.forEach(x => p[x.type] = x.value);
+      const chicagoNow = new Date(p.year + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute + ":" + p.second);
+      const target = new Date(chicagoNow); target.setHours(21, 0, 0, 0);
+      if (chicagoNow >= target) target.setDate(target.getDate() + 1);
+      // Offset between Chicago wall time and real UTC instant:
+      const diffMs = target - chicagoNow;
+      return new Date(now.getTime() + diffMs);
+    }
+    let target = nextSession();
+    function tick() {
+      const now = new Date();
+      let ms = target - now;
+      if (ms <= 0) { target = nextSession(); ms = target - now; }
+      const totalSec = Math.floor(ms / 1000);
+      const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
+      timerEl.textContent = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      stateEl.textContent = h >= 3 ? "Tonight's session starts in:" : "The Owl is warming up — session starts in:";
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>

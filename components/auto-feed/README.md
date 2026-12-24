@@ -1,0 +1,1 @@
+Auto-synced drops module: live grid of the latest uploads from LOW SQUAD Entertainment (YouTube UCF9m8RDIhX7H3_TkrJj5FrA) via the channel RSS feed. Mounted on: index.html (below the social wall). Source: ~/workspace/expansion-mirrors/auto-feed.html

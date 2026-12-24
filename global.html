@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOW SQUAD | GLOBAL LIVE FEED</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    /* LIVE COUNTRY TICKER */
+    .global-ticker {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #0a0a0a;
+      border-bottom: 1px solid #9AFF2B;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .pulse {
+      color: #9AFF2B;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulse::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: #9AFF2B;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #9AFF2B;
+    }
+    /* SMOOTH SCROLL-SNAP CONTAINER */
+    .scroll-stream {
+      height: calc(100vh - 42px);
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    .feed-slide {
+      min-height: calc(100vh - 42px);
+      scroll-snap-align: start;
+      padding: 20px 16px;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .slide-label {
+      color: #9AFF2B;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .frame-box {
+      width: 100%;
+      height: 72vh;
+      border: 2px solid #9AFF2B;
+      border-radius: 14px;
+      background: #080808;
+    }
+    .checkin-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .checkin-bar input {
+      flex: 1;
+      min-width: 140px;
+      background: #0d0d0d;
+      border: 1px solid #333;
+      color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .checkin-bar button {
+      background: #9AFF2B;
+      color: #000;
+      border: none;
+      padding: 10px 18px;
+      font-weight: 900;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .checkin-list {
+      background: #0a0a0a;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 14px;
+      height: 45vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .checkin-item {
+      background: #111;
+      border-left: 3px solid #9AFF2B;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP LIVE COUNTRY BAR -->
+  <div class="global-ticker">
+    <div class="pulse">LOW SQUAD GLOBAL</div>
+    <div id="visitor-region" style="color:#ccc;">Detecting your region...</div>
+  </div>
+
+  <!-- LOW SQUAD DUAL SEARCH (site or global web, via DuckDuckGo) -->
+  <form action="https://duckduckgo.com/" method="GET" target="_blank" style="display:flex; flex-wrap:wrap; gap:8px; background:#0d0d0d; border-bottom:2px solid #9AFF2B; padding:12px 16px; font-family:sans-serif;">
+    <select name="sites" style="background:#000; color:#9AFF2B; border:1px solid #333; padding:10px; border-radius:8px; font-weight:800; cursor:pointer;">
+      <option value="low-squad-website.com">Search LOW SQUAD</option>
+      <option value="">Search Global Web</option>
+    </select>
+    <input type="text" name="q" placeholder="Search drops, Night Owl Sessions, artists, or the web..." required style="flex:1; min-width:200px; background:#000; color:#fff; border:1px solid #333; padding:10px 14px; border-radius:8px; font-size:0.95rem;" />
+    <input type="hidden" name="kae" value="d" />
+    <input type="hidden" name="kj" value="#000000" />
+    <input type="hidden" name="k9" value="#9AFF2B" />
+    <button type="submit" style="background:#9AFF2B; color:#000; border:none; padding:10px 20px; border-radius:8px; font-weight:900; cursor:pointer; text-transform:uppercase;">SEARCH</button>
+  </form>
+
+  <!-- VERTICAL SWIPE / SCROLL FEED -->
+  <div class="scroll-stream">
+
+    <!-- SLIDE 1: MAIN LOW SQUAD FEED -->
+    <section class="feed-slide">
+      <div class="slide-label">01 // LOW SQUAD | THE LIVE FEED (SCROLL DOWN FOR GLOBAL CAM & CHECK-IN ↓)</div>
+      <iframe
+        src="https://www.low-squad-website.com/feed-embed.html"
+        class="frame-box"
+        loading="lazy"
+        title="LOW SQUAD — THE FEED">
+      </iframe>
+    </section>
+
+    <!-- SLIDE 2: TWO-WAY GLOBAL CAMERA WINDOW -->
+    <section class="feed-slide">
+      <div class="slide-label">02 // TWO-WAY GLOBAL WINDOW — SEE US, WE SEE YOU</div>
+      <iframe
+        src="https://meet.jit.si/LOWSQUADGLOBALROOM"
+        allow="camera; microphone; fullscreen; display-capture"
+        class="frame-box"
+        title="LOW SQUAD Global Camera Room">
+      </iframe>
+    </section>
+
+    <!-- SLIDE 3: GLOBAL COUNTRY CHECK-IN WALL -->
+    <section class="feed-slide">
+      <div class="slide-label">03 // GLOBAL ROLL CALL — REP YOUR COUNTRY</div>
+      <div class="checkin-bar">
+        <input type="text" id="handle" placeholder="@Handle" />
+        <input type="text" id="country" placeholder="City, Country (e.g. Lagos, Nigeria)" />
+        <input type="text" id="msg" placeholder="Drop a message to the world..." />
+        <button onclick="postCheckIn()">CHECK IN</button>
+      </div>
+      <div class="checkin-list" id="checkin-list">
+        <div class="checkin-item"><strong>@LowSquadHQ • USA 🇺🇸</strong> — Global window is open. Check in from your city!</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Visitor region in the top ticker
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Global";
+    const regionEl = document.getElementById("visitor-region");
+    regionEl.textContent = "LIVE NODE: " + tz.replace("_", " ");
+
+    // LOW SQUAD global backend (Supabase free tier) — check-ins sync live across countries.
+    const SUPABASE_URL = "https://vevjstyehydqkzyfxtdu.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_NSQB0rQmbxfLw72B0Gy63g_kez6ol2u";
+    let sb = null;
+    try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { sb = null; }
+
+    const list = document.getElementById("checkin-list");
+    const seen = new Set();
+
+    function renderCheckin(row, prepend) {
+      if (row.id != null) { if (seen.has(row.id)) return; seen.add(row.id); }
+      const item = document.createElement("div");
+      item.className = "checkin-item";
+      const strong = document.createElement("strong");
+      strong.textContent = (row.handle || "@Guest") + " • " + (row.country || "Global");
+      item.appendChild(strong);
+      item.appendChild(document.createTextNode(" — " + (row.msg || "")));
+      if (prepend && list.firstChild) list.insertBefore(item, list.firstChild);
+      else list.appendChild(item);
+    }
+
+    async function loadCheckins() {
+      if (!sb) return;
+      const { data } = await sb.from("checkins").select("*").order("created_at", { ascending: false }).limit(30);
+      if (data) { list.innerHTML = ""; data.slice().reverse().forEach(r => renderCheckin(r, false)); }
+    }
+
+    async function postCheckIn() {
+      const handle = document.getElementById("handle").value.trim() || "@Guest";
+      const country = document.getElementById("country").value.trim() || tz;
+      const msg = document.getElementById("msg").value.trim();
+      if (!msg) return;
+      document.getElementById("msg").value = "";
+      if (sb) {
+        const { data, error } = await sb.from("checkins").insert({ handle, country, msg }).select().single();
+        if (!error && data) renderCheckin(data, true);
+        else if (error) renderCheckin({ handle, country, msg }, true);
+      } else {
+        renderCheckin({ handle, country, msg }, true);
+      }
+    }
+
+    if (sb) {
+      loadCheckins();
+      sb.channel("checkins-live")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "checkins" },
+          payload => renderCheckin(payload.new, true))
+        .subscribe();
+
+      // Presence: show who is in the global room right now, by region.
+      const room = sb.channel("global-room", { config: { presence: { key: Math.random().toString(36).slice(2) } } });
+      room.on("presence", { event: "sync" }, () => {
+        const state = room.presenceState();
+        const regions = {};
+        let total = 0;
+        Object.values(state).forEach(arr => arr.forEach(p => {
+          total++;
+          const r = (p.region || "Global").split("/").pop().replace("_", " ");
+          regions[r] = (regions[r] || 0) + 1;
+        }));
+        const parts = Object.entries(regions).sort((a, b) => b[1] - a[1]).map(([r, n]) => r + " (" + n + ")").join(" • ");
+        regionEl.textContent = "🟢 " + total + " ONLINE: " + (parts || tz.replace("_", " "));
+      }).subscribe(async status => {
+        if (status === "SUBSCRIBED") await room.track({ region: tz, online_at: new Date().toISOString() });
+      });
+    }
+  </script>
+
+<div id="ls-ai-launcher" onclick="toggleLsBot()" style="position:fixed; bottom:20px; right:20px; z-index:9999; background:#9AFF2B; color:#000; font-family:sans-serif; font-weight:900; padding:14px 20px; border-radius:999px; cursor:pointer; box-shadow:0 0 20px rgba(154,255,43,0.45); display:flex; align-items:center; gap:8px; font-size:0.9rem;">
+  <span>⚡</span> ASK SQUAD AI
+</div>
+
+<div id="ls-ai-box" style="display:none; position:fixed; bottom:80px; right:20px; z-index:9999; width:350px; max-width:calc(100vw - 40px); background:#0a0a0a; border:2px solid #9AFF2B; border-radius:16px; overflow:hidden; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color:#fff; box-shadow:0 12px 40px rgba(0,0,0,0.9);">
+  <div style="background:#111; border-bottom:1px solid #222; padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
+    <div>
+      <div style="color:#9AFF2B; font-weight:900; font-size:0.95rem;">LOW SQUAD // AI GUIDE</div>
+      <div style="color:#888; font-size:0.72rem;">● Online 24/7 • Instant Answers</div>
+    </div>
+    <button onclick="toggleLsBot()" style="background:none; border:none; color:#aaa; font-size:1.2rem; cursor:pointer;">✕</button>
+  </div>
+
+  <div id="ls-ai-messages" style="height:290px; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
+    <div style="background:#141414; border-left:3px solid #9AFF2B; padding:10px 12px; border-radius:8px; line-height:1.4;">
+      Yo! Welcome to <strong>LOW SQUAD</strong>. Ask me anything or tap a quick button below:
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+      <button onclick="askQuick('When is Night Owl Sessions?')" style="background:#000; color:#9AFF2B; border:1px solid #9AFF2B; padding:5px 10px; border-radius:999px; font-size:0.75rem; cursor:pointer;">Night Owl Schedule</button>
+      <button onclick="askQuick('How do I submit my music or clip?')" style="background:#000; color:#9AFF2B; border:1px solid #9AFF2B; padding:5px 10px; border-radius:999px; font-size:0.75rem; cursor:pointer;">Submit a Drop</button>
+      <button onclick="askQuick('Tell me about Elevation City')" style="background:#000; color:#9AFF2B; border:1px solid #9AFF2B; padding:5px 10px; border-radius:999px; font-size:0.75rem; cursor:pointer;">Elevation City</button>
+      <button onclick="askQuick('I need peer recovery support')" style="background:#000; color:#9AFF2B; border:1px solid #9AFF2B; padding:5px 10px; border-radius:999px; font-size:0.75rem; cursor:pointer;">Recovery Support</button>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid #222; padding:10px; display:flex; gap:6px; background:#070707;">
+    <button onclick="startVoiceInput()" title="Speak to Assistant" style="background:#161616; color:#9AFF2B; border:1px solid #333; padding:8px 10px; border-radius:8px; cursor:pointer;">🎤</button>
+    <input type="text" id="ls-ai-input" placeholder="Ask anything..." onkeydown="if(event.key==='Enter') sendLsMessage()" style="flex:1; background:#000; border:1px solid #333; color:#fff; padding:8px 10px; border-radius:8px; font-size:0.85rem;" />
+    <button onclick="sendLsMessage()" style="background:#9AFF2B; color:#000; border:none; padding:8px 14px; border-radius:8px; font-weight:900; cursor:pointer;">→</button>
+  </div>
+</div>
+
+<script>
+  function toggleLsBot() {
+    const box = document.getElementById("ls-ai-box");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+  }
+
+  function askQuick(text) {
+    document.getElementById("ls-ai-input").value = text;
+    sendLsMessage();
+  }
+
+  function escHtml(s) { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+
+  function getSquadReply(q) {
+    const text = q.toLowerCase();
+    if (text.includes("night owl") || text.includes("live") || text.includes("schedule") || text.includes("time")) {
+      return "<strong>Night Owl Sessions</strong> go live every night at <strong>9:00 PM CT</strong>! Jump into The Feed right here on the site to watch, vote, and interact live.";
+    }
+    if (text.includes("submit") || text.includes("music") || text.includes("track") || text.includes("clip") || text.includes("drop")) {
+      return "Scroll to the <strong>Submit to LOW SQUAD</strong> form on this page, drop your SoundCloud/YouTube/TikTok link, and our hosts review submissions live on air!";
+    }
+    if (text.includes("elevation city") || text.includes("game") || text.includes("world")) {
+      return "<strong>Elevation City</strong> is our open-world browser universe—no download needed. Click <em>Open Full Platform</em> at the top to step inside.";
+    }
+    if (text.includes("recovery") || text.includes("help") || text.includes("support") || text.includes("pill")) {
+      return "Nobody gets left behind. <strong>Elevation Pill</strong> offers certified peer recovery support. Use the submission form with category <em>Elevation Pill / Peer Support</em> to connect privately with a peer specialist.";
+    }
+    return "Got you! You can explore <strong>The Feed</strong> above, jump into the <strong>Global Cam Room</strong>, or drop your link in the submission box to get featured on <strong>LOW SQUAD</strong>.";
+  }
+
+  function sendLsMessage() {
+    const input = document.getElementById("ls-ai-input");
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    const chat = document.getElementById("ls-ai-messages");
+    const mine = document.createElement("div");
+    mine.style.cssText = "align-self:flex-end; background:#9AFF2B; color:#000; padding:8px 12px; border-radius:10px; font-weight:600; max-width:85%;";
+    mine.textContent = msg;
+    chat.appendChild(mine);
+    input.value = "";
+
+    const reply = getSquadReply(msg);
+    setTimeout(() => {
+      const bot = document.createElement("div");
+      bot.style.cssText = "background:#141414; border-left:3px solid #9AFF2B; padding:10px 12px; border-radius:8px; line-height:1.4; max-width:90%;";
+      bot.innerHTML = reply;
+      chat.appendChild(bot);
+      chat.scrollTop = chat.scrollHeight;
+    }, 250);
+  }
+
+  function startVoiceInput() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert("Voice input is supported in Chrome, Edge, and Safari.");
+      return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.onresult = (e) => {
+      document.getElementById("ls-ai-input").value = e.results[0][0].transcript;
+      sendLsMessage();
+    };
+    recognition.start();
+  }
+</script>
+
+</body>
+</html>

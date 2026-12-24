@@ -1,0 +1,10 @@
+.feed-fallback-swap{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-fallback-swap-poster{width:100%;height:auto;border-radius:8px;display:block}
+.feed-fallback-swap-title{font-weight:800;color:#fff;margin:10px 0}
+.feed-fallback-swap-note{color:#eee;line-height:1.6;margin:0}
+.feed-fallback-swap-btn{background:#9AFF2B;color:#000;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer}
+.feed-fallback-swap-card{border:1px solid #333;border-radius:10px;padding:10px;margin:10px 0;background:#111}
+.feed-fallback-swap-card-title{color:#fff;font-weight:700;margin:0 0 8px}
+.feed-fallback-swap-player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}
+.feed-fallback-swap-door{display:block;color:#9AFF2B;font-weight:800;line-height:1.5;padding:14px;border:2px dashed #9AFF2B;border-radius:8px;text-decoration:none}
+.feed-fallback-swap-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

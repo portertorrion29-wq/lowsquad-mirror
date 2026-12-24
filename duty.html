@@ -20,7 +20,7 @@
   <i class="cl-drop cl-d6"></i>
 </div>
 <h1>Elevation Duty — arena match</h1>
-<div class="house-playing-tile" style="max-width:760px;margin:14px auto"><a href="feed.html" style="display:block;position:relative"><video autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster.jpg" src="feed/making-moves.mp4" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #9AFF2B;border-radius:12px" aria-label="House video playing — tap into the feed"></video><span style="position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:.82rem;padding:4px 12px;border-radius:999px">▶ THE HOUSE IS PLAYING — TAP INTO THE FEED</span></a></div>
+<div class="house-playing-tile" style="max-width:760px;margin:14px auto"><a href="feed.html" style="display:block;position:relative"><video autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster-v2.jpg" src="feed/making-moves.mp4" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #9AFF2B;border-radius:12px" aria-label="House video playing — tap into the feed"></video><span style="position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:.82rem;padding:4px 12px;border-radius:999px">▶ THE HOUSE IS PLAYING — TAP INTO THE FEED</span></a></div>
 <p class="tag">Elevation Duty is a LOW SQUAD arena match you can play in your browser. Mature 17+. WE BUILT DIFFERENT.</p>
 <div class="card"><h3>bishop</h3><p>Bishop 9 — Sidearm</p>
 <h3>torrent</h3><p>Torrent SMG — Automatic</p>
@@ -146,6 +146,32 @@
 </section>
 <!-- /CONNECTED DOORS MESH -->
 <div class="kofi-bar" data-kofi-bar><span class="kofi-bar-icon" aria-hidden="true">💚</span><span class="kofi-bar-text"><b>TIP THE SQUAD</b> — Ko-fi is the ONE tip door: every tip lands through Stripe and keeps the house lit.</span><a class="kofi-bar-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TIP ON KO-FI</a></div>
-<script src="live-banner.js" defer></script></body></html>
+<script src="live-banner.js" defer></script><!-- COMPONENT: elevation-duty-cover-tutorial-card — Elevation Duty v0.6 tutorial.
+     Banked Dec 23, 2026 — Idea #3833 (Work Wave 30-Min); built builder-update-20min Dec 23, 2026 19:41 MST; poster Idea #3854.
+     Steps written from the verified build record only: goal record states Elevation Duty v0.6 'Cover Is Life' — full cover system,
+     crouch and prone, and the Sandman's Nightmare Wave (separate Arizona warzone shooter, public alpha). Crouch binding is the one
+     printed on duty.html itself (C hold / B-Circle hold / Slide hold). No key is invented for cover or prone. The receipt counts
+     only the step rows actually in this box (page-local). Saves/sends nothing; no phone numbers.
+     Tokens: dutycover- ELEVATION DUTY — COVER-SYSTEM TUTORIAL (v0.6 'COVER IS LIFE') Tutorial steps from the verified v0.6 record only: full cover system, crouch and prone, and the Sandman's Nightmare Wave. Public alpha — fullscreen, Report Bug, version and patch notes ride the games pages. #TunnelEverything #TunnelVision #LOWSQUAD #OnePack -->
+<div class="elevation-duty-cover-tutorial-card" id="dutycover-box">
+  <img class="elevation-duty-cover-tutorial-card-poster" src="assets/elevation-duty-cover-tutorial-poster-2026-12-23.png" alt="ELEVATION DUTY COVER-SYSTEM TUTORIAL poster" width="1200" height="630" loading="lazy">
+  <p class="elevation-duty-cover-tutorial-card-title">ELEVATION DUTY — COVER-SYSTEM TUTORIAL (v0.6 'COVER IS LIFE')</p>
+  <ul class="elevation-duty-cover-tutorial-card-rows">
+    <li data-step="cover">STEP 1 — COVER: v0.6 ships a full cover system. Fight from cover — break line of sight before you reload or heal up.</li>
+    <li data-step="crouch">STEP 2 — CROUCH: C (hold) on keyboard, B / Circle (hold) on controller, Slide button (hold) on touch — the binding printed on the Duty page itself.</li>
+    <li data-step="prone">STEP 3 — PRONE: v0.6 adds prone alongside crouch. Drop prone to shrink your profile when cover is thin.</li>
+    <li data-step="nightmare-wave">STEP 4 — THE SANDMAN'S NIGHTMARE WAVE: the v0.6 named wave. Cover first, crouch to move, prone to survive the push.</li>
+    <li data-step="version">VERSION LINE — ELEVATION DUTY v0.6 'COVER IS LIFE': the separate Arizona warzone shooter, public alpha — distinct from Elevation City and Elevation: After Dark.</li>
+  </ul>
+  <p class="elevation-duty-cover-tutorial-card-note">Tutorial steps from the verified v0.6 record only: full cover system, crouch and prone, and the Sandman's Nightmare Wave. Public alpha — fullscreen, Report Bug, version and patch notes ride the games pages. #TunnelEverything #TunnelVision #LOWSQUAD #OnePack</p>
+  <p class="elevation-duty-cover-tutorial-card-status" id="dutycover-status" role="status">ELEVATION DUTY TUTORIAL HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="dutycover-";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;
+var rows=box.querySelectorAll("[data-step]");var names=[];rows.forEach(function(r){names.push(r.getAttribute("data-step"));});
+st.textContent="ELEVATION DUTY TUTORIAL: "+rows.length+" STEPS PRINTED ON THIS PAGE ("+names.join(" / ")+") \u2014 COUNTED FROM THIS BOX ONLY, STEPS FROM THE VERIFIED v0.6 RECORD ONLY. SAVES NOTHING, SENDS NOTHING. #TunnelEverything #TunnelVision";})();
+</script>
+
+</body></html>
 
 </body></html>

@@ -1,0 +1,1 @@
+Dual search bar (DuckDuckGo: "Search LOW SQUAD" site-restricted to low-squad-website.com, or "Search Global Web"). Mounted on: index.html (below main header, above live stage) and live.html (under header). Source: ~/workspace/expansion-mirrors/dual-search-bar.html

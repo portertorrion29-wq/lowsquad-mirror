@@ -4087,3 +4087,108 @@ body.page-bg .room-card { background:rgba(13,13,13,.93); }
 .diaj-crossover-door-board-door{border-top:1px solid #2a2f2a;margin-top:12px;padding-top:8px}
 .diaj-crossover-door-board-kind{font-weight:800;color:#9AFF2B;margin:6px 0}
 .diaj-crossover-door-board-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+
+/* recovery-door-map-board — Dec 23, 2026 (builder-update-20min, 18:01 MST) */
+.recovery-door-map-board{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.recovery-door-map-board-poster{width:100%;height:auto;border-radius:8px;display:block}
+.recovery-door-map-board-title{font-weight:800;color:#fff;margin:10px 0}
+.recovery-door-map-board-note{color:#eee;line-height:1.6;margin:0}
+.recovery-door-map-board-rule{color:#9AFF2B;line-height:1.6;margin:10px 0;font-style:italic}
+.recovery-door-map-board-lane{border-top:1px solid #2a2f2a;margin-top:12px;padding-top:8px}
+.recovery-door-map-board-kind{font-weight:800;color:#9AFF2B;margin:6px 0}
+.recovery-door-map-board-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+/* feed-source-age-board — Dec 23, 2026 (builder-update-20min, 18:21 MST) */
+.feed-source-age-board{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-source-age-board-poster{width:100%;height:auto;border-radius:8px;display:block}
+.feed-source-age-board-title{font-weight:800;color:#fff;margin:10px 0}
+.feed-source-age-board-note{color:#eee;line-height:1.6;margin:0}
+.feed-source-age-board-band{border-top:1px solid #2a2f2a;margin-top:12px;padding-top:8px}
+.feed-source-age-board-kind{font-weight:800;color:#9AFF2B;margin:6px 0}
+.feed-source-age-board-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+/* house-chant-wall-card — Dec 23, 2026 (builder-update-20min, 18:41 MST) */
+.house-chant-wall-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.house-chant-wall-card-poster{width:100%;height:auto;border-radius:8px;display:block}
+.house-chant-wall-card-title{font-weight:800;color:#fff;margin:10px 0}
+.house-chant-wall-card-chant{font-weight:800;color:#9AFF2B;line-height:1.6;margin:10px 0}
+.house-chant-wall-card-note{color:#eee;line-height:1.6;margin:0}
+.house-chant-wall-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+/* spotify-routing-receipt-card — Dec 23, 2026 (builder-update-20min, 19:01 MST) */
+.spotify-routing-receipt-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.spotify-routing-receipt-card-poster{width:100%;height:auto;border-radius:8px;display:block}
+.spotify-routing-receipt-card-title{font-weight:800;color:#fff;margin:10px 0}
+.spotify-routing-receipt-card-rows{color:#eee;line-height:1.6;margin:10px 0;padding-left:20px}
+.spotify-routing-receipt-card-note{color:#eee;line-height:1.6;margin:0}
+.spotify-routing-receipt-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+
+/* diaj-window-receipt-card — Dec 23, 2026 (builder-update-20min, 19:21 MST) */
+.diaj-window-receipt-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.diaj-window-receipt-card-poster{width:100%;height:auto;border-radius:8px;display:block}
+.diaj-window-receipt-card-title{font-weight:800;color:#fff;margin:10px 0}
+.diaj-window-receipt-card-rows{color:#eee;line-height:1.6;margin:10px 0;padding-left:20px}
+.diaj-window-receipt-card-note{color:#eee;line-height:1.6;margin:0}
+.diaj-window-receipt-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+/* feed-health v2 — Dec 23, 2026 (builder-capability-expansion-2h, 19:34 MST) */
+.feed-health{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-health-poster{width:100%;height:auto;border-radius:8px;display:block}
+.feed-health-title{font-weight:800;color:#fff;margin:10px 0}
+.feed-health-note{color:#eee;line-height:1.6;margin:0}
+.feed-health-list{color:#eee;line-height:1.6;margin:8px 0 0;padding-left:24px}
+.feed-health-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+/* elevation-duty-cover-tutorial-card — Dec 23, 2026 (builder-update-20min, 19:41 MST) */
+.elevation-duty-cover-tutorial-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.elevation-duty-cover-tutorial-card-poster{width:100%;height:auto;border-radius:8px;display:block}
+.elevation-duty-cover-tutorial-card-title{font-weight:800;color:#fff;margin:10px 0}
+.elevation-duty-cover-tutorial-card-rows{color:#eee;line-height:1.6;margin:10px 0;padding-left:20px}
+.elevation-duty-cover-tutorial-card-note{color:#eee;line-height:1.6;margin:0}
+.elevation-duty-cover-tutorial-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+
+/* family-room-dedication-state-card — Dec 23, 2026 (builder-update-20min, 20:01 MST) */
+.family-room-dedication-state-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.family-room-dedication-state-card-poster{width:100%;height:auto;border-radius:8px;display:block}
+.family-room-dedication-state-card-title{font-weight:800;color:#fff;margin:10px 0}
+.family-room-dedication-state-card-rows{color:#eee;line-height:1.6;margin:10px 0;padding-left:20px}
+.family-room-dedication-state-card-note{color:#eee;line-height:1.6;margin:0}
+.family-room-dedication-state-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+
+/* radio-mount-verification-receipt-card — Dec 23, 2026 (builder-update-20min, 20:21 MST) */
+.radio-mount-verification-receipt-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.radio-mount-verification-receipt-card-poster{width:100%;height:auto;border-radius:8px;display:block}
+.radio-mount-verification-receipt-card-title{font-weight:800;color:#fff;margin:10px 0}
+.radio-mount-verification-receipt-card-rows{color:#eee;line-height:1.6;margin:10px 0;padding-left:20px}
+.radio-mount-verification-receipt-card-note{color:#eee;line-height:1.6;margin:0}
+.radio-mount-verification-receipt-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+/* low-squad-uncut-rename-blocker-card — Dec 23, 2026 (builder-update-20min, 20:41 MST) */
+.low-squad-uncut-rename-blocker-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.low-squad-uncut-rename-blocker-card-poster{width:100%;height:auto;border-radius:8px;display:block}
+.low-squad-uncut-rename-blocker-card-title{font-weight:800;color:#fff;margin:10px 0}
+.low-squad-uncut-rename-blocker-card-rows{color:#eee;line-height:1.6;margin:10px 0;padding-left:20px}
+.low-squad-uncut-rename-blocker-card-note{color:#eee;line-height:1.6;margin:0}
+.low-squad-uncut-rename-blocker-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+
+/* grey-beanie-ban-receipt-card — Dec 23, 2026 (builder-update-20min, 21:01 MST) */
+.grey-beanie-ban-receipt-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.grey-beanie-ban-receipt-card-poster{width:100%;height:auto;border-radius:8px;display:block}
+.grey-beanie-ban-receipt-card-title{font-weight:800;color:#fff;margin:10px 0}
+.grey-beanie-ban-receipt-card-rows{color:#eee;line-height:1.6;margin:10px 0;padding-left:20px}
+.grey-beanie-ban-receipt-card-note{color:#eee;line-height:1.6;margin:0}
+.grey-beanie-ban-receipt-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+
+/* big-four-muted-start-receipt-card — Dec 23, 2026 (builder-update-20min, 21:21 MST) */
+.big-four-muted-start-receipt-card{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.big-four-muted-start-receipt-card-poster{width:100%;height:auto;border-radius:8px;display:block}
+.big-four-muted-start-receipt-card-title{font-weight:800;color:#fff;margin:10px 0}
+.big-four-muted-start-receipt-card-rows{color:#eee;line-height:1.6;margin:10px 0;padding-left:20px}
+.big-four-muted-start-receipt-card-note{color:#eee;line-height:1.6;margin:0}
+.big-four-muted-start-receipt-card-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}
+
+/* feed-fallback-swap — Dec 23, 2026 (builder-capability-expansion-2h, 21:34 MST) */
+.feed-fallback-swap{border:2px solid #9AFF2B;border-radius:12px;padding:12px;background:#0d0f0e;margin:18px auto;max-width:860px}
+.feed-fallback-swap-poster{width:100%;height:auto;border-radius:8px;display:block}
+.feed-fallback-swap-title{font-weight:800;color:#fff;margin:10px 0}
+.feed-fallback-swap-note{color:#eee;line-height:1.6;margin:0}
+.feed-fallback-swap-btn{background:#9AFF2B;color:#000;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer}
+.feed-fallback-swap-card{border:1px solid #333;border-radius:10px;padding:10px;margin:10px 0;background:#111}
+.feed-fallback-swap-card-title{color:#fff;font-weight:700;margin:0 0 8px}
+.feed-fallback-swap-player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}
+.feed-fallback-swap-door{display:block;color:#9AFF2B;font-weight:800;line-height:1.5;padding:14px;border:2px dashed #9AFF2B;border-radius:8px;text-decoration:none}
+.feed-fallback-swap-status{color:#ccc;font-size:.9em;line-height:1.5;margin:10px 0 0}

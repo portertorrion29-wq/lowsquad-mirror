@@ -1,0 +1,88 @@
+<!-- LOW SQUAD INSTANT VIDEO & DROP SEARCH ENGINE — house version, Dec 23 2026.
+     Client-side instant filter over real house content cards. Sample's /feed link
+     corrected to /live.html. Add more .ls-item cards as new drops land. -->
+<div style="background:#0a0a0a; border:2px solid #9AFF2B; border-radius:14px; padding:20px; max-width:900px; margin:24px auto; font-family:sans-serif; color:#fff;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+    <h3 style="color:#9AFF2B; margin:0; font-weight:900; letter-spacing:0.5px;">LOW SQUAD // VIDEO &amp; FEED SEARCH</h3>
+    <span style="font-size:0.8rem; color:#9AFF2B; font-weight:700;">INSTANT INDEX</span>
+  </div>
+
+  <input
+    type="text"
+    id="lsSearchInput"
+    onkeyup="filterSquadMedia()"
+    placeholder="Type to search Night Owl Sessions, Elevation City, artists, or tags..."
+    style="width:100%; box-sizing:border-box; background:#000; border:1px solid #444; color:#fff; padding:14px; border-radius:10px; font-size:1rem; margin-bottom:16px;"
+  />
+
+  <div id="lsMediaGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:14px;">
+
+    <div class="ls-item" data-tags="night owl sessions live 9pm ct music talk stream" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">LIVE SERIES</div>
+      <h4 style="margin:0 0 6px 0;">Night Owl Sessions (9 PM CT)</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Uncut nightly broadcasts, live beat reviews, and squad reactions.</p>
+      <a href="https://low-squad-website.com/live.html" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">WATCH NOW →</a>
+    </div>
+
+    <div class="ls-item" data-tags="elevation city game world metaverse play gta" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">INTERACTIVE WORLD</div>
+      <h4 style="margin:0 0 6px 0;">Elevation City Open World</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Explore the LOW SQUAD browser universe with zero downloads.</p>
+      <a href="https://low-squad-website.com/" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">ENTER CITY →</a>
+    </div>
+
+    <div class="ls-item" data-tags="elevation pill recovery support peer healing nonprofit" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">COMMUNITY &amp; RECOVERY</div>
+      <h4 style="margin:0 0 6px 0;">Elevation Pill Peer Support</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Real support, real recovery, nobody gets left behind.</p>
+      <a href="https://low-squad-website.com/" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">CONNECT →</a>
+    </div>
+
+    <div class="ls-item" data-tags="guardian realm cinema episode 2 legacy quarters unlocked movie" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">CINEMA EPISODE</div>
+      <h4 style="margin:0 0 6px 0;">The Guardian Realm — Ch. 2: Legacy Quarters Unlocked</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Cinema Episode 2 of the Guardian Realm saga.</p>
+      <a href="https://youtu.be/sMPkIoXhD_8" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">WATCH NOW →</a>
+    </div>
+
+    <div class="ls-item" data-tags="street files bodycam police cop watch reaction utah" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">STREET FILES</div>
+      <h4 style="margin:0 0 6px 0;">Street Files — Bodycam Shelf</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Public-domain bodycam episodes with CEO LOW-KEY reactions.</p>
+      <a href="https://low-squad-website.com/street-files.html" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">WATCH NOW →</a>
+    </div>
+
+    <div class="ls-item" data-tags="cable tv guide channels antenna fox abc news live free" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">FREE CABLE</div>
+      <h4 style="margin:0 0 6px 0;">LOW SQUAD Cable — 54 Channels</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">The full TV guide: LOW SQUAD broadcast, world news, music, antenna channels.</p>
+      <a href="https://low-squad-website.com/tv.html" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">OPEN GUIDE →</a>
+    </div>
+
+    <div class="ls-item" data-tags="podcast spotify episodes talk show lowsquad" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">PODCAST</div>
+      <h4 style="margin:0 0 6px 0;">LOW SQUAD Podcast</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Talking-only episodes — Street Files, panels, recovery stories.</p>
+      <a href="https://open.spotify.com/show/4GZAhuYLv8QeDcfXKBlwFL" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">LISTEN →</a>
+    </div>
+
+    <div class="ls-item" data-tags="ceo low-key music doing my dance songs tracks" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">MUSIC</div>
+      <h4 style="margin:0 0 6px 0;">CEO LOW-KEY — Music</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Doing My Dance, Night Hoodie, On My Own and the full catalog.</p>
+      <a href="https://low-squad-website.com/music.html" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">LISTEN →</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function filterSquadMedia() {
+    const query = document.getElementById("lsSearchInput").value.toLowerCase();
+    const items = document.querySelectorAll(".ls-item");
+    items.forEach(item => {
+      const text = (item.innerText + " " + item.getAttribute("data-tags")).toLowerCase();
+      item.style.display = text.includes(query) ? "block" : "none";
+    });
+  }
+</script>

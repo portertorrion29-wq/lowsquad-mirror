@@ -1,6 +1,6 @@
 {
- "version": "3.6.2",
- "at": "2026-12-24 00:53:45",
+ "version": "3.6.6",
+ "at": "2026-12-24 04:38:12",
  "mode": "idle",
  "cycle_seconds": 60,
  "holder": null,
@@ -35,9 +35,16 @@
    "signals": {
     "decapi": "offline",
     "page": "unknown",
-    "preview": "offline"
+    "preview": "offline",
+    "gql": "offline"
    }
   }
  },
- "why": "Nobody live \u2014 no platform confirmed live this cycle."
+ "why": "Nobody live \u2014 no platform confirmed live this cycle.",
+ "leg_sources": {
+  "youtube": "legfile",
+  "kick": "legfile",
+  "twitch": "legfile",
+  "rumble": "legfile"
+ }
 }

@@ -47,9 +47,9 @@
    ===================================================================== */
 (function () {
   'use strict';
-  function lsFixParent(u){ try{ if(!u||u.indexOf('player.twitch.tv')===-1) return u; var x=new URL(u); x.searchParams.delete('parent'); x.searchParams.append('parent', window.location.hostname); return x.toString(); }catch(e){ return u; } }
   if (window.__LSAutoUpdate) { return; }
   window.__LSAutoUpdate = 1;
+  function lsFixParent(u){ try{ if(!u||u.indexOf('player.twitch.tv')===-1) return u; var x=new URL(u); x.searchParams.delete('parent'); x.searchParams.append('parent', window.location.hostname); return x.toString(); }catch(e){ return u; } }
 
   var CONFIG = {
     feedUrl: 'feed-data.json',

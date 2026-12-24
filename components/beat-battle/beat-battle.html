@@ -1,0 +1,56 @@
+<!-- LOW SQUAD BEAT BATTLE VOTING ARENA — house build, Dec 23 2026.
+     Two verified house videos go head-to-head; votes are REAL rows in the house
+     Supabase (battle_votes) and counts update live for every visitor. -->
+<div style="background:#050505; border:2px solid #9AFF2B; border-radius:14px; padding:18px; max-width:960px; margin:24px auto; font-family:sans-serif; color:#fff;">
+  <h3 style="color:#9AFF2B; margin:0 0 4px 0; font-weight:900; text-align:center;">⚔️ LOW SQUAD // BATTLE ARENA</h3>
+  <p style="color:#aaa; font-size:0.85rem; text-align:center; margin:0 0 16px 0;">Cinema vs Street Files — watch both, vote once, the squad decides. Counts are live and real.</p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
+    <div style="background:#0d0d0d; border:1px solid #222; border-radius:12px; padding:12px;">
+      <div style="color:#9AFF2B; font-size:0.72rem; font-weight:900; margin-bottom:6px;">SIDE A — CINEMA</div>
+      <h4 style="margin:0 0 8px 0;">The Guardian Realm — Ch. 2</h4>
+      <div style="position:relative; padding-top:56.25%; margin-bottom:10px;">
+        <iframe src="https://www.youtube.com/embed/sMPkIoXhD_8" title="Guardian Realm Chapter 2" style="position:absolute; inset:0; width:100%; height:100%; border:none; border-radius:8px;" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <button onclick="castVote('A')" style="width:100%; background:#9AFF2B; color:#000; border:none; padding:10px; border-radius:8px; font-weight:900; cursor:pointer;">VOTE A — <span id="votesA">…</span></button>
+    </div>
+    <div style="background:#0d0d0d; border:1px solid #222; border-radius:12px; padding:12px;">
+      <div style="color:#9AFF2B; font-size:0.72rem; font-weight:900; margin-bottom:6px;">SIDE B — STREET FILES</div>
+      <h4 style="margin:0 0 8px 0;">Kane County Bodycam — Utah</h4>
+      <div style="position:relative; padding-top:56.25%; margin-bottom:10px;">
+        <iframe src="https://www.youtube.com/embed/bfJzRvOIVo0" title="NPS Kane County bodycam" style="position:absolute; inset:0; width:100%; height:100%; border:none; border-radius:8px;" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <button onclick="castVote('B')" style="width:100%; background:#141414; color:#9AFF2B; border:1px solid #9AFF2B; padding:10px; border-radius:8px; font-weight:900; cursor:pointer;">VOTE B — <span id="votesB">…</span></button>
+    </div>
+  </div>
+  <div id="battleMsg" style="text-align:center; color:#888; font-size:0.82rem; margin-top:12px;">Live tally loads from the house board.</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  (function () {
+    let bb = null;
+    try { bb = window.supabase.createClient("https://vevjstyehydqkzyfxtdu.supabase.co", "sb_publishable_NSQB0rQmbxfLw72B0Gy63g_kez6ol2u"); } catch (e) { bb = null; }
+    const counts = { A: 0, B: 0 };
+    function render() {
+      document.getElementById("votesA").textContent = counts.A;
+      document.getElementById("votesB").textContent = counts.B;
+      const total = counts.A + counts.B;
+      document.getElementById("battleMsg").textContent = total === 0 ? "No votes yet — be the first." :
+        "Live tally: A " + counts.A + " — B " + counts.B + " (" + total + " vote" + (total > 1 ? "s" : "") + ")";
+    }
+    window.castVote = async function (side) {
+      if (!bb) return;
+      if (localStorage.getItem("lowsquad_battle_v1")) { document.getElementById("battleMsg").textContent = "You already voted in this battle — the tally above is live for everyone."; return; }
+      const { error } = await bb.from("battle_votes").insert({ side });
+      if (!error) { localStorage.setItem("lowsquad_battle_v1", side); counts[side]++; render(); }
+    };
+    (async function init() {
+      if (!bb) return;
+      const { data } = await bb.from("battle_votes").select("side");
+      (data || []).forEach(r => { if (counts[r.side] !== undefined) counts[r.side]++; });
+      render();
+      bb.channel("battle-live").on("postgres_changes", { event: "INSERT", schema: "public", table: "battle_votes" },
+        p => { if (counts[p.new.side] !== undefined) { counts[p.new.side]++; render(); } }).subscribe();
+    })();
+  })();
+</script>

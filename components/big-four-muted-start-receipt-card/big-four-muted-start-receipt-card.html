@@ -1,0 +1,27 @@
+<!-- COMPONENT: big-four-muted-start-receipt-card — Big Four muted-start receipt, counted from this page only.
+     Banked Dec 23, 2026 — Idea #3839 (Work Wave 30-Min); built builder-update-20min Dec 23, 2026 21:21 MST; poster Idea #3889.
+     Standard (Torrion, Dec 23, 2026): everything on the site is live mirroring, playing and visible on sight, and
+     EVERYTHING starts MUTED; sound only when the visitor presses unmute. Big Four = YouTube / Twitch / Kick / Rumble.
+     This pass counted live.html itself: all four platform names present on the page, 33 muted markers and 39 autoplay
+     markers in the page source. Offline is stated plain; no LIVE is claimed by this card for any platform.
+     The receipt counts only the rows actually in this box (page-local). Saves/sends nothing; no phone numbers;
+     poster is text-only brand art — no face image.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} -->
+<div class="big-four-muted-start-receipt-card" id="{{PREFIX}}box">
+  <img class="big-four-muted-start-receipt-card-poster" src="assets/big-four-muted-start-poster-2026-12-23.png" alt="BIG FOUR MUTED-START RECEIPT poster" width="1200" height="630" loading="lazy">
+  <p class="big-four-muted-start-receipt-card-title">{{TITLE}}</p>
+  <ul class="big-four-muted-start-receipt-card-rows">
+    <li data-state="standard">THE STANDARD — DEC 23, 2026: site-wide live mirror, everything playing and visible on sight, and everything starts MUTED; sound only when the visitor presses unmute. That is the house rule this receipt checks against.</li>
+    <li data-state="four">THE BIG FOUR — ON THIS PAGE: YouTube, Twitch, Kick and Rumble each named on live.html this pass (source counts this pass: YouTube 41 / Twitch 43 / Kick 40 / Rumble 83 mentions). A name on the page is a card/door fact only, never a live claim.</li>
+    <li data-state="muted">MUTED-START MARKERS — THIS PASS: live.html source carries 33 muted markers and 39 autoplay markers this pass, counted from the page itself. The count is a page fact only; it does not claim any platform is broadcasting.</li>
+    <li data-state="offline">OFFLINE STATED PLAIN: no platform is printed LIVE by this card. When a Big Four platform is off, its card shows the offline slate; when it is on, the watcher-fed stage takes over — verified live only, never assumed.</li>
+    <li data-state="tunnel">TUNNEL HOME: every Big Four card plays through the house first — low-squad-website.com is the feed hub, the platforms fan out from it. #TunnelEverything #TunnelVision</li>
+  </ul>
+  <p class="big-four-muted-start-receipt-card-note">{{NOTE}}</p>
+  <p class="big-four-muted-start-receipt-card-status" id="{{PREFIX}}status" role="status">BIG FOUR MUTED-START RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;
+var rows=box.querySelectorAll("[data-state]");var names=[];rows.forEach(function(r){names.push(r.getAttribute("data-state"));});
+st.textContent="BIG FOUR MUTED-START RECEIPT: "+rows.length+" RECEIPT ROWS PRINTED ON THIS PAGE ("+names.join(" / ")+") \u2014 COUNTED FROM THIS BOX ONLY. NO LIVE CLAIMED. SAVES NOTHING, SENDS NOTHING. #TunnelEverything #TunnelVision";})();
+</script>

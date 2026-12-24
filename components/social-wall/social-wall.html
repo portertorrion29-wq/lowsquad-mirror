@@ -1,0 +1,186 @@
+<!-- LOW SQUAD SOCIAL WALL — house version, Dec 23 2026. Wired LIVE to the house Supabase
+     project (posts, comments, reactions, RSVPs all persist + sync in real time).
+     TRUE NUMBERS ONLY: the sample's invented "GOING (148)" and reaction counts were
+     stripped — every number on this wall is a real row in the database. -->
+<div style="background:#050505; border:2px solid #9AFF2B; border-radius:16px; padding:20px; max-width:960px; margin:24px auto; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color:#fff;">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid #222; padding-bottom:14px; margin-bottom:18px;">
+    <div>
+      <h2 style="color:#9AFF2B; margin:0; font-size:1.35rem; font-weight:900; letter-spacing:0.5px;">LOW SQUAD // SOCIAL WALL</h2>
+      <span style="color:#888; font-size:0.8rem;">100% Unfiltered Chronological Feed • Zero Algorithm Suppression</span>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button onclick="filterGroup('ALL')" class="ls-tab" style="background:#9AFF2B; color:#000; border:none; padding:6px 12px; border-radius:999px; font-weight:800; cursor:pointer; font-size:0.8rem;">All Squad</button>
+      <button onclick="filterGroup('Music & Drops')" class="ls-tab" style="background:#141414; color:#fff; border:1px solid #333; padding:6px 12px; border-radius:999px; font-weight:700; cursor:pointer; font-size:0.8rem;">Music &amp; Drops</button>
+      <button onclick="filterGroup('Night Owl Live')" class="ls-tab" style="background:#141414; color:#fff; border:1px solid #333; padding:6px 12px; border-radius:999px; font-weight:700; cursor:pointer; font-size:0.8rem;">Night Owl Live</button>
+      <button onclick="filterGroup('Elevation Recovery')" class="ls-tab" style="background:#141414; color:#fff; border:1px solid #333; padding:6px 12px; border-radius:999px; font-weight:700; cursor:pointer; font-size:0.8rem;">Elevation Recovery</button>
+    </div>
+  </div>
+
+  <!-- LIVE EVENT RSVP CARD -->
+  <div style="background:linear-gradient(90deg, #0f1a05 0%, #0d0d0d 100%); border:1px solid #9AFF2B; border-radius:12px; padding:14px 18px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div>
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:900; letter-spacing:1px;">TONIGHT • 9:00 PM CT • GLOBAL STREAM</div>
+      <div style="font-size:1.05rem; font-weight:800; margin-top:2px;">Night Owl Sessions: Open Aux &amp; Global Roll Call</div>
+    </div>
+    <button id="rsvpBtn" onclick="toggleRSVP()" style="background:#9AFF2B; color:#000; border:none; padding:10px 18px; border-radius:8px; font-weight:900; cursor:pointer; font-size:0.85rem;">GOING (…)</button>
+  </div>
+
+  <!-- OPTIONAL LOGIN (magic link) -->
+  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+    <input type="email" id="wallEmail" placeholder="Email for a magic login link (optional — or just post with a handle)" style="flex:1; min-width:220px; background:#000; border:1px solid #333; color:#fff; padding:9px 12px; border-radius:8px; font-size:0.85rem;" />
+    <button onclick="wallLogin()" style="background:#141414; color:#9AFF2B; border:1px solid #9AFF2B; padding:9px 16px; border-radius:8px; font-weight:800; cursor:pointer; font-size:0.85rem;">EMAIL ME A LOGIN LINK</button>
+    <span id="wallLoginState" style="color:#888; font-size:0.8rem; align-self:center;">Posting as guest is fine.</span>
+  </div>
+
+  <!-- COMPOSER -->
+  <div style="background:#0e0e0e; border:1px solid #262626; border-radius:12px; padding:16px; margin-bottom:22px;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <input type="text" id="postAuthor" placeholder="@YourHandle" style="flex:1; min-width:140px; background:#000; border:1px solid #333; color:#fff; padding:10px; border-radius:8px;" />
+      <select id="postGroup" style="flex:1; min-width:160px; background:#000; border:1px solid #9AFF2B; color:#9AFF2B; padding:10px; border-radius:8px; font-weight:700;">
+        <option value="Music & Drops">Group: Music &amp; Drops</option>
+        <option value="Night Owl Live">Group: Night Owl Live</option>
+        <option value="Elevation Recovery">Group: Elevation Recovery</option>
+      </select>
+    </div>
+    <textarea id="postText" rows="3" placeholder="What's on your mind? Drop an update, track link, or shoutout to the squad..." style="width:100%; box-sizing:border-box; background:#000; border:1px solid #333; color:#fff; padding:12px; border-radius:8px; margin-bottom:10px; font-family:inherit; resize:vertical;"></textarea>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <input type="url" id="postMedia" placeholder="Optional: Image or Video URL (https://...)" style="flex:1; min-width:200px; background:#000; border:1px solid #333; color:#fff; padding:9px 12px; border-radius:8px; font-size:0.85rem;" />
+      <button onclick="publishWallPost()" style="background:#9AFF2B; color:#000; border:none; padding:10px 22px; border-radius:8px; font-weight:900; cursor:pointer; text-transform:uppercase;">POST TO WALL</button>
+    </div>
+  </div>
+
+  <div id="lsSocialStream" style="display:flex; flex-direction:column; gap:16px;"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const WALL_URL = "https://vevjstyehydqkzyfxtdu.supabase.co";
+  const WALL_KEY = "sb_publishable_NSQB0rQmbxfLw72B0Gy63g_kez6ol2u";
+  let wall = null;
+  try { wall = window.supabase.createClient(WALL_URL, WALL_KEY); } catch (e) { wall = null; }
+  const EVENT_SLUG = "night-owl-tonight";
+  const stream = document.getElementById("lsSocialStream");
+  const seenPosts = new Set();
+  const reactionCounts = {}; // post_id -> {emoji: n}
+
+  function esc(s) { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+
+  function postEl(p) {
+    const el = document.createElement("div");
+    el.className = "ls-post"; el.setAttribute("data-group", p.grp || ""); el.dataset.id = p.id;
+    el.style.cssText = "background:#0d0d0d; border:1px solid #222; border-radius:12px; padding:16px;";
+    const media = p.media ? '<div style="margin-bottom:12px;"><a href="' + esc(p.media) + '" target="_blank" rel="noopener" style="color:#9AFF2B; word-break:break-all;">🔗 ' + esc(p.media) + '</a></div>' : "";
+    el.innerHTML =
+      '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div>' +
+      '<strong style="color:#9AFF2B;">' + esc(p.author || "@SquadMember") + '</strong>' +
+      '<span style="background:#1a1a1a; color:#ccc; font-size:0.72rem; padding:2px 8px; border-radius:999px; margin-left:6px;">' + esc(p.grp || "") + '</span></div>' +
+      '<span style="color:#666; font-size:0.78rem;">' + new Date(p.created_at).toLocaleString() + '</span></div>' +
+      '<p style="color:#eee; line-height:1.5; margin:0 0 12px 0;">' + esc(p.body || "") + '</p>' + media +
+      '<div style="display:flex; gap:8px; flex-wrap:wrap; border-top:1px solid #1c1c1c; padding-top:10px; margin-bottom:10px;">' +
+      ["🔥","💚","💯"].map(e => '<button onclick="reactBtn(this, ' + p.id + ', \'' + e + '\')" style="background:#141414; color:#fff; border:1px solid #2a2a2a; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:0.82rem;">' + e + ' <span data-rc="' + p.id + ':' + e + '">0</span></button>').join("") +
+      '</div>' +
+      '<div class="ls-comments" data-comments="' + p.id + '" style="display:flex; flex-direction:column; gap:6px; margin-bottom:8px; font-size:0.85rem; color:#bbb;"></div>' +
+      '<div style="display:flex; gap:6px;">' +
+      '<input type="text" placeholder="Write a comment..." onkeydown="if(event.key===\'Enter\') addComment(this, ' + p.id + ')" style="flex:1; background:#000; border:1px solid #2a2a2a; color:#fff; padding:7px 10px; border-radius:6px; font-size:0.85rem;" />' +
+      '<button onclick="addComment(this.previousElementSibling, ' + p.id + ')" style="background:#222; color:#9AFF2B; border:1px solid #333; padding:7px 12px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.8rem;">Reply</button></div>';
+    return el;
+  }
+
+  function renderPost(p, prepend) {
+    if (seenPosts.has(p.id)) return; seenPosts.add(p.id);
+    const el = postEl(p);
+    if (prepend && stream.firstChild) stream.insertBefore(el, stream.firstChild); else stream.appendChild(el);
+  }
+  function renderComment(c) {
+    const box = document.querySelector('[data-comments="' + c.post_id + '"]');
+    if (!box || box.querySelector('[data-cid="' + c.id + '"]')) return;
+    const line = document.createElement("div");
+    line.dataset.cid = c.id;
+    line.style.cssText = "background:#141414; padding:6px 10px; border-radius:6px; border-left:2px solid #9AFF2B;";
+    line.innerHTML = '<strong style="color:#9AFF2B;">' + esc(c.author || "@SquadMember") + ':</strong> ' + esc(c.body || "");
+    box.appendChild(line);
+  }
+  function bumpReaction(r) {
+    reactionCounts[r.post_id] = reactionCounts[r.post_id] || {};
+    reactionCounts[r.post_id][r.emoji] = (reactionCounts[r.post_id][r.emoji] || 0) + 1;
+    const s = document.querySelector('[data-rc="' + r.post_id + ':' + r.emoji + '"]');
+    if (s) s.textContent = reactionCounts[r.post_id][r.emoji];
+  }
+  async function refreshRSVP() {
+    if (!wall) return;
+    const { count } = await wall.from("wall_rsvps").select("*", { count: "exact", head: true }).eq("event_slug", EVENT_SLUG);
+    const btn = document.getElementById("rsvpBtn");
+    if (btn && !btn.dataset.going) btn.textContent = "GOING (" + (count || 0) + ")";
+  }
+  async function toggleRSVP() {
+    const btn = document.getElementById("rsvpBtn");
+    if (!wall || btn.dataset.going) return;
+    const handle = document.getElementById("postAuthor").value.trim() || "@Guest";
+    const { error } = await wall.from("wall_rsvps").insert({ event_slug: EVENT_SLUG, handle });
+    if (!error) { btn.dataset.going = "1"; btn.style.background = "#ffffff"; btn.textContent = "✓ YOU'RE GOING"; refreshRSVP(); }
+  }
+  async function publishWallPost() {
+    const author = document.getElementById("postAuthor").value.trim() || "@SquadMember";
+    const grp = document.getElementById("postGroup").value;
+    const body = document.getElementById("postText").value.trim();
+    const media = document.getElementById("postMedia").value.trim();
+    if ((!body && !media) || !wall) return;
+    const { data, error } = await wall.from("wall_posts").insert({ author, grp, body, media: media || null }).select().single();
+    if (!error && data) { renderPost(data, true); document.getElementById("postText").value = ""; document.getElementById("postMedia").value = ""; }
+  }
+  async function addComment(input, postId) {
+    const body = input.value.trim(); if (!body || !wall) return;
+    const author = document.getElementById("postAuthor").value.trim() || "@SquadMember";
+    const { data, error } = await wall.from("wall_comments").insert({ post_id: postId, author, body }).select().single();
+    if (!error && data) { renderComment(data); input.value = ""; }
+  }
+  async function reactBtn(btn, postId, emoji) {
+    if (!wall) return;
+    const { data, error } = await wall.from("wall_reactions").insert({ post_id: postId, emoji }).select().single();
+    if (!error && data) { bumpReaction(data); btn.style.borderColor = "#9AFF2B"; }
+  }
+  function filterGroup(group) {
+    document.querySelectorAll(".ls-post").forEach(post => {
+      post.style.display = (group === "ALL" || post.getAttribute("data-group") === group) ? "block" : "none";
+    });
+    document.querySelectorAll(".ls-tab").forEach(tab => {
+      const active = tab.textContent.trim() === (group === "ALL" ? "All Squad" : group);
+      tab.style.background = active ? "#9AFF2B" : "#141414";
+      tab.style.color = active ? "#000" : "#fff";
+    });
+  }
+  async function wallLogin() {
+    const email = document.getElementById("wallEmail").value.trim();
+    const state = document.getElementById("wallLoginState");
+    if (!email || !wall) return;
+    const { error } = await wall.auth.signInWithOtp({ email });
+    state.textContent = error ? "Login link hit a wall — posting as guest still works." : "Login link sent — check your inbox.";
+  }
+
+  (async function initWall() {
+    if (!wall) return;
+    const { data: posts } = await wall.from("wall_posts").select("*").order("created_at", { ascending: false }).limit(30);
+    if (posts) posts.slice().reverse().forEach(p => renderPost(p, false));
+    const ids = (posts || []).map(p => p.id);
+    if (ids.length) {
+      const { data: comments } = await wall.from("wall_comments").select("*").in("post_id", ids).order("created_at", { ascending: true });
+      (comments || []).forEach(renderComment);
+      const { data: reactions } = await wall.from("wall_reactions").select("*").in("post_id", ids);
+      (reactions || []).forEach(bumpReaction);
+    }
+    refreshRSVP();
+    wall.channel("wall-live")
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "wall_posts" }, p => renderPost(p.new, true))
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "wall_comments" }, p => renderComment(p.new))
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "wall_reactions" }, p => bumpReaction(p.new))
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "wall_rsvps" }, () => refreshRSVP())
+      .subscribe();
+    const { data: { session } } = await wall.auth.getSession();
+    if (session && session.user) {
+      document.getElementById("wallLoginState").textContent = "Logged in as " + session.user.email;
+      const a = document.getElementById("postAuthor");
+      a.value = "@" + session.user.email.split("@")[0]; a.readOnly = true;
+    }
+  })();
+</script>

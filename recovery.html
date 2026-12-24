@@ -99,6 +99,27 @@
 </script>
 <footer>LOW SQUAD · Elevation Pill Recovery · Porters &amp; Queens · RLPG · DIAJ House<br>"Felons live for those that can't live for theirself."</footer></div><div style="background:#000;border-top:2px solid #9AFF2B;padding:10px 20px;text-align:center;font-size:13px;">🤖 <b style="color:#9AFF2B">THE CREW IS HERE</b> — 117 bots on duty across this whole site, permanently. Torrion → Squad Muse → the bots. <a href="academy.html" style="color:#9AFF2B;">Meet them at BOT HQ</a></div><script src="feed-engine.js"></script>
 
+<!-- COMPONENT: recovery-door-map-board — Recovery help doors counted from the recovery.html record only.
+     Banked Dec 23, 2026 — Idea #3781 (builder-update-20min round 18:01 MST); poster Idea #3814.
+     What: renders the record counted Dec 23, 2026 from recovery.html itself, in 5 lanes: PEER SUPPORT 8 anchors (care-desk.html x3, daily-check-in.html x3, help.html x2) / SQUAD HOUSE 2 (squad-house.html x2) / MAP + WALLS + MINDSET 8 (recovery-map.html x2, resources.html x2, elevation-wall.html x2, elevation-pill.html x2) / BUILDER MIRROR 3 (dbmggang.low-squad-website.com/recovery x3) / THE FUNNEL 2 (linktr.ee/lowsquad x2) = 23 door-map anchors across 5 lanes, under Squad's Rule verbatim.
+     Honest limits printed in the part: record facts only, no door claimed live that the record does not verify (doors counted as printed on recovery.html, not re-fetched live this pass); free peer support is $0, from lived experience, and is never licensed therapy; never LIVE unverified; saves/sends nothing; no phone numbers.
+     Tokens: rdoormap- RECOVERY DOOR-MAP — EVERY HELP DOOR ON THIS PAGE, COUNTED Help doors counted from this page’s own record: peer support 8, Squad House 2, map + walls + mindset 8, builder mirror 3, the funnel 2 — 23 door anchors across 5 lanes. Free peer support is $0, from lived experience, and is never licensed therapy. No door claimed live that the record does not verify. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #LOWSQUAD #OnePack -->
+<div class="recovery-door-map-board" id="rdoormap-box">
+  <img class="recovery-door-map-board-poster" src="assets/recovery-door-map-board-poster-2026-12-23.png" alt="RECOVERY DOOR-MAP COUNT CARD poster — Elevation Pill Recovery, nobody gets left behind means NOBODY" width="1200" height="630" loading="lazy">
+  <p class="recovery-door-map-board-title">RECOVERY DOOR-MAP — EVERY HELP DOOR ON THIS PAGE, COUNTED</p>
+  <p class="recovery-door-map-board-note">Help doors counted from this page’s own record: peer support 8, Squad House 2, map + walls + mindset 8, builder mirror 3, the funnel 2 — 23 door anchors across 5 lanes. Free peer support is $0, from lived experience, and is never licensed therapy. No door claimed live that the record does not verify. Saves nothing, sends nothing. #TunnelEverything #TunnelVision #LOWSQUAD #OnePack</p>
+  <p class="recovery-door-map-board-rule">The Squad's Rule: "We don't shade nobody. Some places — some people — talk bad about us. We still put them here, and we still talk good about them. That's elevation: you don't have to like us for us to point you toward help. Nobody gets left behind means NOBODY."</p>
+  <div class="recovery-door-map-board-lanes" id="rdoormap-lanes"></div>
+  <p class="recovery-door-map-board-status" id="rdoormap-status" role="status">RECOVERY DOOR-MAP COUNT CARD HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="rdoormap-";var box=document.getElementById(P+"lanes");var st=document.getElementById(P+"status");if(!box||!st)return;
+var LANES=[{lane:"PEER SUPPORT — FREE, FROM LIVED EXPERIENCE",n:8,doors:"care-desk.html x3 · daily-check-in.html x3 · help.html x2"},{lane:"SQUAD HOUSE RESIDENCE",n:2,doors:"squad-house.html x2 — the $65K plan / $0 raised house door, a position never claimed as a deed"},{lane:"MAP + WALLS + MINDSET",n:8,doors:"recovery-map.html x2 · resources.html x2 · elevation-wall.html x2 · elevation-pill.html x2"},{lane:"BUILDER MIRROR — THE DBMG SIDE",n:3,doors:"dbmggang.low-squad-website.com/recovery x3 — read-only mirror, counted as printed"},{lane:"THE FUNNEL",n:2,doors:"linktr.ee/lowsquad x2 — every door, one link"}];
+var total=0;box.innerHTML="";
+LANES.forEach(function(g){total+=g.n;var sec=document.createElement("div");sec.className="recovery-door-map-board-lane";var h=document.createElement("p");h.className="recovery-door-map-board-kind";h.textContent=g.lane+" \u2014 "+g.n+" DOOR ANCHORS ON THE RECORD";sec.appendChild(h);var w=document.createElement("p");w.className="recovery-door-map-board-note";w.textContent="Doors as printed on recovery.html: "+g.doors+".";sec.appendChild(w);box.appendChild(sec);});
+st.textContent="RECOVERY DOOR-MAP: "+total+" DOOR ANCHORS ACROSS "+LANES.length+" LANES, COUNTED FROM THE RECOVERY.HTML RECORD ITSELF (Dec 23, 2026). FREE PEER SUPPORT IS $0, FROM LIVED EXPERIENCE, AND IS NEVER LICENSED THERAPY. NO DOOR CLAIMED LIVE THAT THE RECORD DOES NOT VERIFY. RECORD FACTS ONLY, NEVER LIVE UNVERIFIED, NO PHONE NUMBERS. #TunnelEverything #TunnelVision #LOWSQUAD";})();
+</script>
+
 <!-- DBMG MIRROR FILL · Dec 17, 2026 · builder-side content folded into our page, face unchanged -->
 <div class="card"><h2>🪞 FROM THE BUILDER SIDE — THE DBMG MIRROR</h2><p>Everything the DBMG builder side carries on /recovery, folded into this page so the whole house stands on our ground too. Our page above stays exactly as it was — this section only fills what was missing. WE BUILT DIFFERENT.</p></div>
 <div class="card"><p>our link hub span sr-only  (opens in a new tab)</p>

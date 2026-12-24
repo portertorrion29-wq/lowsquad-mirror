@@ -1,0 +1,1 @@
+Night Owl countdown: live countdown to the next Night Owl Sessions, 9:00 PM CT (America/Chicago), computed in the visitor browser. Mounted on: index.html (below the social wall / auto-feed, at the head of the live Big Four section). Source: ~/workspace/expansion-mirrors/night-owl-countdown.html

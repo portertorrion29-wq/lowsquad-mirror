@@ -179,6 +179,593 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
   window.setInterval(pollGate, 60000);
 })();
 </script>
+<!-- DUAL SEARCH BAR (components/dual-search) — mounted Dec 23 2026 on Torrion's order "Add publish now": search the house (DuckDuckGo site-restricted) or the global web, right from the top of the page. -->
+<form
+  action="https://duckduckgo.com/"
+  method="GET"
+  target="_blank"
+  style="display:flex; flex-wrap:wrap; gap:8px; background:#0d0d0d; border:2px solid #9AFF2B; border-radius:12px; padding:12px; max-width:700px; margin:20px auto; font-family:sans-serif;"
+>
+  <select
+    name="sites"
+    style="background:#000; color:#9AFF2B; border:1px solid #333; padding:10px; border-radius:8px; font-weight:800; cursor:pointer;"
+  >
+    <option value="low-squad-website.com">Search LOW SQUAD</option>
+    <option value="">Search Global Web</option>
+  </select>
+
+  <input
+    type="text"
+    name="q"
+    placeholder="Search drops, Night Owl Sessions, artists, or the web..."
+    required
+    style="flex:1; min-width:200px; background:#000; color:#fff; border:1px solid #333; padding:10px 14px; border-radius:8px; font-size:0.95rem;"
+  />
+
+  <input type="hidden" name="kae" value="d" />
+  <input type="hidden" name="kj" value="#000000" />
+  <input type="hidden" name="k9" value="#9AFF2B" />
+
+  <button
+    type="submit"
+    style="background:#9AFF2B; color:#000; border:none; padding:10px 20px; border-radius:8px; font-weight:900; cursor:pointer; text-transform:uppercase;"
+  >
+    SEARCH
+  </button>
+</form>
+<!-- INSTANT VIDEO & FEED SEARCH (components/instant-search) — mounted Dec 23 2026, Torrion's follow-up order: instant filter over the house's own drops, right under the dual search bar. -->
+<div style="background:#0a0a0a; border:2px solid #9AFF2B; border-radius:14px; padding:20px; max-width:900px; margin:24px auto; font-family:sans-serif; color:#fff;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+    <h3 style="color:#9AFF2B; margin:0; font-weight:900; letter-spacing:0.5px;">LOW SQUAD // VIDEO &amp; FEED SEARCH</h3>
+    <span style="font-size:0.8rem; color:#9AFF2B; font-weight:700;">INSTANT INDEX</span>
+  </div>
+
+  <input
+    type="text"
+    id="lsSearchInput"
+    onkeyup="filterSquadMedia()"
+    placeholder="Type to search Night Owl Sessions, Elevation City, artists, or tags..."
+    style="width:100%; box-sizing:border-box; background:#000; border:1px solid #444; color:#fff; padding:14px; border-radius:10px; font-size:1rem; margin-bottom:16px;"
+  />
+
+  <div id="lsMediaGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:14px;">
+
+    <div class="ls-item" data-tags="night owl sessions live 9pm ct music talk stream" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">LIVE SERIES</div>
+      <h4 style="margin:0 0 6px 0;">Night Owl Sessions (9 PM CT)</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Uncut nightly broadcasts, live beat reviews, and squad reactions.</p>
+      <a href="https://low-squad-website.com/live.html" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">WATCH NOW →</a>
+    </div>
+
+    <div class="ls-item" data-tags="elevation city game world metaverse play gta" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">INTERACTIVE WORLD</div>
+      <h4 style="margin:0 0 6px 0;">Elevation City Open World</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Explore the LOW SQUAD browser universe with zero downloads.</p>
+      <a href="https://low-squad-website.com/" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">ENTER CITY →</a>
+    </div>
+
+    <div class="ls-item" data-tags="elevation pill recovery support peer healing nonprofit" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">COMMUNITY &amp; RECOVERY</div>
+      <h4 style="margin:0 0 6px 0;">Elevation Pill Peer Support</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Real support, real recovery, nobody gets left behind.</p>
+      <a href="https://low-squad-website.com/" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">CONNECT →</a>
+    </div>
+
+    <div class="ls-item" data-tags="guardian realm cinema episode 2 legacy quarters unlocked movie" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">CINEMA EPISODE</div>
+      <h4 style="margin:0 0 6px 0;">The Guardian Realm — Ch. 2: Legacy Quarters Unlocked</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Cinema Episode 2 of the Guardian Realm saga.</p>
+      <a href="https://youtu.be/sMPkIoXhD_8" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">WATCH NOW →</a>
+    </div>
+
+    <div class="ls-item" data-tags="street files bodycam police cop watch reaction utah" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">STREET FILES</div>
+      <h4 style="margin:0 0 6px 0;">Street Files — Bodycam Shelf</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Public-domain bodycam episodes with CEO LOW-KEY reactions.</p>
+      <a href="https://low-squad-website.com/street-files.html" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">WATCH NOW →</a>
+    </div>
+
+    <div class="ls-item" data-tags="cable tv guide channels antenna fox abc news live free" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">FREE CABLE</div>
+      <h4 style="margin:0 0 6px 0;">LOW SQUAD Cable — 54 Channels</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">The full TV guide: LOW SQUAD broadcast, world news, music, antenna channels.</p>
+      <a href="https://low-squad-website.com/tv.html" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">OPEN GUIDE →</a>
+    </div>
+
+    <div class="ls-item" data-tags="podcast spotify episodes talk show lowsquad" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">PODCAST</div>
+      <h4 style="margin:0 0 6px 0;">LOW SQUAD Podcast</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Talking-only episodes — Street Files, panels, recovery stories.</p>
+      <a href="https://open.spotify.com/show/4GZAhuYLv8QeDcfXKBlwFL" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">LISTEN →</a>
+    </div>
+
+    <div class="ls-item" data-tags="ceo low-key music doing my dance songs tracks" style="background:#111; border:1px solid #222; border-radius:10px; padding:14px;">
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:800; margin-bottom:4px;">MUSIC</div>
+      <h4 style="margin:0 0 6px 0;">CEO LOW-KEY — Music</h4>
+      <p style="color:#aaa; font-size:0.85rem; margin:0 0 10px 0;">Doing My Dance, Night Hoodie, On My Own and the full catalog.</p>
+      <a href="https://low-squad-website.com/music.html" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:800; text-decoration:none; font-size:0.85rem;">LISTEN →</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function filterSquadMedia() {
+    const query = document.getElementById("lsSearchInput").value.toLowerCase();
+    const items = document.querySelectorAll(".ls-item");
+    items.forEach(item => {
+      const text = (item.innerText + " " + item.getAttribute("data-tags")).toLowerCase();
+      item.style.display = text.includes(query) ? "block" : "none";
+    });
+  }
+</script>
+<!-- SOCIAL WALL (components/social-wall) — mounted Dec 23 2026, Torrion's order "Add all": the house's own live wall, wired to Supabase — posts, comments, reactions, RSVPs in real time. -->
+<div style="background:#050505; border:2px solid #9AFF2B; border-radius:16px; padding:20px; max-width:960px; margin:24px auto; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color:#fff;">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid #222; padding-bottom:14px; margin-bottom:18px;">
+    <div>
+      <h2 style="color:#9AFF2B; margin:0; font-size:1.35rem; font-weight:900; letter-spacing:0.5px;">LOW SQUAD // SOCIAL WALL</h2>
+      <span style="color:#888; font-size:0.8rem;">100% Unfiltered Chronological Feed • Zero Algorithm Suppression</span>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button onclick="filterGroup('ALL')" class="ls-tab" style="background:#9AFF2B; color:#000; border:none; padding:6px 12px; border-radius:999px; font-weight:800; cursor:pointer; font-size:0.8rem;">All Squad</button>
+      <button onclick="filterGroup('Music & Drops')" class="ls-tab" style="background:#141414; color:#fff; border:1px solid #333; padding:6px 12px; border-radius:999px; font-weight:700; cursor:pointer; font-size:0.8rem;">Music &amp; Drops</button>
+      <button onclick="filterGroup('Night Owl Live')" class="ls-tab" style="background:#141414; color:#fff; border:1px solid #333; padding:6px 12px; border-radius:999px; font-weight:700; cursor:pointer; font-size:0.8rem;">Night Owl Live</button>
+      <button onclick="filterGroup('Elevation Recovery')" class="ls-tab" style="background:#141414; color:#fff; border:1px solid #333; padding:6px 12px; border-radius:999px; font-weight:700; cursor:pointer; font-size:0.8rem;">Elevation Recovery</button>
+    </div>
+  </div>
+
+  <!-- LIVE EVENT RSVP CARD -->
+  <div style="background:linear-gradient(90deg, #0f1a05 0%, #0d0d0d 100%); border:1px solid #9AFF2B; border-radius:12px; padding:14px 18px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div>
+      <div style="color:#9AFF2B; font-size:0.75rem; font-weight:900; letter-spacing:1px;">TONIGHT • 9:00 PM CT • GLOBAL STREAM</div>
+      <div style="font-size:1.05rem; font-weight:800; margin-top:2px;">Night Owl Sessions: Open Aux &amp; Global Roll Call</div>
+    </div>
+    <button id="rsvpBtn" onclick="toggleRSVP()" style="background:#9AFF2B; color:#000; border:none; padding:10px 18px; border-radius:8px; font-weight:900; cursor:pointer; font-size:0.85rem;">GOING (…)</button>
+  </div>
+
+  <!-- OPTIONAL LOGIN (magic link) -->
+  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+    <input type="email" id="wallEmail" placeholder="Email for a magic login link (optional — or just post with a handle)" style="flex:1; min-width:220px; background:#000; border:1px solid #333; color:#fff; padding:9px 12px; border-radius:8px; font-size:0.85rem;" />
+    <button onclick="wallLogin()" style="background:#141414; color:#9AFF2B; border:1px solid #9AFF2B; padding:9px 16px; border-radius:8px; font-weight:800; cursor:pointer; font-size:0.85rem;">EMAIL ME A LOGIN LINK</button>
+    <span id="wallLoginState" style="color:#888; font-size:0.8rem; align-self:center;">Posting as guest is fine.</span>
+  </div>
+
+  <!-- COMPOSER -->
+  <div style="background:#0e0e0e; border:1px solid #262626; border-radius:12px; padding:16px; margin-bottom:22px;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <input type="text" id="postAuthor" placeholder="@YourHandle" style="flex:1; min-width:140px; background:#000; border:1px solid #333; color:#fff; padding:10px; border-radius:8px;" />
+      <select id="postGroup" style="flex:1; min-width:160px; background:#000; border:1px solid #9AFF2B; color:#9AFF2B; padding:10px; border-radius:8px; font-weight:700;">
+        <option value="Music & Drops">Group: Music &amp; Drops</option>
+        <option value="Night Owl Live">Group: Night Owl Live</option>
+        <option value="Elevation Recovery">Group: Elevation Recovery</option>
+      </select>
+    </div>
+    <textarea id="postText" rows="3" placeholder="What's on your mind? Drop an update, track link, or shoutout to the squad..." style="width:100%; box-sizing:border-box; background:#000; border:1px solid #333; color:#fff; padding:12px; border-radius:8px; margin-bottom:10px; font-family:inherit; resize:vertical;"></textarea>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <input type="url" id="postMedia" placeholder="Optional: Image or Video URL (https://...)" style="flex:1; min-width:200px; background:#000; border:1px solid #333; color:#fff; padding:9px 12px; border-radius:8px; font-size:0.85rem;" />
+      <button onclick="publishWallPost()" style="background:#9AFF2B; color:#000; border:none; padding:10px 22px; border-radius:8px; font-weight:900; cursor:pointer; text-transform:uppercase;">POST TO WALL</button>
+    </div>
+  </div>
+
+  <div id="lsSocialStream" style="display:flex; flex-direction:column; gap:16px;"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const WALL_URL = "https://vevjstyehydqkzyfxtdu.supabase.co";
+  const WALL_KEY = "sb_publishable_NSQB0rQmbxfLw72B0Gy63g_kez6ol2u";
+  let wall = null;
+  try { wall = window.supabase.createClient(WALL_URL, WALL_KEY); } catch (e) { wall = null; }
+  const EVENT_SLUG = "night-owl-tonight";
+  const stream = document.getElementById("lsSocialStream");
+  const seenPosts = new Set();
+  const reactionCounts = {}; // post_id -> {emoji: n}
+
+  function esc(s) { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+
+  function postEl(p) {
+    const el = document.createElement("div");
+    el.className = "ls-post"; el.setAttribute("data-group", p.grp || ""); el.dataset.id = p.id;
+    el.style.cssText = "background:#0d0d0d; border:1px solid #222; border-radius:12px; padding:16px;";
+    const media = p.media ? '<div style="margin-bottom:12px;"><a href="' + esc(p.media) + '" target="_blank" rel="noopener" style="color:#9AFF2B; word-break:break-all;">🔗 ' + esc(p.media) + '</a></div>' : "";
+    el.innerHTML =
+      '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><div>' +
+      '<strong style="color:#9AFF2B;">' + esc(p.author || "@SquadMember") + '</strong>' +
+      '<span style="background:#1a1a1a; color:#ccc; font-size:0.72rem; padding:2px 8px; border-radius:999px; margin-left:6px;">' + esc(p.grp || "") + '</span></div>' +
+      '<span style="color:#666; font-size:0.78rem;">' + new Date(p.created_at).toLocaleString() + '</span></div>' +
+      '<p style="color:#eee; line-height:1.5; margin:0 0 12px 0;">' + esc(p.body || "") + '</p>' + media +
+      '<div style="display:flex; gap:8px; flex-wrap:wrap; border-top:1px solid #1c1c1c; padding-top:10px; margin-bottom:10px;">' +
+      ["🔥","💚","💯"].map(e => '<button onclick="reactBtn(this, ' + p.id + ', \'' + e + '\')" style="background:#141414; color:#fff; border:1px solid #2a2a2a; padding:5px 10px; border-radius:6px; cursor:pointer; font-size:0.82rem;">' + e + ' <span data-rc="' + p.id + ':' + e + '">0</span></button>').join("") +
+      '</div>' +
+      '<div class="ls-comments" data-comments="' + p.id + '" style="display:flex; flex-direction:column; gap:6px; margin-bottom:8px; font-size:0.85rem; color:#bbb;"></div>' +
+      '<div style="display:flex; gap:6px;">' +
+      '<input type="text" placeholder="Write a comment..." onkeydown="if(event.key===\'Enter\') addComment(this, ' + p.id + ')" style="flex:1; background:#000; border:1px solid #2a2a2a; color:#fff; padding:7px 10px; border-radius:6px; font-size:0.85rem;" />' +
+      '<button onclick="addComment(this.previousElementSibling, ' + p.id + ')" style="background:#222; color:#9AFF2B; border:1px solid #333; padding:7px 12px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.8rem;">Reply</button></div>';
+    return el;
+  }
+
+  function renderPost(p, prepend) {
+    if (seenPosts.has(p.id)) return; seenPosts.add(p.id);
+    const el = postEl(p);
+    if (prepend && stream.firstChild) stream.insertBefore(el, stream.firstChild); else stream.appendChild(el);
+  }
+  function renderComment(c) {
+    const box = document.querySelector('[data-comments="' + c.post_id + '"]');
+    if (!box || box.querySelector('[data-cid="' + c.id + '"]')) return;
+    const line = document.createElement("div");
+    line.dataset.cid = c.id;
+    line.style.cssText = "background:#141414; padding:6px 10px; border-radius:6px; border-left:2px solid #9AFF2B;";
+    line.innerHTML = '<strong style="color:#9AFF2B;">' + esc(c.author || "@SquadMember") + ':</strong> ' + esc(c.body || "");
+    box.appendChild(line);
+  }
+  function bumpReaction(r) {
+    reactionCounts[r.post_id] = reactionCounts[r.post_id] || {};
+    reactionCounts[r.post_id][r.emoji] = (reactionCounts[r.post_id][r.emoji] || 0) + 1;
+    const s = document.querySelector('[data-rc="' + r.post_id + ':' + r.emoji + '"]');
+    if (s) s.textContent = reactionCounts[r.post_id][r.emoji];
+  }
+  async function refreshRSVP() {
+    if (!wall) return;
+    const { count } = await wall.from("wall_rsvps").select("*", { count: "exact", head: true }).eq("event_slug", EVENT_SLUG);
+    const btn = document.getElementById("rsvpBtn");
+    if (btn && !btn.dataset.going) btn.textContent = "GOING (" + (count || 0) + ")";
+  }
+  async function toggleRSVP() {
+    const btn = document.getElementById("rsvpBtn");
+    if (!wall || btn.dataset.going) return;
+    const handle = document.getElementById("postAuthor").value.trim() || "@Guest";
+    const { error } = await wall.from("wall_rsvps").insert({ event_slug: EVENT_SLUG, handle });
+    if (!error) { btn.dataset.going = "1"; btn.style.background = "#ffffff"; btn.textContent = "✓ YOU'RE GOING"; refreshRSVP(); }
+  }
+  async function publishWallPost() {
+    const author = document.getElementById("postAuthor").value.trim() || "@SquadMember";
+    const grp = document.getElementById("postGroup").value;
+    const body = document.getElementById("postText").value.trim();
+    const media = document.getElementById("postMedia").value.trim();
+    if ((!body && !media) || !wall) return;
+    const { data, error } = await wall.from("wall_posts").insert({ author, grp, body, media: media || null }).select().single();
+    if (!error && data) { renderPost(data, true); document.getElementById("postText").value = ""; document.getElementById("postMedia").value = ""; }
+  }
+  async function addComment(input, postId) {
+    const body = input.value.trim(); if (!body || !wall) return;
+    const author = document.getElementById("postAuthor").value.trim() || "@SquadMember";
+    const { data, error } = await wall.from("wall_comments").insert({ post_id: postId, author, body }).select().single();
+    if (!error && data) { renderComment(data); input.value = ""; }
+  }
+  async function reactBtn(btn, postId, emoji) {
+    if (!wall) return;
+    const { data, error } = await wall.from("wall_reactions").insert({ post_id: postId, emoji }).select().single();
+    if (!error && data) { bumpReaction(data); btn.style.borderColor = "#9AFF2B"; }
+  }
+  function filterGroup(group) {
+    document.querySelectorAll(".ls-post").forEach(post => {
+      post.style.display = (group === "ALL" || post.getAttribute("data-group") === group) ? "block" : "none";
+    });
+    document.querySelectorAll(".ls-tab").forEach(tab => {
+      const active = tab.textContent.trim() === (group === "ALL" ? "All Squad" : group);
+      tab.style.background = active ? "#9AFF2B" : "#141414";
+      tab.style.color = active ? "#000" : "#fff";
+    });
+  }
+  async function wallLogin() {
+    const email = document.getElementById("wallEmail").value.trim();
+    const state = document.getElementById("wallLoginState");
+    if (!email || !wall) return;
+    const { error } = await wall.auth.signInWithOtp({ email });
+    state.textContent = error ? "Login link hit a wall — posting as guest still works." : "Login link sent — check your inbox.";
+  }
+
+  (async function initWall() {
+    if (!wall) return;
+    const { data: posts } = await wall.from("wall_posts").select("*").order("created_at", { ascending: false }).limit(30);
+    if (posts) posts.slice().reverse().forEach(p => renderPost(p, false));
+    const ids = (posts || []).map(p => p.id);
+    if (ids.length) {
+      const { data: comments } = await wall.from("wall_comments").select("*").in("post_id", ids).order("created_at", { ascending: true });
+      (comments || []).forEach(renderComment);
+      const { data: reactions } = await wall.from("wall_reactions").select("*").in("post_id", ids);
+      (reactions || []).forEach(bumpReaction);
+    }
+    refreshRSVP();
+    wall.channel("wall-live")
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "wall_posts" }, p => renderPost(p.new, true))
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "wall_comments" }, p => renderComment(p.new))
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "wall_reactions" }, p => bumpReaction(p.new))
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "wall_rsvps" }, () => refreshRSVP())
+      .subscribe();
+    const { data: { session } } = await wall.auth.getSession();
+    if (session && session.user) {
+      document.getElementById("wallLoginState").textContent = "Logged in as " + session.user.email;
+      const a = document.getElementById("postAuthor");
+      a.value = "@" + session.user.email.split("@")[0]; a.readOnly = true;
+    }
+  })();
+</script>
+<!-- AUTO-SYNCED DROPS (components/auto-feed) — mounted Dec 23 2026, Torrion add-on order: latest drops off the house YouTube, auto-synced. -->
+<!-- LOW SQUAD AUTO-UPDATING FEED — house version, Dec 23 2026.
+     Feed URL corrected to OUR channel: LOW SQUAD Entertainment UCF9m8RDIhX7H3_TkrJj5FrA
+     (the pasted copy pointed at a stranger's channel). Titles escaped before render. -->
+<div style="background:#0a0a0a; border:2px solid #9AFF2B; border-radius:14px; padding:20px; max-width:960px; margin:24px auto; font-family:sans-serif; color:#fff;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+    <h3 style="color:#9AFF2B; margin:0; font-weight:900;">LOW SQUAD // AUTO-SYNCED DROPS</h3>
+    <span style="color:#9AFF2B; font-size:0.78rem; font-weight:800;">● LIVE AUTO-FEED</span>
+  </div>
+  <div id="autoFeedGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px;">
+    <p style="color:#888;">Syncing latest uploads...</p>
+  </div>
+</div>
+
+<script>
+  const FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=UCF9m8RDIhX7H3_TkrJj5FrA";
+
+  function escTxt(s) { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+
+  async function loadAutoFeed() {
+    try {
+      const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(FEED_URL));
+      const data = await res.json();
+      const grid = document.getElementById("autoFeedGrid");
+      grid.innerHTML = "";
+
+      data.items.slice(0, 6).forEach(item => {
+        const thumb = item.thumbnail || "https://via.placeholder.com/400x225/000000/9AFF2B?text=LOW+SQUAD";
+        const card = document.createElement("div");
+        card.style.cssText = "background:#111; border:1px solid #222; border-radius:10px; overflow:hidden; display:flex; flex-direction:column;";
+        card.innerHTML =
+          '<img src="' + escTxt(thumb) + '" alt="" style="width:100%; height:150px; object-fit:cover; border-bottom:1px solid #222;" />' +
+          '<div style="padding:12px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">' +
+            '<div>' +
+              '<div style="color:#9AFF2B; font-size:0.72rem; font-weight:800; margin-bottom:4px;">' + new Date(item.pubDate).toLocaleDateString() + '</div>' +
+              '<h4 style="margin:0 0 8px 0; font-size:0.95rem; line-height:1.3;">' + escTxt(item.title) + '</h4>' +
+            '</div>' +
+            '<a href="' + escTxt(item.link) + '" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:900; text-decoration:none; font-size:0.82rem; margin-top:8px;">WATCH / OPEN ↗</a>' +
+          '</div>';
+        grid.appendChild(card);
+      });
+    } catch (e) {
+      document.getElementById("autoFeedGrid").innerHTML = "<p style='color:#aaa;'>Feed syncing standby.</p>";
+    }
+  }
+
+  loadAutoFeed();
+</script>
+<!-- NIGHT OWL COUNTDOWN (components/night-owl-countdown) — mounted Dec 23 2026, Torrion add-on order: live countdown to the next 9 PM CT session, at the head of the live section. -->
+<!-- LOW SQUAD NIGHT OWL COUNTDOWN — house component, Dec 23 2026.
+     Counts down to the next Night Owl Sessions, 9:00 PM CT (America/Chicago),
+     computed live in the visitor's browser. No fake numbers. -->
+<div style="background:#0a0a0a; border:2px solid #9AFF2B; border-radius:14px; padding:20px; max-width:960px; margin:24px auto; font-family:sans-serif; color:#fff; text-align:center;">
+  <div style="color:#9AFF2B; font-size:0.78rem; font-weight:900; letter-spacing:1px; margin-bottom:6px;">EVERY NIGHT • 9:00 PM CT • GLOBAL STREAM</div>
+  <h3 style="color:#fff; margin:0 0 4px 0; font-weight:900;">NIGHT OWL SESSIONS</h3>
+  <div id="owlState" style="color:#aaa; font-size:0.9rem; margin-bottom:10px;">Counting down to tonight's session…</div>
+  <div id="owlTimer" style="color:#9AFF2B; font-size:2.2rem; font-weight:900; letter-spacing:2px; font-variant-numeric:tabular-nums;">--:--:--</div>
+  <a href="https://low-squad-website.com/live.html" target="_blank" rel="noopener" style="display:inline-block; margin-top:12px; background:#9AFF2B; color:#000; font-weight:900; text-decoration:none; padding:10px 22px; border-radius:8px;">WATCH LIVE →</a>
+</div>
+
+<script>
+  (function () {
+    const stateEl = document.getElementById("owlState");
+    const timerEl = document.getElementById("owlTimer");
+    function nextSession() {
+      // Next 9:00 PM in America/Chicago, as a real Date in local terms via Intl parts.
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour12: false, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(now);
+      const p = {}; parts.forEach(x => p[x.type] = x.value);
+      const chicagoNow = new Date(p.year + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute + ":" + p.second);
+      const target = new Date(chicagoNow); target.setHours(21, 0, 0, 0);
+      if (chicagoNow >= target) target.setDate(target.getDate() + 1);
+      // Offset between Chicago wall time and real UTC instant:
+      const diffMs = target - chicagoNow;
+      return new Date(now.getTime() + diffMs);
+    }
+    let target = nextSession();
+    function tick() {
+      const now = new Date();
+      let ms = target - now;
+      if (ms <= 0) { target = nextSession(); ms = target - now; }
+      const totalSec = Math.floor(ms / 1000);
+      const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
+      timerEl.textContent = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      stateEl.textContent = h >= 3 ? "Tonight's session starts in:" : "The Owl is warming up — session starts in:";
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+<!-- FREESTYLE RECORDER (components/freestyle-recorder) — mounted Dec 23 2026, Torrion vault bundle 1/3. -->
+<!-- LOW SQUAD FREESTYLE / SHOUTOUT RECORDER — house build, Dec 23 2026.
+     Browser webcam recorder (MediaRecorder) with the LOW SQUAD watermark composited
+     onto the video through a canvas, 60-second cap, download-ready for TikTok/Reels. -->
+<div style="background:#050505; border:2px solid #9AFF2B; border-radius:14px; padding:18px; max-width:960px; margin:24px auto; font-family:sans-serif; color:#fff; text-align:center;">
+  <h3 style="color:#9AFF2B; margin:0 0 4px 0; font-weight:900;">🎤 LOW SQUAD // FREESTYLE &amp; SHOUTOUT RECORDER</h3>
+  <p style="color:#aaa; font-size:0.85rem; margin:0 0 12px 0;">Record up to 60 seconds with the house watermark burned in. Download it and post it anywhere.</p>
+  <video id="recPreview" autoplay muted playsinline style="width:100%; max-width:520px; aspect-ratio:9/16; max-height:420px; object-fit:cover; background:#000; border:1px solid #222; border-radius:12px;"></video>
+  <canvas id="recCanvas" width="540" height="960" style="display:none;"></canvas>
+  <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+    <button id="recStartBtn" onclick="startRecorder()" style="background:#9AFF2B; color:#000; border:none; padding:10px 20px; border-radius:8px; font-weight:900; cursor:pointer;">● START CAMERA</button>
+    <button id="recStopBtn" onclick="stopRecorder()" disabled style="background:#141414; color:#fff; border:1px solid #333; padding:10px 20px; border-radius:8px; font-weight:900; cursor:pointer;">■ STOP</button>
+    <a id="recDownload" style="display:none; background:#fff; color:#000; padding:10px 20px; border-radius:8px; font-weight:900; text-decoration:none;">⬇ DOWNLOAD VIDEO</a>
+  </div>
+  <div id="recState" style="color:#888; font-size:0.8rem; margin-top:8px;">Camera is off. Nothing records until you tap start.</div>
+</div>
+
+<script>
+  let recStream = null, recMedia = null, recChunks = [], recTimer = null, recDraw = null, recSeconds = 0;
+
+  async function startRecorder() {
+    const state = document.getElementById("recState");
+    try {
+      recStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
+    } catch (e) { state.textContent = "Camera/mic permission is needed to record."; return; }
+    const video = document.getElementById("recPreview");
+    video.srcObject = recStream;
+    await video.play().catch(() => {});
+
+    const canvas = document.getElementById("recCanvas");
+    const ctx = canvas.getContext("2d");
+    recDraw = setInterval(() => {
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.fillRect(0, canvas.height - 84, canvas.width, 84);
+      ctx.fillStyle = "#9AFF2B";
+      ctx.font = "900 44px sans-serif";
+      ctx.fillText("LOW SQUAD", 24, canvas.height - 32);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 22px sans-serif";
+      ctx.fillText("low-squad-website.com", 250, canvas.height - 32);
+    }, 1000 / 30);
+
+    const canvasStream = canvas.captureStream(30);
+    const mixed = new MediaStream([...canvasStream.getVideoTracks(), ...recStream.getAudioTracks()]);
+    recChunks = [];
+    recMedia = new MediaRecorder(mixed, { mimeType: MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm" });
+    recMedia.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+    recMedia.onstop = finishRecording;
+    recMedia.start(250);
+    recSeconds = 0;
+    state.textContent = "● RECORDING — 0s / 60s";
+    recTimer = setInterval(() => {
+      recSeconds++;
+      state.textContent = "● RECORDING — " + recSeconds + "s / 60s";
+      if (recSeconds >= 60) stopRecorder();
+    }, 1000);
+    document.getElementById("recStartBtn").disabled = true;
+    document.getElementById("recStopBtn").disabled = false;
+  }
+
+  function stopRecorder() {
+    if (recTimer) { clearInterval(recTimer); recTimer = null; }
+    if (recDraw) { clearInterval(recDraw); recDraw = null; }
+    if (recMedia && recMedia.state !== "inactive") recMedia.stop();
+    if (recStream) recStream.getTracks().forEach(t => t.stop());
+    document.getElementById("recStartBtn").disabled = false;
+    document.getElementById("recStopBtn").disabled = true;
+  }
+
+  function finishRecording() {
+    const blob = new Blob(recChunks, { type: "video/webm" });
+    const url = URL.createObjectURL(blob);
+    const a = document.getElementById("recDownload");
+    a.href = url; a.download = "low-squad-freestyle.webm"; a.style.display = "inline-block";
+    document.getElementById("recState").textContent = "Done — your video is ready to download. Post it and tag the squad!";
+  }
+</script>
+<!-- SQUAD XP (components/squad-xp) — mounted Dec 23 2026, Torrion vault bundle 2/3. -->
+<!-- LOW SQUAD VIP SQUAD XP — house build, Dec 23 2026.
+     Daily check-in streaks + XP on the visitor's own device (localStorage).
+     5 check-ins unlock the VIP room door. Honest by design: it tracks THIS
+     visitor's own streak on THIS device — no invented member counts. -->
+<div style="background:#050505; border:2px solid #9AFF2B; border-radius:14px; padding:18px; max-width:960px; margin:24px auto; font-family:sans-serif; color:#fff;">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+    <h3 style="color:#9AFF2B; margin:0; font-weight:900;">LOW SQUAD // VIP SQUAD XP</h3>
+    <span id="xpRank" style="color:#000; background:#9AFF2B; font-weight:900; font-size:0.75rem; padding:4px 10px; border-radius:999px;">ROOKIE</span>
+  </div>
+  <div style="display:flex; gap:18px; flex-wrap:wrap; margin-bottom:14px;">
+    <div><div style="color:#888; font-size:0.72rem; font-weight:800;">YOUR XP</div><div id="xpPoints" style="font-size:1.6rem; font-weight:900; color:#9AFF2B;">0</div></div>
+    <div><div style="color:#888; font-size:0.72rem; font-weight:800;">CHECK-IN STREAK</div><div id="xpStreak" style="font-size:1.6rem; font-weight:900;">0 🔥</div></div>
+    <div><div style="color:#888; font-size:0.72rem; font-weight:800;">TOTAL CHECK-INS</div><div id="xpTotal" style="font-size:1.6rem; font-weight:900;">0</div></div>
+  </div>
+  <div style="background:#111; border-radius:999px; height:12px; overflow:hidden; margin-bottom:14px;">
+    <div id="xpBar" style="background:#9AFF2B; height:100%; width:0%; transition:width 0.4s;"></div>
+  </div>
+  <button id="xpCheckinBtn" onclick="xpCheckIn()" style="background:#9AFF2B; color:#000; border:none; padding:10px 22px; border-radius:8px; font-weight:900; cursor:pointer;">CHECK IN TODAY (+20 XP)</button>
+  <span id="xpMsg" style="color:#aaa; font-size:0.85rem; margin-left:10px;">Check in every day to build your streak.</span>
+
+  <div id="xpVipRoom" style="display:none; margin-top:16px; background:linear-gradient(90deg,#0f1a05,#0d0d0d); border:1px solid #9AFF2B; border-radius:12px; padding:14px 18px;">
+    <div style="color:#9AFF2B; font-weight:900; margin-bottom:4px;">🔓 VIP ROOM UNLOCKED</div>
+    <p style="color:#ccc; font-size:0.88rem; margin:0 0 10px 0;">Five check-ins deep — you're family. Step into the global room and the front row of Night Owl Sessions.</p>
+    <a href="https://meet.jit.si/LOWSQUADGLOBALROOM" target="_blank" rel="noopener" style="color:#000; background:#9AFF2B; font-weight:900; text-decoration:none; padding:8px 16px; border-radius:8px; font-size:0.85rem;">ENTER THE VIP ROOM ↗</a>
+    <a href="https://low-squad-website.com/live.html" target="_blank" rel="noopener" style="color:#9AFF2B; font-weight:900; text-decoration:none; padding:8px 16px; font-size:0.85rem;">FRONT ROW — WATCH LIVE ↗</a>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const KEY = "lowsquad_xp_v1";
+    let s = { xp: 0, streak: 0, total: 0, last: "" };
+    try { s = Object.assign(s, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+    const today = new Date().toDateString();
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+
+    function rank(xp) { return xp >= 500 ? "TOP DOG" : xp >= 250 ? "HEAVY HITTER" : xp >= 100 ? "SQUAD MEMBER" : xp >= 40 ? "RISING" : "ROOKIE"; }
+    function render() {
+      document.getElementById("xpPoints").textContent = s.xp;
+      document.getElementById("xpStreak").textContent = s.streak + " 🔥";
+      document.getElementById("xpTotal").textContent = s.total;
+      document.getElementById("xpRank").textContent = rank(s.xp);
+      document.getElementById("xpBar").style.width = Math.min(100, (s.total % 5) * 20 || (s.total ? 100 : 0)) + "%";
+      document.getElementById("xpVipRoom").style.display = s.total >= 5 ? "block" : "none";
+      const btn = document.getElementById("xpCheckinBtn");
+      if (s.last === today) { btn.disabled = true; btn.textContent = "✓ CHECKED IN TODAY"; btn.style.opacity = "0.6"; document.getElementById("xpMsg").textContent = "Streak alive. Come back tomorrow for the next one."; }
+    }
+    window.xpCheckIn = function () {
+      if (s.last === today) return;
+      s.streak = (s.last === yesterday) ? s.streak + 1 : 1;
+      s.total += 1; s.xp += 20; s.last = today;
+      try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+      document.getElementById("xpMsg").textContent = "+20 XP banked. Streak: " + s.streak + " day" + (s.streak > 1 ? "s" : "") + ".";
+      render();
+    };
+    render();
+  })();
+</script>
+<!-- BEAT BATTLE (components/beat-battle) — mounted Dec 23 2026, Torrion vault bundle 3/3. -->
+<!-- LOW SQUAD BEAT BATTLE VOTING ARENA — house build, Dec 23 2026.
+     Two verified house videos go head-to-head; votes are REAL rows in the house
+     Supabase (battle_votes) and counts update live for every visitor. -->
+<div style="background:#050505; border:2px solid #9AFF2B; border-radius:14px; padding:18px; max-width:960px; margin:24px auto; font-family:sans-serif; color:#fff;">
+  <h3 style="color:#9AFF2B; margin:0 0 4px 0; font-weight:900; text-align:center;">⚔️ LOW SQUAD // BATTLE ARENA</h3>
+  <p style="color:#aaa; font-size:0.85rem; text-align:center; margin:0 0 16px 0;">Cinema vs Street Files — watch both, vote once, the squad decides. Counts are live and real.</p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
+    <div style="background:#0d0d0d; border:1px solid #222; border-radius:12px; padding:12px;">
+      <div style="color:#9AFF2B; font-size:0.72rem; font-weight:900; margin-bottom:6px;">SIDE A — CINEMA</div>
+      <h4 style="margin:0 0 8px 0;">The Guardian Realm — Ch. 2</h4>
+      <div style="position:relative; padding-top:56.25%; margin-bottom:10px;">
+        <iframe src="https://www.youtube.com/embed/sMPkIoXhD_8" title="Guardian Realm Chapter 2" style="position:absolute; inset:0; width:100%; height:100%; border:none; border-radius:8px;" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <button onclick="castVote('A')" style="width:100%; background:#9AFF2B; color:#000; border:none; padding:10px; border-radius:8px; font-weight:900; cursor:pointer;">VOTE A — <span id="votesA">…</span></button>
+    </div>
+    <div style="background:#0d0d0d; border:1px solid #222; border-radius:12px; padding:12px;">
+      <div style="color:#9AFF2B; font-size:0.72rem; font-weight:900; margin-bottom:6px;">SIDE B — STREET FILES</div>
+      <h4 style="margin:0 0 8px 0;">Kane County Bodycam — Utah</h4>
+      <div style="position:relative; padding-top:56.25%; margin-bottom:10px;">
+        <iframe src="https://www.youtube.com/embed/bfJzRvOIVo0" title="NPS Kane County bodycam" style="position:absolute; inset:0; width:100%; height:100%; border:none; border-radius:8px;" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <button onclick="castVote('B')" style="width:100%; background:#141414; color:#9AFF2B; border:1px solid #9AFF2B; padding:10px; border-radius:8px; font-weight:900; cursor:pointer;">VOTE B — <span id="votesB">…</span></button>
+    </div>
+  </div>
+  <div id="battleMsg" style="text-align:center; color:#888; font-size:0.82rem; margin-top:12px;">Live tally loads from the house board.</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  (function () {
+    let bb = null;
+    try { bb = window.supabase.createClient("https://vevjstyehydqkzyfxtdu.supabase.co", "sb_publishable_NSQB0rQmbxfLw72B0Gy63g_kez6ol2u"); } catch (e) { bb = null; }
+    const counts = { A: 0, B: 0 };
+    function render() {
+      document.getElementById("votesA").textContent = counts.A;
+      document.getElementById("votesB").textContent = counts.B;
+      const total = counts.A + counts.B;
+      document.getElementById("battleMsg").textContent = total === 0 ? "No votes yet — be the first." :
+        "Live tally: A " + counts.A + " — B " + counts.B + " (" + total + " vote" + (total > 1 ? "s" : "") + ")";
+    }
+    window.castVote = async function (side) {
+      if (!bb) return;
+      if (localStorage.getItem("lowsquad_battle_v1")) { document.getElementById("battleMsg").textContent = "You already voted in this battle — the tally above is live for everyone."; return; }
+      const { error } = await bb.from("battle_votes").insert({ side });
+      if (!error) { localStorage.setItem("lowsquad_battle_v1", side); counts[side]++; render(); }
+    };
+    (async function init() {
+      if (!bb) return;
+      const { data } = await bb.from("battle_votes").select("side");
+      (data || []).forEach(r => { if (counts[r.side] !== undefined) counts[r.side]++; });
+      render();
+      bb.channel("battle-live").on("postgres_changes", { event: "INSERT", schema: "public", table: "battle_votes" },
+        p => { if (counts[p.new.side] !== undefined) { counts[p.new.side]++; render(); } }).subscribe();
+    })();
+  })();
+</script>
 <!-- THE BIG FOUR (Torrion's order Dec 22, 2026 — the Heavy Three plus Rumble, his words: "Do it the same as you did with the big three, just put it right under or added with the big three and make it the big four."): tonight's heavy platforms — RUMBLE FIRST (the main hub; player first and largest is his Dec 14, 2026 law), then YouTube, Twitch, Kick — their live cards blasted across the top of the house, each playing in place, each with its own page. Rumble has no channel player of its own, so its card carries the house stage embed (embed-live.html), which is Rumble-first: the moment a Rumble live is confirmed, it plays in this card and takes over the whole site. -->
 
 <!-- RIVER FIRST · Dec 22, 2026 · Torrion's order: "I want the river there as soon as you open up the site — as soon as you click onto our website it plays that first." When the CEO is live, the SPOTLIGHT above takes over the top (auto-stage law — watcher untouched); when nobody is live, this river is the face of the site. Everything that stood on this page still stands below — update, never delete. -->
@@ -189,7 +776,7 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <div class="feed-framebox embedbox">
 <span class="feed-badge">💚 FAMILY FIRST — THE HOUSE</span>
 <span class="feed-count">1 / 10</span>
-<div class="feed-embedwrap"><video src="feed/lexus-for-my-wife-2026-12-22.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="THE LEXUS FOR MY WIFE — playing in the river"></video></div>
+<div class="feed-embedwrap"><video src="feed/lexus-for-my-wife-2026-12-22.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster-v2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="THE LEXUS FOR MY WIFE — playing in the river"></video></div>
 <div class="feed-bottombar">
 <p class="feed-cap">💚 ALL WORK. ALL DEDICATION. — THE LEXUS FOR MY WIFE</p>
 <p class="feed-sub">Got the Lexus for my wife — she's happy. That's what the grind is for. Family first, always. She's the reason this brand was built. — CEO LOW-KEY · DIAJ House × LOW SQUAD</p>
@@ -201,7 +788,7 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <div class="feed-framebox embedbox">
 <span class="feed-badge">💚 THE CEO — NEW WHIP NIGHT</span>
 <span class="feed-count">2 / 10</span>
-<div class="feed-embedwrap"><video src="feed/lexus-night-ceo-selfie-2026-12-22.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="ME IN THE NEW CAR — playing in the river"></video></div>
+<div class="feed-embedwrap"><video src="feed/lexus-night-ceo-selfie-2026-12-22.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster-v2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="ME IN THE NEW CAR — playing in the river"></video></div>
 <div class="feed-bottombar">
 <p class="feed-cap">💚 ME IN THE NEW CAR — THE CEO IN THE NEW WHIP</p>
 <p class="feed-sub">The CEO in the new whip — me and my wife got the Lexus, she's happy, that's what matters. ALL WORK. ALL DEDICATION. — CEO LOW-KEY · DIAJ House × LOW SQUAD</p>
@@ -213,7 +800,7 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <div class="feed-framebox embedbox">
 <span class="feed-badge">💚 INSIDE THE NEW CAR</span>
 <span class="feed-count">3 / 10</span>
-<div class="feed-embedwrap"><video src="feed/lexus-night-inside-car-2026-12-22.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="THAT SMILE SAY EVERYTHING — playing in the river"></video></div>
+<div class="feed-embedwrap"><video src="feed/lexus-night-inside-car-2026-12-22.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster-v2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="THAT SMILE SAY EVERYTHING — playing in the river"></video></div>
 <div class="feed-bottombar">
 <p class="feed-cap">💚 THAT SMILE SAY EVERYTHING</p>
 <p class="feed-sub">Me in the new car — me and my wife really did it. Dedication pays off. ALL WORK. — CEO LOW-KEY · DIAJ House × LOW SQUAD</p>
@@ -250,7 +837,7 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <div class="feed-framebox embedbox">
 <span class="feed-badge">🎵 TIKTOK — @dequanpeee</span>
 <span class="feed-count">6 / 10</span>
-<div class="feed-embedwrap"><video src="feed/the-operator-every-platform-2026-12-18.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="LEVELING UP — playing in the river"></video></div>
+<div class="feed-embedwrap"><video src="feed/the-operator-every-platform-2026-12-18.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster-v2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="LEVELING UP — playing in the river"></video></div>
 <div class="feed-bottombar">
 <p class="feed-cap">⚡ LEVELING UP — STRAIGHT OFF OUR TIKTOK</p>
 <p class="feed-sub">The river starts where the squad scrolls — this is our own TikTok, connected straight through. His posts, our frame, one scroll.</p>
@@ -262,7 +849,7 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <div class="feed-framebox embedbox">
 <span class="feed-badge">🎵 TIKTOK — @dequanpeee</span>
 <span class="feed-count">7 / 10</span>
-<div class="feed-embedwrap"><video src="feed/peer-support.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="PEER SUPPORT CIRCLE — playing in the river"></video></div>
+<div class="feed-embedwrap"><video src="feed/peer-support.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster-v2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="PEER SUPPORT CIRCLE — playing in the river"></video></div>
 <div class="feed-bottombar">
 <p class="feed-cap">💚 PEER SUPPORT CIRCLE — OFF OUR TIKTOK</p>
 <p class="feed-sub">The recovery room, posted to TikTok today — certified peer support, lived experience, right here in the river.</p>
@@ -274,7 +861,7 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <div class="feed-framebox embedbox">
 <span class="feed-badge">🎵 TIKTOK — @dequanpeee</span>
 <span class="feed-count">8 / 10</span>
-<div class="feed-embedwrap"><video src="feed/studio-session.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="STUDIO SESSION — playing in the river"></video></div>
+<div class="feed-embedwrap"><video src="feed/studio-session.mp4" autoplay muted loop playsinline preload="metadata" poster="assets/ceo-face-poster-v2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#000" aria-label="STUDIO SESSION — playing in the river"></video></div>
 <div class="feed-bottombar">
 <p class="feed-cap">🎙️ STUDIO SESSION — OFF OUR TIKTOK</p>
 <p class="feed-sub">Posted to TikTok today — the cook-up, straight off @dequanpeee into the house river. Same card, every source.</p>
@@ -322,6 +909,31 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <p style="margin:10px 0 0;color:#fff">The longer we go, the bigger it gets — <a href="the-build-up.html" style="color:#9AFF2B;font-weight:800">THE BUILD-UP →</a> · <a href="/live" style="color:#9AFF2B;font-weight:800">THE FULL STAGE →</a></p>
 </div>
 </section>
+<!-- TAP TO TIP (Dec 23, 2026 — Torrion's order): the tap-to-pay door, planted under the Big Four near the stage — component components/tap-to-tip/, registry "TAP TO TIP — Ko-fi Tip Module ($1)". The button opens Ko-fi, the ONE tip door; the visitor's device confirms there. This page never charges anyone. -->
+<div class="tap-to-tip" id="tap-to-tip">
+<style>
+.tap-to-tip{max-width:860px;margin:14px auto;background:#000;border:3px solid #9AFF2B;border-radius:12px;padding:16px;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.tap-to-tip .ttt-flex{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.tap-to-tip img.ttt-face{width:120px;height:120px;object-fit:cover;border-radius:12px;border:2px solid #9AFF2B;flex:0 0 auto;background:#000}
+.tap-to-tip h2{margin:0 0 4px;font-size:24px;letter-spacing:.5px;color:#fff}
+.tap-to-tip h2 span{color:#9AFF2B}
+.tap-to-tip .ttt-line{margin:0 0 8px;color:#9AFF2B;font-weight:900;font-size:17px}
+.tap-to-tip .ttt-body{margin:0 0 12px;color:#ddd;font-size:14px;line-height:1.55;max-width:560px}
+.tap-to-tip .ttt-btn{display:inline-block;background:#9AFF2B;color:#000;font-weight:900;font-size:19px;letter-spacing:.5px;padding:14px 30px;border-radius:999px;text-decoration:none}
+.tap-to-tip .ttt-btn:hover{background:#fff}
+.tap-to-tip .ttt-note{margin:10px 0 0;color:#999;font-size:12px;line-height:1.5}
+</style>
+<div class="ttt-flex">
+<img class="ttt-face" src="assets/ceo-face-poster-v2.jpg" alt="CEO LOW-KEY — Torrion Porter, founder of LOW SQUAD">
+<div>
+<h2>💚 TAP TO TIP — <span>$1</span></h2>
+<p class="ttt-line">One tap. Straight to the squad.</p>
+<p class="ttt-body">We take every form of currency — cards, Google Pay, Apple Pay. The button opens Ko-fi, the ONE tip door of this house; your phone confirms the payment with your fingerprint, face, or card, and the tip lands through Stripe to the squad. Start with a dollar — feeling it, set any amount right there on Ko-fi.</p>
+<a class="ttt-btn" href="https://ko-fi.com/lowsquad" target="_blank" rel="noopener">💚 TAP TO TIP — $1 ON KO-FI</a>
+<p class="ttt-note">This page never charges you. Ko-fi takes the payment and you confirm it on your own device — Ko-fi → Stripe → the house.</p>
+</div>
+</div>
+</div>
 <section id="homepage-cable" style="background:#000;border-bottom:4px solid #9AFF2B;padding:12px 0 16px">
 <div class="card tv-guide" id="tv-guide">
 <style>
@@ -345,7 +957,7 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <div class="gd-strip"><span class="gd-chip">🌙 <b>NIGHT OWL SESSIONS</b> — live nightly, 9 PM CT</span><span class="gd-chip">🎧 <b>LOW SQUAD RADIO</b> — on air 24/7</span><span class="gd-chip">📱 <b>THE FEED RIVER</b> — new drops daily</span></div>
 <p class="gd-sec">🏠 OUR OWN — THE HOUSE CHANNELS</p>
 <style>@keyframes ch1push{from{transform:scale(1)}to{transform:scale(1.05)}}.ch1-intro-vid{animation:ch1push 9s ease-in-out infinite alternate}@media (prefers-reduced-motion:reduce){.ch1-intro-vid{animation:none}}</style>
-<div class="gd-flag"><div class="gd-row" style="border-top:0;padding-top:0"><div class="gd-ch">CH 1</div><div class="gd-main"><div class="gd-name">LOW SQUAD BROADCAST — OUR OWN CHANNEL</div><div class="gd-now">CH 1 — LOW SQUAD BROADCAST, 24/7: all our lives, all our videos, all our reactions — this is OUR channel, and now it BROADCASTS around the clock.</div></div></div><div class="gd-player" style="max-width:760px"><iframe src="embed-live.html" title="LOW SQUAD — the live stage" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p style="color:#ddd">When LOW SQUAD is live, the stage above carries the live. When we're off the air, CH 1 never sleeps — the BROADCAST below is our own 24/7 channel: the house library playing in rotation, all day, every day. The doors below are CH 1's own lineup, open around the clock:</p><div style="margin:12px 0 4px;font-weight:800;color:#9AFF2B;letter-spacing:1px">📡 CH 1 — THE 24/7 BROADCAST</div><div class="gd-player" style="max-width:760px"><video class="ch1-intro-vid" src="assets-intro-cards/card-wsa.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline controls preload="auto" title="LOW SQUAD BROADCAST — the intro is playing" aria-label="LOW SQUAD intro — playing while the broadcast tower route opens" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video><div style="position:absolute;left:10px;top:10px;z-index:3;background:rgba(0,0,0,.78);color:#9AFF2B;font-weight:bold;font-size:12px;letter-spacing:1px;border:1px solid #9AFF2B;border-radius:999px;padding:5px 12px;pointer-events:none">NOT LIVE RIGHT NOW — THE INTRO IS PLAYING</div></div><div class="gd-strip"><a class="gd-door" href="feed.html">📱 THE FEED RIVER</a><a class="gd-door" href="watch.html">▶ WATCH — VIDEOS + REACTIONS</a><a class="gd-door" href="the-two-sagas.html">🎬 THE TWO SAGAS — CINEMA</a><a class="gd-door" href="https://www.youtube.com/@lowsquadentertainment" target="_blank" rel="noopener">▶ LOW SQUAD ENTERTAINMENT ON YOUTUBE</a><a class="gd-door" href="broadcast.html">📡 BROADCAST — FULL PAGE</a><a class="gd-door" href="epg.xml">📋 TV GUIDE DATA (EPG)</a></div></div>
+<div class="gd-flag"><div class="gd-row" style="border-top:0;padding-top:0"><div class="gd-ch">CH 1</div><div class="gd-main"><div class="gd-name">LOW SQUAD BROADCAST — OUR OWN CHANNEL</div><div class="gd-now">CH 1 — LOW SQUAD BROADCAST, 24/7: all our lives, all our videos, all our reactions — this is OUR channel, and now it BROADCASTS around the clock.</div></div></div><div class="gd-player" style="max-width:760px"><iframe src="embed-live.html" title="LOW SQUAD — the live stage" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p style="color:#ddd">When LOW SQUAD is live, the stage above carries the live. When we're off the air, CH 1 never sleeps — the BROADCAST below is our own 24/7 channel: the house library playing in rotation, all day, every day. The doors below are CH 1's own lineup, open around the clock:</p><div style="margin:12px 0 4px;font-weight:800;color:#9AFF2B;letter-spacing:1px">📡 CH 1 — THE 24/7 BROADCAST</div><div class="gd-player" style="max-width:760px"><video class="ch1-intro-vid" src="assets-intro-cards/card-wsa.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline controls preload="auto" title="LOW SQUAD BROADCAST — the intro is playing" aria-label="LOW SQUAD intro — playing while the broadcast tower route opens" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video><div style="position:absolute;left:10px;top:10px;z-index:3;background:rgba(0,0,0,.78);color:#9AFF2B;font-weight:bold;font-size:12px;letter-spacing:1px;border:1px solid #9AFF2B;border-radius:999px;padding:5px 12px;pointer-events:none">NOT LIVE RIGHT NOW — THE INTRO IS PLAYING</div></div><div class="gd-strip"><a class="gd-door" href="feed.html">📱 THE FEED RIVER</a><a class="gd-door" href="watch.html">▶ WATCH — VIDEOS + REACTIONS</a><a class="gd-door" href="the-two-sagas.html">🎬 THE TWO SAGAS — CINEMA</a><a class="gd-door" href="https://www.youtube.com/@lowsquadentertainment" target="_blank" rel="noopener">▶ LOW SQUAD ENTERTAINMENT ON YOUTUBE</a><a class="gd-door" href="broadcast.html">📡 BROADCAST — FULL PAGE</a><a class="gd-door" href="epg.xml">📋 TV GUIDE DATA (EPG)</a></div></div>
 <!-- STAGE-SIDE MUSIC PLAYER (Dec 23, 2026 — Torrion's order): viewers watching the live on platforms that strip his music can hear BOTH here — the stream up top, the songs in this dock. House law: starts PAUSED, sound only when the visitor presses play. -->
 <div class="stage-music-dock" id="stage-music-dock">
 <style>
@@ -376,6 +988,7 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <button type="button" class="smd-track" data-src="songs/low-squad-remix-vol1.mp3">6. LOW SQUAD Remix Vol. 1</button>
 <button type="button" class="smd-track" data-src="songs/singles-mix.mp3">7. Singles Mix</button>
 <button type="button" class="smd-track" data-src="songs/dont-wanna-grow-up.mp3">8. Don't Wanna Grow Up</button>
+<button type="button" class="smd-track" data-src="songs/on-my-own.m4a">9. On My Own</button>
 </div>
 </div>
 <script>
@@ -399,7 +1012,7 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <div class="gd-row" id="guide-ch4"><div class="gd-ch">CH 4</div><div class="gd-main"><div class="gd-name">DW NEWS</div><div class="gd-now">🔴 LIVE NOW — DW News live broadcast</div><div class="gd-player"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCknLrEdhRCp1aegoMqRaCZg&autoplay=1&mute=1&rel=0&playsinline=1" title="DW NEWS — official live player" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>
 <div class="gd-row" id="guide-ch5"><div class="gd-ch">CH 5</div><div class="gd-main"><div class="gd-name">TRT WORLD</div><div class="gd-now">🔴 LIVE NOW — TRT World live broadcast</div><div class="gd-player"><iframe src="https://www.youtube.com/embed/live_stream?channel=UC7fWeaHhqgM4Ry-RMpM2YYw&autoplay=1&mute=1&rel=0&playsinline=1" title="TRT WORLD — official live player" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>
 <div class="gd-row" id="guide-ch6"><div class="gd-ch">CH 6</div><div class="gd-main"><div class="gd-name">N+ UNIVISION</div><div class="gd-now">🔴 LIVE NOW — N+ Univision live broadcast</div><div class="gd-player"><iframe src="https://www.youtube.com/embed/live_stream?channel=UC32TdiIsh_5X8tKr_9rKQyA&autoplay=1&mute=1&rel=0&playsinline=1" title="N+ UNIVISION — official live player" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>
-<div class="gd-row" id="guide-ch7"><div class="gd-ch">CH 7</div><div class="gd-main"><div class="gd-name">LOFI GIRL</div><div class="gd-now">🔴 LIVE NOW — Lofi Girl live broadcast</div><div class="gd-player"><iframe src="https://www.youtube.com/embed/4t4AQ15yj1M?autoplay=1&mute=1&rel=0&playsinline=1" title="LOFI GIRL — official live player" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch7"><div class="gd-ch">CH 7</div><div class="gd-main"><div class="gd-name">LOFI GIRL</div><div class="gd-now">🔴 LIVE NOW — Lofi Girl live broadcast</div><div class="gd-player"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCSJ4gkVC6NrvII8umztf0Ow&autoplay=1&mute=1&rel=0&playsinline=1" title="LOFI GIRL — official live player" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>
 <div class="gd-row" id="guide-ch8"><div class="gd-ch">CH 8</div><div class="gd-main"><div class="gd-name">CHILLHOP — LO-FI MIX</div><div class="gd-now">🎧 LO-FI MIX — Chillhop Essentials, a 57:57 lo-fi mix playing in full (a mix, not a live stream)</div><div class="gd-player"><iframe src="https://www.youtube.com/embed/ADEV7bZwCVY?autoplay=1&mute=1&rel=0&playsinline=1" title="CHILLHOP — LO-FI MIX — official player" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>
 <p class="gd-sec">🏈 SPORTS</p>
 <div class="gd-row" id="guide-ch9"><div class="gd-ch">CH 9</div><div class="gd-main"><div class="gd-name">NBA</div><div class="gd-now">🔴 LIVE NOW — NBA live broadcast</div><div class="gd-player"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCWJ2lWNubArHWmf3FIHbfcQ&autoplay=1&mute=1&rel=0&playsinline=1" title="NBA — official live player" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>
@@ -407,7 +1020,61 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <div class="gd-row" id="guide-ch10"><div class="gd-ch">CH 10</div><div class="gd-main"><div class="gd-name">FRANCE 24 ENGLISH</div><div class="gd-now">🔴 LIVE NOW — France 24 English live broadcast — world news around the clock, playing through its official live player</div><div class="gd-player"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCQfwfsi5VrQ8yKZ-UWmAEFg&autoplay=1&mute=1&rel=0&playsinline=1" title="FRANCE 24 ENGLISH — official live player" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>
 <p class="gd-sec">🧸 KIDS + FAMILY — FOR THE LITTLE ONES</p>
 <div class="gd-row" id="guide-ch11"><div class="gd-ch">CH 11</div><div class="gd-main"><div class="gd-name">WILDBRAIN TOON TOWN</div><div class="gd-now">🔴 LIVE NOW — WildBrain Toon Town 24/7 cartoon live stream</div><div class="gd-player"><iframe src="https://www.youtube.com/embed/live_stream?channel=UCg8EstMxdIh9koX74AaR7mQ&autoplay=1&mute=1&rel=0&playsinline=1" title="WILDBRAIN TOON TOWN — official live player" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>
-<div class="gd-strip"><a class="gd-door" href="partner-doors.html">🚪 THE DOORS WALL — PLUTO · TUBI · SLING · DIRECTV · THE LOCAL APPS + EVERY CHANNEL THAT PLAYS IN ITS OWN HOUSE →</a></div>
+
+<p class="gd-sec">🎵 MUSIC VIDEOS — THE MUSIC TV LANE</p>
+<div class="gd-row" id="guide-ch12"><div class="gd-ch">CH 12</div><div class="gd-main"><div class="gd-name">CEO LOW-KEY — MUSIC VIDEOS</div><div class="gd-now">🎵 MUSIC VIDEOS — CEO LOW-KEY's own official music videos on LOW SQUAD Entertainment, playing in rotation</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/videoseries?list=UUF9m8RDIhX7H3_TkrJj5FrA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="CEO LOW-KEY — MUSIC VIDEOS — official player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch13"><div class="gd-ch">CH 13</div><div class="gd-main"><div class="gd-name">SPINNIN' RECORDS — 24/7 LIVE STATION</div><div class="gd-now">🔴 LIVE NOW — MUSIC VIDEOS 24/7 — Spinnin' Records' official live station: dance music videos around the clock</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/DpJm1Jryd-Y?autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="SPINNIN' RECORDS — 24/7 LIVE STATION — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch14"><div class="gd-ch">CH 14</div><div class="gd-main"><div class="gd-name">SPINNIN' RECORDS — 24/7 LIVE RADIO</div><div class="gd-now">🔴 LIVE NOW — Spinnin' Records' official 24/7 dance-music live radio stream</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/xf9Ejt4OmWQ?autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="SPINNIN' RECORDS — 24/7 LIVE RADIO — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<p class="gd-sec">📡 THE ANTENNA — FREE OVER-THE-AIR TV</p>
+<div class="gd-row"><div class="gd-ch">📡</div><div class="gd-main"><div class="gd-name">THE ANTENNA — HOW THIS WORKS</div><div class="gd-now">The free over-the-air world, right here: the big broadcast networks' own free streams, playing through their official players. NBC's antenna news already plays at CH 2 — the rest of the antenna stands below. Everything starts muted; press the sound when you want it.</div></div></div>
+<div class="gd-row" id="guide-ch15"><div class="gd-ch">CH 15</div><div class="gd-main"><div class="gd-name">ABC NEWS LIVE</div><div class="gd-now">🔴 LIVE NOW — ABC News Live — ABC's free 24/7 live news channel, the antenna's news wire, playing through ABC's official player</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/KQhNZQ_Uag8?autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="ABC NEWS LIVE — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch16"><div class="gd-ch">CH 16</div><div class="gd-main"><div class="gd-name">LIVENOW FROM FOX</div><div class="gd-now">🔴 LIVE NOW — LiveNOW from FOX — FOX's free 24/7 live news stream: breaking coverage as it happens, no login, no cable</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/dFS9zcQ2Rv4?autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="LIVENOW FROM FOX — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch17"><div class="gd-ch">CH 17</div><div class="gd-main"><div class="gd-name">FOX 13 NEWS UTAH — KSTU, SALT LAKE CITY</div><div class="gd-now">🔴 LIVE NOW — FOX 13 News Utah (KSTU) — Salt Lake City's own FOX: Utah news, weather + sports. The station streams live in news hours; the player shows the station's own state between newscasts</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/d-3QveG_Ilg?autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="FOX 13 NEWS UTAH — KSTU, SALT LAKE CITY — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch18"><div class="gd-ch">CH 18</div><div class="gd-main"><div class="gd-name">FOX WEATHER</div><div class="gd-now">🔴 LIVE NOW — FOX Weather — FOX's free 24/7 weather channel: storms, forecasts and the Salt Lake sky</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/IV_cer-SUCI?autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="FOX WEATHER — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row"><div class="gd-ch">🚪</div><div class="gd-main"><div class="gd-name">CBS NEWS 24/7 — DOOR</div><div class="gd-now">🚪 DOOR — CBS's free 24/7 news channel plays in CBS's own house. CBS carries no embeddable live stream on its YouTube channel (checked Dec 23), so nobody here fakes a player for it — this door opens CBS News 24/7 at CBS, free.</div><p style="margin:8px 0 0"><a class="btn" href="https://www.cbsnews.com/live/" target="_blank" rel="noopener">▶ OPEN CBS NEWS 24/7 — FREE</a></p></div></div>
+<div class="gd-row"><div class="gd-ch">🚪</div><div class="gd-main"><div class="gd-name">PBS — DOOR</div><div class="gd-now">🚪 DOOR — PBS's live stream (NewsHour + the PBS lineup) plays in PBS's own house at pbs.org. PBS offers no always-on embeddable player, so PBS stands as a door, labeled plain.</div><p style="margin:8px 0 0"><a class="btn" href="https://www.pbs.org/livestream/" target="_blank" rel="noopener">▶ OPEN PBS LIVESTREAM — FREE</a></p></div></div>
+<div class="gd-row"><div class="gd-ch">🚪</div><div class="gd-main"><div class="gd-name">THE CW — DOOR</div><div class="gd-now">🚪 DOOR — the CW's shows stream free (with ads) in the CW's own house and app. The CW offers no official embeddable live player, so the CW stands as a door — the shows live there, not here.</div><p style="margin:8px 0 0"><a class="btn" href="https://www.cwtv.com/" target="_blank" rel="noopener">▶ OPEN THE CW — FREE</a></p></div></div>
+<div class="gd-row"><div class="gd-ch">🚪</div><div class="gd-main"><div class="gd-name">THE REGULAR SHOWS — THE SIMPSONS + THE CLASSICS — DOOR</div><div class="gd-now">🚪 DOOR — the regular network shows (The Simpsons is the one Torrion named) live behind network + streamer rights: there is NO free embed for them anywhere, and nobody here prints one or pretends we carry them. The free legal houses that carry the regular shows — rotating classics, cartoons and full seasons — stand on the Doors Wall: Tubi, Pluto TV and The Roku Channel. The Simpsons itself rides FOX's + Disney's houses.</div><p style="margin:8px 0 0"><a class="btn" href="partner-doors.html" target="_blank" rel="noopener">🚪 THE DOORS WALL — TUBI · PLUTO · ROKU + EVERY FREE HOUSE</a> <a class="btn" href="https://tubitv.com/" target="_blank" rel="noopener">▶ TUBI — FREE</a> <a class="btn" href="https://pluto.tv/" target="_blank" rel="noopener">▶ PLUTO TV — FREE</a></p></div></div>
+<p class="gd-sec">🌍 MORE WORLD — THE GLOBAL CABLE EXPANSION</p>
+<div class="gd-row" id="guide-ch19"><div class="gd-ch">CH 19</div><div class="gd-main"><div class="gd-name">SKY NEWS</div><div class="gd-now">🔴 LIVE NOW — Sky News live broadcast — Britain's 24/7 news channel, free on its official stream</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCoMdktPbSTixAyNGwb-UYkQ&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="SKY NEWS — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch20"><div class="gd-ch">CH 20</div><div class="gd-main"><div class="gd-name">EURONEWS</div><div class="gd-now">🔴 LIVE NOW — Euronews — European world news in English, around the clock</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCSrZ3UV4jOidv8ppoVuvW9Q&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="EURONEWS — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch21"><div class="gd-ch">CH 21</div><div class="gd-main"><div class="gd-name">CBC NEWS</div><div class="gd-now">🔴 LIVE NOW — CBC News — Canada's public broadcaster, live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCuFFtHWoLl5fauMMD5Ww2jA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="CBC NEWS — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch22"><div class="gd-ch">CH 22</div><div class="gd-main"><div class="gd-name">ABC NEWS AUSTRALIA</div><div class="gd-now">🔴 LIVE NOW — ABC News Australia — 24/7 news from Australia's public broadcaster</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCVgO39Bk5sMo66-6o6Spn6Q&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="ABC NEWS AUSTRALIA — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch23"><div class="gd-ch">CH 23</div><div class="gd-main"><div class="gd-name">WION</div><div class="gd-now">🔴 LIVE NOW — WION — world news in English from India: the world is one</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UC_gUM8rL-Lrg6O3adPW9K1g&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="WION — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch24"><div class="gd-ch">CH 24</div><div class="gd-main"><div class="gd-name">INDIA TODAY</div><div class="gd-now">🔴 LIVE NOW — India Today — India's English news channel, live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCYPvAwZP8pZhSMW8qs7cVCw&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="INDIA TODAY — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch25"><div class="gd-ch">CH 25</div><div class="gd-main"><div class="gd-name">NDTV 24x7</div><div class="gd-now">🔴 LIVE NOW — NDTV 24x7 — Indian English news around the clock</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCZFMm1mMw0F81Z37aaEzTUA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="NDTV 24x7 — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch26"><div class="gd-ch">CH 26</div><div class="gd-main"><div class="gd-name">ABS-CBN NEWS — ANC</div><div class="gd-now">🔴 LIVE NOW — ANC — the Philippines' 24/7 English news channel, from ABS-CBN News</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCE2606prvXQc_noEqKxVJXA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="ABS-CBN NEWS — ANC — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch27"><div class="gd-ch">CH 27</div><div class="gd-main"><div class="gd-name">GMA NEWS</div><div class="gd-now">🔴 LIVE NOW — GMA News — Philippines news live from GMA's official channel</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCqYw-CTd1dU2yGI71sEyqNw&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="GMA NEWS — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch28"><div class="gd-ch">CH 28</div><div class="gd-main"><div class="gd-name">NTN24</div><div class="gd-now">▶ NTN24 — THEIR LATEST NEWS VIDEOS — la señal en vivo de NTN24 está caída en la fuente en este momento; mientras vuelve, aquí juegan sus videos de noticias más recientes (their live signal is down at the source right now — their latest news videos play here until it's back)</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/videoseries?list=UUEJs1fTF3KszRJGxJY14VrA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="NTN24 — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch29"><div class="gd-ch">CH 29</div><div class="gd-main"><div class="gd-name">MILENIO</div><div class="gd-now">🔴 LIVE NOW — Milenio Televisión — noticias de México en vivo</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCFxHplbcoJK9m70c4VyTIxg&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="MILENIO — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch30"><div class="gd-ch">CH 30</div><div class="gd-main"><div class="gd-name">RECORD NEWS</div><div class="gd-now">🔴 LIVE NOW — Record News — o canal de notícias 24h do Brasil, ao vivo</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCuiLR4p6wQ3xLEm15pEn1Xw&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="RECORD NEWS — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch31"><div class="gd-ch">CH 31</div><div class="gd-main"><div class="gd-name">DW ESPAÑOL</div><div class="gd-now">🔴 LIVE NOW — DW Español — el canal en español de DW, en vivo</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCT4Jg8h03dD0iN3Pb5L0PMA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="DW ESPAÑOL — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<p class="gd-sec">🚀 MORE FREE TV — SPACE · MONEY · DOCS · FAITH · KIDS</p>
+<div class="gd-row" id="guide-ch32"><div class="gd-ch">CH 32</div><div class="gd-main"><div class="gd-name">NASA TV</div><div class="gd-now">🔴 LIVE NOW — NASA TV — NASA's own live channel: launches, the space station, mission coverage — free from NASA itself</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCLA_DiR1FfKNvjuUpBHmylQ&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="NASA TV — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch33"><div class="gd-ch">CH 33</div><div class="gd-main"><div class="gd-name">YAHOO FINANCE</div><div class="gd-now">🔴 LIVE NOW — Yahoo Finance Live — markets, money and business news live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCEAZeUIeJs0IjQiqTCdVSIg&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="YAHOO FINANCE — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch34"><div class="gd-ch">CH 34</div><div class="gd-main"><div class="gd-name">REAL STORIES — DOCUMENTARIES</div><div class="gd-now">🔴 LIVE NOW — Real Stories — free documentaries streaming live, all day</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCu4XcDBdnZkV6-5z2f16M0g&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="REAL STORIES — DOCUMENTARIES — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch35"><div class="gd-ch">CH 35</div><div class="gd-main"><div class="gd-name">DAYSTAR — FAITH</div><div class="gd-now">🔴 LIVE NOW — Daystar — faith programming live around the clock</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCMJ4wAQ3-NcmPADJ7_GURpw&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="DAYSTAR — FAITH — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch36"><div class="gd-ch">CH 36</div><div class="gd-main"><div class="gd-name">PINKFONG — KIDS</div><div class="gd-now">🔴 LIVE NOW — Pinkfong — Baby Shark's house: kids' songs + stories live for the little ones</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCcdwLMPsaU2ezNSJU1nFoBQ&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="PINKFONG — KIDS — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<p class="gd-sec">🌍 THE EXPANSION — MORE WORLD, MORE EVERYTHING (CH 37–54)</p>
+<div class="gd-row" id="guide-ch37"><div class="gd-ch">CH 37</div><div class="gd-main"><div class="gd-name">AFRICANEWS</div><div class="gd-now">🔴 LIVE NOW — Africanews — Africa's own newsroom, broadcasting live in English around the clock</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UC1_E8NeF5QHY2dtdLRBCCLA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="AFRICANEWS — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch38"><div class="gd-ch">CH 38</div><div class="gd-main"><div class="gd-name">CHANNELS TV — NIGERIA</div><div class="gd-now">🔴 LIVE NOW — Channels Television — Nigeria's biggest news channel, live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCEXGDNclvmg6RW0vipJYsTQ&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="CHANNELS TV — NIGERIA — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch39"><div class="gd-ch">CH 39</div><div class="gd-main"><div class="gd-name">ARISE NEWS</div><div class="gd-now">🔴 LIVE NOW — Arise News — global news with an African voice, live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCyEJX-kSj0kOOCS7Qlq2G7g&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="ARISE NEWS — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch40"><div class="gd-ch">CH 40</div><div class="gd-main"><div class="gd-name">TVC NEWS — NIGERIA</div><div class="gd-now">🔴 LIVE NOW — TVC News — Nigerian and world news, live around the clock</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCgp4A6I8LCWrhUzn-5SbKvA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="TVC NEWS — NIGERIA — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch41"><div class="gd-ch">CH 41</div><div class="gd-main"><div class="gd-name">CNA — SINGAPORE</div><div class="gd-now">🔴 LIVE NOW — CNA — Asia news live from Singapore, around the clock</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UC83jt4dlz1Gjl58fzQrrKZg&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="CNA — SINGAPORE — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch42"><div class="gd-ch">CH 42</div><div class="gd-main"><div class="gd-name">NHK WORLD-JAPAN</div><div class="gd-now">🔴 LIVE NOW — NHK World-Japan — Japan's English-language channel: news, culture and more, live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCSPEjw8F2nQDtmUKPFNF7_A&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="NHK WORLD-JAPAN — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch43"><div class="gd-ch">CH 43</div><div class="gd-main"><div class="gd-name">TIMES NOW</div><div class="gd-now">🔴 LIVE NOW — Times Now — India's English news channel, live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UC6RJ7-PaXg6TIH2BzZfTV7w&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="TIMES NOW — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch44"><div class="gd-ch">CH 44</div><div class="gd-main"><div class="gd-name">AAJ TAK</div><div class="gd-now">🔴 LIVE NOW — Aaj Tak — India's Hindi news channel, live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCt4t-jeY85JegMlZ-E5UWtA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="AAJ TAK — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch45"><div class="gd-ch">CH 45</div><div class="gd-main"><div class="gd-name">GEO NEWS</div><div class="gd-now">🔴 LIVE NOW — Geo News — Pakistan's news channel, live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UC_vt34wimdCzdkrzVejwX9g&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="GEO NEWS — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch46"><div class="gd-ch">CH 46</div><div class="gd-main"><div class="gd-name">BLOOMBERG TELEVISION</div><div class="gd-now">🔴 LIVE NOW — Bloomberg Television — global business and markets news, live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCIALMKvObZNtJ6AmdCLP7Lg&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="BLOOMBERG TELEVISION — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch47"><div class="gd-ch">CH 47</div><div class="gd-main"><div class="gd-name">GB NEWS</div><div class="gd-now">🔴 LIVE NOW — GB News — Britain's news channel, live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UC0vn8ISa4LKMunLbzaXLnOQ&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="GB NEWS — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch48"><div class="gd-ch">CH 48</div><div class="gd-main"><div class="gd-name">CNN BRASIL</div><div class="gd-now">🔴 LIVE NOW — CNN Brasil — Brazil's CNN, news live in Portuguese</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCvdwhh_fDyWccR42-rReZLw&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="CNN BRASIL — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch49"><div class="gd-ch">CH 49</div><div class="gd-main"><div class="gd-name">FRANCE 24 ESPAÑOL</div><div class="gd-now">🔴 LIVE NOW — France 24 Español — world news in Spanish, live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCUdOoVWuWmgo1wByzcsyKDQ&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="FRANCE 24 ESPAÑOL — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch50"><div class="gd-ch">CH 50</div><div class="gd-main"><div class="gd-name">FIRSTPOST</div><div class="gd-now">🔴 LIVE NOW — Firstpost — world news live from India, in English</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCz8QaiQxApLq8sLNcszYyJw&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="FIRSTPOST — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch51"><div class="gd-ch">CH 51</div><div class="gd-main"><div class="gd-name">QVC — LIVE SHOPPING</div><div class="gd-now">🔴 LIVE NOW — QVC — the original live shopping channel, broadcasting live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCW4gXUEypFeI3xgoQ27LFBA&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="QVC — LIVE SHOPPING — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch52"><div class="gd-ch">CH 52</div><div class="gd-main"><div class="gd-name">HSN — LIVE SHOPPING</div><div class="gd-now">🔴 LIVE NOW — HSN — live shopping, broadcasting around the clock</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCKV0PostOmPjnXEbDgDYSFg&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="HSN — LIVE SHOPPING — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch53"><div class="gd-ch">CH 53</div><div class="gd-main"><div class="gd-name">LOVE NATURE</div><div class="gd-now">🔴 LIVE NOW — Love Nature — wildlife and nature films, streaming live</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UCRZPkuHwaoKwTP3CYPdVldg&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="LOVE NATURE — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-row" id="guide-ch54"><div class="gd-ch">CH 54</div><div class="gd-main"><div class="gd-name">BEIN SPORTS</div><div class="gd-now">🔴 LIVE NOW — beIN Sports — the official channel's live stream: sports coverage around the clock</div><div class="gd-player"><iframe data-src="https://www.youtube.com/embed/live_stream?channel=UC0YatYmg5JRYzXJPxIdRd8g&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="BEIN SPORTS — official live player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="lzf"></iframe></div></div></div>
+<div class="gd-strip"><a class="gd-door" href="partner-doors.html">🚪 THE DOORS WALL — PLUTO · TUBI · SLING · DIRECTV · THE LOCAL APPS + EVERY CHANNEL THAT PLAYS IN ITS OWN HOUSE →</a><a class="gd-door" href="africa.html">🌍 THE AFRICA WALL — PLAYING →</a><a class="gd-door" href="global-stages.html">🌐 GLOBAL STAGES — THE WORLD, PLAYING →</a><a class="gd-door" href="omni.html">🛰️ OMNI-HUB — ALL INTERNET &amp; SOCIAL IN ONE →</a></div>
 </div>
 <div style="max-width:1200px;margin:0 auto;padding:0 10px">
 <p style="margin:2px 0 10px;font-weight:900;letter-spacing:.04em;color:#9AFF2B;font-size:clamp(22px,3.6vw,38px)">📺 LOW SQUAD CABLE — FREE CHANNELS, RIGHT HERE</p>
@@ -418,14 +1085,14 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <p><b>The personal-channel play, in Torrion's frame:</b> a Roku box or Roku TV sits on the same TV as the cable box, and a channel in the Roku Streaming Store installs right onto that home screen — free for anybody to add, one tap, next to their cable apps. That is the modern version of "a personal channel to people's cable," and it is the door this house is walking through: <b>LOW SQUAD TV, our own Roku channel.</b></p>
 <p><b>Where it stands, plain:</b> our Roku channel package is BUILT and sitting ready. Roku killed the old private channel codes in February 2022 and shut its no-code Direct Publisher in January 2024 — today a channel is a real app in the Streaming Store, and publishing one is FREE (Roku charges no developer enrollment fee). The one step left is Torrion's tap: the Roku developer sign-in (Roku has no Google door, so the login is his to set). We are <b>not on Roku yet</b> — nobody here will print that we are until the channel is live in the Store.</p>
 <p>The door below opens The Roku Channel — Roku's own free channel (free movies, shows and 500+ live channels; on the web it now also answers as the Roku App). That's Roku's shelf, not ours — watch free there tonight, and this is the same home screen our own channel will land on.</p>
-<p><a class="btn" href="https://therokuchannel.roku.com/">OPEN THE ROKU CHANNEL — FREE</a> <a class="btn dark" href="https://developer.roku.com/dev/docs/account-setup">ROKU'S OWN CHANNEL SETUP GUIDE</a></p></div>
+<p><b>▶ THEIR OFFICIAL VIDEOS — PLAYING:</b> the Roku Channel's own videos (trailers, clips, free picks + live events when Roku streams them), playing through Roku's official YouTube player. The full Roku Channel service still plays in Roku's own house — the door stands under the player.</p><div style="position:relative;padding-top:56.25%;background:#000;border:2px solid #9AFF2B;border-radius:12px;overflow:hidden;margin:14px 0 10px"><iframe data-src="https://www.youtube.com/embed/videoseries?list=UUR4sKQm7_z8IrZ79O7v10ng&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="THE ROKU CHANNEL — official videos player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0" class="lzf"></iframe></div><p><a class="btn" href="https://therokuchannel.roku.com/">OPEN THE ROKU CHANNEL — FREE</a> <a class="btn dark" href="https://developer.roku.com/dev/docs/account-setup">ROKU'S OWN CHANNEL SETUP GUIDE</a></p></div>
 <div class="card"><h2>🪐 PARAMOUNT — PARAMOUNT+ &amp; PLUTO TV</h2>
 <p>Paramount runs two houses. <b>Pluto TV is the free one</b> — 100% free, no account needed, hundreds of live channels. Channels on Pluto are picked by Paramount's own partnerships team: the pitch door is real (pluto.tv/partners), but it is a carriage deal, not an upload button, and there is no free self-serve submission route. LOW SQUAD is <b>not carried on Pluto yet</b> — this door opens Pluto itself, free, tonight.</p>
 <p><b>Paramount+</b> is the paid house: Paramount's own page lists Essential at $8.99/mo and Premium at $13.99/mo, free trials ended in January 2026, and its content comes through Paramount's studio pipeline — there is no creator or brand submission door at any price, free or otherwise. A free sample tier (the "front porch") was announced in 2026 and spotted in testing — viewer-side sampling only, not a channel door. Stated plain so nobody hunts for a signup that doesn't exist.</p>
-<p><a class="btn" href="https://pluto.tv/">WATCH PLUTO TV — FREE</a> <a class="btn dark" href="https://pluto.tv/partners">PLUTO PARTNERS — THE PITCH DOOR</a> <a class="btn dark" href="https://www.paramountplus.com/">PARAMOUNT+ (PAID)</a></p></div>
+<p><b>▶ THEIR OFFICIAL VIDEOS — PLAYING:</b> Paramount+'s own videos (trailers, clips, free episodes + live events when they stream), through Paramount's official YouTube player:</p><div style="position:relative;padding-top:56.25%;background:#000;border:2px solid #9AFF2B;border-radius:12px;overflow:hidden;margin:14px 0 10px"><iframe data-src="https://www.youtube.com/embed/videoseries?list=UUrRttZIypNTA1Mrfwo745Sg&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="PARAMOUNT+ — official videos player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0" class="lzf"></iframe></div><p><b>▶ PLUTO TV'S OFFICIAL VIDEOS — PLAYING:</b> Pluto's own videos + free picks, through Pluto's official YouTube player. Pluto's live channels themselves still play in Pluto's own house — the door stands under the players.</p><div style="position:relative;padding-top:56.25%;background:#000;border:2px solid #9AFF2B;border-radius:12px;overflow:hidden;margin:14px 0 10px"><iframe data-src="https://www.youtube.com/embed/videoseries?list=UU5o3WrC46mHoVOnkmAo9h2g&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="PLUTO TV — official videos player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0" class="lzf"></iframe></div><p><a class="btn" href="https://pluto.tv/">WATCH PLUTO TV — FREE</a> <a class="btn dark" href="https://pluto.tv/partners">PLUTO PARTNERS — THE PITCH DOOR</a> <a class="btn dark" href="https://www.paramountplus.com/">PARAMOUNT+ (PAID)</a></p></div>
 <div class="card"><h2>⭐ STARZ — THE HONEST DOOR</h2>
 <p>Starz gets a card because the pack asked — and the card tells the truth: <b>Starz has no free door.</b> No free tier, no free channel program, no creator submissions. Starz is a paid premium service, and its shows arrive through Starz's own studio and licensing deals. LOW SQUAD is not on Starz, and there is no $0 route in — anybody selling one is selling a story. The only free-to-join Starz program anywhere is its affiliate program (promote Starz, earn per signup) — a marketing door, not a channel, and it is not claimed here. The door below opens Starz itself for anybody who already rides with it.</p>
-<p><a class="btn" href="https://www.starz.com/">OPEN STARZ (PAID PREMIUM)</a></p></div>
+<p><b>▶ THEIR OFFICIAL VIDEOS — PLAYING:</b> Starz's own videos (trailers, clips, first looks), through Starz's official YouTube player:</p><div style="position:relative;padding-top:56.25%;background:#000;border:2px solid #9AFF2B;border-radius:12px;overflow:hidden;margin:14px 0 10px"><iframe data-src="https://www.youtube.com/embed/videoseries?list=UUXVxMuWK6l_pCyxEk07EIRw&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="STARZ — official videos player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0" class="lzf"></iframe></div><p><a class="btn" href="https://www.starz.com/">OPEN STARZ (PAID PREMIUM)</a></p></div>
 <style>
 /* THE CABLE WALL (Dec 21, 2026 — Torrion's order): free cable-class channels that allow an official
    embed play IN PLACE here, huge — verified one by one on each channel's own page Dec 21, 2026.
@@ -443,20 +1110,21 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 .cw-desc{color:#ddd;font-size:clamp(14px,1.8vw,17px);padding:8px 14px 14px;margin:0}
 </style>
 <div class="card cw-wall"><h2>📺 THE CABLE WALL — THE PLAYING CHANNELS + THE BIG DOORS</h2>
-<p>Real cable-class channels that stream free on their own platforms — and the playing ones <b>play in the TV GUIDE</b> at the top of this page, through the channel’s own official YouTube player — this wall carries their cards, and the free services with no official player stand here as doors, labeled as doors. Each channel below was checked on its own page on Dec 21, 2026. The player shows the channel's own state — when the channel is streaming, you're watching it; nobody here prints LIVE for a channel that isn't. Flip through them like cable: pick a channel and watch, no tap-out, no new tab. The free services with <b>no</b> official player — Pluto TV, Tubi, Sling Freestream, MyFree DIRECTV and the rest — stand as big doors right below this wall, same scale, labeled as doors.</p>
+<p>Real cable-class channels that stream free on their own platforms — and the playing ones <b>play in the TV GUIDE</b> at the top of this page, through the channel’s own official YouTube player — this wall carries their cards, and the free services with no official player stand here as doors, labeled as doors. Each channel below was checked on its own page on Dec 21, 2026. The player shows the channel's own state — when the channel is streaming, you're watching it; nobody here prints LIVE for a channel that isn't. Flip through them like cable: pick a channel and watch, no tap-out, no new tab. The big free services' live channels play in their own houses — so their cards below now carry <b>their official videos playing right here</b>, through each brand's own YouTube house, with the door to the full free service standing under each player, labeled as a door.</p>
 <p class="cw-cat">🚪 THE BIG DOORS — FREE CABLE, FULL SIZE</p>
 <div class="cw-grid">
-<div class="cw-chan"><div class="cw-frame" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center"><span style="font-size:clamp(34px,5.4vw,58px);font-weight:900;color:#fff;line-height:1">SLING <span style="color:#9AFF2B">FREESTREAM</span></span><span style="color:#ddd;font-size:clamp(15px,2vw,19px)">500+ free live channels · 40,000+ free shows &amp; movies · no card, no account needed to watch</span><a href="https://www.sling.com/" target="_blank" rel="noopener" style="background:#9AFF2B;color:#000;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:12px 30px;border-radius:999px;text-decoration:none">▶ WATCH FREE ON SLING</a></div><p class="cw-name">SLING FREESTREAM</p><span class="cw-tag">BIG DOOR · FREE CABLE</span><p class="cw-desc">Dish's free door — Sling's own free streaming service. Sling doesn't offer a player for other sites, so this door opens Sling's own player full-size. Free is free: no credit card, no subscription.</p></div>
-<div class="cw-chan"><div class="cw-frame" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center"><span style="font-size:clamp(34px,5.4vw,58px);font-weight:900;color:#fff;line-height:1">MyFree <span style="color:#9AFF2B">DIRECTV</span></span><span style="color:#ddd;font-size:clamp(15px,2vw,19px)">150+ free live channels · free movies &amp; shows · email-only signup, always free — DIRECTV's own words</span><a href="https://www.directv.com/myfree-directv/" target="_blank" rel="noopener" style="background:#9AFF2B;color:#000;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:12px 30px;border-radius:999px;text-decoration:none">▶ WATCH FREE ON DIRECTV</a></div><p class="cw-name">MyFree DIRECTV</p><span class="cw-tag">BIG DOOR · FREE CABLE</span><p class="cw-desc">DIRECTV's free service — the house already holds this door (claimed Dec 20, 2026). DIRECTV doesn't offer a player for other sites, so this door opens DIRECTV's own player full-size. The full free channel lineup stands in the cable card below.</p></div>
+<div class="cw-chan"><div class="cw-frame"><iframe data-src="https://www.youtube.com/embed/videoseries?list=UUAt8kUMf7XXRgYhBTiCFvoQ&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="SLING TV — official videos player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen class="lzf"></iframe></div><p style="text-align:center;margin:10px 0 0"><a href="https://www.sling.com/" target="_blank" rel="noopener" style="background:#9AFF2B;color:#000;font-weight:900;font-size:clamp(15px,2.2vw,19px);padding:10px 24px;border-radius:999px;text-decoration:none">▶ OPEN SLING FREESTREAM — THE FULL FREE SERVICE</a></p><p class="cw-name">SLING FREESTREAM</p><span class="cw-tag">BIG DOOR · FREE CABLE</span><p class="cw-desc">Dish's free service — Sling's live channels play in Sling's own house, so the player above runs Sling's official videos (and its live events when Sling streams them), and the door below opens the full free service. Free is free: no credit card, no subscription.</p></div>
+<div class="cw-chan"><div class="cw-frame"><iframe data-src="https://www.youtube.com/embed/videoseries?list=UUHKj3ZT5E7wvPKRXhFAWhCQ&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="DIRECTV — official videos player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen class="lzf"></iframe></div><p style="text-align:center;margin:10px 0 0"><a href="https://www.directv.com/myfree-directv/" target="_blank" rel="noopener" style="background:#9AFF2B;color:#000;font-weight:900;font-size:clamp(15px,2.2vw,19px);padding:10px 24px;border-radius:999px;text-decoration:none">▶ OPEN MyFree DIRECTV — THE FULL FREE SERVICE</a></p><p class="cw-name">MyFree DIRECTV</p><span class="cw-tag">BIG DOOR · FREE CABLE</span><p class="cw-desc">DIRECTV's free service — the house already holds this door (claimed Dec 20, 2026). DIRECTV's live channels play in DIRECTV's own house, so the player above runs DIRECTV's official videos, and the door below opens the full free service.</p></div>
+<div class="cw-chan"><div class="cw-frame"><iframe data-src="https://www.youtube.com/embed/videoseries?list=UUNDsk0uhSlG1-br1Ex2Rgfg&amp;autoplay=1&amp;mute=1&amp;rel=0&amp;playsinline=1" title="TUBI — official videos player" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen class="lzf"></iframe></div><p style="text-align:center;margin:10px 0 0"><a href="https://tubitv.com" target="_blank" rel="noopener" style="background:#9AFF2B;color:#000;font-weight:900;font-size:clamp(15px,2.2vw,19px);padding:10px 24px;border-radius:999px;text-decoration:none">▶ OPEN TUBI — THE FULL FREE SERVICE</a></p><p class="cw-name">TUBI</p><span class="cw-tag">BIG DOOR · FREE CABLE</span><p class="cw-desc">FOX's free service — thousands of free movies + shows and its own live channels. Tubi's live service plays in Tubi's own house, so the player above runs Tubi's official videos and the door below opens the full free service. No account needed to watch.</p></div>
 </div>
 <p class="cw-cat">📰 NEWS</p>
 <div class="cw-grid">
-<div class="cw-chan"><div class="cw-frame" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center"><span style="color:#ddd;font-size:clamp(15px,2vw,19px)">24/7 live news — in ABC’s own house</span><a href="https://abcnews.go.com/Live" target="_blank" rel="noopener" style="background:#9AFF2B;color:#000;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:12px 30px;border-radius:999px;text-decoration:none">▶ OPEN ABC NEWS LIVE — FREE</a></div><p class="cw-name">ABC NEWS</p><span class="cw-tag">NEWS · USA</span><p class="cw-desc">ABC News Live — 24/7 news, context and analysis, straight from ABC's own live news channel.</p></div>
+<div class="cw-chan"><div class="cw-frame" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center"><span style="color:#ddd;font-size:clamp(15px,2vw,19px)">24/7 live news — now PLAYING in the guide, CH 15</span><a href="tv.html#guide-ch15" target="_blank" rel="noopener" style="background:#9AFF2B;color:#000;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:12px 30px;border-radius:999px;text-decoration:none">▶ PLAYS IN THE GUIDE — CH 15</a></div><p class="cw-name">ABC NEWS</p><span class="cw-tag">NEWS · USA</span><p class="cw-desc">ABC News Live — 24/7 news, context and analysis, straight from ABC's own live news channel.</p></div>
 <div class="cw-chan"><div class="cw-frame"><a href="#guide-ch2" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:120px;background:#0d0d0d;color:#9AFF2B;font-weight:800;text-decoration:none;text-align:center;padding:10px;box-sizing:border-box">▲ PLAYING IN THE TV GUIDE ABOVE — TAP TO WATCH</a></div><p class="cw-name">NBC NEWS NOW</p><span class="cw-tag">NEWS · USA</span><p class="cw-desc">NBC's free streaming news channel — live coverage, reporting and analysis from NBC News.</p></div>
 </div>
 <p class="cw-cat">🌍 WORLD</p>
 <div class="cw-grid">
-<div class="cw-chan"><div class="cw-frame" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center"><span style="color:#ddd;font-size:clamp(15px,2vw,19px)">Live world news from London — in Sky’s own house</span><a href="https://news.sky.com/watch-live" target="_blank" rel="noopener" style="background:#9AFF2B;color:#000;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:12px 30px;border-radius:999px;text-decoration:none">▶ OPEN SKY NEWS LIVE — FREE</a></div><p class="cw-name">SKY NEWS</p><span class="cw-tag">WORLD · UK</span><p class="cw-desc">Watch Sky News live — breaking world news from London, streaming free on Sky's own channel.</p></div>
+<div class="cw-chan"><div class="cw-frame" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center"><span style="color:#ddd;font-size:clamp(15px,2vw,19px)">Live world news from London — in Sky’s own house</span><a href="tv.html#guide-ch19" target="_blank" rel="noopener" style="background:#9AFF2B;color:#000;font-weight:900;font-size:clamp(17px,2.4vw,22px);padding:12px 30px;border-radius:999px;text-decoration:none">▶ PLAYS IN THE GUIDE — CH 19</a></div><p class="cw-name">SKY NEWS</p><span class="cw-tag">WORLD · UK</span><p class="cw-desc">Watch Sky News live — breaking world news from London, streaming free on Sky's own channel.</p></div>
 <div class="cw-chan"><div class="cw-frame"><a href="#guide-ch3" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:120px;background:#0d0d0d;color:#9AFF2B;font-weight:800;text-decoration:none;text-align:center;padding:10px;box-sizing:border-box">▲ PLAYING IN THE TV GUIDE ABOVE — TAP TO WATCH</a></div><p class="cw-name">AL JAZEERA ENGLISH</p><span class="cw-tag">WORLD</span><p class="cw-desc">Live international news from Doha and bureaus worldwide — Al Jazeera English, streaming free.</p></div>
 <div class="cw-chan"><div class="cw-frame"><a href="#guide-ch4" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:120px;background:#0d0d0d;color:#9AFF2B;font-weight:800;text-decoration:none;text-align:center;padding:10px;box-sizing:border-box">▲ PLAYING IN THE TV GUIDE ABOVE — TAP TO WATCH</a></div><p class="cw-name">DW NEWS</p><span class="cw-tag">WORLD · GERMANY</span><p class="cw-desc">Headline news from around the world — DW News, Germany's international broadcaster.</p></div>
 <div class="cw-chan"><div class="cw-frame"><a href="#guide-ch5" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:120px;background:#0d0d0d;color:#9AFF2B;font-weight:800;text-decoration:none;text-align:center;padding:10px;box-sizing:border-box">▲ PLAYING IN THE TV GUIDE ABOVE — TAP TO WATCH</a></div><p class="cw-name">TRT WORLD</p><span class="cw-tag">WORLD · TÜRKİYE</span><p class="cw-desc">Watch TRT World live — Türkiye's international English-language news channel.</p></div>
@@ -919,7 +1587,7 @@ var LOW_SQUAD_LIVE = { confirmed: false, embedUrl: "" };
 <div class="card" style="border-width:3px"><h2>🎙️ TALK TO SQUAD MUSE — SAY “SQUAD MUSE”</h2><p>The house answers out loud now. One tap on the voice door, then just talk — say <b>“Squad Muse”</b> and ask: are we live, what's the numbers, play the radio.</p><p><a class="btn" href="voice.html">🎙️ OPEN THE VOICE DOOR</a></p></div>
 <div class="card" id="lexus-gallery" style="border-width:3px"><h2>🚗 THE NEW WHIP — THE PHOTOS 💚</h2><p>THE NEW WHIP 💚 Me and my wife got the Lexus — she's happy, and that's what matters. ALL WORK. ALL DEDICATION. This is what the grind is for. Family first, always. She's the reason this brand was built. — CEO LOW-KEY · DIAJ House × LOW SQUAD</p><p style="margin:10px 0 4px"><b>🎬 LEXUS NIGHT — THE HIGHLIGHT</b></p><video autoplay muted src="feed/lexus-night-highlight-2026-12-22.mp4" controls playsinline preload="metadata" poster="feed/lexus-highlight-cover.jpg" style="width:100%;height:auto;display:block;border:2px solid #9AFF2B;border-radius:10px" aria-label="LEXUS NIGHT — THE HIGHLIGHT"></video><p style="margin:10px 0 4px"><b>🎞️ THE NEW WHIP — THE PHOTO FILM</b></p><video autoplay muted src="feed/lexus-new-whip-photo-film-2026-12-22.mp4" controls playsinline preload="metadata" poster="feed/lexus-photo-film-cover.jpg" style="width:100%;height:auto;display:block;border:2px solid #9AFF2B;border-radius:10px" aria-label="THE NEW WHIP — THE PHOTO FILM"></video><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px"><a href="feed/lexus-photo-29_1_47yt.jpg"><img src="feed/lexus-photo-29_1_47yt.jpg" alt="Silver Lexus GS in the snow at night — the new whip" style="width:100%;height:auto;display:block;border:2px solid #9AFF2B;border-radius:10px" loading="lazy"></a><a href="feed/lexus-photo-28_2_kqjf.jpg"><img src="feed/lexus-photo-28_2_kqjf.jpg" alt="Silver Lexus GS in the snow at night — the new whip" style="width:100%;height:auto;display:block;border:2px solid #9AFF2B;border-radius:10px" loading="lazy"></a><a href="feed/lexus-photo-27_3_mk17.jpg"><img src="feed/lexus-photo-27_3_mk17.jpg" alt="Silver Lexus GS in the snow at night — the new whip" style="width:100%;height:auto;display:block;border:2px solid #9AFF2B;border-radius:10px" loading="lazy"></a><a href="feed/lexus-photo-24_4_7grh.jpg"><img src="feed/lexus-photo-24_4_7grh.jpg" alt="Silver Lexus GS in the snow at night — the new whip" style="width:100%;height:auto;display:block;border:2px solid #9AFF2B;border-radius:10px" loading="lazy"></a><a href="feed/lexus-photo-25_5_d84i.jpg"><img src="feed/lexus-photo-25_5_d84i.jpg" alt="Silver Lexus GS in the snow at night — the new whip" style="width:100%;height:auto;display:block;border:2px solid #9AFF2B;border-radius:10px" loading="lazy"></a><a href="feed/lexus-photo-26_6_vz7i.jpg"><img src="feed/lexus-photo-26_6_vz7i.jpg" alt="Silver Lexus GS in the snow at night — the new whip" style="width:100%;height:auto;display:block;border:2px solid #9AFF2B;border-radius:10px" loading="lazy"></a><a href="feed/lexus-photo-23_7_fe9k.jpg"><img src="feed/lexus-photo-23_7_fe9k.jpg" alt="Silver Lexus GS in the snow at night — the new whip" style="width:100%;height:auto;display:block;border:2px solid #9AFF2B;border-radius:10px" loading="lazy"></a></div><p class="feed-tags">#LOWSQUAD #CEOLOWKEY #FamilyFirst #NewWhip #Lexus #Elevation #NobodyLeftBehind #OnePack #FYP #viral #trending #famille #couple #casal #amor #liebe</p><p><a class="btn" href="https://linktr.ee/lowsquad">🌳 LINKTREE HUB</a></p></div>
 <a class="start-scroll-btn" href="feed.html">▶ START SCROLLING — THE FULL FEED</a>
-<div class="card" style="border-width:3px"><h2>🎬 THE VIDEO WALL — <span>EVERYTHING PLAYING</span></h2><p>Every tile below is <b>playing right now</b> — the video is the invitation. Tap a tile to walk into it.</p><div class="vwall"><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-atlanta-kidnapped-child-rescue.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ATLANTA — KIDNAPPED CHILD RESCUE"></video><span class="vt-label">ATLANTA — KIDNAPPED CHILD RESCUE<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-bart-tindle-bodycam.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="BART TINDLE — BODYCAM"></video><span class="vt-label">BART TINDLE — BODYCAM<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-jacksonville-bowers-mcneal-bodycam.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="JACKSONVILLE — BOWERS &amp; McNEAL BODYCAM"></video><span class="vt-label">JACKSONVILLE — BOWERS &amp; McNEAL BODYCAM<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-k9-catch-armed-robbery-suspect.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="K9 CATCH — ARMED ROBBERY SUSPECT"></video><span class="vt-label">K9 CATCH — ARMED ROBBERY SUSPECT<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-miami-dade-disarm-knife-man.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="MIAMI-DADE — DISARMING THE KNIFE MAN"></video><span class="vt-label">MIAMI-DADE — DISARMING THE KNIFE MAN<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-officer-saves-man-burning-house.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="OFFICER SAVES A MAN FROM A BURNING HOUSE"></video><span class="vt-label">OFFICER SAVES A MAN FROM A BURNING HOUSE<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-suspect-hiding-in-dresser.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="THE SUSPECT HIDING IN THE DRESSER"></video><span class="vt-label">THE SUSPECT HIDING IN THE DRESSER<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-tased-after-ramming-cruiser.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="TASED AFTER RAMMING THE CRUISER"></video><span class="vt-label">TASED AFTER RAMMING THE CRUISER<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🎬 LOW SQUAD</span><video src="feed/morning-moves.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="☀️ MORNING MOVES"></video><span class="vt-label">☀️ MORNING MOVES<small>HOUSE CLIP · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🎬 LOW SQUAD</span><video src="feed/night-owl-radio.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="🦉 NIGHT OWL RADIO"></video><span class="vt-label">🦉 NIGHT OWL RADIO<small>HOUSE CLIP · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🎬 LOW SQUAD</span><video src="feed/making-moves.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="♟️ MAKING MOVES"></video><span class="vt-label">♟️ MAKING MOVES<small>HOUSE CLIP · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🎬 LOW SQUAD</span><video src="feed/block-party.mp4" poster="assets/ceo-face-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="🎉 BLOCK PARTY"></video><span class="vt-label">🎉 BLOCK PARTY<small>HOUSE CLIP · PLAYING NOW</small></span></a></div><p style="text-align:center"><a class="btn" href="feed.html">📱 OPEN THE FULL FEED</a> <a class="btn dark" href="live.html">🔴 EVERY LIVE ROOM</a></p></div>
+<div class="card" style="border-width:3px"><h2>🎬 THE VIDEO WALL — <span>EVERYTHING PLAYING</span></h2><p>Every tile below is <b>playing right now</b> — the video is the invitation. Tap a tile to walk into it.</p><div class="vwall"><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-atlanta-kidnapped-child-rescue.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ATLANTA — KIDNAPPED CHILD RESCUE"></video><span class="vt-label">ATLANTA — KIDNAPPED CHILD RESCUE<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-bart-tindle-bodycam.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="BART TINDLE — BODYCAM"></video><span class="vt-label">BART TINDLE — BODYCAM<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-jacksonville-bowers-mcneal-bodycam.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="JACKSONVILLE — BOWERS &amp; McNEAL BODYCAM"></video><span class="vt-label">JACKSONVILLE — BOWERS &amp; McNEAL BODYCAM<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-k9-catch-armed-robbery-suspect.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="K9 CATCH — ARMED ROBBERY SUSPECT"></video><span class="vt-label">K9 CATCH — ARMED ROBBERY SUSPECT<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-miami-dade-disarm-knife-man.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="MIAMI-DADE — DISARMING THE KNIFE MAN"></video><span class="vt-label">MIAMI-DADE — DISARMING THE KNIFE MAN<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-officer-saves-man-burning-house.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="OFFICER SAVES A MAN FROM A BURNING HOUSE"></video><span class="vt-label">OFFICER SAVES A MAN FROM A BURNING HOUSE<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-suspect-hiding-in-dresser.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="THE SUSPECT HIDING IN THE DRESSER"></video><span class="vt-label">THE SUSPECT HIDING IN THE DRESSER<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🚨 STREET FILES</span><video src="videos-street-files/2026-12-20-tased-after-ramming-cruiser.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="TASED AFTER RAMMING THE CRUISER"></video><span class="vt-label">TASED AFTER RAMMING THE CRUISER<small>FRESH TONIGHT · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🎬 LOW SQUAD</span><video src="feed/morning-moves.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="☀️ MORNING MOVES"></video><span class="vt-label">☀️ MORNING MOVES<small>HOUSE CLIP · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🎬 LOW SQUAD</span><video src="feed/night-owl-radio.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="🦉 NIGHT OWL RADIO"></video><span class="vt-label">🦉 NIGHT OWL RADIO<small>HOUSE CLIP · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🎬 LOW SQUAD</span><video src="feed/making-moves.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="♟️ MAKING MOVES"></video><span class="vt-label">♟️ MAKING MOVES<small>HOUSE CLIP · PLAYING NOW</small></span></a><a class="vtile" href="feed.html"><span class="vt-badge">🎬 LOW SQUAD</span><video src="feed/block-party.mp4" poster="assets/ceo-face-poster-v2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="🎉 BLOCK PARTY"></video><span class="vt-label">🎉 BLOCK PARTY<small>HOUSE CLIP · PLAYING NOW</small></span></a></div><p style="text-align:center"><a class="btn" href="feed.html">📱 OPEN THE FULL FEED</a> <a class="btn dark" href="live.html">🔴 EVERY LIVE ROOM</a></p></div>
 
 <div class="house-ad-slot" role="complementary" aria-label="House ad — LOW SQUAD"></div>
 <div class="card" style="border-width:3px;text-align:center"><h2>📷 SCAN INTO THE HOUSE</h2>
@@ -1416,7 +2084,7 @@ body{padding-bottom:64px}
 <a href="truckers.html"><span class="tb-ico">🚛</span>TRUCKERS</a>
 <a href="partner-doors.html"><span class="tb-ico">🚪</span>DOORS</a>
 </nav>
-<link rel="stylesheet" href="auto-update.css"><script src="auto-update.js" defer></script><script>window.__lsFixParent=function(u){try{if(!u||u.indexOf("player.twitch.tv")===-1)return u;var x=new URL(u);x.searchParams.delete("parent");x.searchParams.append("parent",location.hostname);return x.toString();}catch(e){return u;}};</script>
+<link rel="stylesheet" href="auto-update.css"><script src="auto-update.js" defer></script>
 <script id="lzf-script">/* LZF — lazy wall frames: heavy players initialize on approach, never all at page load (gray-face repair, Dec 23 2026) */
 (function(){function go(f){if(f.getAttribute('data-src')&&!f.getAttribute('src')){f.setAttribute('src',f.getAttribute('data-src'));f.removeAttribute('data-src');}}
 function gv(v){if(v.getAttribute('data-src')&&!v.getAttribute('src')){v.setAttribute('src',v.getAttribute('data-src'));v.removeAttribute('data-src');if(v.load){try{v.load();}catch(e){}}var p=v.play&&v.play();if(p&&p.catch){p.catch(function(){});}}}
@@ -1426,4 +2094,105 @@ if(!('IntersectionObserver' in window)){fs.forEach(go);vs.forEach(gv);return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting){return;}var t=e.target;io.unobserve(t);if(t.tagName==='IFRAME'){go(t);}else{gv(t);}});},{rootMargin:'600px 0px 600px 0px',threshold:0});
 fs.forEach(function(f){io.observe(f);});vs.forEach(function(v){io.observe(v);});})();
 </script>
-</body></html>
+<!-- ASK SQUAD AI (components/squad-guide) — mounted Dec 23 2026: floating guide overlay. -->
+<!-- LOW SQUAD SQUAD GUIDE WIDGET — house version, Dec 23 2026.
+     Visitor messages escaped before render (the pasted copy injected raw input). -->
+<div id="ls-ai-launcher" onclick="toggleLsBot()" style="position:fixed; bottom:20px; right:20px; z-index:9999; background:#9AFF2B; color:#000; font-family:sans-serif; font-weight:900; padding:14px 20px; border-radius:999px; cursor:pointer; box-shadow:0 0 20px rgba(154,255,43,0.45); display:flex; align-items:center; gap:8px; font-size:0.9rem;">
+  <span>⚡</span> ASK SQUAD AI
+</div>
+
+<div id="ls-ai-box" style="display:none; position:fixed; bottom:80px; right:20px; z-index:9999; width:350px; max-width:calc(100vw - 40px); background:#0a0a0a; border:2px solid #9AFF2B; border-radius:16px; overflow:hidden; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color:#fff; box-shadow:0 12px 40px rgba(0,0,0,0.9);">
+  <div style="background:#111; border-bottom:1px solid #222; padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
+    <div>
+      <div style="color:#9AFF2B; font-weight:900; font-size:0.95rem;">LOW SQUAD // AI GUIDE</div>
+      <div style="color:#888; font-size:0.72rem;">● Online 24/7 • Instant Answers</div>
+    </div>
+    <button onclick="toggleLsBot()" style="background:none; border:none; color:#aaa; font-size:1.2rem; cursor:pointer;">✕</button>
+  </div>
+
+  <div id="ls-ai-messages" style="height:290px; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; font-size:0.88rem;">
+    <div style="background:#141414; border-left:3px solid #9AFF2B; padding:10px 12px; border-radius:8px; line-height:1.4;">
+      Yo! Welcome to <strong>LOW SQUAD</strong>. Ask me anything or tap a quick button below:
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+      <button onclick="askQuick('When is Night Owl Sessions?')" style="background:#000; color:#9AFF2B; border:1px solid #9AFF2B; padding:5px 10px; border-radius:999px; font-size:0.75rem; cursor:pointer;">Night Owl Schedule</button>
+      <button onclick="askQuick('How do I submit my music or clip?')" style="background:#000; color:#9AFF2B; border:1px solid #9AFF2B; padding:5px 10px; border-radius:999px; font-size:0.75rem; cursor:pointer;">Submit a Drop</button>
+      <button onclick="askQuick('Tell me about Elevation City')" style="background:#000; color:#9AFF2B; border:1px solid #9AFF2B; padding:5px 10px; border-radius:999px; font-size:0.75rem; cursor:pointer;">Elevation City</button>
+      <button onclick="askQuick('I need peer recovery support')" style="background:#000; color:#9AFF2B; border:1px solid #9AFF2B; padding:5px 10px; border-radius:999px; font-size:0.75rem; cursor:pointer;">Recovery Support</button>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid #222; padding:10px; display:flex; gap:6px; background:#070707;">
+    <button onclick="startVoiceInput()" title="Speak to Assistant" style="background:#161616; color:#9AFF2B; border:1px solid #333; padding:8px 10px; border-radius:8px; cursor:pointer;">🎤</button>
+    <input type="text" id="ls-ai-input" placeholder="Ask anything..." onkeydown="if(event.key==='Enter') sendLsMessage()" style="flex:1; background:#000; border:1px solid #333; color:#fff; padding:8px 10px; border-radius:8px; font-size:0.85rem;" />
+    <button onclick="sendLsMessage()" style="background:#9AFF2B; color:#000; border:none; padding:8px 14px; border-radius:8px; font-weight:900; cursor:pointer;">→</button>
+  </div>
+</div>
+
+<script>
+  function toggleLsBot() {
+    const box = document.getElementById("ls-ai-box");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+  }
+
+  function askQuick(text) {
+    document.getElementById("ls-ai-input").value = text;
+    sendLsMessage();
+  }
+
+  function escHtml(s) { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+
+  function getSquadReply(q) {
+    const text = q.toLowerCase();
+    if (text.includes("night owl") || text.includes("live") || text.includes("schedule") || text.includes("time")) {
+      return "<strong>Night Owl Sessions</strong> go live every night at <strong>9:00 PM CT</strong>! Jump into The Feed right here on the site to watch, vote, and interact live.";
+    }
+    if (text.includes("submit") || text.includes("music") || text.includes("track") || text.includes("clip") || text.includes("drop")) {
+      return "Scroll to the <strong>Submit to LOW SQUAD</strong> form on this page, drop your SoundCloud/YouTube/TikTok link, and our hosts review submissions live on air!";
+    }
+    if (text.includes("elevation city") || text.includes("game") || text.includes("world")) {
+      return "<strong>Elevation City</strong> is our open-world browser universe—no download needed. Click <em>Open Full Platform</em> at the top to step inside.";
+    }
+    if (text.includes("recovery") || text.includes("help") || text.includes("support") || text.includes("pill")) {
+      return "Nobody gets left behind. <strong>Elevation Pill</strong> offers certified peer recovery support. Use the submission form with category <em>Elevation Pill / Peer Support</em> to connect privately with a peer specialist.";
+    }
+    return "Got you! You can explore <strong>The Feed</strong> above, jump into the <strong>Global Cam Room</strong>, or drop your link in the submission box to get featured on <strong>LOW SQUAD</strong>.";
+  }
+
+  function sendLsMessage() {
+    const input = document.getElementById("ls-ai-input");
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    const chat = document.getElementById("ls-ai-messages");
+    const mine = document.createElement("div");
+    mine.style.cssText = "align-self:flex-end; background:#9AFF2B; color:#000; padding:8px 12px; border-radius:10px; font-weight:600; max-width:85%;";
+    mine.textContent = msg;
+    chat.appendChild(mine);
+    input.value = "";
+
+    const reply = getSquadReply(msg);
+    setTimeout(() => {
+      const bot = document.createElement("div");
+      bot.style.cssText = "background:#141414; border-left:3px solid #9AFF2B; padding:10px 12px; border-radius:8px; line-height:1.4; max-width:90%;";
+      bot.innerHTML = reply;
+      chat.appendChild(bot);
+      chat.scrollTop = chat.scrollHeight;
+    }, 250);
+  }
+
+  function startVoiceInput() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert("Voice input is supported in Chrome, Edge, and Safari.");
+      return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.onresult = (e) => {
+      document.getElementById("ls-ai-input").value = e.results[0][0].transcript;
+      sendLsMessage();
+    };
+    recognition.start();
+  }
+</script>
+<script>window.__lsFixParent=function(u){try{if(!u||u.indexOf("player.twitch.tv")===-1)return u;var x=new URL(u);x.searchParams.delete("parent");x.searchParams.append("parent",location.hostname);return x.toString();}catch(e){return u;}};</script></body></html>

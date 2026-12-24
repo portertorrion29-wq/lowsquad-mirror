@@ -1,0 +1,77 @@
+<!-- LOW SQUAD FREESTYLE / SHOUTOUT RECORDER — house build, Dec 23 2026.
+     Browser webcam recorder (MediaRecorder) with the LOW SQUAD watermark composited
+     onto the video through a canvas, 60-second cap, download-ready for TikTok/Reels. -->
+<div style="background:#050505; border:2px solid #9AFF2B; border-radius:14px; padding:18px; max-width:960px; margin:24px auto; font-family:sans-serif; color:#fff; text-align:center;">
+  <h3 style="color:#9AFF2B; margin:0 0 4px 0; font-weight:900;">🎤 LOW SQUAD // FREESTYLE &amp; SHOUTOUT RECORDER</h3>
+  <p style="color:#aaa; font-size:0.85rem; margin:0 0 12px 0;">Record up to 60 seconds with the house watermark burned in. Download it and post it anywhere.</p>
+  <video id="recPreview" autoplay muted playsinline style="width:100%; max-width:520px; aspect-ratio:9/16; max-height:420px; object-fit:cover; background:#000; border:1px solid #222; border-radius:12px;"></video>
+  <canvas id="recCanvas" width="540" height="960" style="display:none;"></canvas>
+  <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+    <button id="recStartBtn" onclick="startRecorder()" style="background:#9AFF2B; color:#000; border:none; padding:10px 20px; border-radius:8px; font-weight:900; cursor:pointer;">● START CAMERA</button>
+    <button id="recStopBtn" onclick="stopRecorder()" disabled style="background:#141414; color:#fff; border:1px solid #333; padding:10px 20px; border-radius:8px; font-weight:900; cursor:pointer;">■ STOP</button>
+    <a id="recDownload" style="display:none; background:#fff; color:#000; padding:10px 20px; border-radius:8px; font-weight:900; text-decoration:none;">⬇ DOWNLOAD VIDEO</a>
+  </div>
+  <div id="recState" style="color:#888; font-size:0.8rem; margin-top:8px;">Camera is off. Nothing records until you tap start.</div>
+</div>
+
+<script>
+  let recStream = null, recMedia = null, recChunks = [], recTimer = null, recDraw = null, recSeconds = 0;
+
+  async function startRecorder() {
+    const state = document.getElementById("recState");
+    try {
+      recStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
+    } catch (e) { state.textContent = "Camera/mic permission is needed to record."; return; }
+    const video = document.getElementById("recPreview");
+    video.srcObject = recStream;
+    await video.play().catch(() => {});
+
+    const canvas = document.getElementById("recCanvas");
+    const ctx = canvas.getContext("2d");
+    recDraw = setInterval(() => {
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.fillRect(0, canvas.height - 84, canvas.width, 84);
+      ctx.fillStyle = "#9AFF2B";
+      ctx.font = "900 44px sans-serif";
+      ctx.fillText("LOW SQUAD", 24, canvas.height - 32);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 22px sans-serif";
+      ctx.fillText("low-squad-website.com", 250, canvas.height - 32);
+    }, 1000 / 30);
+
+    const canvasStream = canvas.captureStream(30);
+    const mixed = new MediaStream([...canvasStream.getVideoTracks(), ...recStream.getAudioTracks()]);
+    recChunks = [];
+    recMedia = new MediaRecorder(mixed, { mimeType: MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm" });
+    recMedia.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+    recMedia.onstop = finishRecording;
+    recMedia.start(250);
+    recSeconds = 0;
+    state.textContent = "● RECORDING — 0s / 60s";
+    recTimer = setInterval(() => {
+      recSeconds++;
+      state.textContent = "● RECORDING — " + recSeconds + "s / 60s";
+      if (recSeconds >= 60) stopRecorder();
+    }, 1000);
+    document.getElementById("recStartBtn").disabled = true;
+    document.getElementById("recStopBtn").disabled = false;
+  }
+
+  function stopRecorder() {
+    if (recTimer) { clearInterval(recTimer); recTimer = null; }
+    if (recDraw) { clearInterval(recDraw); recDraw = null; }
+    if (recMedia && recMedia.state !== "inactive") recMedia.stop();
+    if (recStream) recStream.getTracks().forEach(t => t.stop());
+    document.getElementById("recStartBtn").disabled = false;
+    document.getElementById("recStopBtn").disabled = true;
+  }
+
+  function finishRecording() {
+    const blob = new Blob(recChunks, { type: "video/webm" });
+    const url = URL.createObjectURL(blob);
+    const a = document.getElementById("recDownload");
+    a.href = url; a.download = "low-squad-freestyle.webm"; a.style.display = "inline-block";
+    document.getElementById("recState").textContent = "Done — your video is ready to download. Post it and tag the squad!";
+  }
+</script>

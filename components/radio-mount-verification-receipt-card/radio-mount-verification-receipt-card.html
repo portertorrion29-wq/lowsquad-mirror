@@ -1,0 +1,26 @@
+<!-- COMPONENT: radio-mount-verification-receipt-card — Radio mount verification receipt.
+     Banked Dec 23, 2026 — Idea #3835 (Work Wave 30-Min); built builder-update-20min Dec 23, 2026 20:21 MST; poster Idea #3866.
+     Receipt from the verified /lowsquad Icecast/Liquidsoap mount record only, checked this pass (Dec 23, 2026 20:22 MST):
+     Icecast 2.4.4 up (server start 02:17 UTC); Liquidsoap found down at round start, restarted by the crew, mount streaming
+     HTTP 200 audio/mpeg 128 kbps from 03:22 UTC. ON AIR is claimed only for the house server from this same-pass check;
+     public reachability is NOT proven and no public listen link is printed. The receipt counts only the check rows actually
+     in this box (page-local). Saves/sends nothing; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} -->
+<div class="radio-mount-verification-receipt-card" id="{{PREFIX}}box">
+  <img class="radio-mount-verification-receipt-card-poster" src="assets/radio-mount-verification-poster-2026-12-23.png" alt="LOW SQUAD RADIO — MOUNT VERIFICATION RECEIPT poster" width="1200" height="630" loading="lazy">
+  <p class="radio-mount-verification-receipt-card-title">{{TITLE}}</p>
+  <ul class="radio-mount-verification-receipt-card-rows">
+    <li data-check="icecast-up">ICECAST — UP THIS PASS: Icecast 2.4.4 answering on the house server, server start Thu Dec 24, 2026 02:17 UTC (Dec 23, 19:17 MST) — checked this pass, Dec 23, 2026 20:22 MST.</li>
+    <li data-check="mount-streaming">MOUNT /LOWSQUAD — STREAMING THIS PASS: the mount answered HTTP 200 with real audio data; stream start Thu Dec 24, 2026 03:22 UTC (Dec 23, 20:22 MST) after the crew restarted Liquidsoap this round — it was found down at 20:21 MST and the restart is printed here, not hidden.</li>
+    <li data-check="format-128">FORMAT — AS THE MOUNT REPORTS IT: LOW SQUAD RADIO, audio/mpeg, 128 kbps, 44,100 Hz, 2 channels, genre hip-hop — read from the mount's own status this pass.</li>
+    <li data-check="last-verified">LAST VERIFIED BEFORE THIS PASS: Dec 23, 2026 Restore #3 — the /lowsquad mount verified streaming live at 128 kbps after a VM replacement wiped the packages; the one-command restore script (restore-radio.sh) is saved in the radio-station folder.</li>
+    <li data-check="public-door">PUBLIC DOOR — NOT PROVEN: no public listen link is printed and no outside listener is claimed. The station is verified ON THE HOUSE SERVER; public reachability still waits on the Cloudflare tunnel, exactly as radio.html states.</li>
+  </ul>
+  <p class="radio-mount-verification-receipt-card-note">{{NOTE}}</p>
+  <p class="radio-mount-verification-receipt-card-status" id="{{PREFIX}}status" role="status">RADIO MOUNT RECEIPT HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;
+var rows=box.querySelectorAll("[data-check]");var names=[];rows.forEach(function(r){names.push(r.getAttribute("data-check"));});
+st.textContent="RADIO MOUNT RECEIPT: "+rows.length+" CHECK ROWS PRINTED ON THIS PAGE ("+names.join(" / ")+") \u2014 COUNTED FROM THIS BOX ONLY, STATE FROM THE SAME-PASS MOUNT CHECK ONLY. SAVES NOTHING, SENDS NOTHING. #TunnelEverything #TunnelVision";})();
+</script>

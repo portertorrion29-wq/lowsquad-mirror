@@ -1,0 +1,25 @@
+<!-- COMPONENT: elevation-duty-cover-tutorial-card — Elevation Duty v0.6 tutorial.
+     Banked Dec 23, 2026 — Idea #3833 (Work Wave 30-Min); built builder-update-20min Dec 23, 2026 19:41 MST; poster Idea #3854.
+     Steps written from the verified build record only: goal record states Elevation Duty v0.6 'Cover Is Life' — full cover system,
+     crouch and prone, and the Sandman's Nightmare Wave (separate Arizona warzone shooter, public alpha). Crouch binding is the one
+     printed on duty.html itself (C hold / B-Circle hold / Slide hold). No key is invented for cover or prone. The receipt counts
+     only the step rows actually in this box (page-local). Saves/sends nothing; no phone numbers.
+     Tokens: {{PREFIX}} {{TITLE}} {{NOTE}} -->
+<div class="elevation-duty-cover-tutorial-card" id="{{PREFIX}}box">
+  <img class="elevation-duty-cover-tutorial-card-poster" src="assets/elevation-duty-cover-tutorial-poster-2026-12-23.png" alt="ELEVATION DUTY COVER-SYSTEM TUTORIAL poster" width="1200" height="630" loading="lazy">
+  <p class="elevation-duty-cover-tutorial-card-title">{{TITLE}}</p>
+  <ul class="elevation-duty-cover-tutorial-card-rows">
+    <li data-step="cover">STEP 1 — COVER: v0.6 ships a full cover system. Fight from cover — break line of sight before you reload or heal up.</li>
+    <li data-step="crouch">STEP 2 — CROUCH: C (hold) on keyboard, B / Circle (hold) on controller, Slide button (hold) on touch — the binding printed on the Duty page itself.</li>
+    <li data-step="prone">STEP 3 — PRONE: v0.6 adds prone alongside crouch. Drop prone to shrink your profile when cover is thin.</li>
+    <li data-step="nightmare-wave">STEP 4 — THE SANDMAN'S NIGHTMARE WAVE: the v0.6 named wave. Cover first, crouch to move, prone to survive the push.</li>
+    <li data-step="version">VERSION LINE — ELEVATION DUTY v0.6 'COVER IS LIFE': the separate Arizona warzone shooter, public alpha — distinct from Elevation City and Elevation: After Dark.</li>
+  </ul>
+  <p class="elevation-duty-cover-tutorial-card-note">{{NOTE}}</p>
+  <p class="elevation-duty-cover-tutorial-card-status" id="{{PREFIX}}status" role="status">ELEVATION DUTY TUTORIAL HAS NOT RUN YET ON THIS PAGE.</p>
+</div>
+<script>
+(function(){var P="{{PREFIX}}";var box=document.getElementById(P+"box");var st=document.getElementById(P+"status");if(!box||!st)return;
+var rows=box.querySelectorAll("[data-step]");var names=[];rows.forEach(function(r){names.push(r.getAttribute("data-step"));});
+st.textContent="ELEVATION DUTY TUTORIAL: "+rows.length+" STEPS PRINTED ON THIS PAGE ("+names.join(" / ")+") \u2014 COUNTED FROM THIS BOX ONLY, STEPS FROM THE VERIFIED v0.6 RECORD ONLY. SAVES NOTHING, SENDS NOTHING. #TunnelEverything #TunnelVision";})();
+</script>
